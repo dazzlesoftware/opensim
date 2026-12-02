@@ -14656,9 +14656,9 @@
       "normalActiveTestsPerHost": 132,
       "windowsRegistrationCount": 971,
       "linuxRegistrationCount": 560,
-      "windowsNormalActivePassed": false,
-      "linuxNormalActivePassed": false,
-      "normalActiveVerificationPending": true,
+      "windowsNormalActivePassed": true,
+      "linuxNormalActivePassed": true,
+      "normalActiveVerificationPending": false,
       "originalSourceBackupsVerified": 8,
       "appliedFilesVerified": 1199,
       "previewDataAndSettingsPreserved": true,
@@ -15160,8 +15160,8 @@
     },
     "normalActiveVerificationJobs": {
       "windowsSession": 86151,
-      "windowsPassed": false,
-      "windowsPending": true,
+      "windowsPassed": true,
+      "windowsPending": false,
       "linuxSession": 72787,
       "linuxTerminalExit": 0,
       "linuxPassed": true,
@@ -15169,7 +15169,13 @@
       "linuxRegistrations": 560,
       "linuxRootReviewPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-linux-active-phase317-root-review\\verification.json",
       "linuxRootReviewSha256": "155eb3ceb6e47e59117ed826b44973d5848552dd8d3fc98897051b6e2c293a27",
-      "bothHostsPassed": false
+      "bothHostsPassed": true,
+      "windowsTerminalExit": 0,
+      "windowsAudit": {
+        "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-associative-arrays-windows-phase350-plan\\baseline-audit.json",
+        "sha256": "5d6b505cd3b25eca2692b87a14aba99c88d647bf29107469af305b9594f47a59",
+        "passed": true
+      }
     },
     "nextAssociativeStagedPayload315": {
       "manifestPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-associative-arrays-phase315-staging\\payload-manifest.json",
@@ -15187,7 +15193,10 @@
       "linuxSelectedCTests": 136,
       "linuxRegistrations": 564,
       "linuxRootReviewPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-associative-linux-phase331-root-review\\verification.json",
-      "linuxRootReviewSha256": "fe8d2d16403e01502c4e96f36ecc26e12c0e22d292dd784493682d8d32f959fc"
+      "linuxRootReviewSha256": "fe8d2d16403e01502c4e96f36ecc26e12c0e22d292dd784493682d8d32f959fc",
+      "windowsPrivateIntegrationSession": 16324,
+      "windowsPrivateIntegrationPassed": false,
+      "windowsPlanManifestSha256": "d484010606668a55ff7a3a92e0d65c700dcf0c735362984b27039e1bcd2d6416"
     },
     "nativeExceptionSerializationWork322": {
       "prefixEvidence": {
@@ -15290,11 +15299,41 @@
       },
       "coherentRawCarrier329": {
         "session": 5819,
-        "passed": false,
-        "pending": true,
+        "passed": true,
+        "pending": false,
         "selectedCTests": 137,
         "registrations": 565,
         "planManifestSha256": "1813f5cfe4baa5b39d4e655f308c4d79b2c1bb1586ea166783d05536f0b55bb4",
+        "canonicalSourceModified": false,
+        "terminalExit": 0,
+        "independentAudit": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-yengine-serialized-coherent-audit-20261202-v2\\verification.json",
+          "sha256": "96be23798c24f5182fa0061df6b37f681985f28f4f44962545d9a5c0db77f7a2",
+          "passed": true
+        },
+        "vmAdmissionClaim": false
+      },
+      "typedFrame345": {
+        "windows": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-exception-frame-windows-phase346\\verification.json",
+          "sha256": "85849c75ff6a146f692c9106c77437f876f038b36ab7fdf7caf41e0589351c85",
+          "passed": true
+        },
+        "linux": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-linux-preview\\evidence\\script-exception-frame-phase347\\verification.json",
+          "sha256": "3e787b872fdcd91dfd307a9b02ded800b7865fa48f78fe58b26608d9b27fe86f",
+          "passed": true
+        },
+        "perHostPhysicalEHSlots": 148,
+        "perHostOriginalRuntimeFrames": 14,
+        "captureSlotsMapped": true,
+        "typedCaptureRestorePairsChecked": true,
+        "userExceptionAliasSlotsIncluded": true,
+        "temporaryNameInvarianceChecked": true,
+        "incorrectFixedSlotAssumptionReplacedWithOriginalMetadata": true,
+        "helperImplementationUnchangedByTestCorrection": true,
+        "sourceAuthorityGranted": false,
+        "continuationAdmissionImplemented": false,
         "canonicalSourceModified": false
       }
     }
