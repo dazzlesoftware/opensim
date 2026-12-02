@@ -1,0 +1,163 @@
+{
+  "methodology": "Source-created foreign wrapper injected via unchanged global PopObject before caller\u0027s captured cast; caller/owner independently compiled/loaded, production cache bypassed.",
+  "foreignClassIndex": 0,
+  "foreignType": "object[,,]",
+  "foreignSourceHash": "1C77BB25E730C0816E6946DD4D6877CA",
+  "ownerDifferent": true,
+  "callerCodeDifferent": true,
+  "injectedAlias": true,
+  "foreignBackingType": "System.Object[]",
+  "foreignInitial": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 3,
+    "script_type": "object[,,]",
+    "class_index": 0,
+    "rank": 3,
+    "element_type": "object",
+    "arrays_heap_use": 12,
+    "integers": [
+      2,
+      3,
+      4
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Object[]",
+        "reference_id": 4,
+        "element_type": "System.Object",
+        "length": 24,
+        "items": [
+          {
+            "type": "string",
+            "clr": "System.String",
+            "value": "value",
+            "utf16": [
+              118,
+              97,
+              108,
+              117,
+              101
+            ]
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        ]
+      }
+    ]
+  }
+}

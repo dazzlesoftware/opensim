@@ -1,0 +1,48 @@
+{
+  "count": 28859,
+  "conditionalLimits": [],
+  "parseDiagnosticConfigurations": [
+    {
+      "source": "OpenSim/Region/CoreModules/Framework/InventoryAccess/Tests/HGAssetMapperTests.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Region/CoreModules/Framework/InventoryAccess/Tests/HGAssetMapperTests.cs(148,2): error CS1513: } expected"
+      ]
+    },
+    {
+      "source": "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiInventoryTests.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiInventoryTests.cs(54,17): error CS0116: A namespace cannot directly contain members such as fields, methods or statements"
+      ]
+    },
+    {
+      "source": "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiLinkingTests.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiLinkingTests.cs(192,2): error CS1513: } expected"
+      ]
+    },
+    {
+      "source": "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiObjectTests.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Region/ScriptEngine/Shared/Tests/LSL_ApiObjectTests.cs(399,2): error CS1513: } expected"
+      ]
+    },
+    {
+      "source": "OpenSim/Region/ScriptEngine/Shared/Tests/OSSL_ApiAppearanceTest.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Region/ScriptEngine/Shared/Tests/OSSL_ApiAppearanceTest.cs(167,2): error CS1513: } expected"
+      ]
+    },
+    {
+      "source": "OpenSim/Tests/Performance/ScriptPerformanceTests.cs",
+      "selected": [],
+      "errors": [
+        "OpenSim/Tests/Performance/ScriptPerformanceTests.cs(169,2): error CS1513: } expected"
+      ]
+    }
+  ]
+}

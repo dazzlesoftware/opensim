@@ -1,0 +1,162 @@
+{
+  "scope": "Actual original normal-source null/replaced global Holder base before Work Sleep; no native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "captures": 6,
+  "firstFreshImports": 6,
+  "sourceGeneratorSha256": "bc7df9493e49e72bc6c4d9f397c60556924c9bbaac8b3ee5585d04efce8dc0c5",
+  "portableDllSha256": "974404b24ebdcc9d2dda60a3b696eea8931773e54e903374addbc1c42a0610e5",
+  "observed": "Wake rereads current global h, then its field. Null h or replacement Holder with null field faults NRE; replacement Holder containing Other faults Work-vs-Other before Other body. LOAD succeeds; calls1/otherCalls0/result0/after0. All FIRST fresh globals, source bytes/hash, faults and three integer heap ledgers match primary final.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "null_base",
+      "sourceSha256": "5bbef30d55be55e8043c8f6738c4cc615fb4124df65157275b16c4c0c0db93fe",
+      "snapshotSha256": "9529f8d0013deef231915a6f1b56b4244f0c2e3ab0ddf6d79da357e713a88018",
+      "objectSha256": "65e48ab0dce5b593f5d4b4889429c649875b440fe288344bb0e2bca4b311869c",
+      "metadataSha256": "b28f54016eac3b45abbbd848fff2ed6f3262c9d84113b1bb8424ac7124ab1a1b",
+      "freshMetadataSha256": "384d66a76bc15d845735bf2226531980e6d47c793168dc474dd96f9aa35c95fb",
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": null,
+      "firstFreshResumeMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "replaced_other",
+      "sourceSha256": "1f866a6d7ba6163710cd04613e0a34546f3845d2070f8211eea76f4710f3803c",
+      "snapshotSha256": "8af1c4d4716ac8cb2fe46cda0f7314e638da2ac0d25d8a33fa687f44b8bfac15",
+      "objectSha256": "aaa7077877e4b36dcbbd48801b961b4e6b20d192aac14a0aa2246cd37199d616",
+      "metadataSha256": "c2462d33bf445d5c80f620d2face047490d5c86a834c4f341e7b877f5917f3fa",
+      "freshMetadataSha256": "b078c804d20cd88b3471899170a00bd7602f2b63a55365f71ee4f1b0dfc79a4b",
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": 8,
+      "firstFreshResumeMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "replaced_null",
+      "sourceSha256": "f0d3a50cf4efb43b470e1032154c240f5d5828f372cac1c8bcb8de880f80f739",
+      "snapshotSha256": "b60f16247f948d84e161b652820b0c80bed651c3f62291bc44f367ddfd491424",
+      "objectSha256": "b69635e6a0a298d0ef47f630fa9d8201df5413f4f75bdb7beb5cbbfe8ce1eeb7",
+      "metadataSha256": "667fe8afb1bbafcb5763eef641d338283707dfd0bf495a59bbbf523755cb4334",
+      "freshMetadataSha256": "ae465860dbba9fd4af7a1846d8a9b2c9325f2eacaf79b1e62b857ef33405284b",
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": 0,
+      "firstFreshResumeMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "null_base",
+      "sourceSha256": "5bbef30d55be55e8043c8f6738c4cc615fb4124df65157275b16c4c0c0db93fe",
+      "snapshotSha256": "9529f8d0013deef231915a6f1b56b4244f0c2e3ab0ddf6d79da357e713a88018",
+      "objectSha256": "65e48ab0dce5b593f5d4b4889429c649875b440fe288344bb0e2bca4b311869c",
+      "metadataSha256": "fbf700e20367a31be8bd40e49f81ca1759995c0aa5d392abde84bc4d2bb178b0",
+      "freshMetadataSha256": "ff5d80062b3de3e10dda5809cb298dc30d79f87e08fb9249c10dd622bbaac632",
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": null,
+      "firstFreshResumeMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "replaced_other",
+      "sourceSha256": "1f866a6d7ba6163710cd04613e0a34546f3845d2070f8211eea76f4710f3803c",
+      "snapshotSha256": "8af1c4d4716ac8cb2fe46cda0f7314e638da2ac0d25d8a33fa687f44b8bfac15",
+      "objectSha256": "aaa7077877e4b36dcbbd48801b961b4e6b20d192aac14a0aa2246cd37199d616",
+      "metadataSha256": "2a7b1a110a3a7301e8148574a0ba18d6cb2202c94e00710a8a0e732dea0be504",
+      "freshMetadataSha256": "9896f54044c2b7c3455803684ece598dde6b918f6367eeda7f276da4c27188ad",
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": 8,
+      "firstFreshResumeMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "replaced_null",
+      "sourceSha256": "f0d3a50cf4efb43b470e1032154c240f5d5828f372cac1c8bcb8de880f80f739",
+      "snapshotSha256": "b60f16247f948d84e161b652820b0c80bed651c3f62291bc44f367ddfd491424",
+      "objectSha256": "b69635e6a0a298d0ef47f630fa9d8201df5413f4f75bdb7beb5cbbfe8ce1eeb7",
+      "metadataSha256": "35b2070ef7bf75dd7e645891d2fdd1fb5c75d352a95a5b2f01782e8e2134468b",
+      "freshMetadataSha256": "2308a0170b5e6fec5db317cd2f86a6f24014a09bcd105d31c4daf4302e2c35dc",
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "currentHolderOwnHeap": 0,
+      "firstFreshResumeMatches": true
+    }
+  ]
+}

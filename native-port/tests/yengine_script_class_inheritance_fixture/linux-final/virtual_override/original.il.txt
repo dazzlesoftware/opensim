@@ -1,0 +1,650 @@
+  state[0] = default
+  numGblArrays       0
+  numGblChars        0
+  numGblFloats       0
+  numGblIntegers     3
+  numGblLists        0
+  numGblObjects      0
+  numGblRotations    0
+  numGblStrings      0
+  numGblVectors      0
+  numGblSDTClObjs    2
+  numGblSDTIntfObjs  0
+  a = iarSDTClObjs[0]
+  alias = iarSDTClObjs[1]
+  before = iarIntegers[0]
+  result = iarIntegers[1]
+  after = iarIntegers[2]
+  .Base.numInstArrays       0
+  .Base.numInstChars        0
+  .Base.numInstFloats       0
+  .Base.numInstIntegers     1
+  .Base.numInstLists        0
+  .Base.numInstObjects      0
+  .Base.numInstRotations    0
+  .Base.numInstStrings      0
+  .Base.numInstVectors      0
+  .Base.numInstSDTClObjs    0
+  .Base.numInstSDTIntfObjs  0
+  Base.Derived.numInstArrays       0
+  Base.Derived.numInstChars        0
+  Base.Derived.numInstFloats       0
+  Base.Derived.numInstIntegers     1
+  Base.Derived.numInstLists        0
+  Base.Derived.numInstObjects      0
+  Base.Derived.numInstRotations    0
+  Base.Derived.numInstStrings      0
+  Base.Derived.numInstVectors      0
+  Base.Derived.numInstSDTClObjs    0
+  Base.Derived.numInstSDTIntfObjs  0
+  delegate void $anondel$void()();
+  delegate integer $anondel$integer()();
+  delegate Base $anondel$Base()();
+  delegate Derived $anondel$Derived()();
+
+Void $globalvarinit() (EventHelpersInstance)
+{
+  0000    ldarg.0     
+  0001    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0006    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  000B    ldc.i4.0    
+  000C    ldnull      
+  000D    stelem      XMRSDTypeClObj   (type)
+  0012    ldarg.0     
+  0013    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0018    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  001D    ldc.i4.1    
+  001E    ldnull      
+  001F    stelem      XMRSDTypeClObj   (type)
+  0024    ldarg.0     
+  0025    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  002A    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  002F    ldc.i4.0    
+  0030    ldc.i4.0    
+  0031    stelem.i4   
+  0032    ldarg.0     
+  0033    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0038    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  003D    ldc.i4.1    
+  003E    ldc.i4.0    
+  003F    stelem.i4   
+  0040    ldarg.0     
+  0041    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0046    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  004B    ldc.i4.2    
+  004C    ldc.i4.0    
+  004D    stelem.i4   
+  004E    leave       __retlbl$0   (label)
+  0053  __retlbl$0:
+  0053    ret         
+}
+
+Void Base.$instfieldinit() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+  0013    ldarg.0     
+  0014    ldfld       XMRSDTypeClObj:instVars -> XMRInstArrays   (field)
+  0019    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  001E    ldc.i4.0    
+  001F    ldc.i4.3    
+  0020    stelem.i4   
+  0021    leave       __retlbl$0   (label)
+  0026  __retlbl$0:
+  0026    ldloc       __xmrinst$0   (local)
+  0027    ldloc       __curHeap$1   (local)
+  0028    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  002D    ret         
+}
+
+Void Base.$staticfieldinit() (EventHelpersInstance)
+{
+  0000    ldarg.0     
+  0001    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$0
+  0006    stloc       __curHeap$0   (local)
+  0007    leave       __retlbl$0   (label)
+  000C  __retlbl$0:
+  000C    ldarg.0     
+  000D    ldloc       __curHeap$0   (local)
+  000E    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0013    ret         
+}
+
+Int32 Base.Read() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+          int         __retval$2
+          int         __mainCallNo$3
+  0013    ldc.i4.m1   
+  0014    stloc       __mainCallNo$3   (local)
+  0015    ldloc       __xmrinst$0   (local)
+  0016    dup         
+  0017    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  001C    ldc.i4.s    64   (int)
+  001E    sub         
+  001F    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  0024   BeginExceptionBlock
+  0024    ldloc       __xmrinst$0   (local)
+  0025    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  002A    ldc.i4.0    
+  002B    bne.un      __cmRestore$1   (label)
+  0030    ldc.i4.0    
+  0031    stloc       __mainCallNo$3   (local)
+  0032  __call_0_0$2:
+  0032    ldloc       __xmrinst$0   (local)
+  0033    call        XMRInstAbstract:CheckRunStack() -> Void
+  0038    ldarg.0     
+  0039    ldfld       XMRSDTypeClObj:instVars -> XMRInstArrays   (field)
+  003E    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  0043    ldc.i4.0    
+  0044    ldelem.i4   
+  0045    ldc.i4.1    
+  0046    add         
+  0047    stloc       __retval$2   (local)
+  0048    leave       __retlbl$0   (label)
+  004D  __cmRestore$1:
+          object[]    __restObjArray$5
+  004D    ldloc       __xmrinst$0   (local)
+  004E    ldstr       "Base.Read()"   (string)
+  0053    ldloca      __mainCallNo$3   (local)
+  0055    call        XMRInstAbstract:RestoreStackFrame(String,Int32&) -> Object[]
+  005A    stloc       __restObjArray$5   (local)
+  005C    ldloc       __restObjArray$5   (local)
+  005E    ldc.i4.0    
+  005F    ldelem.ref  
+  0060    castclass   EventHelpersInstance   (type)
+  0065    stloc       __xmrinst$0   (local)
+  0066    ldloc       __restObjArray$5   (local)
+  0068    ldc.i4.1    
+  0069    ldelem.ref  
+  006A    unbox.any   Int32   (type)
+  006F    stloc       __curHeap$1   (local)
+  0070    ldloc       __mainCallNo$3   (local)
+  0071    switch      __call_0_0$2
+  007A    ldloc       __mainCallNo$3   (local)
+  007B    newobj      ScriptBadCallNoException:(Int32)
+  0080    throw       
+  0081   BeginFinallyBlock
+  0086    ldloc       __xmrinst$0   (local)
+  0087    dup         
+  0088    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  008D    ldc.i4.s    64   (int)
+  008F    add         
+  0090    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  0095    ldloc       __xmrinst$0   (local)
+  0096    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  009B    ldc.i4.1    
+  009C    bne.un      __endFin$3   (label)
+  00A1    ldloc       __xmrinst$0   (local)
+  00A2    ldstr       "Base.Read()"   (string)
+  00A7    ldloc       __mainCallNo$3   (local)
+  00A8    ldc.i4.2    
+  00A9    call        XMRInstAbstract:CaptureStackFrame(String,Int32,Int32) -> Object[]
+  00AE    dup         
+  00AF    ldc.i4.0    
+  00B0    ldloc       __xmrinst$0   (local)
+  00B1    stelem.ref  
+  00B2    dup         
+  00B3    ldc.i4.1    
+  00B4    ldloc       __curHeap$1   (local)
+  00B5    box         Int32   (type)
+  00BA    stelem.ref  
+  00BB    pop         
+  00BC  __endFin$3:
+  00BC    endfinally  
+  00BD   EndExceptionBlock
+  00BE  __retlbl$0:
+  00BE    ldloc       __xmrinst$0   (local)
+  00BF    ldloc       __curHeap$1   (local)
+  00C0    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  00C5    ldloc       __retval$2   (local)
+  00C6    ret         
+}
+
+Void Base.$ctor() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+  0013    ldarg.0     
+  0014    call        Base.$instfieldinit()(XMRSDTypeClObj) -> Void
+  0019    leave       __retlbl$0   (label)
+  001E  __retlbl$0:
+  001E    ldloc       __xmrinst$0   (local)
+  001F    ldloc       __curHeap$1   (local)
+  0020    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0025    ret         
+}
+
+XMRSDTypeClObj Base.$new() (EventHelpersInstance)
+{
+  0000    ldarg.0     
+  0001    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$0
+  0006    stloc       __curHeap$0   (local)
+          sdtclobj    $objptr$1
+          sdtclobj    __retval$2
+  0007    ldarg.0     
+  0008    ldc.i4.0    
+  0009    newobj      XMRSDTypeClObj:(XMRInstAbstract,Int32)
+  000E    dup         
+  000F    stloc       $objptr$1   (local)
+  0010    call        Base.$ctor()(XMRSDTypeClObj) -> Void
+  0015    ldloc       $objptr$1   (local)
+  0016    stloc       __retval$2   (local)
+  0017    leave       __retlbl$0   (label)
+  001C  __retlbl$0:
+  001C    ldarg.0     
+  001D    ldloc       __curHeap$0   (local)
+  001E    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0023    ldloc       __retval$2   (local)
+  0024    ret         
+}
+
+Void Derived.$instfieldinit() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+  0013    leave       __retlbl$0   (label)
+  0018  __retlbl$0:
+  0018    ldloc       __xmrinst$0   (local)
+  0019    ldloc       __curHeap$1   (local)
+  001A    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  001F    ret         
+}
+
+Void Derived.$staticfieldinit() (EventHelpersInstance)
+{
+  0000    ldarg.0     
+  0001    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$0
+  0006    stloc       __curHeap$0   (local)
+  0007    leave       __retlbl$0   (label)
+  000C  __retlbl$0:
+  000C    ldarg.0     
+  000D    ldloc       __curHeap$0   (local)
+  000E    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0013    ret         
+}
+
+Int32 Derived.Read() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+          int         __retval$2
+          int         __mainCallNo$3
+  0013    ldc.i4.m1   
+  0014    stloc       __mainCallNo$3   (local)
+  0015    ldloc       __xmrinst$0   (local)
+  0016    dup         
+  0017    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  001C    ldc.i4.s    64   (int)
+  001E    sub         
+  001F    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  0024   BeginExceptionBlock
+  0024    ldloc       __xmrinst$0   (local)
+  0025    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  002A    ldc.i4.0    
+  002B    bne.un      __cmRestore$1   (label)
+  0030    ldc.i4.0    
+  0031    stloc       __mainCallNo$3   (local)
+  0032  __call_0_0$2:
+  0032    ldloc       __xmrinst$0   (local)
+  0033    call        XMRInstAbstract:CheckRunStack() -> Void
+  0038    ldarg.0     
+  0039    ldfld       XMRSDTypeClObj:instVars -> XMRInstArrays   (field)
+  003E    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  0043    ldc.i4.0    
+  0044    ldelem.i4   
+  0045    ldc.i4.s    10   (int)
+  0047    add         
+  0048    stloc       __retval$2   (local)
+  0049    leave       __retlbl$0   (label)
+  004E  __cmRestore$1:
+          object[]    __restObjArray$5
+  004E    ldloc       __xmrinst$0   (local)
+  004F    ldstr       "Derived.Read()"   (string)
+  0054    ldloca      __mainCallNo$3   (local)
+  0056    call        XMRInstAbstract:RestoreStackFrame(String,Int32&) -> Object[]
+  005B    stloc       __restObjArray$5   (local)
+  005D    ldloc       __restObjArray$5   (local)
+  005F    ldc.i4.0    
+  0060    ldelem.ref  
+  0061    castclass   EventHelpersInstance   (type)
+  0066    stloc       __xmrinst$0   (local)
+  0067    ldloc       __restObjArray$5   (local)
+  0069    ldc.i4.1    
+  006A    ldelem.ref  
+  006B    unbox.any   Int32   (type)
+  0070    stloc       __curHeap$1   (local)
+  0071    ldloc       __mainCallNo$3   (local)
+  0072    switch      __call_0_0$2
+  007B    ldloc       __mainCallNo$3   (local)
+  007C    newobj      ScriptBadCallNoException:(Int32)
+  0081    throw       
+  0082   BeginFinallyBlock
+  0087    ldloc       __xmrinst$0   (local)
+  0088    dup         
+  0089    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  008E    ldc.i4.s    64   (int)
+  0090    add         
+  0091    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  0096    ldloc       __xmrinst$0   (local)
+  0097    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  009C    ldc.i4.1    
+  009D    bne.un      __endFin$3   (label)
+  00A2    ldloc       __xmrinst$0   (local)
+  00A3    ldstr       "Derived.Read()"   (string)
+  00A8    ldloc       __mainCallNo$3   (local)
+  00A9    ldc.i4.2    
+  00AA    call        XMRInstAbstract:CaptureStackFrame(String,Int32,Int32) -> Object[]
+  00AF    dup         
+  00B0    ldc.i4.0    
+  00B1    ldloc       __xmrinst$0   (local)
+  00B2    stelem.ref  
+  00B3    dup         
+  00B4    ldc.i4.1    
+  00B5    ldloc       __curHeap$1   (local)
+  00B6    box         Int32   (type)
+  00BB    stelem.ref  
+  00BC    pop         
+  00BD  __endFin$3:
+  00BD    endfinally  
+  00BE   EndExceptionBlock
+  00BF  __retlbl$0:
+  00BF    ldloc       __xmrinst$0   (local)
+  00C0    ldloc       __curHeap$1   (local)
+  00C1    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  00C6    ldloc       __retval$2   (local)
+  00C7    ret         
+}
+
+Void Derived.$ctor() (XMRSDTypeClObj)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    ldfld       XMRSDTypeClObj:xmrInst -> XMRInstAbstract   (field)
+  0006    castclass   EventHelpersInstance   (type)
+  000B    stloc       __xmrinst$0   (local)
+  000C    ldloc       __xmrinst$0   (local)
+  000D    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  0012    stloc       __curHeap$1   (local)
+  0013    ldarg.0     
+  0014    call        Base.$ctor()(XMRSDTypeClObj) -> Void
+  0019    leave       __retlbl$0   (label)
+  001E  __retlbl$0:
+  001E    ldloc       __xmrinst$0   (local)
+  001F    ldloc       __curHeap$1   (local)
+  0020    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0025    ret         
+}
+
+XMRSDTypeClObj Derived.$new() (EventHelpersInstance)
+{
+  0000    ldarg.0     
+  0001    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$0
+  0006    stloc       __curHeap$0   (local)
+          sdtclobj    $objptr$1
+          sdtclobj    __retval$2
+  0007    ldarg.0     
+  0008    ldc.i4.1    
+  0009    newobj      XMRSDTypeClObj:(XMRInstAbstract,Int32)
+  000E    dup         
+  000F    stloc       $objptr$1   (local)
+  0010    call        Derived.$ctor()(XMRSDTypeClObj) -> Void
+  0015    ldloc       $objptr$1   (local)
+  0016    stloc       __retval$2   (local)
+  0017    leave       __retlbl$0   (label)
+  001C  __retlbl$0:
+  001C    ldarg.0     
+  001D    ldloc       __curHeap$0   (local)
+  001E    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  0023    ldloc       __retval$2   (local)
+  0024    ret         
+}
+
+Void default state_entry (XMRInstAbstract)
+{
+          xmrsuper    __xmrinst$0
+  0000    ldarg.0     
+  0001    castclass   EventHelpersInstance   (type)
+  0006    stloc       __xmrinst$0   (local)
+  0007    ldloc       __xmrinst$0   (local)
+  0008    ldfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+          int         __curHeap$1
+  000D    stloc       __curHeap$1   (local)
+          int         __mainCallNo$2
+  000E    ldc.i4.m1   
+  000F    stloc       __mainCallNo$2   (local)
+  0010    ldloc       __xmrinst$0   (local)
+  0011    dup         
+  0012    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  0017    ldc.i4.s    64   (int)
+  0019    sub         
+  001A    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  001F   BeginExceptionBlock
+  001F    ldloc       __xmrinst$0   (local)
+  0020    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  0025    ldc.i4.0    
+  0026    bne.un      __cmRestore$1   (label)
+          sdtclobj    tmp$3$3
+          sdtclobj    tmp$4$4
+          int         tmp$5$5
+          int         tmp$6$6
+          int         tmp$8$8
+  002B    ldloc       __xmrinst$0   (local)
+  002C    ldfld       XMRInstAbstract:doGblInit -> Boolean   (field)
+  0031    brfalse     __skipGblInit$2   (label)
+  0036    ldloc       __xmrinst$0   (local)
+  0037    call        $globalvarinit()(EventHelpersInstance) -> Void
+  003C    ldloc       __xmrinst$0   (local)
+  003D    ldc.i4.0    
+  003E    stfld       XMRInstAbstract:doGblInit -> Boolean   (field)
+  0043  __skipGblInit$2:
+  0043    ldc.i4.0    
+  0044    stloc       __mainCallNo$2   (local)
+  0045  __call_0_0$3:
+  0045    ldloc       __xmrinst$0   (local)
+  0046    call        XMRInstAbstract:CheckRunStack() -> Void
+  004B    ldloc       __xmrinst$0   (local)
+  004C    call        Derived.$new()(EventHelpersInstance) -> XMRSDTypeClObj
+  0051    stloc       tmp$3$3   (local)
+  0052    ldloc       __xmrinst$0   (local)
+  0053    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0058    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  005D    ldc.i4.0    
+  005E    ldloc       tmp$3$3   (local)
+  005F    stelem      XMRSDTypeClObj   (type)
+  0064    ldloc       __xmrinst$0   (local)
+  0065    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  006A    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  006F    ldc.i4.0    
+  0070    ldelem      XMRSDTypeClObj   (type)
+  0075    stloc       tmp$4$4   (local)
+  0077    ldloc       __xmrinst$0   (local)
+  0078    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  007D    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  0082    ldc.i4.1    
+  0083    ldloc       tmp$4$4   (local)
+  0085    stelem      XMRSDTypeClObj   (type)
+  008A    ldc.i4.1    
+  008B    stloc       __mainCallNo$2   (local)
+  008C  __call_1_1$4:
+  008C    ldloc       __xmrinst$0   (local)
+  008D    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0092    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  0097    ldc.i4.1    
+  0098    ldelem      XMRSDTypeClObj   (type)
+  009D    ldfld       XMRSDTypeClObj:sdtcVTable -> Delegate[]   (field)
+  00A2    ldc.i4.0    
+  00A3    ldelem      Delegate   (type)
+  00A8    castclass   integer()   (type)
+  00AD    callvirt    integer():Invoke() -> Int32
+  00B2    stloc       tmp$5$5   (local)
+  00B4    ldloc       __xmrinst$0   (local)
+  00B5    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  00BA    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  00BF    ldc.i4.0    
+  00C0    ldloc       tmp$5$5   (local)
+  00C2    stelem.i4   
+  00C3    ldloc       __xmrinst$0   (local)
+  00C4    ldc.r8      0.1   (double)
+  00CD    call        ScriptBaseClass:llSleep(Double) -> Void
+  00D2    ldc.i4.2    
+  00D3    stloc       __mainCallNo$2   (local)
+  00D4  __call_2_2$5:
+  00D4    ldloc       __xmrinst$0   (local)
+  00D5    call        XMRInstAbstract:CheckRunQuick() -> Void
+  00DA    ldc.i4.3    
+  00DB    stloc       __mainCallNo$2   (local)
+  00DC  __call_3_3$6:
+  00DC    ldloc       __xmrinst$0   (local)
+  00DD    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  00E2    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  00E7    ldc.i4.0    
+  00E8    ldelem      XMRSDTypeClObj   (type)
+  00ED    ldfld       XMRSDTypeClObj:sdtcVTable -> Delegate[]   (field)
+  00F2    ldc.i4.0    
+  00F3    ldelem      Delegate   (type)
+  00F8    castclass   integer()   (type)
+  00FD    callvirt    integer():Invoke() -> Int32
+  0102    stloc       tmp$6$6   (local)
+  0104    ldc.i4.4    
+  0105    stloc       __mainCallNo$2   (local)
+  0106  __call_4_4$7:
+  0106    ldloc       __xmrinst$0   (local)
+  0107    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  010C    ldfld       XMRInstArrays:iarSDTClObjs -> XMRSDTypeClObj[]   (field)
+  0111    ldc.i4.1    
+  0112    ldelem      XMRSDTypeClObj   (type)
+  0117    ldfld       XMRSDTypeClObj:sdtcVTable -> Delegate[]   (field)
+  011C    ldc.i4.0    
+  011D    ldelem      Delegate   (type)
+  0122    castclass   integer()   (type)
+  0127    callvirt    integer():Invoke() -> Int32
+  012C    ldloc       tmp$6$6   (local)
+  012E    add         
+  012F    stloc       tmp$8$8   (local)
+  0131    ldloc       __xmrinst$0   (local)
+  0132    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0137    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  013C    ldc.i4.1    
+  013D    ldloc       tmp$8$8   (local)
+  013F    stelem.i4   
+  0140    ldloc       __xmrinst$0   (local)
+  0141    ldfld       XMRInstAbstract:glblVars -> XMRInstArrays   (field)
+  0146    ldfld       XMRInstArrays:iarIntegers -> Int32[]   (field)
+  014B    ldc.i4.2    
+  014C    ldc.i4.1    
+  014D    stelem.i4   
+  014E    leave       __retlbl$0   (label)
+  0153  __cmRestore$1:
+          object[]    __restObjArray$9
+  0153    ldloc       __xmrinst$0   (local)
+  0154    ldstr       "default state_entry"   (string)
+  0159    ldloca      __mainCallNo$2   (local)
+  015B    call        XMRInstAbstract:RestoreStackFrame(String,Int32&) -> Object[]
+  0160    stloc       __restObjArray$9   (local)
+  0162    ldloc       __restObjArray$9   (local)
+  0164    ldc.i4.0    
+  0165    ldelem.ref  
+  0166    castclass   EventHelpersInstance   (type)
+  016B    stloc       __xmrinst$0   (local)
+  016C    ldloc       __restObjArray$9   (local)
+  016E    ldc.i4.1    
+  016F    ldelem.ref  
+  0170    unbox.any   Int32   (type)
+  0175    stloc       tmp$6$6   (local)
+  0177    ldloc       __restObjArray$9   (local)
+  0179    ldc.i4.2    
+  017A    ldelem.ref  
+  017B    unbox.any   Int32   (type)
+  0180    stloc       __curHeap$1   (local)
+  0181    ldloc       __mainCallNo$2   (local)
+  0182    switch      __call_0_0$3
+                     ,__call_1_1$4
+                     ,__call_2_2$5
+                     ,__call_3_3$6
+                     ,__call_4_4$7
+  019B    ldloc       __mainCallNo$2   (local)
+  019C    newobj      ScriptBadCallNoException:(Int32)
+  01A1    throw       
+  01A2   BeginFinallyBlock
+  01A7    ldloc       __xmrinst$0   (local)
+  01A8    dup         
+  01A9    ldfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  01AE    ldc.i4.s    64   (int)
+  01B0    add         
+  01B1    stfld       XMRInstAbstract:m_StackLeft -> Int32   (field)
+  01B6    ldloc       __xmrinst$0   (local)
+  01B7    ldfld       XMRInstAbstract:callMode -> Int32   (field)
+  01BC    ldc.i4.1    
+  01BD    bne.un      __endFin$8   (label)
+  01C2    ldloc       __xmrinst$0   (local)
+  01C3    ldstr       "default state_entry"   (string)
+  01C8    ldloc       __mainCallNo$2   (local)
+  01C9    ldc.i4.3    
+  01CA    call        XMRInstAbstract:CaptureStackFrame(String,Int32,Int32) -> Object[]
+  01CF    dup         
+  01D0    ldc.i4.0    
+  01D1    ldloc       __xmrinst$0   (local)
+  01D2    stelem.ref  
+  01D3    dup         
+  01D4    ldc.i4.1    
+  01D5    ldloc       tmp$6$6   (local)
+  01D7    box         Int32   (type)
+  01DC    stelem.ref  
+  01DD    dup         
+  01DE    ldc.i4.2    
+  01DF    ldloc       __curHeap$1   (local)
+  01E0    box         Int32   (type)
+  01E5    stelem.ref  
+  01E6    pop         
+  01E7  __endFin$8:
+  01E7    endfinally  
+  01E8   EndExceptionBlock
+  01E9  __retlbl$0:
+  01E9    ldloc       __xmrinst$0   (local)
+  01EA    ldloc       __curHeap$1   (local)
+  01EB    stfld       XMRInstAbstract:m_localsHeapUsed -> Int32   (field)
+  01F0    ret         
+}
+TheEnd.

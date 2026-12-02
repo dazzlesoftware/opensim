@@ -1,0 +1,862 @@
+{
+  "scope": "Actual original legal nameddelegate parameter, returned local, directly invoked computed return and class field producers. No native parser/runtime support claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 4,
+  "originalCaptures": 8,
+  "freshImports": 8,
+  "freshStageMapping": "primary.final/resume_exception compare only fresh.initial/initial_exception (first imported resume), not later retries",
+  "acceptedSyntax": [
+    "Callback bound=Work; result=Echo(bound); Echo(Callback cb){return cb(3);}",
+    "Callback Pick(){Callback bound=Work;return bound;} local cb=Pick(); cb(3)",
+    "Pick()(3) directly invokes returned Callback and original grammar accepts it",
+    "class Holder{public Callback held;} h.held=Work; h.held(3)"
+  ],
+  "initialRejectedSyntaxWindowsOnly": [
+    {
+      "name": "parameter",
+      "diagnostics": [
+        "undefined name Work"
+      ],
+      "exception": null
+    },
+    {
+      "name": "returned_local",
+      "diagnostics": [
+        "undefined constant/function/variable Work"
+      ],
+      "exception": null
+    },
+    {
+      "name": "computed_return",
+      "diagnostics": [
+        "undefined constant/function/variable Work"
+      ],
+      "exception": null
+    }
+  ],
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "parameter",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "21C3553799AAA9C31D3B063F04A99313",
+      "sourceSha256": "f260790c0ffc69698f70ba951f896ccdbbd3d9c4010bacb2d259fef48105952e",
+      "objectSha256": "63067ad47d4ded871c726ae919f411c418bd88e1c20c53f0870def199fe5458d",
+      "snapshotSha256": "0f192bfed294b630f4f990e1a8a3d917716a3c84de94120667cd1b38c4f3cb91",
+      "metadataSha256": "fa4bac5b679d726d9a5501634286ae300621f96c50060c80983acad124e8818a",
+      "freshMetadataSha256": "af510436393d74cdfb863e85e33868f9d64276ff172dfb4cbaaa93668818c5c3",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Echo(Callback)",
+          "callNo": 1,
+          "slotTypes": [
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 1
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "returned_local",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "AE7D153C15D369EC192ECEB5CCDB3B5C",
+      "sourceSha256": "ee99ca23297f415e7ee1a2e2f06b0871981b31ac82bba5c039153958f3e906e0",
+      "objectSha256": "f8647d1feb3d55cc2c8b913f4bc6feb63ced76424cb6a077e1026a291b956750",
+      "snapshotSha256": "67248131ecd9d958ecb80e36b5577f9b9869b2550572f36b9bad63265bbb1223",
+      "metadataSha256": "c00885ba118272ff23a9fb66f37588cbebfdf45da961043e85fe581c8331ad3e",
+      "freshMetadataSha256": "9bc9b7c1bc7adfb48f857d36236de33ac5404038111747fcfe32858b7f7c9a8d",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Echo()",
+          "callNo": 1,
+          "slotTypes": [
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "computed_return",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "4DAE8B77457497C6BBCB45431E6AAEDE",
+      "sourceSha256": "3c289431c87338fb8fdfc1ece627e58bb390e05c137f4d40fe9eac9676c85ded",
+      "objectSha256": "e571b433699b68c6345096713b0c4cad27497dcf2fb6a66babf489a13d4ee7a9",
+      "snapshotSha256": "23ec2317aa54a0a5aa20fdab70168bf7d24fe14c0bf3c8766d06308ff1acba39",
+      "metadataSha256": "0d34d8bcd16865631975a8a0a7a32ea568300e5e370dac862b0a69e404cf239a",
+      "freshMetadataSha256": "4613c4eb0e9a7ed1ee1d0d49a70fdf85944e14c6ee992a916c6ce641efde3427",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "class_field",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "1B3ABF77D4E823D914C748F7ADDBE227",
+      "sourceSha256": "d6e20d2de3642a1f00b8fda3aacf7258d705f1b8001441d9115a27ea48b57370",
+      "objectSha256": "e11c72c4069417a5945d6a5b4dc4e23d20bc97878c5b4cf5c6e4ed9d81ce16be",
+      "snapshotSha256": "db2487e55e8cec405c6c8f3d4e8261b0b3fe00f9a2b336cc591d28e2f8b7d3cc",
+      "metadataSha256": "00e81d3b423c6f3fd14b83740c84ab691f0ffbfe1a564eab6e9e3008ed3b4b3c",
+      "freshMetadataSha256": "0ac13455bc4efb3a38505ca69b01a63c55dffba267b074920e17c9a4f60c2a7f",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "parameter",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "21C3553799AAA9C31D3B063F04A99313",
+      "sourceSha256": "f260790c0ffc69698f70ba951f896ccdbbd3d9c4010bacb2d259fef48105952e",
+      "objectSha256": "63067ad47d4ded871c726ae919f411c418bd88e1c20c53f0870def199fe5458d",
+      "snapshotSha256": "0f192bfed294b630f4f990e1a8a3d917716a3c84de94120667cd1b38c4f3cb91",
+      "metadataSha256": "884bc5a2f1b4f7b98e3cb2734e4e3c771865aa3e3920d472b9bcc1afd87e049e",
+      "freshMetadataSha256": "57979c2e6c7c59c1b80b367616f0cb41ded54aedc6c3c2a47998bc3e9c356b8a",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Echo(Callback)",
+          "callNo": 1,
+          "slotTypes": [
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 1
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "returned_local",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "AE7D153C15D369EC192ECEB5CCDB3B5C",
+      "sourceSha256": "ee99ca23297f415e7ee1a2e2f06b0871981b31ac82bba5c039153958f3e906e0",
+      "objectSha256": "f8647d1feb3d55cc2c8b913f4bc6feb63ced76424cb6a077e1026a291b956750",
+      "snapshotSha256": "67248131ecd9d958ecb80e36b5577f9b9869b2550572f36b9bad63265bbb1223",
+      "metadataSha256": "1f112a1748832ee39db5c309a15b3b8eda4228a03751886d0678cc0b75add1c7",
+      "freshMetadataSha256": "edb5322af23a82c9b98c7fbf9de5f62802d3302121bcbd2b06a7a0ded5c73766",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Echo()",
+          "callNo": 1,
+          "slotTypes": [
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "computed_return",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "4DAE8B77457497C6BBCB45431E6AAEDE",
+      "sourceSha256": "3c289431c87338fb8fdfc1ece627e58bb390e05c137f4d40fe9eac9676c85ded",
+      "objectSha256": "e571b433699b68c6345096713b0c4cad27497dcf2fb6a66babf489a13d4ee7a9",
+      "snapshotSha256": "23ec2317aa54a0a5aa20fdab70168bf7d24fe14c0bf3c8766d06308ff1acba39",
+      "metadataSha256": "89ce6e697b0326decf0355dc4d3c4cc7f471824016660717062bd5635ada4784",
+      "freshMetadataSha256": "6edf071dde6b995e8ba701302c0b44ef996f200c04b8a857a7d85c5bde6f66f2",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "integer(integer)",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "delegate",
+              "clr": "integer(integer)",
+              "reference_id": 1,
+              "method": "Work(integer)",
+              "delegate_type": "integer(integer)",
+              "target": {
+                "type": "unsupported",
+                "clr": "EventHelpersInstance",
+                "value": "EventHelpersInstance"
+              }
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "class_field",
+      "accepted": true,
+      "captured": true,
+      "migrated": true,
+      "freshFirstResumeMatched": true,
+      "sourceHash": "1B3ABF77D4E823D914C748F7ADDBE227",
+      "sourceSha256": "d6e20d2de3642a1f00b8fda3aacf7258d705f1b8001441d9115a27ea48b57370",
+      "objectSha256": "e11c72c4069417a5945d6a5b4dc4e23d20bc97878c5b4cf5c6e4ed9d81ce16be",
+      "snapshotSha256": "db2487e55e8cec405c6c8f3d4e8261b0b3fe00f9a2b336cc591d28e2f8b7d3cc",
+      "metadataSha256": "6933eccf0bc2f7f4d55775fbdb98953e183e0c94df274691900349e3b0f2ba24",
+      "freshMetadataSha256": "d45622c2aabbfe713d7f59011d4a06fef5bff1911c1bcfa5ac6ed1c713c01346",
+      "frames": [
+        {
+          "function": "default state_entry",
+          "callNo": 1,
+          "slotTypes": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "callNo": 1,
+          "slotTypes": [
+            "System.Int32",
+            "System.Int32"
+          ],
+          "slotValues": [
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 3
+            },
+            {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "result": 0
+      },
+      "final": {
+        "after": 1,
+        "calls": 1,
+        "result": 5
+      },
+      "heaps": {
+        "initial": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "after_load": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        },
+        "final": {
+          "heap_used": 12,
+          "arrays_heap_used": 12,
+          "locals_heap_used": 0
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "generatorSha256": "ac9261891656777afd52269018bc767ed44a24cbdd00f2cf49ab615e9e1d6089",
+    "generatorAssemblySha256": "2d75a6b4b6aeb58591c74a012a20ac140e7a96d02ddca0cb8cf7bf61a64463d6",
+    "originalYengineAssemblySha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "originalRuntimeSourceSha256": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "linuxImage": "opensim-native-original-grid:ubuntu24.04"
+  },
+  "limits": [
+    "Optional Callback[] array producer deferred.",
+    "Pick is a pure return helper without an independent side-effect counter; this oracle does not by itself prove a no-Pick-replay counter property. Work body calls1 is checked at capture, live, migrated and first fresh resume.",
+    "Initial bare method-group argument/return attempts have compile-rejection evidence only, no fabricated capture."
+  ]
+}

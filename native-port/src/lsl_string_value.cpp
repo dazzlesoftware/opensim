@@ -1,6 +1,7 @@
 // Copyright (c) Contributors, http://opensimulator.org/
 // BSD license: native-port/LICENSE.txt.
 #include "opensim/script/lsl_runtime.hpp"
+#include "opensim/script/lsl_associative_array.hpp"
 #include "opensim/script/lsl_reference_string.hpp"
 #include "opensim/framework/text.hpp"
 #include <map>
@@ -215,6 +216,7 @@ LslValue make_lsl_object_box(LslValue value, std::shared_ptr<const LslStringRefe
     auto box = std::make_shared<const LslObjectBox>(LslObjectBox{std::move(value), std::move(field)});
     if (!valid_lsl_object_box(*box))
         throw std::invalid_argument("Invalid CLR Object box payload or string field");
+    register_lsl_associative_graph(box);
     return box;
 }
 

@@ -1,0 +1,15 @@
+{
+  "test": "mixed_wire_tests",
+  "buildExit": 0,
+  "inputs": {
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-class-array-mixed-arguments-phase219-controls\\mixed_wire_tests.cpp": "b5ef6a7f11dd0e530e9b0938d8d347e1a584b20b595fb8d8a03be68c19178a00",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_runtime.hpp": "ed898a851c3b02177c9a6ef3a508c582042c76ec66be2431045e6ce7654d765a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_script_delegate.hpp": "a96fb96a7a603641a87236cfb93e2cdcac5ea8353f71d644f7e1a8f67255cc2a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_fixed_array.hpp": "051c3928c29fed5443e1180a1de82911854914b8e9de0c474aae4fecf775cad2",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-class-reference-arrays-phase149-draft\\current-source\\include\\opensim\\script\\lsl_script_class.hpp": "c5ea216b0c728c805909eb053b4fd826b752ff1f8e6727afb1e23573a4714a21"
+  },
+  "executed": false,
+  "compileOnly": true,
+  "inputHashesUnchanged": true,
+  "candidateLibrariesUnchanged": null
+}

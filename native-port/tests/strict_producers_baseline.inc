@@ -1,0 +1,254 @@
+// Copyright (c) Contributors, http://opensimulator.org/
+// BSD license: native-port/LICENSE.txt.
+#include "yengine_utf16_test_support.hpp"
+#include "opensim/script/lsl_script_class.hpp"
+#include "opensim/script/lsl_script_delegate.hpp"
+#include "opensim/script/yengine_object_code.hpp"
+#include <iostream>
+#include <set>
+using namespace utf16_test;
+
+namespace {
+using Delegate = std::shared_ptr<const LslScriptDelegate>;
+using Class = std::shared_ptr<const LslScriptClass>;
+
+std::span<const std::uint8_t> bytes(const std::string &s) {
+    return {reinterpret_cast<const std::uint8_t *>(s.data()), s.size()};
+}
+
+void state(const LslInstance &vm, const LslCheckpoint &cp, const network::Value &expected, const std::string &name) {
+    check(cp.globals.size() == (name == "class_field" ? 4u : 3u), "Exact global cardinality differs");
+    const std::array<std::string_view, 3> names{"calls", "result", "after"};
+    for (std::size_t i = 0; i < names.size(); ++i) {
+        const auto value = std::get_if<std::int32_t>(&cp.globals[i]);
+        check(value && *value == network::osd_integer(expected.get("globals").get(names[i]).get("value")),
+              "Measured integer global differs");
+    }
+    check(cp.arrays_heap_usage && cp.locals_heap_usage &&
+              *cp.arrays_heap_usage == network::osd_integer(expected.get("arrays_heap_used")) &&
+              *cp.locals_heap_usage == network::osd_integer(expected.get("locals_heap_used")) &&
+              vm.heap_bytes_used() == network::osd_integer(expected.get("heap_used")),
+          "Exact three heap ledgers differ");
+    check(cp.script_delegate_source_enabled && cp.script_instance_owner, "Declared source/actual owner absent");
+    std::set<const void *> seen;
+    std::set<const LslScriptDelegate *> delegates;
+    std::function<void(const LslValue &)> visit = [&](const LslValue &value) {
+        if (const auto d = std::get_if<Delegate>(&value); d && *d) {
+            check(valid_lsl_script_delegate(**d) && !(*d)->receiving_instance &&
+                      (*d)->target == cp.script_instance_owner && (*d)->program_hash == cp.program_hash &&
+                      (*d)->target->script_source_hash() == cp.program_hash && (*d)->source_method == "Work(integer)" &&
+                      (*d)->delegate_type_name == "Callback" && (*d)->delegate_signature == "integer(integer)" &&
+                      !(*d)->native_function.empty(),
+                  "Delegate exact method/ABI/current owner differs");
+            delegates.insert(d->get());
+        } else if (const auto c = std::get_if<Class>(&value); c && *c && seen.insert(c->get()).second) {
+            check(valid_lsl_script_class_storage(**c) && (*c)->descriptor &&
+                      (*c)->descriptor->canonical_name == "Holder" &&
+                      (*c)->descriptor->source_hash == cp.program_hash && (*c)->instance_arrays[5].size() == 1 &&
+                      (*c)->arrays_heap_usage ==
+                          network::osd_integer(expected.get("globals").get("h").get("arrays_heap_use")),
+                  "Holder field layout/own heap differs: native=" + std::to_string((*c)->arrays_heap_usage) +
+                      " original=" +
+                      std::to_string(network::osd_integer(expected.get("globals").get("h").get("arrays_heap_use"))));
+            const auto &original_holder = expected.get("globals").get("h");
+            check(original_holder.get("arrays_heap_use").kind == network::Value::Kind::Integer &&
+                      std::holds_alternative<Delegate>((*c)->instance_arrays[5].at(0)) &&
+                      std::get<Delegate>((*c)->instance_arrays[5].at(0)),
+                  "Holder lost its nonnull delegate field");
+            const std::array<std::string_view, 11> lanes{"iarArrays",  "iarChars",     "iarFloats",     "iarIntegers",
+                                                         "iarLists",   "iarObjects",   "iarRotations",  "iarStrings",
+                                                         "iarVectors", "iarSDTClObjs", "iarSDTIntfObjs"};
+            for (std::size_t lane = 0; lane < lanes.size(); ++lane)
+                check((*c)->instance_arrays[lane].size() ==
+                          original_holder.get("instance_fields").get(lanes[lane]).array.size(),
+                      "Holder exact eleven-lane field shape differs");
+            for (const auto &lane : (*c)->instance_arrays)
+                for (const auto &field : lane)
+                    visit(field);
+        }
+    };
+    const auto journal = [&](const auto &values) {
+        for (const auto &entry : values)
+            visit(entry.value);
+    };
+    for (const auto &value : cp.globals)
+        visit(value);
+    for (const auto &value : cp.locals)
+        visit(value);
+    journal(cp.evaluations);
+    if (cp.capture_point)
+        journal(cp.capture_point->evaluations);
+    for (const auto &frame : cp.call_stack) {
+        for (const auto &value : frame.locals)
+            visit(value);
+        journal(frame.evaluations);
+        if (frame.capture_point)
+            journal(frame.capture_point->evaluations);
+    }
+    check(delegates.size() <= 1 && (!cp.active_event || delegates.size() == 1),
+          "Delegate alias identity split or suspended producer lost its delegate");
+}
+
+void raw(const YEngineSnapshot &snapshot) {
+    std::set<const YEngineManagedValue *> seen;
+    unsigned delegates = 0;
+    std::function<void(const YEngineManagedRef &)> visit = [&](const auto &node) {
+        if (!node || !seen.insert(node.get()).second)
+            return;
+        if (const auto d = std::get_if<YEngineManagedDelegate>(&node->value)) {
+            check(node->kind == YEngineManagedValue::Kind::Delegate && d->method == "Work(integer)" &&
+                      d->delegate_type == "Callback" && d->target &&
+                      d->target->kind == YEngineManagedValue::Kind::Instance,
+                  "Raw18 method/type/INSTANCE17 differs");
+            ++delegates;
+        } else if (const auto a = std::get_if<YEngineManagedArray>(&node->value)) {
+            for (const auto &child : *a)
+                visit(child);
+        } else if (const auto c = std::get_if<YEngineManagedScriptClass>(&node->value)) {
+            for (const auto &lane : c->instance_arrays)
+                visit(lane);
+        } else if (const auto p = std::get_if<YEngineManagedRef>(&node->value))
+            visit(*p);
+    };
+    for (const auto &lane : snapshot.managed_globals)
+        visit(lane);
+    for (const auto &frame : snapshot.managed_frames)
+        visit(frame.slots);
+    check(delegates == 1, "Raw captured delegate identity split/missing");
+}
+
+void path(const std::filesystem::path &folder, const network::Value &row, unsigned route) {
+    const auto name = row.get("name").text;
+    const auto source = read(folder / "source.lsl");
+    const auto metadata = network::parse_osd_json(read(folder / "metadata.json"));
+    const auto wire = read(folder / "snapshot.bin"), object_wire = read(folder / "original.yobj");
+    check(framework::sha256_hex(source) == row.get("sourceSha256").text &&
+              framework::sha256_hex(wire) == row.get("snapshotSha256").text &&
+              framework::sha256_hex(object_wire) == row.get("objectSha256").text &&
+              framework::sha256_hex(read(folder / "metadata.json")) == row.get("metadataSha256").text,
+          "Source/raw/YOBJ/metadata provenance changed");
+    const auto snapshot = decode_yengine_snapshot(bytes(wire));
+    const auto object = decode_yengine_object_code(bytes(object_wire));
+    check(snapshot && object, "Original captured graph/YOBJ decode failed");
+    raw(*snapshot);
+    const auto compiled = compile_lsl(source);
+    std::string diagnostics;
+    for (const auto &d : compiled.diagnostics)
+        diagnostics += d.message + "; ";
+    check(bool(compiled), "Native source compile rejected: " + diagnostics);
+    std::int64_t clock = 638000000000000000LL;
+    unsigned sleeps = 0;
+    LslHost host;
+    host.heap_limit_bytes = 100000000;
+    host.clock_ticks = host.monotonic_ticks = [&] { return clock; };
+    host.request_sleep = [&](std::int32_t) { ++sleeps; };
+    auto vm = std::make_unique<LslInstance>(compiled.program, LslContext{}, host);
+    if (route == 3) {
+        check(vm->restore_yengine_snapshot(*snapshot, metadata.get("source_hash").text, source, *object),
+              "Original source-bound snapshot import rejected");
+        check(sleeps == 0, "Original load replayed API");
+    } else {
+        std::optional<LslCheckpoint> capture;
+        for (unsigned step = 0; step < 10000; ++step) {
+            const auto result = vm->run(1);
+            check(result.error.empty(), "Native capture fault: " + result.error);
+            if (result.status == LslRunStatus::Sleeping) {
+                capture = vm->checkpoint();
+                break;
+            }
+            check(result.status != LslRunStatus::Idle, "Native producer did not reach genuine Work Sleep");
+        }
+        check(capture && sleeps == 1, "Native genuine capture absent or replayed");
+        state(*vm, *capture, metadata.get("initial"), name);
+        if (route == 1 || route == 2) {
+            const auto saved = route == 1 ? capture : vm->persistent_checkpoint();
+            check(saved.has_value(), "Persistent capture absent");
+            const auto encoded = route == 1 ? encode_lsl_checkpoint(*saved) : encode_persistent_lsl_checkpoint(*saved);
+            const auto decoded = decode_lsl_checkpoint(encoded);
+            check(decoded.has_value(), "Native checkpoint decode rejected");
+            if (route == 1)
+                check(encode_lsl_checkpoint(*decoded) == encoded, "Internal graph codec changed structure");
+            const auto donor = capture->script_instance_owner;
+            vm = std::make_unique<LslInstance>(compiled.program, LslContext{}, host);
+            check(vm->restore_checkpoint(*decoded), "Native source-bound restore rejected");
+            check(vm->checkpoint() && vm->checkpoint()->script_instance_owner != donor, "Restore kept donor owner");
+        }
+    }
+    auto checkpoint = vm->checkpoint();
+    check(checkpoint.has_value(), "Admitted source capture not inspectable");
+    state(*vm, *checkpoint, metadata.get(route >= 2 ? "after_load" : "initial"), name);
+    const auto sleep_count = sleeps;
+    clock += 100000000;
+    bool idle = false;
+    for (unsigned step = 0; step < 10000; ++step) {
+        const auto result = vm->run(1);
+        check(result.error.empty(), "Resume fault: " + result.error);
+        check(result.status != LslRunStatus::Sleeping && sleeps == sleep_count, "Work body/Sleep replayed");
+        if (result.status == LslRunStatus::Idle) {
+            idle = true;
+            break;
+        }
+    }
+    check(idle, "Terminal execution bound");
+    checkpoint = vm->checkpoint();
+    check(checkpoint.has_value(), "Healthy terminal checkpoint absent");
+    state(*vm, *checkpoint, metadata.get(route >= 2 ? "final" : "live_resume"), name);
+    check(vm->run(1).status == LslRunStatus::Idle && sleeps == sleep_count, "Event replayed after completion");
+}
+} // namespace
+
+int main(int argc, char **argv) {
+    try {
+        check(argc == 2, "Expected frozen phase93 reference root");
+        const std::filesystem::path root = argv[1];
+        check(framework::sha256_hex(read(root / "verification.json")) ==
+                      "9ae0c0e941acf11615b208d138b3e1fb2324f5d3ce85d9f5dda20134f3684e79" &&
+                  framework::sha256_hex(read(root / "manifest.json")) ==
+                      "c750f7d34dd3410151931b1db43b0d82433e4e0ae45ee7dd55dbe1d4c0d17613",
+              "Original proof/manifest changed");
+        const auto manifest = network::parse_osd_json(read(root / "manifest.json"));
+        for (const auto &[relative, hash] : manifest.get("files").map)
+            check(framework::sha256_hex(read(root / relative)) == hash.text, "Published original file changed");
+        const auto proof = network::parse_osd_json(read(root / "verification.json"));
+        unsigned passed = 0, fresh = 0;
+        for (const auto &row : proof.get("cases").array) {
+            const auto platform = row.get("platform").text, name = row.get("name").text;
+            const auto folder = root / platform / name;
+            const auto primary = network::parse_osd_json(read(folder / "metadata.json"));
+            const auto imported_text = read(root / (platform + "-fresh") / name / "metadata.json");
+            check(framework::sha256_hex(imported_text) == row.get("freshMetadataSha256").text,
+                  "Fresh original record changed");
+            const auto imported = network::parse_osd_json(imported_text);
+            check(imported.get("imported_capture").boolean &&
+                      imported.get("source_hash").text == primary.get("source_hash").text &&
+                      network::osd_json(imported.get("initial").get("globals")) ==
+                          network::osd_json(primary.get("final").get("globals")) &&
+                      imported.get("initial_exception").kind == primary.get("resume_exception").kind &&
+                      imported.get("initial_exception").get("type").text ==
+                          primary.get("resume_exception").get("type").text &&
+                      imported.get("initial_exception").get("message").text ==
+                          primary.get("resume_exception").get("message").text,
+                  "Independent original FIRST resume provenance/outcome differs");
+            for (const auto key : {"heap_used", "arrays_heap_used", "locals_heap_used"})
+                check(network::osd_integer(imported.get("initial").get(key)) ==
+                          network::osd_integer(primary.get("final").get(key)),
+                      "Fresh first-resume heap differs");
+            ++fresh;
+            for (unsigned route = 0; route < 4; ++route) {
+                const std::string label = platform + "/" + name + "/" + std::to_string(route);
+                try {
+                    path(folder, row, route);
+                    ++passed;
+                    std::cout << "PASS " << label << '\n';
+                } catch (const std::exception &error) {
+                    std::cout << "FAIL " << label << " " << error.what() << '\n';
+                }
+            }
+        }
+        std::cout << "RESULT " << passed << "/32 VM paths; " << fresh << "/8 original FIRST fresh proofs\n";
+        return passed == 32 && fresh == 8 ? 0 : 1;
+    } catch (const std::exception &error) {
+        std::cerr << error.what() << '\n';
+        return 1;
+    }
+}

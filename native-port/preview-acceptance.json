@@ -96,18 +96,19 @@
     "finalLinuxRestart": "build-linux-preview/evidence/final-restart-results.json",
     "packagedLaunchers": "build-preview-release/20261126-preview3/evidence/packaged-launcher-results.json",
     "freshSessionOverlap": "build-https/handshake-overlap-results.json",
-    "historicalRealFirestormScope": "Existing realFirestormVerified fields describe earlier candidates only; preview3 remains pending."
+    "historicalRealFirestormScope": "Existing realFirestormVerified fields describe earlier candidates only; preview3 remains pending.",
+    "scopeQualification": "Historical real Firestorm evidence in this section applies to its recorded older instances. Consult packaging and freshCandidateViewerAccess for the latest candidate; manualViewerSession records the separate preserved preview3 session."
   },
   "remainingOrder": [
-    "Fresh real Firestorm Windows-server pass: two accounts, automatic clothes/bakes, peer visibility and inventory isolation, movement, build/edit/drag-to-world and clean restart.",
-    "Repeat the same fresh viewer checklist against the separate Linux server.",
-    "Capture and attribute any recurring handshake timeout; current installed candidates pass25 login cycles and3 recovery cycles per account/platform.",
-    "Continue full1:1 language/runtime/grid/optional-module parity and macOS verification."
+    "Finish the pending manual inventory drag in preserved Windows preview3, then movement and clean restart verification without modifying its data.",
+    "Complete fresh real Firestorm acceptance against preview6 on Windows and Linux servers. Prior preview3 and protocol results remain separately scoped.",
+    "Capture and attribute any recurring handshake timeout before restarting. Current candidates pass repeated normal protocol logins and recovery; historical cause remains unconfirmed.",
+    "Continue full native C++ 1:1 parity, including general delegates, remaining script/runtime/grid/optional-module behavior and macOS verification."
   ],
   "eta": {
-    "status": "Preview3 packaged and independent automated gates passed; fresh visual acceptance awaits sign-in.",
-    "basis": "Both installed runtimes pass16 checks,25 logins/account and3 recovery cycles/account; actual launchers pass two-avatar arrival and clean restart.",
-    "visualPassEstimate": "About30-60 minutes of supervised checks after sign-in if no new defect is found; user response time is additional.",
+    "status": "Preview6 packaged and independently validated; fresh real Firestorm acceptance on Windows/Linux remains pending, separately from preserved preview3 manual checks.",
+    "basis": "Preview6 passes 16 installed protocol checks per host, 25 login cycles and 3 endpoint recovery cycles per account, forced handshake-loss recovery, shipped launchers and clean restarts. Promoted source passes 78 CTests per host plus application build/help.",
+    "visualPassEstimate": "No new reliable estimate until inventory drag, movement and restart checks complete; manual input wait is additional.",
     "nextEstimateGate": "Fresh Windows and Linux-server viewer results; any new failure needs a separate estimate.",
     "fullParityEstimate": "Not established; remaining language, runtime, modules and macOS are tracked separately from preview acceptance."
   },
@@ -117,15 +118,21 @@
     "test": "preview_entry_network"
   },
   "packaging": {
-    "release": "20261126-preview3",
+    "release": "20261127-preview6",
     "candidate": true,
     "testBuildModified": false,
     "launchersVerified": true,
     "noDotNetRuntimeRequired": true,
     "containsQaDatabases": false,
-    "verification": "build-preview-release/20261126-preview3/verification.json",
-    "validation": "build-preview-release/20261126-preview3/evidence/package-validation-independent.json",
-    "validationSha256": "ef3c43d03af01ef82752cf97275ea3b8544006418f979e48db97fb9a6bfd1268"
+    "verification": "build-preview-release/20261127-preview6/verification.json",
+    "verificationSha256": "b4c7c78c28404fd0fac3f3e5aac9fd371fe36656d355dfe82430df422615cbe3",
+    "validation": "build-https/preview6-independent-review-phase142/archive-verification.json",
+    "validationSha256": "fe2326b1e84ecfa3bd90ddaf25d53caa0762ad3613dff3e6730f583bdec6dbb2",
+    "installedChecksPerPlatform": 16,
+    "loginCyclesPerAccountPerPlatform": 25,
+    "endpointRecoveryCyclesPerAccountPerPlatform": 3,
+    "archiveHashesIndependentlyRecheckedByRoot": 4,
+    "freshFirestormVerified": false
   },
   "latestMixedGridProtocolRegression": {
     "date": "2026-11-25",
@@ -139,20 +146,15 @@
     "realFirestorm": false,
     "testBuildModified": false
   },
-  "previousPackagedRelease": "20261126-preview2",
+  "previousPackagedRelease": "20261127-preview5",
   "freshCandidateViewerAccess": {
-    "date": "2026-11-26",
-    "package": "20261126-preview3",
-    "installedViewer": "FirestormOS-Releasex64 7.2.5.81788",
+    "date": "2026-11-27",
+    "package": "20261127-preview6",
     "viewerLaunchedForThisCandidate": false,
-    "freshViewerChecksPassed": false,
     "loginAttempted": false,
-    "userSignInRequested": true,
-    "protocolPackageChecksUnaffected": true,
+    "freshViewerChecksPassed": false,
     "testBuildModified": false,
-    "isolatedWindowsServer": "http://127.0.0.1:19095/",
-    "isolatedLinuxServer": "http://127.0.0.1:19096/",
-    "scope": "Preview3 copied manual instances are ready; fresh user sign-in and visual acceptance are pending. The older preview1 server on19094 is preserved."
+    "scope": "Preview6 protocol, shipped-launcher, clean-restart and archive checks pass. Preserved real viewer sessions are preview3 and do not certify preview6 GUI acceptance."
   },
   "packagingHistory": [
     {
@@ -184,6 +186,54 @@
       "containsQaDatabases": false,
       "verification": "build-preview-release/20261126-preview2/verification.json",
       "validation": "build-preview-release/20261126-preview2/evidence/package-validation.json"
+    },
+    {
+      "release": "20261126-preview3",
+      "candidate": true,
+      "testBuildModified": false,
+      "launchersVerified": true,
+      "noDotNetRuntimeRequired": true,
+      "containsQaDatabases": false,
+      "verification": "build-preview-release/20261126-preview3/verification.json",
+      "validation": "build-preview-release/20261126-preview3/evidence/package-validation-independent.json",
+      "validationSha256": "ef3c43d03af01ef82752cf97275ea3b8544006418f979e48db97fb9a6bfd1268"
+    },
+    {
+      "release": "20261127-preview4",
+      "candidate": true,
+      "testBuildModified": false,
+      "launchersVerified": true,
+      "noDotNetRuntimeRequired": true,
+      "containsQaDatabases": false,
+      "verification": "build-preview-release/20261127-preview4/verification.json",
+      "verificationSha256": "a7e7147894c530f55c9e2990caa9b3bfb59c47f75bea9bb07ff8d3a2750a12c7",
+      "validation": "build-preview-release/20261127-preview4/evidence/package-validation-independent.json",
+      "validationSha256": "b26457de952570f167a195b9d241759aa78097650b21078378d736916097a08b",
+      "assembly": "build-preview-release/20261127-preview4/evidence/assembly-results.json",
+      "installedChecksPerPlatform": 16,
+      "loginCyclesPerAccountPerPlatform": 25,
+      "endpointRecoveryCyclesPerAccountPerPlatform": 3,
+      "archiveHashesIndependentlyRecheckedByRoot": 4,
+      "freshFirestormVerified": false
+    },
+    {
+      "release": "20261127-preview5",
+      "candidate": true,
+      "testBuildModified": false,
+      "launchersVerified": true,
+      "noDotNetRuntimeRequired": true,
+      "containsQaDatabases": false,
+      "verification": "build-preview-release/20261127-preview5/verification.json",
+      "verificationSha256": "7425608ec4c83c473ece9b87c2dec0fb9dc484e46a076c791a98156e60e0468b",
+      "validation": "build-preview-release/20261127-preview5/evidence/package-validation-independent.json",
+      "validationSha256": "fbb33a55504ba9c80acf54d58227e5f0f91a86fb4c2d89d4fa1fa71597c9bb27",
+      "assembly": "build-preview-release/20261127-preview5/evidence/assembly-results.json",
+      "installedChecksPerPlatform": 16,
+      "loginCyclesPerAccountPerPlatform": 25,
+      "endpointRecoveryCyclesPerAccountPerPlatform": 3,
+      "archiveHashesIndependentlyRecheckedByRoot": 4,
+      "freshFirestormVerified": false,
+      "assemblySha256": "769d2921135c8af8ce2b341e3db38890181ac31a168878b00fe0373b266c8169"
     }
   ],
   "freshCandidateViewerAccessHistory": [
@@ -226,25 +276,61 @@
       "protocolPackageChecksUnaffected": true,
       "testBuildModified": false,
       "scope": "Preview2 automated package checks pass; fresh viewer sessions against preview2 are still pending. Existing port19094 viewer QA remains preview1."
+    },
+    {
+      "date": "2026-11-27",
+      "package": "20261126-preview3",
+      "installedViewer": "FirestormOS-Releasex64 7.2.5.81788",
+      "viewerLaunchedForThisCandidate": true,
+      "freshViewerChecksPassed": false,
+      "loginAttempted": true,
+      "userSignInRequested": false,
+      "protocolPackageChecksUnaffected": true,
+      "testBuildModified": false,
+      "isolatedWindowsServer": "http://127.0.0.1:19095/",
+      "isolatedLinuxServer": "http://127.0.0.1:19096/",
+      "scope": "Two Windows Firestorm sessions logged into preserved Windows preview3 on 19095. Automatic clothes/hair, mutual named-avatar rendering, bidirectional private inventory folder isolation, and cube creation/name/width/rotation/Take Copy observed. Inventory drag, complete movement, clean restart and matching Linux-server viewer pass remain pending. This package predates current phase67 source.",
+      "partialEvidence": "build-firestorm-preview/20261126-preview3/evidence-20261127/windows-partial-acceptance-sanitized.json",
+      "pendingManualAction": "Drag Preview First Persistence Cube 20261127 from inventory to ground; desktop tool drag did not complete."
+    },
+    {
+      "date": "2026-11-27",
+      "package": "20261127-preview4",
+      "viewerLaunchedForThisCandidate": false,
+      "loginAttempted": false,
+      "freshViewerChecksPassed": false,
+      "testBuildModified": false,
+      "scope": "New preview4 archives are protocol-verified and independently validated. Preserved live Windows/Linux manual instances remain preview3. Current preview3 viewer results do not certify preview4 visual acceptance."
+    },
+    {
+      "date": "2026-11-27",
+      "package": "20261127-preview5",
+      "viewerLaunchedForThisCandidate": false,
+      "loginAttempted": false,
+      "freshViewerChecksPassed": false,
+      "testBuildModified": false,
+      "scope": "Preview5 protocol/launcher checks pass. Preserved real viewer sessions are preview3 and do not certify preview5 GUI acceptance."
     }
   ],
   "manualViewerSession": {
-    "date": "2026-11-26",
+    "date": "2026-11-27",
     "package": "20261126-preview3",
     "installedViewer": "FirestormOS-Releasex64 7.2.5.81788",
-    "viewerLaunchedForThisCandidate": false,
+    "viewerLaunchedForThisCandidate": true,
     "freshViewerChecksPassed": false,
-    "loginAttempted": false,
-    "userSignInRequested": true,
+    "loginAttempted": true,
+    "userSignInRequested": false,
     "protocolPackageChecksUnaffected": true,
     "testBuildModified": false,
     "isolatedWindowsServer": "http://127.0.0.1:19095/",
     "isolatedLinuxServer": "http://127.0.0.1:19096/",
-    "scope": "Preview3 copied manual instances are ready; fresh user sign-in and visual acceptance are pending. The older preview1 server on19094 is preserved.",
+    "scope": "Two Windows Firestorm sessions logged into preserved Windows preview3 on 19095. Automatic clothes/hair, mutual named-avatar rendering, bidirectional private inventory folder isolation, and cube creation/name/width/rotation/Take Copy observed. Inventory drag, complete movement, clean restart and matching Linux-server viewer pass remain pending. This package predates current phase67 source.",
     "windowsBinarySha256": "13a9b61abf6044aab143d4944412a3d49a7b91d0b8c0d854de91dd1f55bb3022",
     "linuxBinarySha256": "f0d66938e80f1864f93745e5effcfa151cc176e9b131119beb500836d646124b",
     "linuxInstance": "preview3-firestorm",
-    "preservedOlderPort": 19094
+    "preservedOlderPort": 19094,
+    "partialEvidence": "build-firestorm-preview/20261126-preview3/evidence-20261127/windows-partial-acceptance-sanitized.json",
+    "pendingManualAction": "Drag Preview First Persistence Cube 20261127 from inventory to ground; desktop tool drag did not complete."
   },
   "manualViewerSessionHistory": [
     {
@@ -262,5 +348,25 @@
       "binarySha256": "da64488603779177207fbeaf5880a75438a003e7fc1de904edbfc93e37d35af1",
       "scope": "Separate preview1 QA copy at port 19094 remains available for the pending user sign-in; it is not preview2 acceptance."
     }
-  ]
+  ],
+  "futurePreviewGridMetadata": {
+    "integrated": true,
+    "template": "tools/preview/preview.ini.template",
+    "templateSha256": "4f98d18b3ed9951a1eea704ba1aaaac8b08b74ec4553791787ed43ff7001f871",
+    "runtimeDiscoveryVerified": [
+      "Windows",
+      "Linux"
+    ],
+    "evidence": [
+      {
+        "path": "build-https/preview-grid-metadata-phase70-draft/discovery-results.json",
+        "sha256": "bec7b5b159136be6666aa25ae682158fa530c5d6dd393241d6fae515df1250dc"
+      },
+      {
+        "path": "build-https/preview-grid-metadata-phase70-draft/linux-discovery-results.json",
+        "sha256": "515ad7753ec47e11a34863254a5631d223801c990e8040ca576bc8a6351d9131"
+      }
+    ],
+    "scope": "Newly generated future preview configurations only. Actual disposable instances tested using frozen preview3 binaries; existing packages and manual configs remain unchanged. Firestorm grid-label acceptance pending."
+  }
 }

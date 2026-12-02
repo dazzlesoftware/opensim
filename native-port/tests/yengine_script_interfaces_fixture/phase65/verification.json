@@ -1,0 +1,2535 @@
+{
+  "scope": "Actual unchanged ORIGINAL .NET only; no native parity claim",
+  "captures": 8,
+  "freshImports": 8,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "base_string_derived_key",
+      "sourceSha256": "13613336cbf1bf21736fbabc3ca21be0cc5b6759cb31f9f4b19f7d3345d8037f",
+      "metadataSha256": "e377416be109cf1a8d952825e55b9fe2adbd09fc755067e492f9e49a803a9feb",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "10edc6d6d7054502fdde8203918ddc94680cf8ad913c05a6b9006ef173e08550",
+      "freshMetadataSha256": "47cdb2b0ebe8aedd26b717a48033b31b67808143b128d296b682156b03f1908b",
+      "declaredSignature": "integer(string)",
+      "effectiveSignature": "integer(key)",
+      "expectedFault": {
+        "type": "System.InvalidCastException",
+        "message": "Unable to cast object of type 'integer(key)' to type 'integer(string)'."
+      },
+      "header": {
+        "source_hash": "68203F8ECC6BC17E80D25861D9AECB0A",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 118,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 111,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 155,
+            "kind": 1,
+            "index": 5,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 194,
+            "kind": 1,
+            "index": 6,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 853
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "base_key_derived_string",
+      "sourceSha256": "444c9cda879581f136c78ec4b9f77ed87b9a5c0a5cae97436a0adaa0009aaef6",
+      "metadataSha256": "fa531088417c27dd1f472376f26dc143cf3d5ca18a7798a9ac9890946b082093",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "9a7c23b39b592717e9fc8eb3763c407fb9b8d0d2d800b5e5a31cb6ea62caa390",
+      "freshMetadataSha256": "1f289cdc897655259c355e67d3bb0c16a1ca22ee6e0ae9c0793068355477cb4f",
+      "declaredSignature": "integer(key)",
+      "effectiveSignature": "integer(string)",
+      "expectedFault": {
+        "type": "System.InvalidCastException",
+        "message": "Unable to cast object of type 'integer(string)' to type 'integer(key)'."
+      },
+      "header": {
+        "source_hash": "5DF1A6A744FEC80E3A2C51ECFC00D9AF",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 115,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 108,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 152,
+            "kind": 1,
+            "index": 5,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 194,
+            "kind": 1,
+            "index": 6,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 853
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "base_string_derived_string",
+      "sourceSha256": "2c7395c55fbea0520d2b791d2cf4cefa280930cf91347160638488077ebe1595",
+      "metadataSha256": "584c5896aecb3f0458aa3dce89f83871dfad73121bf8b302d5cc8dd78f794aa5",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "dd49722cdd8b04573aa9cdecc434d8a4bc353eaabc6acc2cf9ff8fda7b59db8a",
+      "freshMetadataSha256": "3d77961dca3dea8b9fe75d6041ecc0c6f1e5d075920a4e7dc02ac924ceb1820a",
+      "declaredSignature": "integer(string)",
+      "effectiveSignature": "integer(string)",
+      "expectedFault": null,
+      "header": {
+        "source_hash": "3ACB66215E3B9C34C85C093158C796DC",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 118,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 111,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 197,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 785
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "base_key_derived_key",
+      "sourceSha256": "3406ba6006a46f45e29fffedd4251a80745da5d74ce922ba366bca59e1d7595e",
+      "metadataSha256": "133f26e188e4880b62783053f1bfd99f75f76339b0d45bb7b9d7f27c4c8e88fb",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "644ceb041c57257fc176a125a4f6d9bf0d49dfc712947de6fa643d5e73445aeb",
+      "freshMetadataSha256": "68c143ff11372feec41b97cfda39361c64a6b3bdde321b2f6eb8556680bfc2f2",
+      "declaredSignature": "integer(key)",
+      "effectiveSignature": "integer(key)",
+      "expectedFault": null,
+      "header": {
+        "source_hash": "2BB371E23873C1D5D04D35789943B189",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 115,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 108,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 191,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 767
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "base_string_derived_key",
+      "sourceSha256": "13613336cbf1bf21736fbabc3ca21be0cc5b6759cb31f9f4b19f7d3345d8037f",
+      "metadataSha256": "a7cd31b78f8e78833ba354b3f4a9b0ff9a23e7eef9db9ca33e5d6efc3ce7a859",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "10edc6d6d7054502fdde8203918ddc94680cf8ad913c05a6b9006ef173e08550",
+      "freshMetadataSha256": "80146a4762759f3134c578230b85da2c8e626101baabab50ca359a5b34eaab26",
+      "declaredSignature": "integer(string)",
+      "effectiveSignature": "integer(key)",
+      "expectedFault": {
+        "type": "System.InvalidCastException",
+        "message": "Unable to cast object of type 'integer(key)' to type 'integer(string)'."
+      },
+      "header": {
+        "source_hash": "68203F8ECC6BC17E80D25861D9AECB0A",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 118,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 111,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 155,
+            "kind": 1,
+            "index": 5,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 194,
+            "kind": 1,
+            "index": 6,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 853
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "base_key_derived_string",
+      "sourceSha256": "444c9cda879581f136c78ec4b9f77ed87b9a5c0a5cae97436a0adaa0009aaef6",
+      "metadataSha256": "474e04c068bf3f9f623661f46fc8856eb6067fcd255aff98c14aeee22f81d3a8",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "9a7c23b39b592717e9fc8eb3763c407fb9b8d0d2d800b5e5a31cb6ea62caa390",
+      "freshMetadataSha256": "c8d25cf6eaa5577c26f7c69be5e9fd40f591d52434edcdf40e82bf087f345611",
+      "declaredSignature": "integer(key)",
+      "effectiveSignature": "integer(string)",
+      "expectedFault": {
+        "type": "System.InvalidCastException",
+        "message": "Unable to cast object of type 'integer(string)' to type 'integer(key)'."
+      },
+      "header": {
+        "source_hash": "5DF1A6A744FEC80E3A2C51ECFC00D9AF",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 115,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 108,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 152,
+            "kind": 1,
+            "index": 5,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 194,
+            "kind": 1,
+            "index": 6,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 853
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "base_string_derived_string",
+      "sourceSha256": "2c7395c55fbea0520d2b791d2cf4cefa280930cf91347160638488077ebe1595",
+      "metadataSha256": "ef1acd65b08ecac12f95c60f5637cffd1dbb9960486fc188b763725266394512",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "dd49722cdd8b04573aa9cdecc434d8a4bc353eaabc6acc2cf9ff8fda7b59db8a",
+      "freshMetadataSha256": "d435ab01ac646b352ed7086928833e3a001f22aee4d28d3955f7fae907adf115",
+      "declaredSignature": "integer(string)",
+      "effectiveSignature": "integer(string)",
+      "expectedFault": null,
+      "header": {
+        "source_hash": "3ACB66215E3B9C34C85C093158C796DC",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 118,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(string)",
+                "signature": "integer(string)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 111,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 197,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 785
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "base_key_derived_key",
+      "sourceSha256": "3406ba6006a46f45e29fffedd4251a80745da5d74ce922ba366bca59e1d7595e",
+      "metadataSha256": "c4378d430c3fc6e8637c7dfde6a3ae916b130415cb3c5004c9b37808f22d0181",
+      "snapshotSha256": "a5234eeb5e3f11d4be05adb5d9071a051981472424318a1a05dc2dcf02dd24b1",
+      "objectSha256": "644ceb041c57257fc176a125a4f6d9bf0d49dfc712947de6fa643d5e73445aeb",
+      "freshMetadataSha256": "8da182bcb0cf88f2e0071ee46dfeaa872ca009e8f583d81ffe52be19f7c84e29",
+      "declaredSignature": "integer(key)",
+      "effectiveSignature": "integer(key)",
+      "expectedFault": null,
+      "header": {
+        "source_hash": "2BB371E23873C1D5D04D35789943B189",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "baseCalls",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "derivedCalls",
+            "type": "iarIntegers",
+            "index": 1
+          },
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTClObjs",
+            "index": 1
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 2
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 3
+          }
+        ],
+        "types": [
+          {
+            "name": "Base",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 45,
+            "kind": 0,
+            "index": 0,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Base.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "Derived",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 115,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 1,
+            "base_type": "Base",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [
+              {
+                "index": 0,
+                "method": "Derived.Read(key)",
+                "signature": "integer(key)"
+              }
+            ],
+            "interfaces": []
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Base()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 108,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Base",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$Derived()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 191,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Derived",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 767
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 12
+        },
+        {
+          "offset": 66,
+          "tag": 12
+        },
+        {
+          "offset": 71,
+          "tag": 9
+        },
+        {
+          "offset": 79,
+          "tag": 15
+        },
+        {
+          "offset": 84,
+          "tag": 9
+        },
+        {
+          "offset": 92,
+          "tag": 9
+        },
+        {
+          "offset": 100,
+          "tag": 9
+        },
+        {
+          "offset": 108,
+          "tag": 9
+        },
+        {
+          "offset": 116,
+          "tag": 19
+        },
+        {
+          "offset": 117,
+          "tag": 12
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 15
+        },
+        {
+          "offset": 132,
+          "tag": 15
+        },
+        {
+          "offset": 137,
+          "tag": 9
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 15
+        },
+        {
+          "offset": 165,
+          "tag": 15
+        },
+        {
+          "offset": 170,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 15
+        },
+        {
+          "offset": 193,
+          "tag": 15
+        },
+        {
+          "offset": 222,
+          "tag": 9
+        },
+        {
+          "offset": 230,
+          "tag": 17
+        },
+        {
+          "offset": 231,
+          "tag": 12
+        }
+      ]
+    }
+  ],
+  "generatorSha256": "1b83ee8cb9297941f18dd77958735bdd2ea55214e1a5eef67f2119d5ed65bb0f",
+  "assemblySha256": "80ae9bfd238331c4ba201fb8ac6ead0fcf99bd034391b66b98130f99b2cde6af",
+  "decoderSha256": "6296f7a2668ead12673bbcb1425056b70e34803216a517618a074d464b7213b9",
+  "verifierSha256": "1e7e67ee77dd1b1dbd708036b2bd63adedaf7f922ade9c2972a94e821c720ec5"
+}

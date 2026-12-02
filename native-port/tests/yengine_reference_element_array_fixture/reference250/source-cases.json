@@ -1,0 +1,10 @@
+[
+  [
+    "interface_nested",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[][] values;\nReader[][] arrayAlias;\nReader[] child;\nReader[] childAlias;\nReader[] missingChild;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    values = new Reader[][](3);\n    arrayAlias = values;\n    child = new Reader[](2);\n    values[0] = child;\n    values.Set(1,child);\n    childAlias = arrayAlias.Get(0);\n    missingChild = values[2];\n    held = new Item();\n    view = held;\n    child[1] = view;\n    alias = childAlias.Get(1);\n    missing = child[0];\n    flat = values.Index(1);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_nested",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[][] values;\nCallback[][] arrayAlias;\nCallback[] child;\nCallback[] childAlias;\nCallback[] missingChild;\nCallback held;\nCallback alias;\nCallback missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ndefault { state_entry() {\n    values = new Callback[][](3);\n    arrayAlias = values;\n    child = new Callback[](2);\n    values[0] = child;\n    values.Set(1,child);\n    childAlias = arrayAlias.Get(0);\n    missingChild = values[2];\n    held = Work;\n    child[1] = held;\n    alias = childAlias.Get(1);\n    missing = child[0];\n    flat = values.Index(1);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = alias(3);\n    after = 1;\n} }\n"
+  ]
+]

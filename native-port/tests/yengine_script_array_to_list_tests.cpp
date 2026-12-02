@@ -176,6 +176,38 @@ void source_state(const LslInstance &instance, const network::Value &expected) {
     const auto saved = snapshot(instance);
     check(saved.globals.size() == 3, "Array2List source global inventory differs");
     output(saved.globals[1], expected.get("globals").get("output"), "source List output");
+    const auto &input = expected.get("globals").get("input");
+    const auto wrapper = std::get<Class>(saved.globals[0]);
+    check(wrapper && wrapper->descriptor && wrapper->descriptor->canonical_name == input.get("script_type").text &&
+              wrapper->arrays_heap_usage == network::osd_integer(input.get("arrays_heap_use")) &&
+              wrapper->instance_arrays[3].size() == 1 && std::get<std::int32_t>(wrapper->instance_arrays[3][0]) == 2,
+          "Source wrapper descriptor/dimension/own ledger differs");
+    const auto array = std::get<Array>(wrapper->instance_arrays[5].at(0));
+    const auto &backing = input.get("objects").array.at(0);
+    const auto clr = backing.get("clr").text;
+    const auto kind = clr == "System.Int32[]"    ? LslFixedArrayKind::Integer
+                      : clr == "System.Double[]" ? LslFixedArrayKind::Float
+                                                 : LslFixedArrayKind::Character;
+    check(array && array->kind == kind && lsl_fixed_array_size(array) == backing.get("items").array.size(),
+          "Source backing kind/length differs");
+    for (std::size_t i = 0; i < backing.get("items").array.size(); ++i) {
+        const auto cell = lsl_fixed_array_get(array, i);
+        const auto &expected_cell = backing.get("items").array[i];
+        if (kind == LslFixedArrayKind::Float)
+            check(std::bit_cast<std::uint64_t>(std::get<double>(cell)) ==
+                      std::stoull(expected_cell.get("bits").text, nullptr, 16),
+                  "Source backing binary64 differs");
+        else if (kind == LslFixedArrayKind::Character)
+            check(std::get<LslCharacter>(cell).value == network::osd_integer(expected_cell.get("value")),
+                  "Source backing UTF16 unit differs");
+        else
+            check(std::get<std::int32_t>(cell) == network::osd_integer(expected_cell.get("value")),
+                  "Source backing Int32 differs");
+    }
+    check(saved.arrays_heap_usage && saved.locals_heap_usage &&
+              *saved.arrays_heap_usage == network::osd_integer(expected.get("arrays_heap_used")) &&
+              *saved.locals_heap_usage == network::osd_integer(expected.get("locals_heap_used")),
+          "Source global/local ledger differs");
     check(std::get<std::int32_t>(saved.globals[2]) ==
                   network::osd_integer(expected.get("globals").get("after").get("value")) &&
               instance.heap_bytes_used() == network::osd_integer(expected.get("heap_used")),
@@ -208,6 +240,17 @@ void case_test(const std::filesystem::path &folder, const network::Value &proof)
     pause(owner);
     source_state(owner, oracle.get("initial"));
     const auto captured = snapshot(owner);
+    // Freeze both transfers before the separate direct-helper matrix mutates
+    // its detached capture graph through explicit backend field injection.
+    const auto internal_state = decode_lsl_checkpoint(encode_lsl_checkpoint(captured));
+    const auto persistent_state = decode_lsl_checkpoint(encode_persistent_lsl_checkpoint(captured));
+    LslInstance internal(compiled.program, {}, host);
+    LslInstance persistent(compiled.program, {}, host);
+    check(internal_state && internal.restore_checkpoint(*internal_state), "Internal Array2List checkpoint rejected");
+    check(persistent_state && persistent.restore_checkpoint(*persistent_state),
+          "Persistent Array2List checkpoint rejected");
+    source_state(internal, oracle.get("initial"));
+    source_state(persistent, oracle.get("after_load"));
     const auto wrapper = std::get<Class>(captured.globals[0]);
     const auto original = std::get<Array>(wrapper->instance_arrays[5][0]);
     check(rows.size() == 770, "Original Array2List matrix row count differs");
@@ -261,6 +304,17 @@ void case_test(const std::filesystem::path &folder, const network::Value &proof)
     clock += snapshot(owner).sleep_remaining + 1;
     check(owner.run(10000).status == LslRunStatus::Idle && sleeps == 1, "Array2List source resume replayed/faulted");
     source_state(owner, oracle.get("live_resume"));
+    clock += snapshot(internal).sleep_remaining + 1;
+    check(internal.run(10000).status == LslRunStatus::Idle && sleeps == 1,
+          "Internal Array2List checkpoint replayed source Sleep or faulted");
+    source_state(internal, oracle.get("live_resume"));
+    clock += snapshot(persistent).sleep_remaining + 1;
+    check(persistent.run(10000).status == LslRunStatus::Idle && sleeps == 1,
+          "Persistent Array2List checkpoint replayed source Sleep or faulted");
+    source_state(persistent, oracle.get("final"));
+    for (auto *instance : {&owner, &internal, &persistent})
+        check(instance->run(1).status == LslRunStatus::Idle && sleeps == 1,
+              "Array2List source/checkpoint entry replayed after completion");
     const auto object = decode_yengine_object_code(bytes(object_wire));
     const auto saved = decode_yengine_snapshot(bytes(wire));
     LslInstance imported(compiled.program, {}, host);
@@ -294,8 +348,8 @@ int main(int argc, char **argv) {
         collect_lsl_fixed_arrays();
         collect_yengine_managed_cycles();
         check(checked == 6, "Original Array2List platform coverage incomplete");
-        std::cout << "Matched six original source captures/imports and4620 direct Array2List conversion/identity/fault "
-                     "controls.\n";
+        std::cout << "Matched six original source cases across live/internal/persistent/original-import paths "
+                     "(24 source paths) and 4620 direct Array2List conversion/identity/fault controls.\n";
     } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';
         return 1;

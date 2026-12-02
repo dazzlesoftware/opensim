@@ -1,0 +1,95 @@
+Scene / physics practical parity review — Windows and Linux
+
+All indexed members and supplemental declarations have exact family contract/task membership. This finishes feature-contract triage, not proof of full semantic equivalence. Per-method body comparison remains explicitly incomplete; verification and implementation tasks below remain open.
+
+Coverage: 7386 original members / 267 files; 248 supplemental declarations.
+Source bodies individually read: 96; not individually read: 7290. Every member has exact source contract extraction and family acceptance/task membership; this is not 7,386 individually proven equivalents.
+
+Confirmed feature gaps:
+- Normal selector accepts only None/ubODE: BasicPhysics/BulletS are not selectable. POS implementation exists but is not hosted by the normal selector.
+  Evidence: native-port/src/main.cpp:1219
+- Vehicle state and controller missing at native scene boundary: Preset/clamp/flag/XML state and physics controller effects need implementation, not merely six script entrypoint names.
+  Evidence: OpenSim/Region/Framework/Scenes/SOPVehicle.cs, native-port/src/ubode.cpp, native-port/include/opensim/scene/world.hpp, native-port/src/object_asset_xml.cpp
+- Terrain operation gaps are format-specific: GIF load/save, TIFF load/save/tile, JPEG save need native dispatch/codecs. JPEG load explicitly unsupported in reference, so not a successful-feature gap.
+  Evidence: native-port/src/region_runtime.cpp:1554, native-port/src/main.cpp:11405, OpenSim/Region/CoreModules/World/Terrain/FileLoaders/JPEG.cs
+- Keyframe kernel already substantially ports the source: Remaining work is live scheduling/readiness/exception/region-lifecycle verification. Historical attachment and selection reports supersede stale earlier limitations only for named cases.
+  Evidence: OpenSim/Region/Framework/Scenes/KeyframeMotion.cs, native-port/src/keyframed_motion.cpp
+- AnimationSet basename collision: Asset AnimationSet test does not verify playing/default/implicit avatar animation state.
+  Evidence: native-port/tests/compare_animation_set.py, OpenSim/Region/Framework/Scenes/Animation/AnimationSet.cs
+
+Bounded remaining task allowances (engineering days, NOT calendar ETA):
+- scene-legacy-tests: [0, 0] days; coverage_cross_reference_no_independent_feature.
+  Keep the original assertion/error-case purpose and attach its equivalent native runtime/source comparator on each platform; do not copy a managed test merely to match file count.
+- scene-bullet-backend: [20, 65] days; implementation_and_verification.
+  A normal executable selects BulletS through the configured physics provider, runs avatar/prim/linkset/constraint/vehicle/terrain cases and restarts. The missing host selection dominates these methods; DLL presence does not implement the managed control layer.
+- scene-basic-backend: [1, 3] days; implementation_and_verification.
+  Select basicphysics through normal config and preserve original basic actor/prim/terrain effects, including the original incomplete/no-op methods. Do not implement capabilities the source does not have.
+- scene-pos-backend: [1, 3] days; implementation_and_verification.
+  Expose already implemented POS component as the original selectable production profile and drive it from viewer input/terrain/prim lifecycles; keep original height-index, clamp, rotation and update behavior.
+- scene-vehicle-state: [12, 28] days; implementation_and_verification.
+  Port exact scalar/vector limits (0.01 minimum times,120 maximum decays, direction magnitudes12.566/30/100), type presets and flag behavior, then XML TYPE/FLAGS/all vector/scalar/reference-frame fields. Bind through root/child/deleted/physics actor lifecycle and verify save/reload.
+- scene-ode-abi: [1, 3] days; shared_boundary_verification_no_one_to_one_port.
+  Classify a declaration as used or unconsumed by the native bridge. For every consumed symbol compare calling convention, scalar width, pointer layout, callback ownership and library exports. No per-method C# wrapper is needed for unconsumed native exports.
+- scene-ubode-controller: [5, 12] days; verification_with_conditional_repairs.
+  For each source guard/state write/call below, compare the actual controller/solver state, requested actor change queue and packet update order. Include avatar/prim/linkset contacts, hover/buoyancy, selected actors, delete/replace and source settings on both native engines.
+- scene-meshing: [3, 8] days; verification_with_conditional_repairs.
+  Compare geometry output and physics mesh interpretation for the source method input domain, including cut/hollow/twist/taper, sculpt topology/LOD, convex hulls, heightfield orientation, invalid/degenerate input and cache/ownership lifetime; native alternate code can satisfy shared geometry roles.
+- scene-physics-contracts: [1, 2] days; shared_boundary_verification_no_one_to_one_port.
+  Map every externally consumed contract to real native engine/scene behavior. Abstract interfaces/base defaults are shared-contract obligations, not independent implementation feature counts.
+- scene-keyframed-motion: [2, 5] days; verification_with_conditional_repairs.
+  Preserve the reviewed control/playback/NRBF kernel; remaining live scheduling matrix must test startup readiness, snapshot ordering, dropped/overlapping callbacks, per-motion exceptions, blocked host work, region shutdown and repeated crossing on Windows/Linux.
+- scene-terrain-formats: [3, 8] days; implementation_and_verification.
+  Confirm operation-specific support. TIFF load/save/tile, GIF inherited load/GIF save, and JPEG SAVE are absent from native dispatch. JPEG LOAD explicitly throws in the source and is not a missing successful feature. Verify orientations, dimensions, height limits, malformed inputs and atomic replacement; already implemented .ter/.bmp/.png/.raw/.r32 remain bounded verification tasks.
+- scene-terrain: [2, 5] days; verification_with_conditional_repairs.
+  Compare each guard/bounds/index/taint/edit/modifier effect and source event/physics/save ordering. Add missing formats separately; normal paint/flood/height and preview persistence already exist. Test non-square/variable regions, limits, owner permission, cooldown, bake/revert and restart.
+- scene-attachments: [2, 6] days; verification_with_conditional_repairs.
+  Verify source attach/append/replace/silent/select/permission paths and inventory ownership, script lifetime, save/drop transforms against current runtime. Recent KFM offset/selection/seated/physics reports close only their named bounded cases, not this full module.
+- scene-appearance: [2, 5] days; verification_with_conditional_repairs.
+  Verify source default/cloning, delayed saves, pending bake/cache expiration, client disconnect/crossing and provider failures. Automatic default clothes and simple restart are already verified preview flows.
+- scene-avatar-animation: [2, 5] days; verification_with_conditional_repairs.
+  Compare playing/default/implicit animation identity/order/sequence, movement phase, overrides and OSD transfer. Do not use Framework/AnimationSet.cs asset-format tests as evidence for Scenes/Animation/AnimationSet.cs.
+- scene-land-estates: [3, 8] days; verification_with_conditional_repairs.
+  Drive corresponding normal UDP/Caps/console paths under owner/group/estate/god/foreign/denied users; compare property side effects, fees/money callbacks, rollback, visibility and SQLite settings/restart. Source guards/calls below are specific matrix obligations.
+- scene-environment: [2, 5] days; verification_with_conditional_repairs.
+  Compare region/parcel daycycle/legacy/PBR inputs, malformed partial values, permission checks, optional environmental asset references, capability replies and restart.
+- scene-maps: [2, 5] days; verification_with_conditional_repairs.
+  Compare image/tile generation, region map/search/HG responses, fallback and refresh/cache behavior; map providers and original public methods are consolidated in the host.
+- scene-wind: [1, 3] days; verification_with_conditional_repairs.
+  Compare plugin selection, height/time/region sampling, parameter changes and script queries; verify both SimpleRandom and Configurable profiles and state on each platform.
+- scene-vegetation: [1, 2] days; verification_with_conditional_repairs.
+  Keep source species/scale/phantom and normal viewer ObjectAdd/persistence behavior; verify all species and dimensions, permission denial, duplication/copy and restart rather than only Cypress.
+- scene-asset-transfer-and-agent: [2, 5] days; verification_with_conditional_repairs.
+  Compare account/session-qualified upload/xfer transaction state, packet ordering, size/timeout/cancel/duplicate cases, asset type/inventory commit and logged-out/deleted agent handling. Texture decoder role may be provided by native OpenJPEG rather than the original managed module.
+- scene-avatar-modules: [3, 10] days; verification_with_conditional_repairs.
+  Bind each source entrypoint/callback through the corresponding main/region host path and test the exact guards, calls and state writes below. Verify subscription cleanup and multiple-region/account isolation, optional service absence and denial paths.
+- scene-scene-objects: [6, 15] days; verification_with_conditional_repairs.
+  Compare source owner/root/child/selection/seat/lifecycle and snapshot/persistence/packet effects against World and RegionRuntime. Validate exact source guards/calls/state writes below, including failure/throw and object replacement; do not count simple native naming differences as missing functions.
+- scene-physics-ray-query: [3, 8] days; implementation_and_verification.
+  Expose actual physics ray queries and callback result/filter/distance/normal ordering. Existing geometric ObjectAdd placement is not the ODE ray request API. Test empty hit, nearest/all hits, avatar/prim/terrain filters, linkset children, callback lifetime, invalid/zero rays and concurrent deletion. Coordinate llCastRay runtime binding with root reviewer.
+
+Estimates are judgement-based allowances, not measured completion forecasts. They overlap scripting/services/host work and each other. Do not add all rows as independent scope. BulletS remains low confidence until selectable skeleton proves shared bridge reuse. Full parity cannot honestly have a fixed ETA while those outcomes are unknown.
+
+Shared-role treatment: 469 ODE extern declarations are shared native-library ABI responsibilities. The other 42 ODEApi members include value layouts, math conversions, wrapper resource counters and ownership adapters; they are not discarded as imports. Native direct calls/RAII may replace managed mechanics while preserving external results. Abstract interfaces/default noops are boundary contracts; no independent feature is invented. Supplemental events require producer/subscriber lifetime, ordering/veto and cleanup verification; math operators/conversions inherit geometry contracts; destructors inherit resource ownership contracts.
+
+Limitations: No runtime code changed and no new runtime tests were run in this subreview. Existing reports have their own scope and source snapshots. Historical pass reports do not establish all current methods as verified. JSON stores source/native hashes, exact review IDs, per-method extracted contracts, file dispositions and uncertainty packages.
+
+Resolved discovery follow-up:
+Scene-object and avatar module native equivalence roles resolved to six concrete host/container verification matrices. This does not assert adverse paths passed. Remaining discovery is BulletS control-layer reuse extent, already a confirmed implementation task.
+
+- object-asset-and-inventory (243 method memberships; overlapping source roles allowed): Take/copy/rez coalesced and single linksets; owner/creator/next-owner permission aggregation; task inventory script lifecycle; failed asset/inventory commit rollback; detach and restart. Native XML/coalesced implementation replaces managed serializer helpers.
+  Evidence: native-port/src/object_asset_xml.cpp:875, native-port/src/object_asset_xml.cpp:1660, native-port/src/region_runtime.cpp:10052, native-port/src/region_runtime.cpp:11229
+
+- object-observer-update (76 method memberships; overlapping source roles allowed): Compare root/child avatar distances, reprioritization threshold, movement/event/terse update delivery, queue removal/replacement, duplicate updates, NaN/zero distance, statistics interval and empty region. Native host queues replace managed priority containers; exact internal heap layout is not a separate parity requirement.
+  Evidence: native-port/src/main.cpp:2642, native-port/src/region_runtime.cpp, native-port/src/world.cpp:253
+
+- object-admin-media-sound (111 method memberships; overlapping source roles allowed): Media face permissions/navigation/version conflicts; object sale original/copy/contents and payment callback failure; scripted/attached/looped sounds, collision material filters; console region choice, restart countdown/cancel/empty-region setting/marker/shutdown.
+  Evidence: native-port/src/region_runtime.cpp:4519, native-port/src/region_runtime.cpp:13050, native-port/src/region_runtime.cpp:26695, native-port/src/main.cpp:2803
+
+- object-scene-lifecycle (1946 method memberships; overlapping source roles allowed): Owner/root/child deletion, selected and seated transforms, region add/remove/crossing, immutable event snapshots, permission aggregation/veto, callback failure, undo/redo bounds, material face identity, linkset data protected keys/size limits/split-merge/persistence, group/part UUID replacement and teardown. Shared host callbacks replace managed EventManager subscriptions.
+  Evidence: native-port/src/world.cpp, native-port/src/region_runtime.cpp:13748, native-port/src/region_runtime.cpp:27642, native-port/src/main.cpp:2817
+
+- avatar-chat-combat-dialog-gesture-god (85 method memberships; overlapping source roles allowed): Normal packet/script/console entrypoints; chat channel/range/owner/debug; damage permissions/health/kill-home; dialog button/text/listen identity; gesture duplicate activate/deactivate persistence; god enable/freeze/kick owner-level authorization and denied actions.
+  Evidence: native-port/src/region_runtime.cpp:26346, native-port/src/region_runtime.cpp:13030, native-port/src/region_runtime.cpp:26628, native-port/src/region_runtime.cpp:29048
+
+- avatar-messaging-groups-presence (123 method memberships; overlapping source roles allowed): Local/remote/offline/HG delivery, absent/failing provider, duplicate/retry/undelivered handling, logout/crossing session identity, mute CRC/update removal, group IM/membership authorization, lure session reuse/fake/expired destination and denied teleport. Provider implementations are services reviewer scope; viewer host wiring remains this task.
+  Evidence: native-port/src/main.cpp:1671, native-port/src/main.cpp:1765, native-port/src/main.cpp:1937, native-port/src/main.cpp:4802, native-port/src/region_runtime.cpp:26513, native-port/src/region_runtime.cpp:26942, native-port/src/region_runtime.cpp:26954, native-port/src/region_runtime.cpp:31210

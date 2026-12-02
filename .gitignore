@@ -127,3 +127,8 @@ bin/OpenSim.ini
 !/native-port/tests/config_generic_uri_components_reference/ComponentsReference.csproj
 !/native-port/tests/config_native_uri_object_reference/OperationReference.csproj
 !/native-port/tests/nini_xml_resolver_reference/Reference.csproj
+
+# Local build and review scratch directories.
+/.c[0-9][0-9][0-9]/
+/.r[0-9][0-9][0-9]/
+/.review[0-9][0-9][0-9]/

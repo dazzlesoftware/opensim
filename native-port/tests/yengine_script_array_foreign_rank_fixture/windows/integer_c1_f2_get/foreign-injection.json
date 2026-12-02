@@ -1,0 +1,65 @@
+{
+  "methodology": "Source-created foreign wrapper injected via unchanged global PopObject before caller\u0027s captured cast; caller/owner independently compiled/loaded, production cache bypassed.",
+  "foreignClassIndex": 0,
+  "foreignType": "integer[,]",
+  "foreignSourceHash": "77DB196DC8C37F0081D45ABA23BC01B3",
+  "ownerDifferent": true,
+  "callerCodeDifferent": true,
+  "injectedAlias": true,
+  "foreignBackingType": "System.Int32[]",
+  "foreignInitial": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 3,
+    "script_type": "integer[,]",
+    "class_index": 0,
+    "rank": 2,
+    "element_type": "integer",
+    "arrays_heap_use": 32,
+    "integers": [
+      2,
+      3
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Int32[]",
+        "reference_id": 4,
+        "element_type": "System.Int32",
+        "length": 6,
+        "items": [
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 11
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  }
+}

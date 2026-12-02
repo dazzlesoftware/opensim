@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "primaryCompileRejections": 12,
+  "independentProcessCompileRejections": 12,
+  "validControlCaptures": 2,
+  "FIRSTFreshImports": 2,
+  "scope": "Original Other-to-Gadget direct global, local, field, parameter, return and array element assignments all reject with one exact diagnostic; same-class valid alias/control remains accepted.",
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "global_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "windows",
+      "name": "local_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "windows",
+      "name": "field_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "windows",
+      "name": "parameter_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "windows",
+      "name": "return_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "windows",
+      "name": "element_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "global_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "local_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "field_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "parameter_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "return_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "name": "element_assignment",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    }
+  ]
+}

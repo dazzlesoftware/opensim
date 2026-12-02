@@ -1,0 +1,22 @@
+[
+  {
+    "name": "global_explicit_arg",
+    "source": "YOption allowall;\ninteger trace;integer receivers;integer Arg(integer x){trace=trace*10+x;return x;}class Base{public integer n=10;public virtual integer Step(integer x){return n+x;}}class Derived:Base{public override integer Step(integer x){n+=x;llSleep(0.1);n+=2;return n+10;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;result=alias.Step(Arg(3));after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "local_explicit_arg",
+    "source": "YOption allowall;\ninteger trace;integer receivers;integer Arg(integer x){trace=trace*10+x;return x;}class Base{public integer n=10;public virtual integer Step(integer x){return n+x;}}class Derived:Base{public override integer Step(integer x){n+=x;llSleep(0.1);n+=2;return n+10;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;Base held=alias;result=held.Step(Arg(3));after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "computed_zero_arg",
+    "source": "YOption allowall;\ninteger receivers;class Base{public integer n=10;public virtual integer Step(){return n;}}class Derived:Base{public override integer Step(){n+=1;llSleep(0.1);n+=2;return n+10;}}Derived a;Base alias;integer result;integer after;Base Receiver(){receivers++;return alias;}default{state_entry(){a=new Derived();alias=a;result=Receiver().Step();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "computed_explicit_arg",
+    "source": "YOption allowall;\ninteger trace;integer receivers;integer Arg(integer x){trace=trace*10+x;return x;}class Base{public integer n=10;public virtual integer Step(integer x){return n+x;}}class Derived:Base{public override integer Step(integer x){n+=x;llSleep(0.1);n+=2;return n+10;}}Derived a;Base alias;integer result;integer after;Base Receiver(){receivers++;trace=trace*10+8;return alias;}default{state_entry(){a=new Derived();alias=a;result=Receiver().Step(Arg(3));after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

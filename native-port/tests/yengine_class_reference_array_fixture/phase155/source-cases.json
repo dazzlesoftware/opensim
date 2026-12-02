@@ -1,0 +1,18 @@
+[
+  [
+    "local_array",
+    "YOption allowall;\nclass Item {\n    public integer n;\n    public integer Read() { calls += 1; return this.n; }\n}\nItem[] arrayAlias;\nItem held;\nItem alias;\nItem missing;\ninteger result;\ninteger calls;\ninteger after;\ndefault { state_entry() {\n    Item[] local = new Item[](2);\n    arrayAlias = local;\n    held = new Item();\n    held.n = 5;\n    local[0] = held;\n    missing = local[1];\n    alias = local[0];\n    llSleep(0.1);\n    result = local[0].Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "array_parameter",
+    "YOption allowall;\nclass Item {\n    public integer n;\n    public integer Read() { calls += 1; return this.n; }\n}\nItem[] values;\nItem[] arrayAlias;\nItem held;\nItem alias;\nItem missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger Echo(Item[] items) {\n    llSleep(0.1);\n    return items[0].Read();\n}\ndefault { state_entry() {\n    values = new Item[](2);\n    arrayAlias = values;\n    held = new Item();\n    held.n = 5;\n    values[0] = held;\n    missing = values[1];\n    alias = values[0];\n    result = Echo(values);\n    after = 1;\n} }\n"
+  ],
+  [
+    "class_array_field",
+    "YOption allowall;\nclass Item {\n    public integer n;\n    public integer Read() { calls += 1; return this.n; }\n}\nclass Holder { public Item[] values; }\nHolder holder;\nItem[] arrayAlias;\nItem held;\nItem alias;\nItem missing;\ninteger result;\ninteger calls;\ninteger after;\ndefault { state_entry() {\n    holder = new Holder();\n    holder.values = new Item[](2);\n    arrayAlias = holder.values;\n    held = new Item();\n    held.n = 5;\n    holder.values[0] = held;\n    missing = holder.values[1];\n    alias = holder.values[0];\n    llSleep(0.1);\n    result = holder.values[0].Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "default_null_method",
+    "YOption allowall;\nclass Item {\n    public integer n;\n    public integer Read() { return this.n; }\n}\nItem[] values;\ninteger result;\ninteger after;\ndefault { state_entry() {\n    values = new Item[](1);\n    result = values[0].Read();\n    after = 1;\n} }\n"
+  ]
+]

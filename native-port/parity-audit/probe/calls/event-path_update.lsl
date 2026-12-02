@@ -1,0 +1,1 @@
+default { path_update(integer kind, list data) {} }

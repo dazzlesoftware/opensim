@@ -15,9 +15,21 @@ from preview_entry_network import Viewer
 
 
 def free_port():
-    with socket.socket() as listener:
-        listener.bind(('127.0.0.1', 0))
-        return listener.getsockname()[1]
+    # The packaged server binds TCP and UDP to the same advertised port.
+    for _ in range(100):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+            if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                for listener in (tcp, udp):
+                    listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            tcp.bind(('127.0.0.1', 0))
+            port = tcp.getsockname()[1]
+            try:
+                udp.bind(('127.0.0.1', port))
+            except OSError:
+                continue
+            return port
+    raise RuntimeError('No jointly available TCP/UDP preview port')
+
 
 
 def ready(port, process=None):

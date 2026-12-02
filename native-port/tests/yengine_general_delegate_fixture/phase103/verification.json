@@ -1,0 +1,252 @@
+{
+  "scope": "Actual original computed Callback receiver Pick()(Arg()) evaluation order with real suspension in Arg, Pick or Work. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "captures": 6,
+  "firstFreshImports": 6,
+  "sourceGeneratorSha256": "785892b8f87fa232c26610250826bf8d95b65d74a2efe352aa1e3af4900a1a76",
+  "portableDllSha256": "c175fa59d1ed9ba6b640d0f40a6ce42b255a46b125e87b58541dc4f7db67f57a",
+  "observed": "Arg runs before Pick, which runs before Work: trace213. ArgSleep captures trace2/picks0; PickSleep captures trace21/args1; WorkSleep captures trace213. All first fresh source/globals/faults/three integer heap ledgers match primary final.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "pick_sleep",
+      "sourceSha256": "caa3d407a1cf2ad68ee88ef52f212db01626442c03a3450f72785af94f8b5bd8",
+      "snapshotSha256": "b8612194d16f5308b9329adc9a3b6f85bcacafe0347a187d1e24e80fc4b2e3f3",
+      "objectSha256": "eb06a18a34a10aee4fdddf36cb996d987c6bc462170ce614d02cd10450a4bb0b",
+      "metadataSha256": "1667939be79e94d89cb7db7d5c7ac88034bd1253469b581373fd6340e26c0e6a",
+      "freshMetadataSha256": "fca6f270dace471104f985bfc21e0fbc22581bb3f606374511c07fc3d5cc3b6e",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "picks": 1,
+        "result": 0,
+        "trace": 21
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Pick()"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "argument_sleep",
+      "sourceSha256": "8156f30f32283ab750c6792aa331c3f3c2b7e689ab802b2dc56475ab034c710c",
+      "snapshotSha256": "cd983eb5ae524e6f339c854cada205a9027a34322374a64a83b62708b8d5fe40",
+      "objectSha256": "d43098e84a5bf7b5f7ab10dbf838eca4046e0a06c55b6568831e0e2eadcb89bb",
+      "metadataSha256": "557e0469ad7fb58e145c69dba28b16de3e9641b07e58854db3b5fef7408c34ad",
+      "freshMetadataSha256": "f1627232beb912e82c61258d45391b070324061c6ed2c2d0dc97ce0e7f9ccac1",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "picks": 0,
+        "result": 0,
+        "trace": 2
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Arg()"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "body_sleep",
+      "sourceSha256": "55b9235ef491d3ff34d28eea98152df137e0d74e4d31e8857379fd631bee61d4",
+      "snapshotSha256": "5a144a0d167bba45cce985060664bb93ea0179c87008b76e691ae51035f5bda1",
+      "objectSha256": "bb80bbec10710a2a0af58286cbbc9c644d0b901976e1e51bd2839e6249a3ca9c",
+      "metadataSha256": "8a77d6dc38ad8f202ec8deb58b23b8515965196b9238cc585ca8b84795ca9055",
+      "freshMetadataSha256": "a83ddd5c6efc56595fed732915085b4a1e5680c4b9159f5dc68320a8f307d4e9",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 0,
+        "trace": 213
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "pick_sleep",
+      "sourceSha256": "caa3d407a1cf2ad68ee88ef52f212db01626442c03a3450f72785af94f8b5bd8",
+      "snapshotSha256": "b8612194d16f5308b9329adc9a3b6f85bcacafe0347a187d1e24e80fc4b2e3f3",
+      "objectSha256": "eb06a18a34a10aee4fdddf36cb996d987c6bc462170ce614d02cd10450a4bb0b",
+      "metadataSha256": "d39877191e27b98cc0f0da7fad6fc8c07f835c313d72c5a4e768fe4ef30cc011",
+      "freshMetadataSha256": "530a8dd2661f54d3efe3374b553cc5e133345da5548e3dd4afcc8cdf28c20a18",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "picks": 1,
+        "result": 0,
+        "trace": 21
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Pick()"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "argument_sleep",
+      "sourceSha256": "8156f30f32283ab750c6792aa331c3f3c2b7e689ab802b2dc56475ab034c710c",
+      "snapshotSha256": "cd983eb5ae524e6f339c854cada205a9027a34322374a64a83b62708b8d5fe40",
+      "objectSha256": "d43098e84a5bf7b5f7ab10dbf838eca4046e0a06c55b6568831e0e2eadcb89bb",
+      "metadataSha256": "70f5768febdf4282df19207f82ff3467b4ebadae94539f036304b148eb062e9e",
+      "freshMetadataSha256": "f2aa3946280fbc6b288277e165ac0621345bb83458bfdde0128ff015e0c9113c",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "picks": 0,
+        "result": 0,
+        "trace": 2
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Arg()"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "body_sleep",
+      "sourceSha256": "55b9235ef491d3ff34d28eea98152df137e0d74e4d31e8857379fd631bee61d4",
+      "snapshotSha256": "5a144a0d167bba45cce985060664bb93ea0179c87008b76e691ae51035f5bda1",
+      "objectSha256": "bb80bbec10710a2a0af58286cbbc9c644d0b901976e1e51bd2839e6249a3ca9c",
+      "metadataSha256": "0db433b53c77a9ccca484ec41d7442fbe43ac6fed0272fd76a0d26c05a093579",
+      "freshMetadataSha256": "3f26c86ade12dfe65cf409f3487ef520301913f2532312fd7f6ccb0c4f2f5d74",
+      "captureGlobals": {
+        "after": 0,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 0,
+        "trace": 213
+      },
+      "finalGlobals": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "picks": 1,
+        "result": 5,
+        "trace": 213
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    }
+  ]
+}

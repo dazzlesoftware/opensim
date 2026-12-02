@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Six accepted original public-method overload scripts and two compiler rejection controls, unchanged original backend, Windows/Linux x64, real Sleep and production migration plus separate-process imports",
+  "acceptedSourceCases": 6,
+  "rejectedSourceCases": 2,
+  "sourceCaptures": 12,
+  "freshProcessImports": 12,
+  "rejectedCompileObservations": 8,
+  "generatorSha256": "bfc44b5d940bd03fcb39dc4d898a7e0bf3b2e9c388e14d97a941f111498f3863",
+  "generatorAssemblySha256": "155537e535cb497eb9ba91a2bc39a549fca3fe8170cbc2948eafd3da3a10ec9b",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "7b15d44925fc057aa3b0ea583c2a0f6b32cd3f8a419c4dae3c6f90e99e9a865b",
+  "sourceCasesSha256": "a81718e29c1f3208f3f8a5a58dec28b65c7019796da48c3702f8b9648df4ef23",
+  "verifierSha256": "c8bd80a8496c7d115bfd65e1cf4fad5f961dd90415d497594aff548d3ef6ed8e",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "numeric_integer_sleep",
+          "sourceSha256": "10f62743b9ce93d48f30ad82c3ed530a3022426a56de0496b24c2440025f8aa0",
+          "objectSha256": "be04dde2b3d0c48e9fb64736122e0a6bf73cc9430642d77d1d3cc4f6c9a287e3",
+          "snapshotSha256": "d37663720731070bb5cc68db006c420a5d971e19d5c9db0b2c26b14403e3834b",
+          "metadataSha256": "70e19610f73b3a65351a9f922e98f5b3d90ca621108a5d834b28090441f2f730",
+          "capturedQualifiedSignature": "Box.Pick(integer)",
+          "methodAbi": {
+            "Box.Pick(integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "int"
+              ]
+            },
+            "Box.Pick(float)": {
+              "result": "double",
+              "arguments": [
+                "sdtclobj",
+                "double"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "floating": 22.5,
+            "result": 13
+          },
+          "trace": 21
+        },
+        {
+          "name": "numeric_float_sleep",
+          "sourceSha256": "fd2dbc713f340bd79541116de2fe0ec265b8450089b2cabe2e167c33d239d742",
+          "objectSha256": "1a927729c96b23653b2bb3c91b5668f71886ead6372e43f0fb00a7c23a19cd4e",
+          "snapshotSha256": "5dc266190a912aa1a6c6a295d4acc9d96b7fb6609fe5b0eb198bbed5834c9795",
+          "metadataSha256": "828d9893b2174b55695111b104a2d363c47704c72efbc5b7f39e90d5ee55a05f",
+          "capturedQualifiedSignature": "Box.Pick(float)",
+          "methodAbi": {
+            "Box.Pick(integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "int"
+              ]
+            },
+            "Box.Pick(float)": {
+              "result": "double",
+              "arguments": [
+                "sdtclobj",
+                "double"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "floating": 22.5,
+            "result": 13
+          },
+          "trace": 12
+        },
+        {
+          "name": "leaf_overload_sleep",
+          "sourceSha256": "4b111557889c704c81460556ac73708c808b39c2e39ad772c7487a9b6a27a0e4",
+          "objectSha256": "6d24e044e5ef38aef37544547a9b7796736fa8340a0c2590954d42381cb3058b",
+          "snapshotSha256": "a9bcac600b7d72e213da56ad89dd7bcd9e4b1174fb518694e1667302cbbe6d8b",
+          "metadataSha256": "3fd4aafb7cf05b39a831754468298415882401f162da93f0bdfe14636e2d06a6",
+          "capturedQualifiedSignature": "Box.Pick(Leaf)",
+          "methodAbi": {
+            "Box.Pick(Leaf)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            },
+            "Box.Pick(Branch)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            }
+          },
+          "independentReferences": 3,
+          "expectedFinal": {
+            "leaf_result": 55,
+            "branch_result": 66
+          },
+          "trace": 65
+        },
+        {
+          "name": "branch_overload_sleep",
+          "sourceSha256": "d6c18485e2abd6bbc7126aacac07fc36475d21ae0311ad7d18d6bacdd1ab8e59",
+          "objectSha256": "3bcf0303afd4fd2d4eb32c6641398a9785c81c79b932ce900acb7705f5ac6a9e",
+          "snapshotSha256": "b149444a077229ccf0616839d70410c9a9d5fcd01acc2dc33d17a9125172e9ad",
+          "metadataSha256": "21b50a17ae03fb4f5f48d6ca32ebc4007a95603ad33bda6a30ae67d379a4ad30",
+          "capturedQualifiedSignature": "Box.Pick(Branch)",
+          "methodAbi": {
+            "Box.Pick(Leaf)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            },
+            "Box.Pick(Branch)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            }
+          },
+          "independentReferences": 3,
+          "expectedFinal": {
+            "leaf_result": 55,
+            "branch_result": 66
+          },
+          "trace": 56
+        },
+        {
+          "name": "key_arity_sleep",
+          "sourceSha256": "d77dc92fdfddce5aa82e8bab5bc9e5f48d12f27e99de4d8707d97e2cf5b70367",
+          "objectSha256": "e6cf5c26933c067ebc3956ced35250b7aa9bf4019d0ca9728f8d5c65a0d5921f",
+          "snapshotSha256": "7e85c3d525d5e45e170ecffd5696b0acadc64af8613ae4d23d9658b7a56a277f",
+          "metadataSha256": "fa2eb50e520cf137d2af0120b833d36d24b8ccb65f10fb8748c38ec5cfa5cd90",
+          "capturedQualifiedSignature": "Box.Pick(key)",
+          "methodAbi": {
+            "Box.Pick(key)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string"
+              ]
+            },
+            "Box.Pick(string,integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string",
+                "int"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "key_result": 33,
+            "string_result": 44
+          },
+          "trace": 43
+        },
+        {
+          "name": "string_arity_sleep",
+          "sourceSha256": "db11913c5f104909895e61f10fb68f0c6f336462a776b0ab6e95ae9bf30bf5a5",
+          "objectSha256": "6e2b0f4cd6d1916284065c115c494b33db84fc235c6b67422cfa0f0a73772cfb",
+          "snapshotSha256": "954650401d2c4494b1c69e28f3acf6527131a1e1ecfd7ea8f4508ddda3a28baf",
+          "metadataSha256": "c56f77ceacc399d2887103aec877f21168eb4ae0dadbc51edfd0c3acabd71211",
+          "capturedQualifiedSignature": "Box.Pick(string,integer)",
+          "methodAbi": {
+            "Box.Pick(key)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string"
+              ]
+            },
+            "Box.Pick(string,integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string",
+                "int"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "key_result": 33,
+            "string_result": 44
+          },
+          "trace": 34
+        }
+      ],
+      "rejected": [
+        {
+          "name": "key_string_duplicate",
+          "diagnostics": [
+            "duplicate method name Pick(string)"
+          ],
+          "sourceSha256": "03e1c5c5897c1ce613824ccac9db9b0c5b4744c8396f4fc1914a8c7db16e722c"
+        },
+        {
+          "name": "ambiguous_numeric",
+          "diagnostics": [
+            "more than one matching member"
+          ],
+          "sourceSha256": "30de93bebc26fdb1b6e43ed6bdb13e110bc874c67d7ea72120e753ed049a4176"
+        }
+      ],
+      "processId": 35944,
+      "metadataSha256": "1f1dc336eda3508463efac5ffa8c95a2217de22755872c21139e394f3df46fd8",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "numeric_integer_sleep",
+          "sourceSha256": "10f62743b9ce93d48f30ad82c3ed530a3022426a56de0496b24c2440025f8aa0",
+          "objectSha256": "be04dde2b3d0c48e9fb64736122e0a6bf73cc9430642d77d1d3cc4f6c9a287e3",
+          "snapshotSha256": "d37663720731070bb5cc68db006c420a5d971e19d5c9db0b2c26b14403e3834b",
+          "metadataSha256": "6e8dcbda503f5f935095d9b3d6ba2cf9d5c506c7d9949dfd4f00a582f61ca82c",
+          "capturedQualifiedSignature": "Box.Pick(integer)",
+          "methodAbi": {
+            "Box.Pick(integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "int"
+              ]
+            },
+            "Box.Pick(float)": {
+              "result": "double",
+              "arguments": [
+                "sdtclobj",
+                "double"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "floating": 22.5,
+            "result": 13
+          },
+          "trace": 21
+        },
+        {
+          "name": "numeric_float_sleep",
+          "sourceSha256": "fd2dbc713f340bd79541116de2fe0ec265b8450089b2cabe2e167c33d239d742",
+          "objectSha256": "1a927729c96b23653b2bb3c91b5668f71886ead6372e43f0fb00a7c23a19cd4e",
+          "snapshotSha256": "5dc266190a912aa1a6c6a295d4acc9d96b7fb6609fe5b0eb198bbed5834c9795",
+          "metadataSha256": "6331c42ec42c01d49dea8d3a89ab2297dc0177cac8bd4e96805f3569891f5073",
+          "capturedQualifiedSignature": "Box.Pick(float)",
+          "methodAbi": {
+            "Box.Pick(integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "int"
+              ]
+            },
+            "Box.Pick(float)": {
+              "result": "double",
+              "arguments": [
+                "sdtclobj",
+                "double"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "floating": 22.5,
+            "result": 13
+          },
+          "trace": 12
+        },
+        {
+          "name": "leaf_overload_sleep",
+          "sourceSha256": "4b111557889c704c81460556ac73708c808b39c2e39ad772c7487a9b6a27a0e4",
+          "objectSha256": "6d24e044e5ef38aef37544547a9b7796736fa8340a0c2590954d42381cb3058b",
+          "snapshotSha256": "a9bcac600b7d72e213da56ad89dd7bcd9e4b1174fb518694e1667302cbbe6d8b",
+          "metadataSha256": "2348a12e800a5fe886600f79ddc73eb851cf736335174967331f7ea51d2c0016",
+          "capturedQualifiedSignature": "Box.Pick(Leaf)",
+          "methodAbi": {
+            "Box.Pick(Leaf)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            },
+            "Box.Pick(Branch)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            }
+          },
+          "independentReferences": 3,
+          "expectedFinal": {
+            "leaf_result": 55,
+            "branch_result": 66
+          },
+          "trace": 65
+        },
+        {
+          "name": "branch_overload_sleep",
+          "sourceSha256": "d6c18485e2abd6bbc7126aacac07fc36475d21ae0311ad7d18d6bacdd1ab8e59",
+          "objectSha256": "3bcf0303afd4fd2d4eb32c6641398a9785c81c79b932ce900acb7705f5ac6a9e",
+          "snapshotSha256": "b149444a077229ccf0616839d70410c9a9d5fcd01acc2dc33d17a9125172e9ad",
+          "metadataSha256": "8ebb0db2d001cf3df1201893f56ddc9db908fadf106f57db71b679c3c2a8ef7f",
+          "capturedQualifiedSignature": "Box.Pick(Branch)",
+          "methodAbi": {
+            "Box.Pick(Leaf)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            },
+            "Box.Pick(Branch)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "sdtclobj"
+              ]
+            }
+          },
+          "independentReferences": 3,
+          "expectedFinal": {
+            "leaf_result": 55,
+            "branch_result": 66
+          },
+          "trace": 56
+        },
+        {
+          "name": "key_arity_sleep",
+          "sourceSha256": "d77dc92fdfddce5aa82e8bab5bc9e5f48d12f27e99de4d8707d97e2cf5b70367",
+          "objectSha256": "e6cf5c26933c067ebc3956ced35250b7aa9bf4019d0ca9728f8d5c65a0d5921f",
+          "snapshotSha256": "7e85c3d525d5e45e170ecffd5696b0acadc64af8613ae4d23d9658b7a56a277f",
+          "metadataSha256": "3280289b7620cb49f3b394d32a11c4ea6cc782bac69ef9f176526553ed12c868",
+          "capturedQualifiedSignature": "Box.Pick(key)",
+          "methodAbi": {
+            "Box.Pick(key)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string"
+              ]
+            },
+            "Box.Pick(string,integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string",
+                "int"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "key_result": 33,
+            "string_result": 44
+          },
+          "trace": 43
+        },
+        {
+          "name": "string_arity_sleep",
+          "sourceSha256": "db11913c5f104909895e61f10fb68f0c6f336462a776b0ab6e95ae9bf30bf5a5",
+          "objectSha256": "6e2b0f4cd6d1916284065c115c494b33db84fc235c6b67422cfa0f0a73772cfb",
+          "snapshotSha256": "954650401d2c4494b1c69e28f3acf6527131a1e1ecfd7ea8f4508ddda3a28baf",
+          "metadataSha256": "8745c553a909dc8e82cbfb327f7ec3cd4c69aa8277d4fe5ad3c7485d2c8b70a0",
+          "capturedQualifiedSignature": "Box.Pick(string,integer)",
+          "methodAbi": {
+            "Box.Pick(key)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string"
+              ]
+            },
+            "Box.Pick(string,integer)": {
+              "result": "int",
+              "arguments": [
+                "sdtclobj",
+                "string",
+                "int"
+              ]
+            }
+          },
+          "independentReferences": 1,
+          "expectedFinal": {
+            "key_result": 33,
+            "string_result": 44
+          },
+          "trace": 34
+        }
+      ],
+      "rejected": [
+        {
+          "name": "key_string_duplicate",
+          "diagnostics": [
+            "duplicate method name Pick(string)"
+          ],
+          "sourceSha256": "03e1c5c5897c1ce613824ccac9db9b0c5b4744c8396f4fc1914a8c7db16e722c"
+        },
+        {
+          "name": "ambiguous_numeric",
+          "diagnostics": [
+            "more than one matching member"
+          ],
+          "sourceSha256": "30de93bebc26fdb1b6e43ed6bdb13e110bc874c67d7ea72120e753ed049a4176"
+        }
+      ],
+      "processId": 1,
+      "metadataSha256": "cecfddd4421a5d427b60162a1c9ed9a843a8428956288b144f60b6e5bfd1680c",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImportsByPlatform": {
+    "windows": {
+      "cases": 6,
+      "rejectedCompileControls": 2,
+      "processId": 37812,
+      "metadataSha256": "04d65b09383cccd67b3cc001a545b93d4abc5b2904a6e0e3164a99ceed445057"
+    },
+    "linux": {
+      "cases": 6,
+      "rejectedCompileControls": 2,
+      "processId": 1,
+      "metadataSha256": "e18720ec9b58d07ca0f2755789fd97ca4bbfc59636b31f98c486b44135f7a5c6"
+    }
+  },
+  "historicalReturnOnlyDuplicate": {
+    "observations": [
+      {
+        "platform": "windows",
+        "diagnostics": [
+          "duplicate method name Pick(integer)"
+        ],
+        "sourceSha256": "543e1aeead1e7f854320a78a6338e23d319d663eded9af3b132164d48c15e9e4",
+        "metadataSha256": "2bf1bea2747bc3c2034f0b1aab25fcac63d5f84721305b53e152bf8eff72054d"
+      },
+      {
+        "platform": "linux",
+        "diagnostics": [
+          "duplicate method name Pick(integer)"
+        ],
+        "sourceSha256": "543e1aeead1e7f854320a78a6338e23d319d663eded9af3b132164d48c15e9e4",
+        "metadataSha256": "4cad9145d3b8283579bf8ba6059d0e05d2a4a1d711a922f466b8b81b42609243"
+      }
+    ],
+    "generatorSourceSha256": "5d34f69bafb305d72f75b35bae28a6ba2ec866de8067e215783de2f49f706a9b",
+    "generatorAssemblySha256": "0b17a831c7295d5e516c31edb800b00761201a5a0cd705af69260e60a172ec1d",
+    "scope": "Preserved initial run; return type alone cannot distinguish a duplicate integer-parameter method. No fresh import claimed for this compilefail control."
+  },
+  "measuredBehavior": {
+    "numeric": "integer/float overloads select distinct return types and exact suspended method signatures",
+    "sourceClassParameters": "Leaf/Branch overloads remain distinct despite both lowered arguments using sdtclobj",
+    "keyString": "key/string same-arity declarations collide; different arity is accepted while qualified key signature remains key",
+    "ambiguity": "integer+float versus float+integer with two integer arguments is rejected as more than one matching member"
+  },
+  "boundaries": [
+    "No native implementation or native parity claim",
+    "No inheritance, virtual/static/interface/delegate or broad implicit-conversion precedence matrix",
+    "Only one captured Sleep per accepted case, with completed sibling overload called first"
+  ]
+}

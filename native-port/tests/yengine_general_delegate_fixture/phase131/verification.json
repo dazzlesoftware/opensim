@@ -1,0 +1,94 @@
+{
+  "scope": "Original implicitvoid source typename/heap andcompilecontrols; no nativeparityclaim.",
+  "passed": true,
+  "captures": 2,
+  "firstFreshImports": 2,
+  "compileRejects": 4,
+  "sourceGeneratorSha256": "89c0446e3236a85f148af7c44612abffc2caacbce20bef4d07cce8aa738cae82",
+  "portableDllSha256": "134af1503a74a821b909f4ea7943b14298d849d9119327ae04e16366f3e9406d",
+  "observed": "Implicitvoidname APIreportsCallback; globalheap36,local0; calls1/seen3/after1. BothhostsrealSleep/migrate/FIRSTfresh successful. Wrongreturn integer method boundtovoidCallback andexplicitvoidkeywords reject.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "void_typename",
+      "sourceSha256": "a77a5067be7ef55d128247d15208a5d73ba89bf796542487d46278d25e44ae02",
+      "snapshotSha256": "b03a770547d154453f92bdc8a133575eb552c7f83dfd5fc9fca7eb5fc41296fc",
+      "objectSha256": "af79933167b0956cf9e4769cabb6207b0428ceb177e4d6a5cef0e9c642724375",
+      "metadataSha256": "3c90259e69b0c2271b42d9f08278708facba5926f6f73358bd28bf14b8d8fce9",
+      "freshMetadataSha256": "7d37d0646d8aeda3cf6063e2bf4f398fad45c488ca11207d05b48f5dabddcc13",
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "void_typename",
+      "sourceSha256": "a77a5067be7ef55d128247d15208a5d73ba89bf796542487d46278d25e44ae02",
+      "snapshotSha256": "b03a770547d154453f92bdc8a133575eb552c7f83dfd5fc9fca7eb5fc41296fc",
+      "objectSha256": "af79933167b0956cf9e4769cabb6207b0428ceb177e4d6a5cef0e9c642724375",
+      "metadataSha256": "c94cc8688f8cf88341b461fe31137c80c1f9d12c3307ae7e1f85ef16664631d7",
+      "freshMetadataSha256": "7a9432204be3ebf0b9e5549f3ef9368361758ae1704439714abfb32191275500",
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      }
+    }
+  ],
+  "rejections": [
+    {
+      "platform": "windows",
+      "name": "wrong_return",
+      "sourceSha256": "509094e64afdb5ae90d315e2b02624954fd49b5cf34442e4dd5ff536286a3b98",
+      "diagnostics": [
+        "illegal to cast from $anondel$integer(integer) to Callback"
+      ],
+      "compileException": null,
+      "summarySha256": "eb834ea60b5d4b377aef304a430c95517d45b8d821c71f43fb55ab760ec332e2"
+    },
+    {
+      "platform": "windows",
+      "name": "explicit_void",
+      "sourceSha256": "c20b9526231a9e2e4bed2e7c960039cf88f46cb65911167504a5aac79acc10a4",
+      "diagnostics": [
+        "expecting ( after delegate name",
+        "looking for open paren after assuming void is a function name"
+      ],
+      "compileException": null,
+      "summarySha256": "eb834ea60b5d4b377aef304a430c95517d45b8d821c71f43fb55ab760ec332e2"
+    },
+    {
+      "platform": "linux",
+      "name": "wrong_return",
+      "sourceSha256": "509094e64afdb5ae90d315e2b02624954fd49b5cf34442e4dd5ff536286a3b98",
+      "diagnostics": [
+        "illegal to cast from $anondel$integer(integer) to Callback"
+      ],
+      "compileException": null,
+      "summarySha256": "6e72c39ad2115cf0c5a6f681c32f9f8022db743fcb7c02960392c740c203c222"
+    },
+    {
+      "platform": "linux",
+      "name": "explicit_void",
+      "sourceSha256": "c20b9526231a9e2e4bed2e7c960039cf88f46cb65911167504a5aac79acc10a4",
+      "diagnostics": [
+        "expecting ( after delegate name",
+        "looking for open paren after assuming void is a function name"
+      ],
+      "compileException": null,
+      "summarySha256": "6e72c39ad2115cf0c5a6f681c32f9f8022db743fcb7c02960392c740c203c222"
+    }
+  ]
+}

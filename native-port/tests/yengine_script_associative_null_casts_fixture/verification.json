@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Six accepted original associative nullable Objectcasts/aliases/typedparameter-return/nullmembers/scalarfault sources plus one explicitliteralundef compilefail perOS, full11lane/tag14/framewire andfreshimports",
+  "generatorSha256": "17b728788cd8f4ba47bba325a13dd978366c77d1cb819d4fb07927597cbe324a",
+  "generatorAssemblySha256": "51e065d02a6a6c6289c79fb4b8c09a720f9e4d65a66290ffa52c4b1dc18d81d1",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "wireSupportSha256": "518aaba0c82253058e74113c479f83140d9c47551c3df2b882ad6ff2f223c856",
+  "verifierSha256": "b984e893143bf03c0930d518aa7007e6c61a2dc926f6cdac0ac0f5ab0eb5cf4c",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "null_cast_alias_parameter_return",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "55ea78b54d4dbc36bdea8e382f4fc79b8dd9ef242103a4c63989070b602235e9",
+          "objectSha256": "5f680a2e238b9130285d00acb3aac844d8b6b7e09ea8a5f867f89f6e0a9deb56",
+          "snapshotSha256": "fa868e30dd73afa51651b46076bd6a1c5ca10335b23a20c50d4ff65f7ebb77bd",
+          "metadataSha256": "d5eb9f57cfdb07aa9ddd06d312e61aed2ac6fe943649c84eb4b2ef79e22b07ff",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 0
+        },
+        {
+          "name": "null_count_fault",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "90d02f29d8f72926a0fb278594a8b854e76418833ac6ecec88fe9ac60b28eaf7",
+          "objectSha256": "3b3d5273c2b6a3d79838f2da420bed2d96ad18d2084ec6d474acc687dcb90982",
+          "snapshotSha256": "2776688f95f2de63a1c4814c64f7892bd94f1558c1cb4ca49c9a25b02bf18647",
+          "metadataSha256": "a6d27057343fd49029e2a6a2a143c4c9e5fd587548c87f985f811f82c38c99a0",
+          "result": 0,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          },
+          "independentReferences": 0
+        },
+        {
+          "name": "null_clear_fault",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "ac814229d9679925a47c740d45a11cd29f1d545ddf71d594907a44847b251771",
+          "objectSha256": "abc1df24cb2f4606b8e1479a4137ee3118f9b5288c6ea2d30a20086077f0e39d",
+          "snapshotSha256": "2776688f95f2de63a1c4814c64f7892bd94f1558c1cb4ca49c9a25b02bf18647",
+          "metadataSha256": "6083a8639b916e5a612ecd7adc4d9dda1973bf0365675e3fff7742ccef0f9806",
+          "result": 0,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          },
+          "independentReferences": 0
+        },
+        {
+          "name": "scalar_cast_fault",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "ac34ce8485501569178c6a9af28dd1dd5d348f95d56ebae4213545b4e4230427",
+          "objectSha256": "a4eb7d9889952800b26a6d6fe8a906ed45d965780abdbe369fd8d66966f6d4f6",
+          "snapshotSha256": "85764f3399d6cb65cf2bb215f3aa6d2abd48b98068985689fd918cd23dc6bf57",
+          "metadataSha256": "7f6e4da52918756f5c96ab9a7856772adff82a440ab32c6136fbb0c38d824a79",
+          "result": 0,
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Int32' to type 'OpenSim.Region.ScriptEngine.Yengine.XMR_Array'."
+          },
+          "independentReferences": 1
+        },
+        {
+          "name": "nonnull_cast_identity",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "819d9e4e46ea5fd1925a460523cbc4f8367ae9a6c52d9ae92d76de11de5084fd",
+          "objectSha256": "f2b9011cc2e580f287aa3b52f0c023d183553ca5a8667edfc35cc88dfff0d332",
+          "snapshotSha256": "50c498b22d57dbb639b6513ad4b7aadd40b4652df007caf0603d1bff585db99c",
+          "metadataSha256": "d808c22931aa7cd9e402b3b187c17e1337c10470a0a94be59ec74f67334c5c6a",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 1
+        },
+        {
+          "name": "null_object_parameter_sleep_return",
+          "captureDirectory": "windows-final",
+          "sourceSha256": "e8df77475e3f0347ff900dc3e39f616043990b377484702ebf233e31bf80b7b4",
+          "objectSha256": "d518fe55f251587927f935c84c96d2613e92410f0f0f4673725999e177ac40b2",
+          "snapshotSha256": "ae8e37b9ca6395cec636d4287c18fedb3b310909cdbb86a790c9bbea5aa16b6b",
+          "metadataSha256": "24adb2dbe684970a14ce7be1369e03ba7813291b4ecd46283c7bf48918772b6b",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 1
+        }
+      ],
+      "rejected": [
+        {
+          "name": "null_parameter_sleep_return",
+          "diagnostics": [
+            "illegal to cast from undef to array"
+          ],
+          "sourceSha256": "ebfc1dab9caed738d75876772d9af6b33e1176a91b2d0010450c6705c4ea514a"
+        }
+      ],
+      "processId": 39056,
+      "metadataSha256": "718543cff20cccfc82746ca7dbb0691126585f986badb2b660401631b5466880",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "null_cast_alias_parameter_return",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "55ea78b54d4dbc36bdea8e382f4fc79b8dd9ef242103a4c63989070b602235e9",
+          "objectSha256": "5f680a2e238b9130285d00acb3aac844d8b6b7e09ea8a5f867f89f6e0a9deb56",
+          "snapshotSha256": "fa868e30dd73afa51651b46076bd6a1c5ca10335b23a20c50d4ff65f7ebb77bd",
+          "metadataSha256": "aef311c3b9fdc6dd022fdb16e00747b38c47fe1eea81a8ed62bd8f2d45821ef3",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 0
+        },
+        {
+          "name": "null_count_fault",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "90d02f29d8f72926a0fb278594a8b854e76418833ac6ecec88fe9ac60b28eaf7",
+          "objectSha256": "3b3d5273c2b6a3d79838f2da420bed2d96ad18d2084ec6d474acc687dcb90982",
+          "snapshotSha256": "2776688f95f2de63a1c4814c64f7892bd94f1558c1cb4ca49c9a25b02bf18647",
+          "metadataSha256": "a33c605356818eaea8578ef7b3121a7ebf93e8b01534ca31850f73813c681082",
+          "result": 0,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          },
+          "independentReferences": 0
+        },
+        {
+          "name": "null_clear_fault",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "ac814229d9679925a47c740d45a11cd29f1d545ddf71d594907a44847b251771",
+          "objectSha256": "abc1df24cb2f4606b8e1479a4137ee3118f9b5288c6ea2d30a20086077f0e39d",
+          "snapshotSha256": "2776688f95f2de63a1c4814c64f7892bd94f1558c1cb4ca49c9a25b02bf18647",
+          "metadataSha256": "8eeeff7fdf1d431f9a840b64ef89e91b441d62a67d2ccbb1305b7209c82f801c",
+          "result": 0,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          },
+          "independentReferences": 0
+        },
+        {
+          "name": "scalar_cast_fault",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "ac34ce8485501569178c6a9af28dd1dd5d348f95d56ebae4213545b4e4230427",
+          "objectSha256": "a4eb7d9889952800b26a6d6fe8a906ed45d965780abdbe369fd8d66966f6d4f6",
+          "snapshotSha256": "85764f3399d6cb65cf2bb215f3aa6d2abd48b98068985689fd918cd23dc6bf57",
+          "metadataSha256": "a5d27b2d8c507318301a69ceab6278d0b688acae4d44baf6c7ef9485e80628e1",
+          "result": 0,
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Int32' to type 'OpenSim.Region.ScriptEngine.Yengine.XMR_Array'."
+          },
+          "independentReferences": 1
+        },
+        {
+          "name": "nonnull_cast_identity",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "819d9e4e46ea5fd1925a460523cbc4f8367ae9a6c52d9ae92d76de11de5084fd",
+          "objectSha256": "f2b9011cc2e580f287aa3b52f0c023d183553ca5a8667edfc35cc88dfff0d332",
+          "snapshotSha256": "50c498b22d57dbb639b6513ad4b7aadd40b4652df007caf0603d1bff585db99c",
+          "metadataSha256": "5fb7ef07364d35c5aed90a2b09d68bddd9dcb697a191e3f34e3ddadd433310b3",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 1
+        },
+        {
+          "name": "null_object_parameter_sleep_return",
+          "captureDirectory": "linux-final",
+          "sourceSha256": "e8df77475e3f0347ff900dc3e39f616043990b377484702ebf233e31bf80b7b4",
+          "objectSha256": "d518fe55f251587927f935c84c96d2613e92410f0f0f4673725999e177ac40b2",
+          "snapshotSha256": "ae8e37b9ca6395cec636d4287c18fedb3b310909cdbb86a790c9bbea5aa16b6b",
+          "metadataSha256": "d3f59f2d3d6023fd6eeacdd74b2e58e927674cce4fd3f992b77cd3422f2aad69",
+          "result": 1,
+          "fault": null,
+          "independentReferences": 1
+        }
+      ],
+      "rejected": [
+        {
+          "name": "null_parameter_sleep_return",
+          "diagnostics": [
+            "illegal to cast from undef to array"
+          ],
+          "sourceSha256": "ebfc1dab9caed738d75876772d9af6b33e1176a91b2d0010450c6705c4ea514a"
+        }
+      ],
+      "processId": 1,
+      "metadataSha256": "5429f7412f901ce73f0651b1721773bb3d68394ee0ae78c7f511da2645bdfbbc",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 6,
+      "compilefailControls": 1,
+      "processId": 45856,
+      "metadataSha256": "a8df8389f98940c748ee9ffd261d77e72a89adb3934bb8f7d442522b96e5a659"
+    },
+    "Linux": {
+      "cases": 6,
+      "compilefailControls": 1,
+      "processId": 1,
+      "metadataSha256": "f8e9fd1f5df86e1b9a4ea0a1bfe4b652fbc87fb8ea1759f163d9251993ff8948"
+    }
+  },
+  "measuredBehavior": {
+    "nullObjectCast": "(array)ObjectVariableNULL compiles andproducesNULL. Typedarrayaliases/parameter/return preserveNULL; ObjectupcastofNULLarray equalsundef.",
+    "literalUndef": "(array)undef is originalcompilerREJECT illegal to cast from undef to array. ActualObjectvariableNULLcast differs.",
+    "members": "NULLarray.count and.clear throwexactstandardNullReferenceException aftersleep.",
+    "scalar": "Int32Object cast toarray exactInvalidCastException CLRfullname.",
+    "identity": "NonnullObject-to-array preservesoriginalarrayinstance.",
+    "wire": "ActualXa[] globalfieldarrays containNULL elements; typednullarrayparameter capturedin Pass(array) originalframe. Fullbinaryreferencegraphverified."
+  },
+  "boundaries": [
+    "Six accepted plusonecompilefail perOS,12captures+12freshimports; no native/fullparity claim.",
+    "Historical initial6case Windows attempt/DLL/source preserved in history-attempt01 andwindows; authoritative captures windows-final/linux-final.",
+    "No nullreceiver key/RHS evaluationorder, otherinvalidscalarfamilies oralltypecast/implicitconversionmatrix claimed."
+  ]
+}

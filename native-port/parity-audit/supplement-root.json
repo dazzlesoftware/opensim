@@ -1,0 +1,2812 @@
+[
+  {
+    "id": "OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs:EventFieldDeclaration:2714",
+    "source": "OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs",
+    "line": 58,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnInventoryArchiveSaved",
+    "ownerType": "InventoryArchiverModule",
+    "signature": "public event InventoryArchiveSaved OnInventoryArchiveSaved;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs:EventFieldDeclaration:2714"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs:EventFieldDeclaration:2783",
+    "source": "OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs",
+    "line": 59,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnInventoryArchiveLoaded",
+    "ownerType": "InventoryArchiverModule",
+    "signature": "public event InventoryArchiveLoaded OnInventoryArchiveLoaded;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Avatar/Inventory/Archiver/InventoryArchiverModule.cs:EventFieldDeclaration:2783"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs:DestructorDeclaration:2914",
+    "source": "OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs",
+    "line": 62,
+    "column": 9,
+    "kind": "DestructorDeclaration",
+    "name": "EntityTransferModule",
+    "ownerType": "EntityTransferModule",
+    "signature": "~EntityTransferModule()",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "Dispose"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs:DestructorDeclaration:2914"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs:DestructorDeclaration:6544",
+    "source": "OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs",
+    "line": 161,
+    "column": 13,
+    "kind": "DestructorDeclaration",
+    "name": "BannedRegionCache",
+    "ownerType": "BannedRegionCache",
+    "signature": "~BannedRegionCache()",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "Dispose"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Framework/EntityTransfer/EntityTransferModule.cs:DestructorDeclaration:6544"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Framework/Monitoring/Alerts/DeadlockAlert.cs:EventFieldDeclaration:2555",
+    "source": "OpenSim/Region/CoreModules/Framework/Monitoring/Alerts/DeadlockAlert.cs",
+    "line": 60,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnTriggerAlert",
+    "ownerType": "DeadlockAlert",
+    "signature": "public event Alert OnTriggerAlert;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Framework/Monitoring/Alerts/DeadlockAlert.cs:EventFieldDeclaration:2555"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Framework/Monitoring/IAlert.cs:EventFieldDeclaration:1890",
+    "source": "OpenSim/Region/CoreModules/Framework/Monitoring/IAlert.cs",
+    "line": 38,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnTriggerAlert",
+    "ownerType": "IAlert",
+    "signature": "event Alert OnTriggerAlert;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Framework/Monitoring/IAlert.cs:EventFieldDeclaration:1890"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Framework/UserManagement/UserManagementModule.cs:DestructorDeclaration:3373",
+    "source": "OpenSim/Region/CoreModules/Framework/UserManagement/UserManagementModule.cs",
+    "line": 77,
+    "column": 9,
+    "kind": "DestructorDeclaration",
+    "name": "UserManagementModule",
+    "ownerType": "UserManagementModule",
+    "signature": "~UserManagementModule()",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "Dispose"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Framework/UserManagement/UserManagementModule.cs:DestructorDeclaration:3373"
+  },
+  {
+    "id": "OpenSim/Region/CoreModules/Scripting/ScriptModuleComms/ScriptModuleCommsModule.cs:EventFieldDeclaration:3375",
+    "source": "OpenSim/Region/CoreModules/Scripting/ScriptModuleComms/ScriptModuleCommsModule.cs",
+    "line": 73,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnScriptCommand",
+    "ownerType": "ScriptModuleCommsModule",
+    "signature": "public event ScriptCommand OnScriptCommand;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/CoreModules/Scripting/ScriptModuleComms/ScriptModuleCommsModule.cs:EventFieldDeclaration:3375"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6052",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 172,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "Vector3",
+    "signature": "[MethodImpl(MethodImplOptions.AggressiveInlining)]\r\n            public static implicit operator Boolean(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6052"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6570",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 185,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "Vector3",
+    "signature": "[MethodImpl(MethodImplOptions.AggressiveInlining)]\r\n            public static explicit operator LSLString(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "String.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6570"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6910",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 192,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator string",
+    "ownerType": "Vector3",
+    "signature": "public static explicit operator string(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "String.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:6910"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7168",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 198,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator Vector3",
+    "ownerType": "Vector3",
+    "signature": "public static explicit operator Vector3(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7168"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7303",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 203,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator list",
+    "ownerType": "Vector3",
+    "signature": "public static implicit operator list(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7303"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7454",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 208,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator OMV_Vector3",
+    "ownerType": "Vector3",
+    "signature": "public static implicit operator OMV_Vector3(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7454"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7639",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 213,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Vector3",
+    "ownerType": "Vector3",
+    "signature": "public static implicit operator Vector3(OMV_Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7639"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7783",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 218,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator OMV_Vector3d",
+    "ownerType": "Vector3",
+    "signature": "public static implicit operator OMV_Vector3d(Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7783"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7949",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 223,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Vector3",
+    "ownerType": "Vector3",
+    "signature": "public static implicit operator Vector3(OMV_Vector3d vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:7949"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8094",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 228,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "Vector3",
+    "signature": "public static bool operator ==(Vector3 lhs, Vector3 rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8094"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8274",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 233,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "Vector3",
+    "signature": "public static bool operator !=(Vector3 lhs, Vector3 rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8274"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8806",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 250,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator -(Vector3 vector)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:8806"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9075",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 260,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator +(Vector3 lhs, Vector3 rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9075"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9261",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 265,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator -(Vector3 lhs, Vector3 rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9261"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9447",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 270,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static LSLFloat operator *(Vector3 lhs, Vector3 rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "Dot"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9447"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9591",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 275,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator %",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator %(Vector3 v1, Vector3 v2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:9591"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10068",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 290,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator *(Vector3 vec, float val)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10068"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10246",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 295,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator *(float val, Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10246"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10424",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 300,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator /(Vector3 v, float f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:10424"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11136",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 324,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator *(Vector3 vec, double val)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11136"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11315",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 329,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator *(double val, Vector3 vec)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11315"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11494",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 334,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator /(Vector3 v, double f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:11494"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:12246",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 359,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator *(Vector3 v, Quaternion r)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:12246"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:12734",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 372,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "Vector3",
+    "signature": "public static Vector3 operator /(Vector3 v, Quaternion r)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:12734"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:22190",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 669,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "Quaternion",
+    "signature": "public static implicit operator Boolean(Quaternion q)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:22190"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23241",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 701,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator string",
+    "ownerType": "Quaternion",
+    "signature": "public static explicit operator string(Quaternion r)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "String.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23241"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23515",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 707,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "Quaternion",
+    "signature": "public static explicit operator LSLString(Quaternion r)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "String.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23515"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23807",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 713,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator Quaternion",
+    "ownerType": "Quaternion",
+    "signature": "public static explicit operator Quaternion(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23807"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23948",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 718,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator list",
+    "ownerType": "Quaternion",
+    "signature": "public static implicit operator list(Quaternion r)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:23948"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:24098",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 723,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator OMV_Quaternion",
+    "ownerType": "Quaternion",
+    "signature": "public static implicit operator OMV_Quaternion(Quaternion rot)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement",
+      "LocalDeclarationStatement",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "omvrot.Normalize"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:24098"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:24616",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 734,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Quaternion",
+    "ownerType": "Quaternion",
+    "signature": "public static implicit operator Quaternion(OMV_Quaternion rot)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:24616"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:24769",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 739,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "Quaternion",
+    "signature": "public static bool operator ==(Quaternion lhs, Quaternion rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:24769"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25024",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 745,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "Quaternion",
+    "signature": "public static bool operator !=(Quaternion lhs, Quaternion rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25024"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25363",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 757,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "Quaternion",
+    "signature": "public static Quaternion operator +(Quaternion a, Quaternion b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25363"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25556",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 762,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "Quaternion",
+    "signature": "public static Quaternion operator /(Quaternion a, Quaternion b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25556"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25884",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 773,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "Quaternion",
+    "signature": "public static Quaternion operator -(Quaternion a, Quaternion b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:25884"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:26168",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 779,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "Quaternion",
+    "signature": "public static Quaternion operator *(Quaternion b, Quaternion a)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:26168"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:39635",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1115,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "list",
+    "signature": "public static list operator +(list a, list b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "a.Data.CopyTo",
+      "b.Data.CopyTo"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:39635"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:41040",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1158,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "list",
+    "signature": "[MethodImpl(MethodImplOptions.AggressiveInlining)]\r\n            public static implicit operator Boolean(list l)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:41040"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41236",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1164,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "list",
+    "signature": "public static list operator +(list a, LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "a.ExtendAndAdd"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41236"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41395",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1170,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "list",
+    "signature": "public static list operator +(list a, LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "a.ExtendAndAdd"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41395"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41555",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1176,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "list",
+    "signature": "public static list operator +(list a, LSLFloat d)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "a.ExtendAndAdd"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41555"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41713",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1182,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "list",
+    "signature": "[MethodImpl(MethodImplOptions.AggressiveInlining)]\r\n            public static bool operator ==(list a, list b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:41713"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:42005",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1190,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "list",
+    "signature": "[MethodImpl(MethodImplOptions.AggressiveInlining)]\r\n            public static bool operator !=(list a, list b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:42005"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:71577",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1993,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator String",
+    "ownerType": "list",
+    "signature": "public static explicit operator String(list l)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "l.ToSoup"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:71577"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:71705",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 1998,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "list",
+    "signature": "public static explicit operator LSLString(list l)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "l.ToSoup"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:71705"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:80721",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2285,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "key",
+    "signature": "static public implicit operator Boolean(key k)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement",
+      "LocalDeclarationStatement"
+    ],
+    "directCalls": [
+      "isuuid.IsMatch"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:80721"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:81434",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2307,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator true",
+    "ownerType": "key",
+    "signature": "public static bool operator true(key k)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:81434"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:81555",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2312,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator false",
+    "ownerType": "key",
+    "signature": "public static bool operator false(key k)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:81555"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81678",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2317,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator key",
+    "ownerType": "key",
+    "signature": "static public implicit operator key(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81678"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81805",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2322,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator String",
+    "ownerType": "key",
+    "signature": "static public implicit operator String(key k)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81805"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81929",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2327,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLString",
+    "ownerType": "key",
+    "signature": "static public implicit operator LSLString(key k)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:81929"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:82056",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2332,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "key",
+    "signature": "public static bool operator ==(key k1, key k2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "k1.value.Equals"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:82056"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:82197",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2336,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "key",
+    "signature": "public static bool operator !=(key k1, key k2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "k1.value.Equals"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:82197"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:83931",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2404,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "LSLString",
+    "signature": "static public implicit operator Boolean(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:83931"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84241",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2416,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator string",
+    "ownerType": "LSLString",
+    "signature": "static public implicit operator string(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84241"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84374",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2421,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "static public implicit operator LSLString(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84374"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84513",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2426,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "static public implicit operator LSLString(ReadOnlySpan<char> s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:84513"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:84901",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2441,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "LSLString",
+    "signature": "public static bool operator ==(LSLString s1, string s2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:84901"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:85045",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2446,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "LSLString",
+    "signature": "public static bool operator !=(LSLString s1, string s2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:85045"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:85189",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2451,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "LSLString",
+    "signature": "public static LSLString operator +(LSLString s1, LSLString s2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:85189"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85363",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2456,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator double",
+    "ownerType": "LSLString",
+    "signature": "public static explicit operator double(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85363"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85507",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2461,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLInteger",
+    "ownerType": "LSLString",
+    "signature": "public static explicit operator LSLInteger(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85507"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85660",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2466,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "public static explicit operator LSLString(double d)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85660"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85799",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2471,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "static public explicit operator LSLString(int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85799"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85935",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2476,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "public static explicit operator LSLString(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:85935"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86076",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2481,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLString",
+    "signature": "static public explicit operator LSLString(bool b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86076"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86226",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2486,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Vector3",
+    "ownerType": "LSLString",
+    "signature": "public static implicit operator Vector3(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86226"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86364",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2491,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Quaternion",
+    "ownerType": "LSLString",
+    "signature": "public static implicit operator Quaternion(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86364"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86508",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2496,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLFloat",
+    "ownerType": "LSLString",
+    "signature": "public static implicit operator LSLFloat(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86508"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86648",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2501,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator list",
+    "ownerType": "LSLString",
+    "signature": "public static implicit operator list(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86648"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86797",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2506,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator ReadOnlySpan<char>",
+    "ownerType": "LSLString",
+    "signature": "public static implicit operator ReadOnlySpan<char>(LSLString s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "s.m_string.AsSpan"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:86797"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92025",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2658,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator int",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator int(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92025"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92153",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2663,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator uint",
+    "ownerType": "LSLInteger",
+    "signature": "static public explicit operator uint(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92153"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92288",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2668,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLInteger",
+    "signature": "static public explicit operator LSLString(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "i.ToString"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92288"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92442",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2673,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator list",
+    "ownerType": "LSLInteger",
+    "signature": "public static implicit operator list(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92442"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92592",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2678,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator Boolean(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92592"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92893",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2690,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator LSLInteger(int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:92893"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93031",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2695,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public explicit operator LSLInteger(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93031"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93172",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2700,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator LSLInteger(uint u)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93172"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93311",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2705,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public explicit operator LSLInteger(double d)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93311"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93452",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2710,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public explicit operator LSLInteger(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93452"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93601",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2715,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLInteger",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator LSLInteger(bool b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "IfStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:93601"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:93837",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2723,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator ==(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:93837"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94054",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2729,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator !=(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94054"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94271",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2735,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator <",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator <(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94271"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94484",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2740,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator <=",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator <=(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94484"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94701",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2746,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator >",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator >(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94701"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94916",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2752,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator >=",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator >=(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:94916"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95133",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2758,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator +(LSLInteger i1, int i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95133"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95292",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2763,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator -(LSLInteger i1, int i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95292"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95451",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2768,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator *(LSLInteger i1, int i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95451"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95610",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2773,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator /(LSLInteger i1, int i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "TryStatement",
+      "ReturnStatement",
+      "ThrowStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95610"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95993",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2785,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator %",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator %(LSLInteger i1, int i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "TryStatement",
+      "ReturnStatement",
+      "ThrowStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:95993"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97298",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2817,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator -(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97298"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97443",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2822,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ~",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator ~(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97443"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97981",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2843,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator &",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator &(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:97981"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:98169",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2849,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator /(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "TryStatement",
+      "LocalDeclarationStatement",
+      "ReturnStatement",
+      "ThrowStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:98169"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:98585",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2862,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator %",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator %(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "TryStatement",
+      "LocalDeclarationStatement",
+      "ReturnStatement",
+      "ThrowStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:98585"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99001",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2875,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator |",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator |(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99001"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99189",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2881,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ^",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator ^(LSLInteger i1, LSLInteger i2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99189"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99377",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2887,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !",
+    "ownerType": "LSLInteger",
+    "signature": "static public LSLInteger operator !(LSLInteger i1)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99377"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99520",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2892,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ++",
+    "ownerType": "LSLInteger",
+    "signature": "public static LSLInteger operator ++(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99520"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99673",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2899,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator --",
+    "ownerType": "LSLInteger",
+    "signature": "public static LSLInteger operator --(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99673"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99824",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2905,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator <<",
+    "ownerType": "LSLInteger",
+    "signature": "public static LSLInteger operator <<(LSLInteger i, int s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99824"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99965",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2910,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator >>",
+    "ownerType": "LSLInteger",
+    "signature": "public static LSLInteger operator >>(LSLInteger i, int s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:99965"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:100106",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2915,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator System.Double",
+    "ownerType": "LSLInteger",
+    "signature": "static public implicit operator System.Double(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:100106"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:100252",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2920,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator true",
+    "ownerType": "LSLInteger",
+    "signature": "public static bool operator true(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:100252"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:100382",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2925,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator false",
+    "ownerType": "LSLInteger",
+    "signature": "public static bool operator false(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:100382"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102408",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2993,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator float",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator float(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102408"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102543",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 2998,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator int",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator int(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102543"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102674",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3003,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator uint",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator uint(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "Math.Abs"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102674"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102817",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3008,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator string",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator string(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "string.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:102817"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103001",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3013,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLString",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator LSLString(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "string.Format"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103001"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103203",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3018,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator Boolean",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator Boolean(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103203"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103340",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3023,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLFloat",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator LSLFloat(int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103340"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103474",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3028,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLFloat",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator LSLFloat(LSLInteger i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103474"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103621",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3033,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "explicit operator LSLFloat",
+    "ownerType": "LSLFloat",
+    "signature": "static public explicit operator LSLFloat(string s)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103621"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103758",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3038,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator list",
+    "ownerType": "LSLFloat",
+    "signature": "public static implicit operator list(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103758"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103906",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3043,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLFloat",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator LSLFloat(double d)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:103906"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:104043",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3048,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator LSLFloat",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator LSLFloat(bool b)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:104043"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104206",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3053,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ==",
+    "ownerType": "LSLFloat",
+    "signature": "static public bool operator ==(LSLFloat f1, LSLFloat f2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104206"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104354",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3058,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator !=",
+    "ownerType": "LSLFloat",
+    "signature": "static public bool operator !=(LSLFloat f1, LSLFloat f2)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104354"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104502",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3063,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator ++",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator ++(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104502"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104649",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3069,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator --",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator --(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104649"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104796",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3075,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator +(LSLFloat f, int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104796"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104953",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3080,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator -(LSLFloat f, int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:104953"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105110",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3085,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator *(LSLFloat f, int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105110"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105267",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3090,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator /(LSLFloat f, int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105267"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105566",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3098,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator %",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator %(LSLFloat f, int i)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105566"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105865",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3106,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator +",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator +(LSLFloat lhs, LSLFloat rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:105865"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106033",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3111,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator -(LSLFloat lhs, LSLFloat rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106033"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106201",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3116,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator *",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator *(LSLFloat lhs, LSLFloat rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106201"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106369",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3121,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator /",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator /(LSLFloat lhs, LSLFloat rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106369"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106679",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3129,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator %",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator %(LSLFloat lhs, LSLFloat rhs)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "LocalDeclarationStatement",
+      "IfStatement",
+      "ThrowStatement",
+      "ReturnStatement"
+    ],
+    "directCalls": [
+      "IsBadNumber"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106679"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106989",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3137,
+    "column": 13,
+    "kind": "OperatorDeclaration",
+    "name": "operator -",
+    "ownerType": "LSLFloat",
+    "signature": "static public LSLFloat operator -(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:OperatorDeclaration:106989"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:107128",
+    "source": "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs",
+    "line": 3142,
+    "column": 13,
+    "kind": "ConversionOperatorDeclaration",
+    "name": "implicit operator double",
+    "ownerType": "LSLFloat",
+    "signature": "static public implicit operator double(LSLFloat f)",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ReturnStatement"
+    ],
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs:ConversionOperatorDeclaration:107128"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/YEngine/XMRArray.cs:DestructorDeclaration:4222",
+    "source": "OpenSim/Region/ScriptEngine/YEngine/XMRArray.cs",
+    "line": 76,
+    "column": 9,
+    "kind": "DestructorDeclaration",
+    "name": "XMR_Array",
+    "ownerType": "XMR_Array",
+    "signature": "~XMR_Array()",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "inst.UpdateLocalsHeapUse"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/YEngine/XMRArray.cs:DestructorDeclaration:4222"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:4941",
+    "source": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs",
+    "line": 105,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "m_FrameUpdateList",
+    "ownerType": "Yengine",
+    "signature": "private event ThreadStart m_FrameUpdateList = null;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:4941"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:38869",
+    "source": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs",
+    "line": 889,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnScriptRemoved",
+    "ownerType": "Yengine",
+    "signature": "public event ScriptRemoved OnScriptRemoved;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:38869"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:38922",
+    "source": "OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs",
+    "line": 890,
+    "column": 9,
+    "kind": "EventFieldDeclaration",
+    "name": "OnObjectRemoved",
+    "ownerType": "Yengine",
+    "signature": "public event ObjectRemoved OnObjectRemoved;",
+    "hasBody": false,
+    "statementKinds": null,
+    "directCalls": [],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/YEngine/XMREngine.cs:EventFieldDeclaration:38922"
+  },
+  {
+    "id": "OpenSim/Region/ScriptEngine/YEngine/XMRInstMisc.cs:DestructorDeclaration:2716",
+    "source": "OpenSim/Region/ScriptEngine/YEngine/XMRInstMisc.cs",
+    "line": 54,
+    "column": 9,
+    "kind": "DestructorDeclaration",
+    "name": "XMRInstance",
+    "ownerType": "XMRInstance",
+    "signature": "~XMRInstance()",
+    "hasBody": true,
+    "statementKinds": [
+      "Block",
+      "ExpressionStatement"
+    ],
+    "directCalls": [
+      "Dispose"
+    ],
+    "conditionalSymbols": [],
+    "reviewId": "roslyn:OpenSim/Region/ScriptEngine/YEngine/XMRInstMisc.cs:DestructorDeclaration:2716"
+  }
+]

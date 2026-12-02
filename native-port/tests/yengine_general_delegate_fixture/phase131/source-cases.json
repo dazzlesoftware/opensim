@@ -1,0 +1,14 @@
+[
+  [
+    "void_typename",
+    "YOption allowall;\ndelegate Callback(integer x);\nCallback held;\nstring typeName;\ninteger calls;\ninteger seen;\ninteger after;\nWork(integer x) {\n    calls += 1;\n    seen = x;\n    llSleep(0.1);\n    return;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        typeName = xmrTypeName(held);\n        held(3);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "wrong_return",
+    "YOption allowall;\ndelegate Callback(integer x);\nCallback held;\ninteger Work(integer x) {\n    return x;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        held(3);\n    }\n}\n"
+  ],
+  [
+    "explicit_void",
+    "YOption allowall;\ndelegate void Callback(integer x);\nCallback held;\ninteger calls;\ninteger seen;\ninteger after;\nvoid Work(integer x) {\n    calls += 1;\n    seen = x;\n    llSleep(0.1);\n    return;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        held(3);\n        after = 1;\n    }\n}\n"
+  ]
+]

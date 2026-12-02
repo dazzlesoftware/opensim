@@ -1,0 +1,13 @@
+{
+  "scope": "Original rank-one reference arrays; no native implementation or parity claim.",
+  "cases": [
+    "primitive_control",
+    "ordinary_class",
+    "source_interface",
+    "named_delegate"
+  ],
+  "harnessBase": "native-port\\build-https\\script-general-delegate-typed-producers-phase126-reference",
+  "harnessBaseSha256": "0a38c93379a79f63dc7557a8dfd6278274f8d96d891a61ac04f66de5f12cd546",
+  "changes": "Replace only the allCases source list; unchanged original compiler/runtime DLLs and observation helpers.",
+  "required": "Primary captures and independent FIRST fresh resume on Windows and Linux; preserve all compile rejections."
+}

@@ -8,6 +8,9 @@ InventoryDatabase=data/inventory.db
 GridUserDatabase=data/gridusers.db
 EnableAvatarService=true
 AvatarDatabase=data/avatars.db
+[GridInfoService]
+gridname=OpenSim Native Preview %PORT%
+gridnick=nativepreview%PORT%
 [Network]
 http_listener_port=%PORT%
 [NativeRegion]

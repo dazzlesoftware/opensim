@@ -1,0 +1,2 @@
+YOption allowall;
+delegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;Callback alias;integer truth;integer equal;integer Work(integer x){calls+=1;return x+2;}default{state_entry(){held=Work;alias=held;if(held)truth=1;equal=(held==alias);llSleep(0.1);result=held(3);after=1;}}

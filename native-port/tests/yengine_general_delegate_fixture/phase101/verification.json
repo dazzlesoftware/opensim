@@ -1,0 +1,245 @@
+{
+  "scope": "Actual original suspension inside Pick before delegate return and parameter binding via assigning if/else. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "captures": 6,
+  "firstFreshImports": 6,
+  "sourceGeneratorSha256": "2145f60e6aaed7be426e6f33c4e5ed6f2dea05821bfa18fb314b8eabfbbe2347",
+  "portableDllSha256": "f013642c20cc02a4b496b85f36aa8805344b9d4254615fe232f7760269135578",
+  "branchScope": "Both source if/else arms assign Callback before Echo; condition is literal 1 or0. Dynamic branch control-flow admission is not inferred from these literal-condition cases.",
+  "observed": "All compile, capture, LOAD and first wake succeed on both hosts. Pick resumes once and returns Work, computed invocation result5. Branch true Work result5; branch false Other result12. Exact FIRST fresh globals/source hash/source bytes and three heap ledgers match primary final.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "pick_sleep",
+      "sourceSha256": "ea85d53f7018cc85645149c954a93d638f01d235f83da8a6f4b1e5ff63efdf63",
+      "snapshotSha256": "a70f0904a649827c1421f0b964351ea6e4b78d6467bb061c071e0a0781362808",
+      "objectSha256": "cae67a1df11fdb71a7c79f956030cac2d529f7de3395da590910855df06f81da",
+      "metadataSha256": "d1c4e5723561d1cdf3ee75bc1543530520c6a6923487be6b73cdbda2be8891c7",
+      "freshMetadataSha256": "b20759a0ddcdc187aad4e9bd908959ae014bbc2282a345b6488a14a215fb3344",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 0,
+        "otherCalls": 0,
+        "picks": 1,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 1,
+        "result": 5
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Pick()"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "branch_true",
+      "sourceSha256": "5358180ed4c543e85a4247a30a55f1b010a54435f7f7efe020591b2b24f0b9bc",
+      "snapshotSha256": "d2dabdd0d16f754a8da06c0c01968db881b3ae6bb5985d529c8bf422efc0472d",
+      "objectSha256": "4a23cf6f533f19f0d5d528915df667b384cc1dce658a44b7784704492ba19f89",
+      "metadataSha256": "e32ef62c732a3cbd1c8fe05fc4071868de355ac9eadcda9cfc7b8c379cb4f007",
+      "freshMetadataSha256": "f5212bc0234f730eb94d2fee9384f87220cf8b9c9f7ab4c42c89c376e6b7cbee",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 0,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 0,
+        "result": 5
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Work(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "branch_false",
+      "sourceSha256": "e122026d6ca5392ae23f22fdaccea51d8645e956bd785fe14a6df4372f8d51aa",
+      "snapshotSha256": "763cd4f4cb00135cc755e91024f9a66f2678280316901cb9720bb88562a8e652",
+      "objectSha256": "26ac86a18025495c41885a01c7920b353484ef955af72420196aa28787cb4e01",
+      "metadataSha256": "38fc1e733653c6f4875d4b9e3ecb21585015512f4463fb750bb1516d2835da04",
+      "freshMetadataSha256": "0caedbcf6ac235ce9e082e2f5846bbe5eca96a5d80ed22828e51484988239434",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 0,
+        "otherCalls": 1,
+        "picks": 0,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 0,
+        "otherCalls": 1,
+        "picks": 0,
+        "result": 12
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Other(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "pick_sleep",
+      "sourceSha256": "ea85d53f7018cc85645149c954a93d638f01d235f83da8a6f4b1e5ff63efdf63",
+      "snapshotSha256": "a70f0904a649827c1421f0b964351ea6e4b78d6467bb061c071e0a0781362808",
+      "objectSha256": "cae67a1df11fdb71a7c79f956030cac2d529f7de3395da590910855df06f81da",
+      "metadataSha256": "2c88204dedc8b47dc66deecf8ed01208ea59bae2693bf089678173423563a3af",
+      "freshMetadataSha256": "4a6c0f3efb4c7aa54c8cb2ece743ab356298b3e88d721467b17ea5927b31f0b1",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 0,
+        "otherCalls": 0,
+        "picks": 1,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 1,
+        "result": 5
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Pick()"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "branch_true",
+      "sourceSha256": "5358180ed4c543e85a4247a30a55f1b010a54435f7f7efe020591b2b24f0b9bc",
+      "snapshotSha256": "d2dabdd0d16f754a8da06c0c01968db881b3ae6bb5985d529c8bf422efc0472d",
+      "objectSha256": "4a23cf6f533f19f0d5d528915df667b384cc1dce658a44b7784704492ba19f89",
+      "metadataSha256": "6167534246b030e831cc1e973738d0f836a1cb2720c3127b7943dc3936fbbd76",
+      "freshMetadataSha256": "b7b744a73c680fb053b91134f31b8389d9362fc4ffb654282eaffaf9e3ba5c1a",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 0,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 1,
+        "otherCalls": 0,
+        "picks": 0,
+        "result": 5
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Work(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "branch_false",
+      "sourceSha256": "e122026d6ca5392ae23f22fdaccea51d8645e956bd785fe14a6df4372f8d51aa",
+      "snapshotSha256": "763cd4f4cb00135cc755e91024f9a66f2678280316901cb9720bb88562a8e652",
+      "objectSha256": "26ac86a18025495c41885a01c7920b353484ef955af72420196aa28787cb4e01",
+      "metadataSha256": "f5603ed5796d60fccd24db7db6ec9bd851d7626fb710b681353291d1746d7371",
+      "freshMetadataSha256": "1ba6e59308d4ef554402365815692b41d134bf6c6b6d101fe7e5ba2a456f0bee",
+      "captureGlobals": {
+        "after": 0,
+        "calls": 0,
+        "otherCalls": 1,
+        "picks": 0,
+        "result": 0
+      },
+      "finalGlobals": {
+        "after": 1,
+        "calls": 0,
+        "otherCalls": 1,
+        "picks": 0,
+        "result": 12
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Other(integer)"
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    }
+  ]
+}

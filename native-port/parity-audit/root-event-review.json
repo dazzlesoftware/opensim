@@ -1,0 +1,44 @@
+[
+  {
+    "event": "money",
+    "source": "default { money(key id, integer amount) {} }",
+    "probe": "probe/calls/event-money.lsl",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ],
+    "original": "OpenSim/Region/ScriptEngine/YEngine/MMRIEventHandlers.cs",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ]
+  },
+  {
+    "event": "path_update",
+    "source": "default { path_update(integer kind, list data) {} }",
+    "probe": "probe/calls/event-path_update.lsl",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ],
+    "original": "OpenSim/Region/ScriptEngine/YEngine/MMRIEventHandlers.cs",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ]
+  },
+  {
+    "event": "region_cross",
+    "source": "default { region_cross(vector newpos, vector oldpos) {} }",
+    "probe": "probe/calls/event-region_cross.lsl",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ],
+    "original": "OpenSim/Region/ScriptEngine/YEngine/MMRIEventHandlers.cs",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:11 unsupported event in native LSL subset"
+    ]
+  }
+]

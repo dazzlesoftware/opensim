@@ -1,0 +1,50 @@
+[
+  {
+    "name": "primitive_first",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from vector to integer"
+    ],
+    "compile_exception": null
+  },
+  {
+    "name": "primitive_last",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from Other to Gadget"
+    ],
+    "compile_exception": null
+  },
+  {
+    "name": "array_reference_first",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from Other to Item[]"
+    ],
+    "compile_exception": null
+  },
+  {
+    "name": "array_reference_last",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from Other to Gadget"
+    ],
+    "compile_exception": null
+  },
+  {
+    "name": "two_classes",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from Other to Gadget"
+    ],
+    "compile_exception": null
+  },
+  {
+    "name": "two_classes_reversed",
+    "accepted": false,
+    "diagnostics": [
+      "illegal to cast from Fourth to Item"
+    ],
+    "compile_exception": null
+  }
+]

@@ -1,0 +1,774 @@
+{
+  "files": [
+    {
+      "path": "baseline_array_graph.inc",
+      "sha256": "b4f890f3ec40d9dfe594d4149896e88f431a45c5bc273f398cf99535e7047ce0",
+      "size": 27239
+    },
+    {
+      "path": "caller_provenance_tests.cpp",
+      "sha256": "753202e73c2fbb3fab129d1dc102e65f0a759ae7801a3dcabdd14000a176339c",
+      "size": 8334
+    },
+    {
+      "path": "compile-final/caller_provenance_tests-windows-compile-only-build.log",
+      "sha256": "e9fa78a3895eba5051b1a741afbf7f6c1b78e057e6973214f6d63ee6047be1ec",
+      "size": 4107
+    },
+    {
+      "path": "compile-final/caller_provenance_tests-windows-compile-only-results.json",
+      "sha256": "cf0e67d56b2fe488e3032c08b610e03b030680495e4a31d6378d3dc5dc470dd9",
+      "size": 1375
+    },
+    {
+      "path": "compile-final/windows/caller_provenance_tests.vcxproj",
+      "sha256": "70e19e893fb5ae71e956955f362b3b522f9c3d045be57418f9d9688306910fb8",
+      "size": 35845
+    },
+    {
+      "path": "generate_wire.py",
+      "sha256": "298dfa09b34ece4eb69483eb7f688713f3f5aa2fe3ca412fa22dc97e52896285",
+      "size": 12126
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "7c529f2c796a2a99b0f5b625b5113c96d285c3594e6953394b5e40758a1513db",
+      "size": 68794
+    },
+    {
+      "path": "PLAN.json",
+      "sha256": "d66abed96ac77d326dc1c76741de24c1fa96d8c00a788bb3fce41283f170a727",
+      "size": 662
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/call_coordinate.yobj",
+      "sha256": "b50aa8b72b1f1e78479b03f13116ea9366fc51cc852be69188b2118e45a59bf5",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/canonical_original.yobj",
+      "sha256": "06bd7413e787e08f40af1b8c929a7ece5a1146f942f8c537bb4bb48864e798e1",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/heap_instead_of_instance.yobj",
+      "sha256": "d324e8262e6fc1bc90eda2096f5a5a7eb3dd9af8083f02f305ba894c33335418",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/instance_instead_of_argument_temp.yobj",
+      "sha256": "68b9af6bf9133574b6f2e2453bfd48b8dd78af0e907b5fc4ed5470f56d395d32",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "d5ae888f0be672c0380ff36d3cc0c7bb08c8d866314b72429c197ca9c32fc37c",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/numeric_physical_local.yobj",
+      "sha256": "3b357896abeb5d3b33c67257d0a766cd742e80d6c5407dbf793b57c3018e8278",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/producer_coordinate.yobj",
+      "sha256": "667eabc30883dc99fdd4e96c5e69a90d87ef093ef515c6f7e37218a75519d69a",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/producer_instance_coordinate.yobj",
+      "sha256": "5eb794d98c076af2a06d7bbebf92e3c88d2349e9218eab6842d412c9acb1a96f",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/renumbered_logical_numeric_physical.yobj",
+      "sha256": "52b9687a189944f2876991fd506795a7a40b4735b6f3cc5bf574563672b106f7",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/store_coordinate.yobj",
+      "sha256": "c10e6625a8f352d8974c085623e36cb0389f3a228f8741a235a07173ccb31168",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/string_compact_bank.yobj",
+      "sha256": "ec655abbf65d1f5005cada81bed8d14f5c01b5903f5995ef925108fb9233d46a",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/string_local_load.yobj",
+      "sha256": "8695869d90da2a3777ad0a5572103770b9e3b8def6d731e4723250326a628397",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/string_temp_store.yobj",
+      "sha256": "605f2d82c9c4983ad395fe09e4f48325c89ec9dcac6c6da721c0aa121703e736",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/wrong_callee.yobj",
+      "sha256": "668796ff5b09f7e7054ef88665d6e88842d4aefe9c1520fa1947e97fb701b101",
+      "size": 20152
+    },
+    {
+      "path": "wire-v3/linux/all_roots_cleared/wrong_global_bank.yobj",
+      "sha256": "8d256b32b5d897d6b235cef821bcacec85309b19ba4679206045a7c17b309942",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/call_coordinate.yobj",
+      "sha256": "ae17093183224ec7f0ee753f7e8ad38679dab57a63b3f20d48d7e99a803c4b3a",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/canonical_original.yobj",
+      "sha256": "e779d9815b005f09ece36ec276bed49f0b09999b34e4c4f80738914cba033283",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/heap_instead_of_instance.yobj",
+      "sha256": "8080d4d104daf57dfde9e42c683dbe44c3cd0b5db19b5fba1e327c775d2e608a",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/instance_instead_of_argument_temp.yobj",
+      "sha256": "fd48ff4b012d8ae642cd178f96dbf742a2bb0629740454b652759297759c8533",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "3fced4a0fbcf6b05019b6463953cd1c305bb3d09fb91ee36d6e2fafce1f0d3ad",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/numeric_physical_local.yobj",
+      "sha256": "c7b2ff3f955573ae3468e708091312ee2e179cc3dea96f544636983e7e38a1a6",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/producer_coordinate.yobj",
+      "sha256": "92ec1bc7a2cdd0a0af1b91b3310fe632c39b73188b9b6cf4d80637a8b8e99c3f",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/producer_instance_coordinate.yobj",
+      "sha256": "40efc05b34c3a2e7af76cd15dde9f5dde55e4c1f94805dfd46d6fef848dc0536",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/renumbered_logical_numeric_physical.yobj",
+      "sha256": "c5aa64ac3ac9d0c0d181395bd6d56ba3eeec9e0f23e0a15421a7dc36041969a5",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/store_coordinate.yobj",
+      "sha256": "682580e7dd902a93046f7893ad5970ab283607397a8f435364132a8c4970e747",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/string_compact_bank.yobj",
+      "sha256": "1749b9ce09388f2c04bd9698b848775187110ff93166eb79366b72fb1d6208a1",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/string_local_load.yobj",
+      "sha256": "88989869ba7b3eaaa00dd3d16cb52ec0f9eb20a3dfb5cac98523b942ae30065d",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/string_temp_store.yobj",
+      "sha256": "2cf29ac52e00d7d23f801795f70e6373e518b1b25fa96302e32e993a7a57714f",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/wrong_callee.yobj",
+      "sha256": "92069a36c60a79e440e27a46f13e5b31aa366c94361058e33f9ab705cccc0730",
+      "size": 20145
+    },
+    {
+      "path": "wire-v3/linux/all_roots_rebound/wrong_global_bank.yobj",
+      "sha256": "39fa2df7d5207523c8053b63379e7456fe013563e0616096b534b03926a72256",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/call_coordinate.yobj",
+      "sha256": "e51e12172c66108c1f3038cdb988561e3d1b8fd93d1fda0179abc77a80cdffac",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/canonical_original.yobj",
+      "sha256": "7281aba8b8d07ed438da50ac9b8095b14c87ce07a6e5420cb110a21224003393",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/heap_instead_of_instance.yobj",
+      "sha256": "7492e9dcfd14dbb199d50e6b302ccfd23a46a5e942b56fe5085bbac7d50d8d9a",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/instance_instead_of_argument_temp.yobj",
+      "sha256": "8aab66a3bab135bdc174f592843e77b2c8173c3033366b1ea12acd91bd4f5d29",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "f68669a2e53a6c521f7d684959517911a43ba5250a3d059e791f2928a916aeb4",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/numeric_physical_local.yobj",
+      "sha256": "1837d6fededca03ccedec80210bfbd4b8bc7e191705aca26ae75a4d69accff62",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/producer_coordinate.yobj",
+      "sha256": "38b6a52aacd17737e0ae68ab69dc7955058e4a12be44d3baf0e1c265a0d509cf",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/producer_instance_coordinate.yobj",
+      "sha256": "110a0516b5230c3ce19bb16a13b9082de0bfcc52a7c78bba043a28cd597019cd",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/renumbered_logical_numeric_physical.yobj",
+      "sha256": "6174d75af0bd328b9a34736b58c6cbc857bc332cebbd10b9c637acb4f2acb9ce",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/store_coordinate.yobj",
+      "sha256": "8cf4cb67dc7a14cd61aa8ebf79e8387912eb839a996cbaf6aebe08ddfb1549e2",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/string_compact_bank.yobj",
+      "sha256": "dabbc6b5d9c7d90d75d8ee63c19fb09c9eb3baf66a8f70b52b2a8b0e09ee251c",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/string_local_load.yobj",
+      "sha256": "550fedf9b4778c38c1bab263b6045e186caaf59782ccf2549e1d388433619400",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/string_temp_store.yobj",
+      "sha256": "49ffc634d2b5f5c018ee804af276d135f862f5ffafe73321c8f56cdcc1272f2a",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/wrong_callee.yobj",
+      "sha256": "643abafa9fc58d00624a694414bbaa3eeff4aab8ad30f1c71d733090231ed980",
+      "size": 21684
+    },
+    {
+      "path": "wire-v3/linux/array_parameter/wrong_global_bank.yobj",
+      "sha256": "bbe089e5cab65cc9e88aeffcfd1244ee9c4b96bfc1c361a1475305a69422ef4c",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/call_coordinate.yobj",
+      "sha256": "7065995dfd94744b43786ab7651b28e0035668f8b5f8cdd829b4c05b9b806e08",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/canonical_original.yobj",
+      "sha256": "8f16266f2612075033e255b4d595208d0fd4fe3d70c65f08ebdb79587d279a22",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/heap_instead_of_instance.yobj",
+      "sha256": "c828d2a1e044da3c8cb5eee94b6cf256aa5ad9a6049f89eecb4a9c32988cee7c",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/instance_instead_of_argument_temp.yobj",
+      "sha256": "fc4c2595a4bd0e1e5a6931efa4e77584e45215232fd733db3debcf166960cd21",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "61ce7ff6e5d97ba9a57ef6ebfd1d9b04c6ffb0c3221efc8793b315822bc9114a",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/numeric_physical_local.yobj",
+      "sha256": "175f6cc2a6e992bdc648f03a6e08284a653e1e74215f05775d5002702866a080",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/producer_coordinate.yobj",
+      "sha256": "59d439e511ae4b183d62660caf8a485a8c347f5fdea0c58c32c5efb8502dd9bd",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/producer_instance_coordinate.yobj",
+      "sha256": "02d12fdb013660d5f7be9c2b624a80de71f90278de3085b2f780af8f25b30c77",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/renumbered_logical_numeric_physical.yobj",
+      "sha256": "3eef7a9aa2b97e40107da30092a00292d060b96330e6c09a58b2f432c7f6df81",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/store_coordinate.yobj",
+      "sha256": "227d64d8d9ae8d36ce0a17e689f1e103971a4d13eaf4000c2fade939b1524db3",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/string_local_load.yobj",
+      "sha256": "61c2819710fdc1c11a34cfcf009e71635cbe82be572f476be2d37791e811ca91",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/string_temp_store.yobj",
+      "sha256": "84666b7bdd52507a84b7990b2e5f76fa2f0b86d5d65af9a67fb13516a2b62616",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/wrong_callee.yobj",
+      "sha256": "0ce1bd73572a840481783506656ef59a2e18f27aae984008283066095eb14c92",
+      "size": 17822
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_cleared/wrong_completed_helper.yobj",
+      "sha256": "a4b76b249870751ff3f6fb10d4e3fd25aec315eea2025decdf51d4e0589d2e28",
+      "size": 17828
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/call_coordinate.yobj",
+      "sha256": "a8f9e62204a766570c85f7d36498b39cb7c77e9eb4ed5b9bc9f5eaf58d9fb526",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/canonical_original.yobj",
+      "sha256": "b0288b179ea3c9b00eeb3994661ed575df18f03b511c7a056958536a87acf1ee",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/heap_instead_of_instance.yobj",
+      "sha256": "9db9280900d7d2143224d4df6ef933f86c94983b76489faa20c8d2e5e41b5461",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/instance_instead_of_argument_temp.yobj",
+      "sha256": "139ee9a92c6c32a54706ab4b120be7463d274202a27b60af81520da84ffc1f73",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "4cdb9d880aca04dad3b4678d54d6c804214db3b3244d3d1c53a165dcee1e142e",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/numeric_physical_local.yobj",
+      "sha256": "e5d46d489a84b22d69aa5156129a0c0145d579b5d5950af28ddf85e4b6b8121b",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/producer_coordinate.yobj",
+      "sha256": "1d4904ab1bbd90f2ff0b49dbf1e6ab52e0b19b37ce14613e1c2b23e86dd963b2",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/producer_instance_coordinate.yobj",
+      "sha256": "0d2a568fc8a5f5723da23c9bd8135d1399f41b086f1a625f20e8f226a78fc847",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/renumbered_logical_numeric_physical.yobj",
+      "sha256": "47f237c25493d38b3d81756c3548215e55c3abccb1c9bde814aefbcba4f8dcb0",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/store_coordinate.yobj",
+      "sha256": "d68f7bf67faec6ec0028ed31d46ea580b046fd999ba24f77d7c3a4a43c382fe5",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/string_local_load.yobj",
+      "sha256": "71db3e60729287636d13dc9812f880a0324e3f1db3ca3de4df4dcda8454a3067",
+      "size": 17825
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/string_temp_store.yobj",
+      "sha256": "391e9908a8b7e5b8b6dc4e3cf4445fdbbcf4cea86ff6cd37b44867993a5ae558",
+      "size": 17825
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/wrong_callee.yobj",
+      "sha256": "bfc07e7d1d043bd59faa8ffb0ba6c4c9030c7a418684cd05f9f21a16119abc25",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/linux/ephemeral_retained/wrong_completed_helper.yobj",
+      "sha256": "7f7adb95c8a266e725940c52857ca6950103d53b6f6de1df7cf8cdacbcf14593",
+      "size": 17829
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/call_coordinate.yobj",
+      "sha256": "b50aa8b72b1f1e78479b03f13116ea9366fc51cc852be69188b2118e45a59bf5",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/canonical_original.yobj",
+      "sha256": "06bd7413e787e08f40af1b8c929a7ece5a1146f942f8c537bb4bb48864e798e1",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/heap_instead_of_instance.yobj",
+      "sha256": "d324e8262e6fc1bc90eda2096f5a5a7eb3dd9af8083f02f305ba894c33335418",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/instance_instead_of_argument_temp.yobj",
+      "sha256": "68b9af6bf9133574b6f2e2453bfd48b8dd78af0e907b5fc4ed5470f56d395d32",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "d5ae888f0be672c0380ff36d3cc0c7bb08c8d866314b72429c197ca9c32fc37c",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/numeric_physical_local.yobj",
+      "sha256": "3b357896abeb5d3b33c67257d0a766cd742e80d6c5407dbf793b57c3018e8278",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/producer_coordinate.yobj",
+      "sha256": "667eabc30883dc99fdd4e96c5e69a90d87ef093ef515c6f7e37218a75519d69a",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/producer_instance_coordinate.yobj",
+      "sha256": "5eb794d98c076af2a06d7bbebf92e3c88d2349e9218eab6842d412c9acb1a96f",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/renumbered_logical_numeric_physical.yobj",
+      "sha256": "52b9687a189944f2876991fd506795a7a40b4735b6f3cc5bf574563672b106f7",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/store_coordinate.yobj",
+      "sha256": "c10e6625a8f352d8974c085623e36cb0389f3a228f8741a235a07173ccb31168",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/string_compact_bank.yobj",
+      "sha256": "ec655abbf65d1f5005cada81bed8d14f5c01b5903f5995ef925108fb9233d46a",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/string_local_load.yobj",
+      "sha256": "8695869d90da2a3777ad0a5572103770b9e3b8def6d731e4723250326a628397",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/string_temp_store.yobj",
+      "sha256": "605f2d82c9c4983ad395fe09e4f48325c89ec9dcac6c6da721c0aa121703e736",
+      "size": 20154
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/wrong_callee.yobj",
+      "sha256": "668796ff5b09f7e7054ef88665d6e88842d4aefe9c1520fa1947e97fb701b101",
+      "size": 20152
+    },
+    {
+      "path": "wire-v3/windows/all_roots_cleared/wrong_global_bank.yobj",
+      "sha256": "8d256b32b5d897d6b235cef821bcacec85309b19ba4679206045a7c17b309942",
+      "size": 20153
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/call_coordinate.yobj",
+      "sha256": "ae17093183224ec7f0ee753f7e8ad38679dab57a63b3f20d48d7e99a803c4b3a",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/canonical_original.yobj",
+      "sha256": "e779d9815b005f09ece36ec276bed49f0b09999b34e4c4f80738914cba033283",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/heap_instead_of_instance.yobj",
+      "sha256": "8080d4d104daf57dfde9e42c683dbe44c3cd0b5db19b5fba1e327c775d2e608a",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/instance_instead_of_argument_temp.yobj",
+      "sha256": "fd48ff4b012d8ae642cd178f96dbf742a2bb0629740454b652759297759c8533",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "3fced4a0fbcf6b05019b6463953cd1c305bb3d09fb91ee36d6e2fafce1f0d3ad",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/numeric_physical_local.yobj",
+      "sha256": "c7b2ff3f955573ae3468e708091312ee2e179cc3dea96f544636983e7e38a1a6",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/producer_coordinate.yobj",
+      "sha256": "92ec1bc7a2cdd0a0af1b91b3310fe632c39b73188b9b6cf4d80637a8b8e99c3f",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/producer_instance_coordinate.yobj",
+      "sha256": "40efc05b34c3a2e7af76cd15dde9f5dde55e4c1f94805dfd46d6fef848dc0536",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/renumbered_logical_numeric_physical.yobj",
+      "sha256": "c5aa64ac3ac9d0c0d181395bd6d56ba3eeec9e0f23e0a15421a7dc36041969a5",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/store_coordinate.yobj",
+      "sha256": "682580e7dd902a93046f7893ad5970ab283607397a8f435364132a8c4970e747",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/string_compact_bank.yobj",
+      "sha256": "1749b9ce09388f2c04bd9698b848775187110ff93166eb79366b72fb1d6208a1",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/string_local_load.yobj",
+      "sha256": "88989869ba7b3eaaa00dd3d16cb52ec0f9eb20a3dfb5cac98523b942ae30065d",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/string_temp_store.yobj",
+      "sha256": "2cf29ac52e00d7d23f801795f70e6373e518b1b25fa96302e32e993a7a57714f",
+      "size": 20147
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/wrong_callee.yobj",
+      "sha256": "92069a36c60a79e440e27a46f13e5b31aa366c94361058e33f9ab705cccc0730",
+      "size": 20145
+    },
+    {
+      "path": "wire-v3/windows/all_roots_rebound/wrong_global_bank.yobj",
+      "sha256": "39fa2df7d5207523c8053b63379e7456fe013563e0616096b534b03926a72256",
+      "size": 20146
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/call_coordinate.yobj",
+      "sha256": "e51e12172c66108c1f3038cdb988561e3d1b8fd93d1fda0179abc77a80cdffac",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/canonical_original.yobj",
+      "sha256": "7281aba8b8d07ed438da50ac9b8095b14c87ce07a6e5420cb110a21224003393",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/heap_instead_of_instance.yobj",
+      "sha256": "7492e9dcfd14dbb199d50e6b302ccfd23a46a5e942b56fe5085bbac7d50d8d9a",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/instance_instead_of_argument_temp.yobj",
+      "sha256": "8aab66a3bab135bdc174f592843e77b2c8173c3033366b1ea12acd91bd4f5d29",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "f68669a2e53a6c521f7d684959517911a43ba5250a3d059e791f2928a916aeb4",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/numeric_physical_local.yobj",
+      "sha256": "1837d6fededca03ccedec80210bfbd4b8bc7e191705aca26ae75a4d69accff62",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/producer_coordinate.yobj",
+      "sha256": "38b6a52aacd17737e0ae68ab69dc7955058e4a12be44d3baf0e1c265a0d509cf",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/producer_instance_coordinate.yobj",
+      "sha256": "110a0516b5230c3ce19bb16a13b9082de0bfcc52a7c78bba043a28cd597019cd",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/renumbered_logical_numeric_physical.yobj",
+      "sha256": "6174d75af0bd328b9a34736b58c6cbc857bc332cebbd10b9c637acb4f2acb9ce",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/store_coordinate.yobj",
+      "sha256": "8cf4cb67dc7a14cd61aa8ebf79e8387912eb839a996cbaf6aebe08ddfb1549e2",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/string_compact_bank.yobj",
+      "sha256": "dabbc6b5d9c7d90d75d8ee63c19fb09c9eb3baf66a8f70b52b2a8b0e09ee251c",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/string_local_load.yobj",
+      "sha256": "550fedf9b4778c38c1bab263b6045e186caaf59782ccf2549e1d388433619400",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/string_temp_store.yobj",
+      "sha256": "49ffc634d2b5f5c018ee804af276d135f862f5ffafe73321c8f56cdcc1272f2a",
+      "size": 21686
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/wrong_callee.yobj",
+      "sha256": "643abafa9fc58d00624a694414bbaa3eeff4aab8ad30f1c71d733090231ed980",
+      "size": 21684
+    },
+    {
+      "path": "wire-v3/windows/array_parameter/wrong_global_bank.yobj",
+      "sha256": "bbe089e5cab65cc9e88aeffcfd1244ee9c4b96bfc1c361a1475305a69422ef4c",
+      "size": 21685
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/call_coordinate.yobj",
+      "sha256": "7065995dfd94744b43786ab7651b28e0035668f8b5f8cdd829b4c05b9b806e08",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/canonical_original.yobj",
+      "sha256": "8f16266f2612075033e255b4d595208d0fd4fe3d70c65f08ebdb79587d279a22",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/heap_instead_of_instance.yobj",
+      "sha256": "c828d2a1e044da3c8cb5eee94b6cf256aa5ad9a6049f89eecb4a9c32988cee7c",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/instance_instead_of_argument_temp.yobj",
+      "sha256": "fc4c2595a4bd0e1e5a6931efa4e77584e45215232fd733db3debcf166960cd21",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "61ce7ff6e5d97ba9a57ef6ebfd1d9b04c6ffb0c3221efc8793b315822bc9114a",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/numeric_physical_local.yobj",
+      "sha256": "175f6cc2a6e992bdc648f03a6e08284a653e1e74215f05775d5002702866a080",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/producer_coordinate.yobj",
+      "sha256": "59d439e511ae4b183d62660caf8a485a8c347f5fdea0c58c32c5efb8502dd9bd",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/producer_instance_coordinate.yobj",
+      "sha256": "02d12fdb013660d5f7be9c2b624a80de71f90278de3085b2f780af8f25b30c77",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/renumbered_logical_numeric_physical.yobj",
+      "sha256": "3eef7a9aa2b97e40107da30092a00292d060b96330e6c09a58b2f432c7f6df81",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/store_coordinate.yobj",
+      "sha256": "227d64d8d9ae8d36ce0a17e689f1e103971a4d13eaf4000c2fade939b1524db3",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/string_local_load.yobj",
+      "sha256": "61c2819710fdc1c11a34cfcf009e71635cbe82be572f476be2d37791e811ca91",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/string_temp_store.yobj",
+      "sha256": "84666b7bdd52507a84b7990b2e5f76fa2f0b86d5d65af9a67fb13516a2b62616",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/wrong_callee.yobj",
+      "sha256": "0ce1bd73572a840481783506656ef59a2e18f27aae984008283066095eb14c92",
+      "size": 17822
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_cleared/wrong_completed_helper.yobj",
+      "sha256": "a4b76b249870751ff3f6fb10d4e3fd25aec315eea2025decdf51d4e0589d2e28",
+      "size": 17828
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/call_coordinate.yobj",
+      "sha256": "a8f9e62204a766570c85f7d36498b39cb7c77e9eb4ed5b9bc9f5eaf58d9fb526",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/canonical_original.yobj",
+      "sha256": "b0288b179ea3c9b00eeb3994661ed575df18f03b511c7a056958536a87acf1ee",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/heap_instead_of_instance.yobj",
+      "sha256": "9db9280900d7d2143224d4df6ef933f86c94983b76489faa20c8d2e5e41b5461",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/instance_instead_of_argument_temp.yobj",
+      "sha256": "139ee9a92c6c32a54706ab4b120be7463d274202a27b60af81520da84ffc1f73",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/numeric_logical_id_is_not_physical.yobj",
+      "sha256": "4cdb9d880aca04dad3b4678d54d6c804214db3b3244d3d1c53a165dcee1e142e",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/numeric_physical_local.yobj",
+      "sha256": "e5d46d489a84b22d69aa5156129a0c0145d579b5d5950af28ddf85e4b6b8121b",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/producer_coordinate.yobj",
+      "sha256": "1d4904ab1bbd90f2ff0b49dbf1e6ab52e0b19b37ce14613e1c2b23e86dd963b2",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/producer_instance_coordinate.yobj",
+      "sha256": "0d2a568fc8a5f5723da23c9bd8135d1399f41b086f1a625f20e8f226a78fc847",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/renumbered_logical_numeric_physical.yobj",
+      "sha256": "47f237c25493d38b3d81756c3548215e55c3abccb1c9bde814aefbcba4f8dcb0",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/store_coordinate.yobj",
+      "sha256": "d68f7bf67faec6ec0028ed31d46ea580b046fd999ba24f77d7c3a4a43c382fe5",
+      "size": 17824
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/string_local_load.yobj",
+      "sha256": "71db3e60729287636d13dc9812f880a0324e3f1db3ca3de4df4dcda8454a3067",
+      "size": 17825
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/string_temp_store.yobj",
+      "sha256": "391e9908a8b7e5b8b6dc4e3cf4445fdbbcf4cea86ff6cd37b44867993a5ae558",
+      "size": 17825
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/wrong_callee.yobj",
+      "sha256": "bfc07e7d1d043bd59faa8ffb0ba6c4c9030c7a418684cd05f9f21a16119abc25",
+      "size": 17823
+    },
+    {
+      "path": "wire-v3/windows/ephemeral_retained/wrong_completed_helper.yobj",
+      "sha256": "7f7adb95c8a266e725940c52857ca6950103d53b6f6de1df7cf8cdacbcf14593",
+      "size": 17829
+    }
+  ]
+}

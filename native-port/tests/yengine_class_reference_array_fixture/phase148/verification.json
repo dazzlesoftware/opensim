@@ -1,0 +1,195 @@
+{
+  "scope": "Unchanged original Windows/Linux rank-one primitive, ordinary-class, interface and named-delegate arrays.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "fullParity": false,
+  "acceptedCasesPerPlatform": 4,
+  "captures": 8,
+  "firstFreshImports": 8,
+  "compileRejections": 0,
+  "methodology": "Only the harness source-case list changed. Original compiler/runtime DLLs were unchanged. Independent fresh processes load saved captures; FIRST fresh initial state is compared with primary final state, never a later retry.",
+  "linuxProcessBoundary": "Primary and fresh runs use distinct disposable Docker containers; PID 1 equality is not process reuse.",
+  "limitations": [
+    "No native implementation or parity claims",
+    "No subtype/covariance, ranked/jagged, initializer or conversion contracts measured",
+    "No fault precedence or malformed YOBJ admission claims"
+  ],
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "primitive_control",
+      "sourceSha256": "a859104c4b6ecb0de4234e98bc5441f5399c72e5f0e3587e35f399e2d8389c16",
+      "objectSha256": "d39bb5dee9ca21481c6a1c7111b2f3b547d7522dad5b60601e0aa430af3ae3fc",
+      "snapshotSha256": "928df2ee180beba01bdb4f16ec2ffa8e028008b8a7a36dfa5ef108f336cbadeb",
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Read(integer)"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "ordinary_class",
+      "sourceSha256": "ac6261046bf2a34f642e3c50fe093280e83476443ac02d60cec70381f5212727",
+      "objectSha256": "e1c4e19dc6e7b8b6b36acd62d5ece639f759c753338a3e55f897719cf6d0e71d",
+      "snapshotSha256": "8215c46c4fcf6c801c3a3089d63a5b57c9b64fbabe88c3ddef906891472c68b9",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Item.Read()"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "source_interface",
+      "sourceSha256": "007090e741c475514af4493e52f4d4caeb507d95c9f3e7bda17b3e795463fa74",
+      "objectSha256": "00812834f1377751eb571c489d7c7e5e8ea7d612d2035fb70d15e2856f66774c",
+      "snapshotSha256": "93c1dc9dc4ecad35ed156434ffa5a237bb10b4f0634c45eb5a15ce8d962fa23e",
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Item.Read()"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "named_delegate",
+      "sourceSha256": "07c546af0988b63d7ea088d61ceaec4ce7c37d283ea18597124830abec60cc03",
+      "objectSha256": "fb56203273531fa5b587f705955e03b2ea9c2099d8e0cdb34d52a002d2c9c6c6",
+      "snapshotSha256": "ead1fffa054eee0d5fd6b870993e29af3cbf3d284359b8856da62f32f984c419",
+      "captureHeaps": {
+        "heap_used": 28,
+        "arrays_heap_used": 28,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 28,
+        "arrays_heap_used": 28,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "primitive_control",
+      "sourceSha256": "a859104c4b6ecb0de4234e98bc5441f5399c72e5f0e3587e35f399e2d8389c16",
+      "objectSha256": "d39bb5dee9ca21481c6a1c7111b2f3b547d7522dad5b60601e0aa430af3ae3fc",
+      "snapshotSha256": "928df2ee180beba01bdb4f16ec2ffa8e028008b8a7a36dfa5ef108f336cbadeb",
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Read(integer)"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "ordinary_class",
+      "sourceSha256": "ac6261046bf2a34f642e3c50fe093280e83476443ac02d60cec70381f5212727",
+      "objectSha256": "e1c4e19dc6e7b8b6b36acd62d5ece639f759c753338a3e55f897719cf6d0e71d",
+      "snapshotSha256": "8215c46c4fcf6c801c3a3089d63a5b57c9b64fbabe88c3ddef906891472c68b9",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Item.Read()"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "source_interface",
+      "sourceSha256": "007090e741c475514af4493e52f4d4caeb507d95c9f3e7bda17b3e795463fa74",
+      "objectSha256": "00812834f1377751eb571c489d7c7e5e8ea7d612d2035fb70d15e2856f66774c",
+      "snapshotSha256": "93c1dc9dc4ecad35ed156434ffa5a237bb10b4f0634c45eb5a15ce8d962fa23e",
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Item.Read()"
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "named_delegate",
+      "sourceSha256": "07c546af0988b63d7ea088d61ceaec4ce7c37d283ea18597124830abec60cc03",
+      "objectSha256": "fb56203273531fa5b587f705955e03b2ea9c2099d8e0cdb34d52a002d2c9c6c6",
+      "snapshotSha256": "ead1fffa054eee0d5fd6b870993e29af3cbf3d284359b8856da62f32f984c419",
+      "captureHeaps": {
+        "heap_used": 28,
+        "arrays_heap_used": 28,
+        "locals_heap_used": 0
+      },
+      "terminalHeaps": {
+        "heap_used": 28,
+        "arrays_heap_used": 28,
+        "locals_heap_used": 0
+      },
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "firstFreshVerified": true
+    }
+  ]
+}

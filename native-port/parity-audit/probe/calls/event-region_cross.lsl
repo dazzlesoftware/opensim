@@ -1,0 +1,1 @@
+default { region_cross(vector newpos, vector oldpos) {} }

@@ -1437,6 +1437,37 @@ int run(const std::vector<std::string> &args, RegionListenerPorts &ports) {
         if (remote_authentication)
             remote_authentication->set_password(framework::Uuid(principal), password);
         std::fill(password.begin(), password.end(), '\0');
+        if (grid_required) {
+            // CLI creation exits before normal service startup. Query the same
+            // configured grid store without registering regions or starting a
+            // listener, then reuse account-service default-home semantics.
+            std::unique_ptr<services::RegionStore> home_regions;
+            if (durable_regions)
+                home_regions = std::make_unique<services::SqliteRegionStore>(
+                    server::database_path(config, "GridService", "GridRegionDatabase"), false,
+                    config.get("GridService", "Realm", "regions"));
+            else if (region_provider == "Null")
+                home_regions = std::make_unique<services::NullRegionStore>();
+            if (home_regions) {
+                services::GridService home_grid(*home_regions, config);
+                services::AccountProvisioning home;
+                home.default_regions = [&](auto scope) {
+                    std::vector<std::optional<services::GridRegion>> defaults;
+                    for (auto &region : home_grid.defaults(scope))
+                        defaults.push_back(std::move(region));
+                    return defaults;
+                };
+                home.set_home = [&](auto id, auto region, auto position, auto look) {
+                    // No GridUser store is opened or changed when no default
+                    // region exists. A false SetHome result follows the service
+                    // path and does not suppress inventory/appearance setup.
+                    auto store = open_grid_user_store();
+                    services::GridUserService users(*store);
+                    return users.set_home(id, region, position, look);
+                };
+                services::AccountProvisioner(std::move(home)).initialize_home(principal);
+            }
+        }
         if (connected_login) {
             services::InventoryFolderStore store(
                 server::database_path(config, "InventoryService", "InventoryDatabase"));

@@ -1,0 +1,18 @@
+[
+  [
+    "ordinary_rank2",
+    "YOption allowall;\nclass Item { public integer n; public integer Read() { calls += 1; return this.n; } }\nItem[,] values;\nItem[,] arrayAlias;\nItem held;\nItem alias;\nItem missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    values = new Item[,](2,3);\n    arrayAlias = values;\n    held = new Item();\n    held.n = 5;\n    values[1,2] = held;\n    missing = values[0,0];\n    alias = arrayAlias.Get(1,2);\n    flat = values.Index(1,2);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "interface_rank2",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[,] values;\nReader[,] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    values = new Reader[,](2,3);\n    arrayAlias = values;\n    held = new Item();\n    view = held;\n    values[1,2] = view;\n    missing = values[0,0];\n    alias = arrayAlias.Get(1,2);\n    flat = values.Index(1,2);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_rank2",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[,] values;\nCallback[,] arrayAlias;\nCallback held;\nCallback alias;\nCallback missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ndefault { state_entry() {\n    values = new Callback[,](2,3);\n    arrayAlias = values;\n    held = Work;\n    values[1,2] = held;\n    missing = values[0,0];\n    alias = arrayAlias.Get(1,2);\n    flat = values.Index(1,2);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = alias(3);\n    after = 1;\n} }\n"
+  ],
+  [
+    "ordinary_nested",
+    "YOption allowall;\nclass Item { public integer n; public integer Read() { calls += 1; return this.n; } }\nItem[][] values;\nItem[][] arrayAlias;\nItem[] child;\nItem[] childAlias;\nItem[] missingChild;\nItem held;\nItem alias;\nItem missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    values = new Item[][](3);\n    arrayAlias = values;\n    child = new Item[](2);\n    values[0] = child;\n    values.Set(1,child);\n    childAlias = arrayAlias.Get(0);\n    missingChild = values[2];\n    held = new Item();\n    held.n = 5;\n    child[1] = held;\n    alias = childAlias.Get(1);\n    missing = child[0];\n    flat = values.Index(1);\n    total = values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = values[1][1].Read();\n    after = 1;\n} }\n"
+  ]
+]

@@ -1,0 +1,18 @@
+[
+  [
+    "float_field",
+    "YOption allowall;\ndelegate float Callback(float x);\nclass Holder {\n    public Callback held;\n}\nfloat result;\ninteger calls;\ninteger after;\nHolder h;\nfloat Work(float x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 0.5;\n}\ndefault {\n    state_entry() {\n        h = new Holder();\n        h.held = Work;\n        result = h.held(1.25);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "vector_computed",
+    "YOption allowall;\ndelegate vector Callback(vector x);\nvector result;\ninteger calls;\ninteger picks;\ninteger after;\nvector Work(vector x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\nCallback Pick() {\n    picks += 1;\n    Callback bound = Work;\n    return bound;\n}\ndefault {\n    state_entry() {\n        result = Pick()(<1.0, 2.0, 3.0>);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "list_parameter",
+    "YOption allowall;\ndelegate list Callback(list x);\nlist result;\ninteger calls;\ninteger after;\nlist Work(list x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\nlist Echo(Callback cb) {\n    return cb([1, \"item\"]);\n}\ndefault {\n    state_entry() {\n        Callback bound = Work;\n        result = Echo(bound);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "void_global",
+    "YOption allowall;\ndelegate void Callback(integer x);\nCallback held;\ninteger calls;\ninteger seen;\ninteger after;\nvoid Work(integer x) {\n    calls += 1;\n    seen = x;\n    llSleep(0.1);\n    return;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        held(3);\n        after = 1;\n    }\n}\n"
+  ]
+]

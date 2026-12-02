@@ -1,0 +1,8 @@
+{
+  "purpose": "unchanged original associative key Object identity before/after real Sleep and migration",
+  "nativeParityVerified": false,
+  "cases": [
+    "raw_key_value_identity",
+    "existing_key_retained"
+  ]
+}

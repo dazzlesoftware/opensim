@@ -1,0 +1,357 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="18.0">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{ADC9BBB1-E827-5AE0-BB41-4908424C2C14}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>metadata_probe</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="do_not_import_user.props" Condition="exists('do_not_import_user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\metadata_probe-obj\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">metadata_probe</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\metadata_probe-obj\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">metadata_probe</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\metadata_probe-obj\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">metadata_probe</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\metadata_probe-obj\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">metadata_probe</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck />
+      <CallingConvention />
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel />
+      <ForceConformanceInForLoopScope />
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild />
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData />
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode />
+      <TreatWChar_tAsBuiltInType />
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message />
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" z-applocal --target-binary=G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/Debug/lsl_script_delegate_lifetime_tests.exe --installed-bin-dir=G:/GitHub/SecondLife/opensim/native-port/build-deps/installed/x64-windows/debug/bin
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\opensim_server_core.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\opensim_config_http.lib;secur32.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\native_sqlite.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\native_xml.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\native_inflate.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\libmariadb.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\libpq.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\native_dotnet_gzip.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\libssl.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\libcrypto.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\jpeg.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\libpng16d.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\zd.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\opensim_map_labels.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Debug\opensim_framework.lib;bcrypt.lib;ws2_32.lib;iphlpapi.lib;advapi32.lib;winhttp.lib;crypt32.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\debug\lib\freetyped.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /MANIFEST:EMBED /MANIFESTINPUT:G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/current-source/windows-long-path.manifest</AdditionalOptions>
+      <DataExecutionPrevention />
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers />
+      <ImportLibrary>G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/Debug/lsl_script_delegate_lifetime_tests.lib</ImportLibrary>
+      <LinkErrorReporting />
+      <ProgramDataBaseFile>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\metadata_probe.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress />
+      <SubSystem>Console</SubSystem>
+    </Link>
+    </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck />
+      <CallingConvention />
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel />
+      <ForceConformanceInForLoopScope />
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild />
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData />
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode />
+      <TreatWChar_tAsBuiltInType />
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message />
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" z-applocal --target-binary=G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/Release/lsl_script_delegate_lifetime_tests.exe --installed-bin-dir=G:/GitHub/SecondLife/opensim/native-port/build-deps/installed/x64-windows/bin
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\opensim_server_core.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\opensim_config_http.lib;secur32.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\native_sqlite.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\native_xml.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\native_inflate.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libmariadb.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpq.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\native_dotnet_gzip.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libssl.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libcrypto.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\jpeg.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpng16.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\z.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\opensim_map_labels.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\Release\opensim_framework.lib;bcrypt.lib;ws2_32.lib;iphlpapi.lib;advapi32.lib;winhttp.lib;crypt32.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\freetype.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /MANIFEST:EMBED /MANIFESTINPUT:G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/current-source/windows-long-path.manifest</AdditionalOptions>
+      <DataExecutionPrevention />
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers />
+      <ImportLibrary>G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/Release/lsl_script_delegate_lifetime_tests.lib</ImportLibrary>
+      <LinkErrorReporting />
+      <ProgramDataBaseFile>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\metadata_probe.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress />
+      <SubSystem>Console</SubSystem>
+    </Link>
+    </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck />
+      <CallingConvention />
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel />
+      <ForceConformanceInForLoopScope />
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild />
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData />
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode />
+      <TreatWChar_tAsBuiltInType />
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message />
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" z-applocal --target-binary=G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/MinSizeRel/lsl_script_delegate_lifetime_tests.exe --installed-bin-dir=G:/GitHub/SecondLife/opensim/native-port/build-deps/installed/x64-windows/bin
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\opensim_server_core.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\opensim_config_http.lib;secur32.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\native_sqlite.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\native_xml.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\native_inflate.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libmariadb.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpq.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\native_dotnet_gzip.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libssl.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libcrypto.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\jpeg.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpng16.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\z.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\opensim_map_labels.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\MinSizeRel\opensim_framework.lib;bcrypt.lib;ws2_32.lib;iphlpapi.lib;advapi32.lib;winhttp.lib;crypt32.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\freetype.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /MANIFEST:EMBED /MANIFESTINPUT:G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/current-source/windows-long-path.manifest</AdditionalOptions>
+      <DataExecutionPrevention />
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers />
+      <ImportLibrary>G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/MinSizeRel/lsl_script_delegate_lifetime_tests.lib</ImportLibrary>
+      <LinkErrorReporting />
+      <ProgramDataBaseFile>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\metadata_probe.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress />
+      <SubSystem>Console</SubSystem>
+    </Link>
+    </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck />
+      <CallingConvention />
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel />
+      <ForceConformanceInForLoopScope />
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild />
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData />
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode />
+      <TreatWChar_tAsBuiltInType />
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\tests;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\src;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\current-source\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message />
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" z-applocal --target-binary=G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/RelWithDebInfo/lsl_script_delegate_lifetime_tests.exe --installed-bin-dir=G:/GitHub/SecondLife/opensim/native-port/build-deps/installed/x64-windows/bin
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\opensim_server_core.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\opensim_config_http.lib;secur32.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\native_sqlite.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\native_xml.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\native_inflate.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libmariadb.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpq.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\native_dotnet_gzip.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libssl.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libcrypto.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\jpeg.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\libpng16.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\z.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\opensim_map_labels.lib;G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-phase75-draft\build-win\RelWithDebInfo\opensim_framework.lib;bcrypt.lib;ws2_32.lib;iphlpapi.lib;advapi32.lib;winhttp.lib;crypt32.lib;G:\GitHub\SecondLife\opensim\native-port\build-deps\installed\x64-windows\lib\freetype.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /MANIFEST:EMBED /MANIFESTINPUT:G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/current-source/windows-long-path.manifest</AdditionalOptions>
+      <DataExecutionPrevention />
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers />
+      <ImportLibrary>G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-phase75-draft/build-win/RelWithDebInfo/lsl_script_delegate_lifetime_tests.lib</ImportLibrary>
+      <LinkErrorReporting />
+      <ProgramDataBaseFile>G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata-observed\windows\bin\metadata_probe.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress />
+      <SubSystem>Console</SubSystem>
+    </Link>
+    </ItemDefinitionGroup>
+  <ItemGroup>
+    </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="G:\GitHub\SecondLife\opensim\native-port\build-https\script-general-delegate-key-prefix-phase120-reference\metadata_probe.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

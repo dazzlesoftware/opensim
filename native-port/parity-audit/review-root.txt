@@ -1,0 +1,74 @@
+Root contract review: 6388 primary declarations, 150 supplemental declarations.
+Family disposition complete; individual semantic proof and runtime parity remain open.
+
+R-OAR [missing] OAR archive entrypoints and interoperable region tar pipeline
+Acceptance: save/load oar, control versions, assets, multi-region options, permissions, failure cleanup
+Judgment engineer-days: [12, 25] (overlaps excluded from any total).
+
+R-IAR [missing] IAR archive entrypoints and inventory tar pipeline
+Acceptance: inventory paths, merge, UUID remap, asset ownership and failure cleanup
+Judgment engineer-days: [8, 18] (overlaps excluded from any total).
+
+R-LIGHTSHARE [missing] Four LightShare script entrypoints
+Acceptance: enable gate, scene rule mappings, targeted update and clear
+Judgment engineer-days: [3, 7] (overlaps excluded from any total).
+
+R-MOD [missing] Nine MOD calls and module command registration
+Acceptance: typed variadic invocation, return conversion, errors, request UUID and replies; native registration can replace reflection
+Judgment engineer-days: [5, 12] (overlaps excluded from any total).
+
+R-API [partial] LSL/OSSL observable behavior
+Acceptance: 745 accepted/25 rejected overload probes are compile coverage only; runtime guards, side effects, errors, permissions and persistence need differential fixtures; vehicle, ray and texture work belongs to shared tasks
+Judgment engineer-days: [10, 25] (overlaps excluded from any total).
+
+R-EVENTS [missing] money, path_update and region_cross event acceptance
+Acceptance: parse, event mask, source producer semantics and saved-handler restoration; no inference of a missing navigation engine
+Judgment engineer-days: [2, 5] (overlaps excluded from any total).
+
+R-LANGUAGE [partial] YEngine classes, interfaces, delegates and exceptions
+Acceptance: source grammar, inheritance, dispatch, exception propagation and saved object identity; CLR emission is replaceable machinery
+Judgment engineer-days: [20, 45] (overlaps excluded from any total).
+
+R-ARRAYS [partial] Associative and general array contracts
+Acceptance: key comparer, mutation, iteration, heap accounting, ranks/jagged arrays and persistence; credit existing rank-one arrays and phase40 conversion functions
+Judgment engineer-days: [10, 25] (overlaps excluded from any total).
+
+R-VM [verification] VM lifecycle, heap and recovery matrices
+Acceptance: state exits, queue order, continuation sleep/timer/budget, graph identity and failed restore; existing VM and capture are implemented
+Judgment engineer-days: [7, 18] (overlaps excluded from any total).
+
+R-TEXTURE [missing] Dynamic texture producers and renderer registration
+Acceptance: URL image renderer, draw rasterization/font metrics, updater reuse/TTL, generated assets, face/blend; original vector URL methods intentionally return failure
+Judgment engineer-days: [8, 18] (overlaps excluded from any total).
+
+R-TRANSFER [verification] Entity transfer and hypergrid lifecycle
+Acceptance: rapid return, stale logout, rollback, child leases, controller/god/attachment fields and peer interoperability
+Judgment engineer-days: [5, 12] (overlaps excluded from any total).
+
+R-MONITOR [partial] Monitor XML routes, lifecycle and alerts
+Acceptance: monitor report, UUID/name monitorstats routes, registration cleanup and deadlock alert; deduplicate module monitoring
+Judgment engineer-days: [2, 5] (overlaps excluded from any total).
+
+R-THROTTLE [partial] Service throttle bounds and shutdown
+Acceptance: retain existing region handle workers; validate capacity5000 saturation/drop and shutdown, no invented dedup requirement
+Judgment engineer-days: [1, 3] (overlaps excluded from any total).
+
+R-INVENTORY [verification] Inventory access and library wrapper semantics
+Acceptance: owner/permission/failure behavior, HG asset mapping, missing folder collections, library mutation and copy
+Judgment engineer-days: [3, 7] (overlaps excluded from any total).
+
+R-NAMES [verification] User management and search cache semantics
+Acceptance: positive/null TTL, foreign canonicalization, URL failures, invalidation, search filters and lifecycle
+Judgment engineer-days: [2, 6] (overlaps excluded from any total).
+
+R-IO [verification] Script asynchronous I/O and world communication
+Acceptance: HTTP/email/XMLRPC/listener cancellation, quota, ownership, delivery/error order, region shutdown and persisted requests
+Judgment engineer-days: [4, 10] (overlaps excluded from any total).
+
+R-HOOKS [partial] Native example and extension hooks
+Acceptance: dynamic attribute move callback, changed flag/alert, typed extension interfaces; deduplicate native module loader
+Judgment engineer-days: [1, 3] (overlaps excluded from any total).
+
+R-TESTS [reference] Legacy tests and replacement implementation machinery
+Acceptance: test cases are acceptance inputs, forwarding stubs and managed emission helpers are not separate product features
+Judgment engineer-days: [0, 0] (overlaps excluded from any total).

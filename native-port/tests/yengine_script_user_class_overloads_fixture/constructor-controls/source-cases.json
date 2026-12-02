@@ -1,0 +1,12 @@
+[
+  {
+    "name": "constructor_key_string_duplicate",
+    "source": "YOption allowall;\nclass Box{public constructor(key n){}public constructor(string n){}}Box a;default{state_entry(){a=new Box((key)\"k\");llSleep(0.1);}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "constructor_integer_duplicate",
+    "source": "YOption allowall;\nclass Box{public constructor(integer n){}public constructor(integer n){}}Box a;default{state_entry(){a=new Box(1);llSleep(0.1);}}\n",
+    "expectedAccepted": false
+  }
+]

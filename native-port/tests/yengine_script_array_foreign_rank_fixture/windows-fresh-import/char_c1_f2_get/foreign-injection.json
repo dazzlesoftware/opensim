@@ -1,0 +1,71 @@
+{
+  "methodology": "Source-created foreign wrapper injected via unchanged global PopObject before caller\u0027s captured cast; caller/owner independently compiled/loaded, production cache bypassed.",
+  "foreignClassIndex": 0,
+  "foreignType": "char[,]",
+  "foreignSourceHash": "C56EA411428DB551A894D8BB189303CB",
+  "ownerDifferent": true,
+  "callerCodeDifferent": true,
+  "injectedAlias": true,
+  "foreignBackingType": "System.Char[]",
+  "foreignInitial": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 5,
+    "script_type": "char[,]",
+    "class_index": 0,
+    "rank": 2,
+    "element_type": "char",
+    "arrays_heap_use": 20,
+    "integers": [
+      2,
+      3
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Char[]",
+        "reference_id": 6,
+        "element_type": "System.Char",
+        "length": 6,
+        "items": [
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 65,
+            "utf16": 65
+          },
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 0,
+            "utf16": 0
+          },
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 0,
+            "utf16": 0
+          },
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 0,
+            "utf16": 0
+          },
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 0,
+            "utf16": 0
+          },
+          {
+            "type": "char",
+            "clr": "System.Char",
+            "value": 0,
+            "utf16": 0
+          }
+        ]
+      }
+    ]
+  }
+}

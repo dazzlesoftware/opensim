@@ -1,0 +1,976 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "sourceCases": 6,
+  "sourceCaptures": 12,
+  "freshProcessImports": 12,
+  "compileFailureObservations": 4,
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "Unchanged original inheritance layout, subtype alias, virtual override/new method hiding, baseconstructor initialization order and realSleep, virtual dispatch Sleep and vtable reconstruction. Full11physical lanes, reference graph andframes independently decoded. YObjectCode prefix/type metadata independently checked against actualruntime descriptors.",
+  "generatorSha256": "b732b7fa0bf34e21d93e6bb6950c250a9773f7627326f042bc1fd76561140f6f",
+  "generatorAssemblySha256": "e74e3e3291ccc87d0beac9f5709a6512da10e32d796845c93be7ccf6a0b84469",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "wireSupportSha256": "117483e76974a87f3d1e018e5828b169269678bc5cf38257ed92de3542a91439",
+  "objectMetadataReaderSha256": "c37ac989b2952e2ce59c5f867e005f49fdee8bbb9bbd1f903865374e1f980083",
+  "verifierSha256": "dfb2ba192d850e0b4f67b9800541885f9d8467cb7cbbadca2dabaa8fdd6f01cf",
+  "originalBackendSha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+  "originalSources": {
+    "MMRScriptReduce.cs": "7830d49846c4050ec71af9b3e16c8b281a4b775b7842497f99a29787511c3c9d",
+    "MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+    "XMRSDTypeClObj.cs": "526bcaa0bac500bdce6bc0ada35eb22f1bef5d4f645f71f73ea0113ed8e9811c",
+    "XMRObjectTokens.cs": "7b34dea4132d9bc8d73d7c60c20e999a685fb1b40dbd2e17f9256f0b5d388373"
+  },
+  "pending": [
+    "native implementation andallnativepaths",
+    "siblings/deeperinheritance sharedlayout",
+    "unoverridden inheritedvirtualslot control",
+    "abstract/interface/generic/wideraccess/overload matrices",
+    "downcasts/failurebranches/receiverrebind timing",
+    "base.Read syntax rejection mayreflect reducer bookkeeping; only currentbackendbehavior characterized"
+  ],
+  "cases": [
+    {
+      "platform": "windows-final",
+      "name": "inherited_fields",
+      "metadataSha256": "402fe930235aabee336f4fc18ae4ac1765f07ac608c781bb65570666b5cb0ae9",
+      "sourceSha256": "321f4ce4c347f5b7ec1e32d34e161f19826834be40a74a8c1405f25945e29147",
+      "objectSha256": "2ec7709f8c80243e120684700e565b9c41d155e6b1b272e57cc236f8fdd99f6c",
+      "snapshotSha256": "3371dbf6911bd2bbafbb02f9c40153fa421ae01aef7292224bffbe1d1c237c42",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 91,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-final",
+      "name": "virtual_override",
+      "metadataSha256": "41224bcb97c9421aa28c1d5c97bb46ed5f9e8e59c7159baa013c08d13c7ebc09",
+      "sourceSha256": "49824a597260bd253bae91875dc6f4eb64bd83e93c26b6fef4ff593473c0e3c3",
+      "objectSha256": "a8942b0109710b1eb059cb6a69c5fa1576406bea8a6703d7b057b32491b879ef",
+      "snapshotSha256": "aee2822796abe2b471874933152aeeae39d40f7a75746f19d48a3c67757ed1df",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Base.Read()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 79,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Derived.Read()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-final",
+      "name": "new_method_hiding",
+      "metadataSha256": "06daf8e9a6e138983de4c3d7c43f8b4f53d508cf05d82968c8e0be392e9dcb37",
+      "sourceSha256": "c2831c5cce84d2e2286967334045df1b45faf5fef3b5634e42041745e4735349",
+      "objectSha256": "2940b3e18f595a9fa3957db6faaf37edeba0315484c5c77e8a6241be4d10f5aa",
+      "snapshotSha256": "744be8e6fa0e8246049dc4101865f48b69c3d21fde5e47532c216af6b6ef391c",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 50,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-final",
+      "name": "base_instance_layout",
+      "metadataSha256": "f89a7dd86c54bdfa06b3af8b3a38dfa5aa6f99e36eb253deb32ed71d84508333",
+      "sourceSha256": "4ffdba9a2097ad5b2a41c3d96612061e3791ce480fe36ff38c3114a3aa53ea2d",
+      "objectSha256": "b00b303260ed339a2d14517fda99b12f08d7876112ffa67be151df6563025f8d",
+      "snapshotSha256": "db3491f23d68ab8d4e9d8a1fb32c90e2080346ef39212de08924a1a69771e61c",
+      "wireReferencesVerified": 2,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 70,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-final",
+      "name": "base_constructor_sleep",
+      "metadataSha256": "0ba02568dc39ae135a78aa90b7b5d08f906fee919081f88e72d1d92476de1a59",
+      "sourceSha256": "7aa6a7aac3181b898cf8eac92f70d06bec3a6ecb5caafc2e9658bdeb8546b004",
+      "objectSha256": "51e64b3e6f742429aeb439770d0fe8e45e950d8e167e5d933ec65d09c2916db0",
+      "snapshotSha256": "2c853a33536d91f1b64f00fe4fdbcec637cf5f346d066400797e4ca29c1d4d43",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 71,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 195,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-final",
+      "name": "virtual_method_sleep",
+      "metadataSha256": "664dd76689693e4ecce1c5a65c2683330b3974c8101764b86f068edcad3acb8c",
+      "sourceSha256": "5a9c46c79d3abffd03a2d684edd62f58764339d520332d03c7c01c86344a0f25",
+      "objectSha256": "f8a9488ed486e1b25b06e9744814638a34aed274aa34da5f8287e4707d842077",
+      "snapshotSha256": "c4befafb9fdd634762a4cc07cdb429057372cd594ef28303c061da673a06e81e",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Base.Step()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 78,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Derived.Step()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "inherited_fields",
+      "metadataSha256": "a547dce28c19bae426b0e25f5d04f2417c20e0adc09b52e82bccda1a7ea363a6",
+      "sourceSha256": "321f4ce4c347f5b7ec1e32d34e161f19826834be40a74a8c1405f25945e29147",
+      "objectSha256": "2ec7709f8c80243e120684700e565b9c41d155e6b1b272e57cc236f8fdd99f6c",
+      "snapshotSha256": "3371dbf6911bd2bbafbb02f9c40153fa421ae01aef7292224bffbe1d1c237c42",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 91,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "virtual_override",
+      "metadataSha256": "679e6de892b66fd2e83ccb7829be2740504e7fb301f2bb77060e964950a0044a",
+      "sourceSha256": "49824a597260bd253bae91875dc6f4eb64bd83e93c26b6fef4ff593473c0e3c3",
+      "objectSha256": "a8942b0109710b1eb059cb6a69c5fa1576406bea8a6703d7b057b32491b879ef",
+      "snapshotSha256": "aee2822796abe2b471874933152aeeae39d40f7a75746f19d48a3c67757ed1df",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Base.Read()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 79,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Derived.Read()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "new_method_hiding",
+      "metadataSha256": "fe91e68d1f51b1591e4b2f06130fd4a2c95d2fb81beaf359c9d8eebd944ee12a",
+      "sourceSha256": "c2831c5cce84d2e2286967334045df1b45faf5fef3b5634e42041745e4735349",
+      "objectSha256": "2940b3e18f595a9fa3957db6faaf37edeba0315484c5c77e8a6241be4d10f5aa",
+      "snapshotSha256": "744be8e6fa0e8246049dc4101865f48b69c3d21fde5e47532c216af6b6ef391c",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 50,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "base_instance_layout",
+      "metadataSha256": "b1327386319800734723e16b47985883d74555fb011e916d30f2365b34f30fbf",
+      "sourceSha256": "4ffdba9a2097ad5b2a41c3d96612061e3791ce480fe36ff38c3114a3aa53ea2d",
+      "objectSha256": "b00b303260ed339a2d14517fda99b12f08d7876112ffa67be151df6563025f8d",
+      "snapshotSha256": "db3491f23d68ab8d4e9d8a1fb32c90e2080346ef39212de08924a1a69771e61c",
+      "wireReferencesVerified": 2,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 70,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "base_constructor_sleep",
+      "metadataSha256": "376496d0a7566ca53d5eacad067d4cdb81dc2e87464b7205657326f1c9c06451",
+      "sourceSha256": "7aa6a7aac3181b898cf8eac92f70d06bec3a6ecb5caafc2e9658bdeb8546b004",
+      "objectSha256": "51e64b3e6f742429aeb439770d0fe8e45e950d8e167e5d933ec65d09c2916db0",
+      "snapshotSha256": "2c853a33536d91f1b64f00fe4fdbcec637cf5f346d066400797e4ca29c1d4d43",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 71,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 195,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 0,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "linux-final",
+      "name": "virtual_method_sleep",
+      "metadataSha256": "f62a49d8122b47952c7f94417a6fdd067e5663abf94c93403e4b96c1af491b39",
+      "sourceSha256": "5a9c46c79d3abffd03a2d684edd62f58764339d520332d03c7c01c86344a0f25",
+      "objectSha256": "f8a9488ed486e1b25b06e9744814638a34aed274aa34da5f8287e4707d842077",
+      "snapshotSha256": "c4befafb9fdd634762a4cc07cdb429057372cd594ef28303c061da673a06e81e",
+      "wireReferencesVerified": 1,
+      "objectTypes": [
+        {
+          "name": "Base",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 6,
+          "kind": 0,
+          "index": 0,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Base.Step()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        },
+        {
+          "name": "Derived",
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 78,
+          "kind": 0,
+          "index": 1,
+          "instance_sizes": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "virtual_methods": 1,
+          "base_type": "Base",
+          "rank": 0,
+          "element_type": "",
+          "bindings": [
+            {
+              "index": 0,
+              "method": "Derived.Step()",
+              "signature": "integer()"
+            }
+          ],
+          "interfaces": []
+        }
+      ]
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "inherited_fields",
+      "metadataSha256": "10da7d78088723e347aaca6b530926afcb44dfea9293ac0967b0b42e4c04e999",
+      "importedSnapshotSha256": "3371dbf6911bd2bbafbb02f9c40153fa421ae01aef7292224bffbe1d1c237c42"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "virtual_override",
+      "metadataSha256": "4728c6f66e114d6d855322f46f04d35d1ad1c3adf896bdaf76f8917377853f8c",
+      "importedSnapshotSha256": "aee2822796abe2b471874933152aeeae39d40f7a75746f19d48a3c67757ed1df"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "new_method_hiding",
+      "metadataSha256": "c280b1889c71abe013cef3d676e535be60308e1283374408f884a17051b8bf8f",
+      "importedSnapshotSha256": "744be8e6fa0e8246049dc4101865f48b69c3d21fde5e47532c216af6b6ef391c"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "base_instance_layout",
+      "metadataSha256": "9224b694d4d64df1407361c779a44c9c677e1194f2a6f2eb1cce3d2b78999896",
+      "importedSnapshotSha256": "db3491f23d68ab8d4e9d8a1fb32c90e2080346ef39212de08924a1a69771e61c"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "base_constructor_sleep",
+      "metadataSha256": "472362afe3de1dce1c03bc4025655b493f3148105306f9af8e0164aed58400b9",
+      "importedSnapshotSha256": "2c853a33536d91f1b64f00fe4fdbcec637cf5f346d066400797e4ca29c1d4d43"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "virtual_method_sleep",
+      "metadataSha256": "192b35901cf9be83da6ad8dca79845a6ff97f3a283e01d9e0764628d1d0d4ee9",
+      "importedSnapshotSha256": "c4befafb9fdd634762a4cc07cdb429057372cd594ef28303c061da673a06e81e"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "inherited_fields",
+      "metadataSha256": "53d82bcf8e22a95e8aa8feb21cca4339fa5239e955949bda19708ea3ea7bf1f1",
+      "importedSnapshotSha256": "3371dbf6911bd2bbafbb02f9c40153fa421ae01aef7292224bffbe1d1c237c42"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "virtual_override",
+      "metadataSha256": "ccdd883fa63109f93611712ab15c8b59147d7b1e436af5ff2a0a57927952bfa5",
+      "importedSnapshotSha256": "aee2822796abe2b471874933152aeeae39d40f7a75746f19d48a3c67757ed1df"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "new_method_hiding",
+      "metadataSha256": "8fae07475bd909f9eb12fc8d23b20056cae2abd7260e396f786ab9204b1bf01a",
+      "importedSnapshotSha256": "744be8e6fa0e8246049dc4101865f48b69c3d21fde5e47532c216af6b6ef391c"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "base_instance_layout",
+      "metadataSha256": "dc3c919fdf7331e78183b2c152dd746bfb04346523e28f7c94a1eed27a9ee2b7",
+      "importedSnapshotSha256": "db3491f23d68ab8d4e9d8a1fb32c90e2080346ef39212de08924a1a69771e61c"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "base_constructor_sleep",
+      "metadataSha256": "70cf3c2e796981733d3271430ad22c2ac52c8970e7778c768b11df1ab245846c",
+      "importedSnapshotSha256": "2c853a33536d91f1b64f00fe4fdbcec637cf5f346d066400797e4ca29c1d4d43"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "virtual_method_sleep",
+      "metadataSha256": "8c9bea6735f1868202a9dd1b69e176589ddb1b3267a2bfee2b842a141a235ce9",
+      "importedSnapshotSha256": "c4befafb9fdd634762a4cc07cdb429057372cd594ef28303c061da673a06e81e"
+    }
+  ],
+  "compileFailures": [
+    {
+      "platform": "windows-final",
+      "name": "base_virtual_call",
+      "diagnostics": [
+        "using 'base' outside method"
+      ],
+      "aggregateMetadataSha256": "523d6001638c51ed3ff884b0eac619fed537a6968d83b832abbd723b02cfa2bb",
+      "sourceSha256": "d3dadc170b6ad57702bbb342c9dd2674c6415f6e68bf3ea51a463dfbecba0908"
+    },
+    {
+      "platform": "linux-final",
+      "name": "base_virtual_call",
+      "diagnostics": [
+        "using 'base' outside method"
+      ],
+      "aggregateMetadataSha256": "dee6f3bbee18fd2182ecb6e86dfc12481761fa0e00707717b0801e0731aa19ea",
+      "sourceSha256": "d3dadc170b6ad57702bbb342c9dd2674c6415f6e68bf3ea51a463dfbecba0908"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "base_virtual_call",
+      "diagnostics": [
+        "using 'base' outside method"
+      ],
+      "aggregateMetadataSha256": "21084e3136fc375deaf5a7270a6a8de867212a5f470bf474954c6231d52cb0a5",
+      "sourceSha256": "d3dadc170b6ad57702bbb342c9dd2674c6415f6e68bf3ea51a463dfbecba0908"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "base_virtual_call",
+      "diagnostics": [
+        "using 'base' outside method"
+      ],
+      "aggregateMetadataSha256": "cd3ec012dddee18a32a80b271204b84db3123f1edaf698ff84f08c03e03ec4bd",
+      "sourceSha256": "d3dadc170b6ad57702bbb342c9dd2674c6415f6e68bf3ea51a463dfbecba0908"
+    }
+  ]
+}

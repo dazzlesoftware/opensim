@@ -1,0 +1,32 @@
+[
+  {
+    "name": "virtual_string_to_key",
+    "source": "YOption allowall;\ninterface Reader{integer Read(string x);}class Base:Reader{public virtual integer Read(string x):Reader{return 1;}}class Derived:Base{public override integer Read(key x){llSleep(0.1);return 23;}}Derived a;Base view;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();view=a;alias=view;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "virtual_key_to_string",
+    "source": "YOption allowall;\ninterface Reader{integer Read(key x);}class Base:Reader{public virtual integer Read(key x):Reader{return 1;}}class Derived:Base{public override integer Read(string x){llSleep(0.1);return 23;}}Derived a;Base view;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();view=a;alias=view;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "healthy_key_return",
+    "source": "YOption allowall;\ninterface Reader{key Read(key x);}class Box:Reader{public key Read(key x):Reader{llSleep(0.1);return x;}}Box a;Reader alias;key result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "healthy_string_return",
+    "source": "YOption allowall;\ninterface Reader{string Read(string x);}class Box:Reader{public string Read(string x):Reader{llSleep(0.1);return x;}}Box a;Reader alias;string result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_string_class_key_return",
+    "source": "YOption allowall;\ninterface Reader{string Read(key x);}class Box:Reader{public key Read(key x):Reader{return x;}}default{state_entry(){}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_key_class_string_return",
+    "source": "YOption allowall;\ninterface Reader{key Read(string x);}class Box:Reader{public string Read(string x):Reader{return x;}}default{state_entry(){}}\n",
+    "expectedAccepted": false
+  }
+]

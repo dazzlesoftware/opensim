@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Eight unchanged-original generated-array null target/dimension flattening assignment sources, one sleep each, both OS, full binary graph and fresh-process imports",
+  "generatorSha256": "1abec990accb6f105f248783b818844546ef92f3ba85387b59c3f48f81259091",
+  "generatorAssemblySha256": "594c6818ed169e813111cb3260f4995c24b5e1ecd013baa92538e6b54f6d4ee8",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "7b15d44925fc057aa3b0ea583c2a0f6b32cd3f8a419c4dae3c6f90e99e9a865b",
+  "verifierSha256": "4ba9acbdcba4e89fb4555a49234235c7804d0a1b486b7c2e6ad1583cbdd38bce",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "null_sugar_read",
+          "sourceSha256": "3a24042f9409672c755f60e44073bfd4f7816e601fa2339506c2ecad4b60d3a7",
+          "objectSha256": "49f3e0f19ec2386b69fd821cf6c9ec1448a8ba4cb7b4087a7593acb3bb5511d2",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "481f7588386fa3f8197d096da9914c6f29e6501ef4698e720baffc77dc010204",
+          "finalObservation": [
+            0,
+            1,
+            2
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_sugar_assignment",
+          "sourceSha256": "e3e35ca1fd90206e440f5b712339ea32c0ad42348c8e90289fa43f5e7811fef5",
+          "objectSha256": "9d261eeaf90f94101737c49e04a17e60ed9212627f6e755061815fbd8a9b95d5",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "1368142551cc5c351778bd90556187378563029157ee8b2076724e8aa7d70c70",
+          "finalObservation": [
+            0,
+            2,
+            23
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_field_assignment",
+          "sourceSha256": "c4a1b5fd2b77f10bdfd3ca004e9ce121838ab247e974b199b3f069044a9e527d",
+          "objectSha256": "6809fda485049c4bc92938ba3dcc72fe770a3f0b7d66721b98131b6972f3590c",
+          "snapshotSha256": "ec33ec5b126237dee2b35bf1bc18352c7d411f0d0021a8bc54269b2f6f59900c",
+          "metadataSha256": "d2da1f3007423e5c876c679d7ebbb5cc281c8c0104c3e10766d69c0edd5f6d78",
+          "finalObservation": [
+            0,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_receiver_sugar_read",
+          "sourceSha256": "ac2e0fb7f5490f06a1880adc50155b726c83894b334798bfd8268012d0bf55a1",
+          "objectSha256": "0dc9fe7d222378ddc44153feec699eafdd5bab2e934e8476c6d8da4662a13d62",
+          "snapshotSha256": "86a0286ad69a49a661580dfab3208441a442ae5f283f7ee11807e5fd0ef3b481",
+          "metadataSha256": "b4883bc5efe6f18c92666e4e2bc3a614f11b37b32bc1328be6eb152142569e0c",
+          "finalObservation": [
+            0,
+            2,
+            12
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                null,
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_assignment_mutates_dimension",
+          "sourceSha256": "33a9b120100f4f2ced30f8bd5048f0e92b4720de838f3c00fc48c6d879169f71",
+          "objectSha256": "293c176441ed8417adf6fcfc5329ed04b3e5ad51b732465856e0f0d0ae997bb1",
+          "snapshotSha256": "ebcd0839618a632d5e24ff526e949df5b0e1b2c31c50b42cc09a688f334ea480",
+          "metadataSha256": "38aea96aab7ca879f26fd0b14a323174f31cd4f7aa3ae0043ab73194eed56d34",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_assignment_mutates_dimension_sleep",
+          "sourceSha256": "72c9c338f356ed2c7f2917e742eef0e64d1ea251211bf1368efb1cc4afdd98c4",
+          "objectSha256": "1057aa6d800682db6fa3ab29dfa0b5530eeeb421eab36b2fe40ae820240bafff",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "0a8fa4c39921ca39bf6e01a62e7fbd95f76164b5aed2fa0a168806663f8bc61b",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_explicit_set_mutates_dimension",
+          "sourceSha256": "8d23e6ff3cb162d34f0c2a108336083750cac87e07cfa58778c0267d2d688a9d",
+          "objectSha256": "c0e9d069929b89db5500053a331e3934b8496464d64c4453fc254173a9312e6a",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "3ef813b95225e888151acacdc48b6b1c0967f2310c9cbec5660485585964077a",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_compound_mutates_dimension",
+          "sourceSha256": "982cf5b8840b6215f77ed01809b19c36accd435c53811556b7000cb059dcc530",
+          "objectSha256": "179c2386543848a58305cedccb83d89a77ba6cc95ffbe47960e3b5772f0cf5e5",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "295f7dbea6b6f2beb14273c6ed37bf13efd4c456fa60acc02bbeda9a0b386315",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        }
+      ],
+      "processId": 72216,
+      "metadataSha256": "8c509e859c11ebcdc527e5b0fa7dc6ccb5b0b2bd2d320237bf8f838222432d76",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "null_sugar_read",
+          "sourceSha256": "3a24042f9409672c755f60e44073bfd4f7816e601fa2339506c2ecad4b60d3a7",
+          "objectSha256": "49f3e0f19ec2386b69fd821cf6c9ec1448a8ba4cb7b4087a7593acb3bb5511d2",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "e3aac7a8c4869a884bedea3033504fa537f694ab1a510397301472b20d0f82e3",
+          "finalObservation": [
+            0,
+            1,
+            2
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_sugar_assignment",
+          "sourceSha256": "e3e35ca1fd90206e440f5b712339ea32c0ad42348c8e90289fa43f5e7811fef5",
+          "objectSha256": "9d261eeaf90f94101737c49e04a17e60ed9212627f6e755061815fbd8a9b95d5",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "499e63f1266726d27d9af59dcab13a8c46ec96934a3fbb6e6080b113c7f09504",
+          "finalObservation": [
+            0,
+            2,
+            23
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_field_assignment",
+          "sourceSha256": "c4a1b5fd2b77f10bdfd3ca004e9ce121838ab247e974b199b3f069044a9e527d",
+          "objectSha256": "6809fda485049c4bc92938ba3dcc72fe770a3f0b7d66721b98131b6972f3590c",
+          "snapshotSha256": "ec33ec5b126237dee2b35bf1bc18352c7d411f0d0021a8bc54269b2f6f59900c",
+          "metadataSha256": "6992760c314770c6ab0983e8ddadea731b8d7d2645174d0bec74ba036a3d02a6",
+          "finalObservation": [
+            0,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "null_receiver_sugar_read",
+          "sourceSha256": "ac2e0fb7f5490f06a1880adc50155b726c83894b334798bfd8268012d0bf55a1",
+          "objectSha256": "0dc9fe7d222378ddc44153feec699eafdd5bab2e934e8476c6d8da4662a13d62",
+          "snapshotSha256": "86a0286ad69a49a661580dfab3208441a442ae5f283f7ee11807e5fd0ef3b481",
+          "metadataSha256": "1f1e04fdad9947db8b45cbc7eb1a7235b18b0a65116531fde87296846a472970",
+          "finalObservation": [
+            0,
+            2,
+            12
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                null,
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_assignment_mutates_dimension",
+          "sourceSha256": "33a9b120100f4f2ced30f8bd5048f0e92b4720de838f3c00fc48c6d879169f71",
+          "objectSha256": "293c176441ed8417adf6fcfc5329ed04b3e5ad51b732465856e0f0d0ae997bb1",
+          "snapshotSha256": "ebcd0839618a632d5e24ff526e949df5b0e1b2c31c50b42cc09a688f334ea480",
+          "metadataSha256": "53aab0334b9eafefd31693d346c169408ca093844a51922f11c1b1fc2cb577e8",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_assignment_mutates_dimension_sleep",
+          "sourceSha256": "72c9c338f356ed2c7f2917e742eef0e64d1ea251211bf1368efb1cc4afdd98c4",
+          "objectSha256": "1057aa6d800682db6fa3ab29dfa0b5530eeeb421eab36b2fe40ae820240bafff",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "6812854cef1610fad2032231f945d337fc2e721b81ec2d404fd05253ba56535f",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_explicit_set_mutates_dimension",
+          "sourceSha256": "8d23e6ff3cb162d34f0c2a108336083750cac87e07cfa58778c0267d2d688a9d",
+          "objectSha256": "c0e9d069929b89db5500053a331e3934b8496464d64c4453fc254173a9312e6a",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "173cacf41f89154aa69401fcc8d94075db2e5a6838e6299331db241fb6be56a7",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "rank_compound_mutates_dimension",
+          "sourceSha256": "982cf5b8840b6215f77ed01809b19c36accd435c53811556b7000cb059dcc530",
+          "objectSha256": "179c2386543848a58305cedccb83d89a77ba6cc95ffbe47960e3b5772f0cf5e5",
+          "snapshotSha256": "ae512d124daceca257154da5153e418507fdd4956f8eebed7d65bb773d5fff49",
+          "metadataSha256": "1d459f84d03856113486600f4a64da32094b68e17242b924bb0648fddf123e53",
+          "finalObservation": [
+            7,
+            1,
+            3
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        }
+      ],
+      "processId": 1,
+      "metadataSha256": "ef303da055460602b96b3ce8dc2f5c4681e6c8abbf43363b100bcb393ea8bdd8",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 8,
+      "processId": 23720,
+      "metadataSha256": "13403b798d7d2d1318b916cc5e0cbc0f67d777086a93bbef8763973c822e48b6"
+    },
+    "Linux": {
+      "cases": 8,
+      "processId": 1,
+      "metadataSha256": "5b0d5c9235024b1afc09f5bb66cb73fef40ce1f68b307933529db61bdc6590b6"
+    }
+  },
+  "measuredBehavior": {
+    "nullRead": "Sugar index arguments execute/suspend before receiver dereference; exact standard NullReferenceException follows.",
+    "nullStore": "Null sugar store executes Ix then RHS before null fault, including RHS counters after Ix sleep. Null publicobj field store likewise evaluates RHS sleep before null fault.",
+    "flattening": "Rank2 sugar simple store computes rowmajor index after RHS mutation of len1 (both no-yield and yielding RHS); writesindex5 not4. ExplicitSet and compound RHSmutatesdimension controls same measured raw cells.",
+    "suspension": "All actual capture frames verified against full binary wire; fresh Windows/Linux processes resume Windows snapshots."
+  },
+  "boundaries": [
+    "Eight integer-array controls, rank1/rank2 and one sleep each; no universal target timing across all operators claimed.",
+    "Compound control observes mutation-before-target semantics but does not cover nested compounds or different target side effects.",
+    "No native/full parity claim; observer only, original compiler/backend unchanged and hashed."
+  ]
+}

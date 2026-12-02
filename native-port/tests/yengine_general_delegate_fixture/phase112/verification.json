@@ -1,0 +1,47 @@
+{
+  "scope": "Actual original unrelated global/local assignment before Callback bound=Work then Echo(bound); no native parity claim.",
+  "captures": 4,
+  "firstFreshImports": 4,
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceGeneratorSha256": "8e8dc6725893fbdd879242569fc13b67f4a84cf10d11ef256046129599dca6aa",
+  "portableDllSha256": "f90774b1aad275c29df56d172ec36e4dc5e3044d298795ff03726f2482027b8b",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "global_assignment",
+      "sourceSha256": "0a9dedd5cd7542bdd5ced7897b27277df020cbfdd57366ad2da174015c1cbc5b",
+      "snapshotSha256": "2e8d6c2259c9de63cf9c9e74f7f1786938f41e30c35a2ee9b6d895df4c410c27",
+      "objectSha256": "fe72aa4a9695924ba13c5da6c022e193592609e75416967731783af09a10594c",
+      "metadataSha256": "d1bb534364182689748c1d2576c545bc1c93a11e2d97570d92aeccc6bde14762",
+      "freshMetadataSha256": "c966f58fdfbd3a9cecacbded16f662921a5d133c8d4a9ed024bb0118409a7b29"
+    },
+    {
+      "platform": "windows",
+      "name": "local_assignment",
+      "sourceSha256": "8303e8f9fa21310d749e4cc0ad8283d42d1700f8d302dacb60b4afdebdc11ac4",
+      "snapshotSha256": "606cde2d26a9857543a25dda07bbdb9482fb0b0a88e85c11cdcf1aed34993f72",
+      "objectSha256": "295979ee88111d805b283e2ae2e693c605671a5f1583cbbfc069e849d50a837b",
+      "metadataSha256": "7ab3e9609c042749c08cb9ecd6e4df6b9e7819e2dbab9dcacf9f235022a5799a",
+      "freshMetadataSha256": "f2c3b661b0d9f16df2a8fe5b8a59230e4923d62cd4c04f964b814ced677f2440"
+    },
+    {
+      "platform": "linux",
+      "name": "global_assignment",
+      "sourceSha256": "0a9dedd5cd7542bdd5ced7897b27277df020cbfdd57366ad2da174015c1cbc5b",
+      "snapshotSha256": "2e8d6c2259c9de63cf9c9e74f7f1786938f41e30c35a2ee9b6d895df4c410c27",
+      "objectSha256": "fe72aa4a9695924ba13c5da6c022e193592609e75416967731783af09a10594c",
+      "metadataSha256": "0193af53a15bf38fb482aabe4e60f1fdacca463a8be7d6b705f015c74473acbd",
+      "freshMetadataSha256": "03a0bd4ca446b33a13654da16ab0c5b0638af62f9e6d124ed8f961363944d71a"
+    },
+    {
+      "platform": "linux",
+      "name": "local_assignment",
+      "sourceSha256": "8303e8f9fa21310d749e4cc0ad8283d42d1700f8d302dacb60b4afdebdc11ac4",
+      "snapshotSha256": "606cde2d26a9857543a25dda07bbdb9482fb0b0a88e85c11cdcf1aed34993f72",
+      "objectSha256": "295979ee88111d805b283e2ae2e693c605671a5f1583cbbfc069e849d50a837b",
+      "metadataSha256": "9f87e78276c1c7e2e89abc4f09ce0db9ceeaee83ddc0a5375b07f38d12e1be7a",
+      "freshMetadataSha256": "b8cf19769c3673a36b3e52329a6780ab243a2f8c331ade304b71b4de58c701ef"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "captures": 2,
+  "firstFreshImports": 2,
+  "primaryCompileRejections": 2,
+  "freshProcessCompileRejections": 2,
+  "observations": [
+    {
+      "platform": "windows",
+      "accepted": "Gadget[]",
+      "capture": true,
+      "firstFresh": true,
+      "incompatibleAssignment": "Other to Gadget",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    },
+    {
+      "platform": "linux",
+      "accepted": "Gadget[]",
+      "capture": true,
+      "firstFresh": true,
+      "incompatibleAssignment": "Other to Gadget",
+      "diagnostic": "illegal to cast from Other to Gadget"
+    }
+  ],
+  "scope": "Second ordinary class spelling and genuine incompatible array-element assignment rejection. No native claim."
+}

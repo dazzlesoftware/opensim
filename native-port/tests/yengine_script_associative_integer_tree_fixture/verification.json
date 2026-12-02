@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 5,
+  "sourceRuns": 10,
+  "freshProcessImports": 10,
+  "runtime": ".NET 8.0.34",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "Unchanged original source associative Int32 comparer overflow; four insertion permutations plus equivalent-key replacement. Exact live and production migration ordering, index/value/Get, real Sleep and separate-process import. Prior null-in-List attempt is preserved as actual fault control.",
+  "findings": [
+    "Enumeration depends on insertion/tree shape; neither ordinary numeric sorting nor a universal rotated order matches all cases.",
+    "Migration reinserts enumeration order into a fresh original dictionary; all five measured enumerations change.",
+    "All five stored keys remain found and all four missing keys return null in these five cases; this does not establish arbitrary comparator transitivity.",
+    "Equivalent extreme-key replacement retains count five, ledger104 and updates value99."
+  ],
+  "pending": [
+    "Native tree-shape parity",
+    "Larger insertion sets/permutations",
+    "Other comparator families and malformed codec duplicate validation"
+  ],
+  "generatorSha256": "f2495ab1e69d68b695d2f336eeba0d7a17fb78361b2954d6011e7dce8d705ab1",
+  "assemblySha256": "5499562a51a3c4394f59eb9a3cdac5ca0a5b23a69386aa05d5cfea14aa97395f",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "verifierSha256": "7c0a7bbb4fb685750c0e02137f530491ece4abf64e35a38746c397f0918d5ccb",
+  "originalArraySourceSha256": "356e3094b582efebfcc5503f6242153f0d3ea3c6ce804ff7fe6e84a5c27d390a",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "min_zero_max_minus_one_one",
+      "metadataSha256": "63c6f764d59d551209e1eaf509b69a2888d925396bdffc4c37e09a944e8e7f96",
+      "sourceSha256": "cdf47cb2536cc512060b35424b4759c0518b67995b4d93e77f105e58188f840a",
+      "objectSha256": "e5b043d1a9b38720fb44079ce8665ed7383aba3cadc3a884c15c88a726b22aca",
+      "snapshotSha256": "0b2c0c942b2629b7f232d0b900d723d19a93e16cdcfbf1af69c134a8b931584b",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "one_minus_one_max_zero_min",
+      "metadataSha256": "66b43cb3be5e26fab04d835e7e917a237518b2e13931062cabd9a73e06515156",
+      "sourceSha256": "9b74770fb731d09ae9eb50bc709dfce87d209bee7cfee4fc8cb164d714a2a237",
+      "objectSha256": "2de08bdf14c8f00e0aba259e6e7b8fc1c971cb0473b714c7d33e78a01401da7c",
+      "snapshotSha256": "18de3599f5f837ea818758c78b08712e24842998d300b5b05b3ebe200e974e06",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "zero_min_one_max_minus_one",
+      "metadataSha256": "cc088ddc791b45d076d2016c37a3f754da1e8ebfba5723044341b5a6e7977048",
+      "sourceSha256": "8071625ad0b37ceb02c0a25eaa404dfc2c692dbfc7d590d46da088b4be5fd5a2",
+      "objectSha256": "c2e5726054217e961b9662599e7ffa2bcd23b44346fa523b5fb0cf0dfb5c434e",
+      "snapshotSha256": "e7e1200359bb66161e3407dfd3494432cd54901468235224cc1669608477509c",
+      "liveOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "migratedOrder": [
+        0,
+        1,
+        2147483647,
+        -2147483648,
+        -1
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "max_one_min_minus_one_zero",
+      "metadataSha256": "0784b53e913f726a84e07567a869295f286fff25a713902b2aa7641d8235cfdc",
+      "sourceSha256": "4d3b73fe80b5a6a44d5e13d3ab7b55fc225b13e5c58c5367c46acd2dc75c2320",
+      "objectSha256": "986b081e3455a1e34dde64d27e03c75e2ee011ce59bc2283da67de39e10ae971",
+      "snapshotSha256": "208f8a571aae9166cf04a3f84f55f5d27345e6a814e30ff2584378c8c76419f9",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "equivalent_min_replacement",
+      "metadataSha256": "463fe50e2e79e67e89ead8fe6c7b9b100d43b5ce513f7273e5d2dd877278a7f4",
+      "sourceSha256": "eca434628ae78117a26a93dfe90f78fb9b1b5fbabcbf937bc6cd1768173a9e04",
+      "objectSha256": "b2dbd9698a84f06e2087574a8d4cecc969e0128629a6b7b8c716fbf31e4b0269",
+      "snapshotSha256": "d11d712e9139264efd6d1b18bbf6d182a58d5673287b5db5179b6c34691ccaef",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "min_zero_max_minus_one_one",
+      "metadataSha256": "6403c24e0e81a5a34a21ff97ef6a7698f3f7037ff690823067af842c07eea1e1",
+      "sourceSha256": "cdf47cb2536cc512060b35424b4759c0518b67995b4d93e77f105e58188f840a",
+      "objectSha256": "e5b043d1a9b38720fb44079ce8665ed7383aba3cadc3a884c15c88a726b22aca",
+      "snapshotSha256": "0b2c0c942b2629b7f232d0b900d723d19a93e16cdcfbf1af69c134a8b931584b",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "one_minus_one_max_zero_min",
+      "metadataSha256": "fd9aaac943f6343fa0735342df8cfdfd15b2cd40252918137d4e3f977a4addbb",
+      "sourceSha256": "9b74770fb731d09ae9eb50bc709dfce87d209bee7cfee4fc8cb164d714a2a237",
+      "objectSha256": "2de08bdf14c8f00e0aba259e6e7b8fc1c971cb0473b714c7d33e78a01401da7c",
+      "snapshotSha256": "18de3599f5f837ea818758c78b08712e24842998d300b5b05b3ebe200e974e06",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "zero_min_one_max_minus_one",
+      "metadataSha256": "c00333e760d4fe28ecddfebee07733ac1611fe9809ed2a9976e47e66dcf44c0f",
+      "sourceSha256": "8071625ad0b37ceb02c0a25eaa404dfc2c692dbfc7d590d46da088b4be5fd5a2",
+      "objectSha256": "c2e5726054217e961b9662599e7ffa2bcd23b44346fa523b5fb0cf0dfb5c434e",
+      "snapshotSha256": "e7e1200359bb66161e3407dfd3494432cd54901468235224cc1669608477509c",
+      "liveOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "migratedOrder": [
+        0,
+        1,
+        2147483647,
+        -2147483648,
+        -1
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "max_one_min_minus_one_zero",
+      "metadataSha256": "8535fb14027730a1f9992cee784732a1d29fadc5f52fd281c89a0444cf2ccb26",
+      "sourceSha256": "4d3b73fe80b5a6a44d5e13d3ab7b55fc225b13e5c58c5367c46acd2dc75c2320",
+      "objectSha256": "986b081e3455a1e34dde64d27e03c75e2ee011ce59bc2283da67de39e10ae971",
+      "snapshotSha256": "208f8a571aae9166cf04a3f84f55f5d27345e6a814e30ff2584378c8c76419f9",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "equivalent_min_replacement",
+      "metadataSha256": "ec2117ebbda9e0e183cbd57441c5a89e9b4f8b86aa830501babed7e1a246b323",
+      "sourceSha256": "eca434628ae78117a26a93dfe90f78fb9b1b5fbabcbf937bc6cd1768173a9e04",
+      "objectSha256": "b2dbd9698a84f06e2087574a8d4cecc969e0128629a6b7b8c716fbf31e4b0269",
+      "snapshotSha256": "d11d712e9139264efd6d1b18bbf6d182a58d5673287b5db5179b6c34691ccaef",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "min_zero_max_minus_one_one",
+      "metadataSha256": "b7ea7708c5027c0679419c10491661650542dd3a3cda66498de5db71b51ce2bb",
+      "importedSnapshotSha256": "0b2c0c942b2629b7f232d0b900d723d19a93e16cdcfbf1af69c134a8b931584b"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "one_minus_one_max_zero_min",
+      "metadataSha256": "8e9896b2de5d3d10d1fd83c9804121543c2c84e82a5da3de7cb0f57979efe9e0",
+      "importedSnapshotSha256": "18de3599f5f837ea818758c78b08712e24842998d300b5b05b3ebe200e974e06"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "zero_min_one_max_minus_one",
+      "metadataSha256": "0e6534a71cfd5c82acc2cd15a062093391d874e7d8da5224a763f11621cdda9f",
+      "importedSnapshotSha256": "e7e1200359bb66161e3407dfd3494432cd54901468235224cc1669608477509c"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "max_one_min_minus_one_zero",
+      "metadataSha256": "91078e4c6c3ff2ac671da511a826830eefc16cbae1af33818613b706be019f62",
+      "importedSnapshotSha256": "208f8a571aae9166cf04a3f84f55f5d27345e6a814e30ff2584378c8c76419f9"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "equivalent_min_replacement",
+      "metadataSha256": "dde29347dc40fdf6e007a39ae3fc9083065de8eeef11c95762455a8773ad0745",
+      "importedSnapshotSha256": "d11d712e9139264efd6d1b18bbf6d182a58d5673287b5db5179b6c34691ccaef"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "min_zero_max_minus_one_one",
+      "metadataSha256": "67df9af4fa74983c746e047bfdcce2a146e9825d28dfb4b413047e211a498045",
+      "importedSnapshotSha256": "0b2c0c942b2629b7f232d0b900d723d19a93e16cdcfbf1af69c134a8b931584b"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "one_minus_one_max_zero_min",
+      "metadataSha256": "f42523c751441013d129bac42999b1baa7f40c2a5a23f45a195c0cb71323f12d",
+      "importedSnapshotSha256": "18de3599f5f837ea818758c78b08712e24842998d300b5b05b3ebe200e974e06"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "zero_min_one_max_minus_one",
+      "metadataSha256": "5ac6aabb1198f285c61d7600a9204cdd82c918fc742b4df203b3c9ddb45724d3",
+      "importedSnapshotSha256": "e7e1200359bb66161e3407dfd3494432cd54901468235224cc1669608477509c"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "max_one_min_minus_one_zero",
+      "metadataSha256": "51d637d3fe92626961882fe290b281bf40f9b6fb2d9fc87fb617036636faaad2",
+      "importedSnapshotSha256": "208f8a571aae9166cf04a3f84f55f5d27345e6a814e30ff2584378c8c76419f9"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "equivalent_min_replacement",
+      "metadataSha256": "8395790df98f8eb9c688b7ba8be0581bbcd1b6cab4822f436130be6abc8cd6a7",
+      "importedSnapshotSha256": "d11d712e9139264efd6d1b18bbf6d182a58d5673287b5db5179b6c34691ccaef"
+    }
+  ]
+}

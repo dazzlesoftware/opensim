@@ -6,6 +6,9 @@
 #include "opensim/script/lsl_reference_string.hpp"
 #include "opensim/script/lsl_fixed_array.hpp"
 #include "opensim/script/lsl_script_class.hpp"
+#include "opensim/script/lsl_interface_table.hpp"
+#include "opensim/script/lsl_script_delegate.hpp"
+#include "opensim/script/lsl_associative_array.hpp"
 #include "opensim/script/yengine_xml_values.hpp"
 #include "opensim/framework/invariant_datetime_parse.hpp"
 #include "opensim/script/ossl_aes.hpp"
@@ -79,17 +82,56 @@
 namespace opensim::script {
 namespace {
 enum class Kind { End, Name, Integer, Float, String, Symbol, Character };
-enum class Type { Integer, Float, String, Key, Vector, Rotation, List, Void, Character, Object, ScriptClass };
+enum class Type {
+    Integer,
+    Float,
+    String,
+    Key,
+    Vector,
+    Rotation,
+    List,
+    Void,
+    Character,
+    Object,
+    ScriptClass,
+    Associative,
+    Interface,
+    Delegate
+};
 using ScriptTypeRef = std::shared_ptr<const LslScriptClassDescriptor>;
 
+bool known_generated_array_layout(const ScriptTypeRef &type) {
+    if (!type || type->class_index < 0 ||
+        !supported_lsl_generated_array_descriptor(type->canonical_name, type->element_type, type->array_rank))
+        return false;
+    for (std::size_t lane = 0; lane < 11; ++lane)
+        if (type->instance_sizes[lane] != (lane == 3 ? type->array_rank : lane == 5 ? 1u : 0u))
+            return false;
+    return true;
+}
+
 bool same_script_layout(const ScriptTypeRef &a, const ScriptTypeRef &b) {
-    return a && b && a->array_rank == b->array_rank && a->instance_sizes == b->instance_sizes;
+    if (!a || !b)
+        return false;
+    if (a->array_rank == b->array_rank && a->instance_sizes == b->instance_sizes) {
+        if (!a->array_rank && a->canonical_name == b->canonical_name)
+            return same_lsl_script_class_hierarchy(*a, *b) && same_lsl_script_class_interfaces(*a, *b);
+        return true;
+    }
+    // Owner-local index casts admit validated generated arrays with foreign ranks.
+    return known_generated_array_layout(a) && known_generated_array_layout(b);
 }
 
 struct SourceType {
     Type kind;
     ScriptTypeRef script;
+    DelegateTypeRef delegate;
 };
+
+bool same_delegate_type(const DelegateTypeRef &a, const DelegateTypeRef &b) {
+    return a && b && a->source_hash == b->source_hash && a->canonical_name == b->canonical_name &&
+           a->delegate_signature == b->delegate_signature;
+}
 
 bool same_script_type(const ScriptTypeRef &a, const ScriptTypeRef &b) {
     return a && b && same_lsl_script_class_type(*a, *b);
@@ -694,6 +736,11 @@ struct Expression {
     YEngineObjectLocation location;
     std::string api_name;
     bool checkpoint_after_api = false;
+    bool ordinary_member_call = false;
+    bool ordinary_base_constructor = false;
+    std::optional<std::size_t> ordinary_virtual_slot;
+    std::optional<std::size_t> ordinary_interface_slot;
+    ScriptTypeRef ordinary_receiver_static_type;
     std::optional<YEngineObjectLocation> api_call_location;
     std::size_t instruction = constructing_expression_instruction;
     std::shared_ptr<ExpressionNodes> identity = constructing_expression_nodes;
@@ -1184,6 +1231,8 @@ struct Expression {
         FixedArrayAlloc,
         FixedArrayGet,
         FixedArraySet,
+        ScriptDelegateBind,
+        ScriptDelegateCast,
         ScriptArrayNew,
         ScriptArrayElement,
         ScriptClassField,
@@ -1197,7 +1246,15 @@ struct Expression {
         StringToChars,
         ScriptArrayCopy,
         ScriptArrayToList,
-        ListToScriptArray
+        ListToScriptArray,
+        AssociativeNew,
+        AssociativeElement,
+        AssociativeCount,
+        AssociativeClear,
+        AssociativeIndex,
+        AssociativeValue,
+        InterfaceCast,
+        InterfaceToClass
     };
     Op op = Op::Literal;
     unsigned height = 1;
@@ -1208,8 +1265,11 @@ struct Expression {
     bool postfix = false;
     Type type = Type::Integer;
     ScriptTypeRef script_type;
+    DelegateTypeRef delegate_type, delegate_call_type;
+    std::string delegate_source_method;
     Op compound_operator = Op::Add;
     bool reference_values = false;
+    bool implicit_conversion = false;
     bool clr_boolean = false;
     LslValue value = std::int32_t(0);
     std::unique_ptr<Expression> left, right, z, w;
@@ -1329,20 +1389,36 @@ constexpr LslEnvironmentQuery lsl_environment_queries[] = {
     {"llGetRegionMoonRotation", EnvironmentField::MoonRotation, Type::Rotation, true},
 };
 
-bool writable(const Expression &e) {
-    return e.op == Expression::Op::Local || e.op == Expression::Op::ScriptArrayElement ||
+bool class_storage_target(const Expression &e) {
+    return e.op == Expression::Op::AssociativeElement || e.op == Expression::Op::ScriptArrayElement ||
            e.op == Expression::Op::ScriptClassField ||
-           (e.op == Expression::Op::Component && e.left->op == Expression::Op::Local);
+           (e.op == Expression::Op::Component && e.left && e.left->op == Expression::Op::ScriptClassField);
+}
+
+bool writable(const Expression &e) {
+    return e.op == Expression::Op::Local || e.op == Expression::Op::AssociativeElement ||
+           e.op == Expression::Op::ScriptArrayElement || e.op == Expression::Op::ScriptClassField ||
+           (e.op == Expression::Op::Component &&
+            (e.left->op == Expression::Op::Local || e.left->op == Expression::Op::ScriptClassField));
 }
 
 std::unique_ptr<Expression> copy_target(const Expression &e) {
     auto copy = std::make_unique<Expression>();
     copy->location = e.location;
     copy->op = e.op;
+    copy->ordinary_member_call = e.ordinary_member_call;
+    copy->ordinary_base_constructor = e.ordinary_base_constructor;
+    copy->ordinary_virtual_slot = e.ordinary_virtual_slot;
+    copy->ordinary_interface_slot = e.ordinary_interface_slot;
+    copy->ordinary_receiver_static_type = e.ordinary_receiver_static_type;
     copy->type = e.type;
     copy->script_type = e.script_type;
+    copy->delegate_type = e.delegate_type;
+    copy->delegate_call_type = e.delegate_call_type;
+    copy->delegate_source_method = e.delegate_source_method;
     copy->height = e.height;
     copy->slot = e.slot;
+    copy->class_field_index = e.class_field_index;
     copy->global = e.global;
     if (e.left)
         copy->left = copy_target(*e.left);
@@ -1381,8 +1457,12 @@ std::optional<Type> spatial_binary_type(Expression::Op op, Type left, Type right
 
 LslValue default_value(Type type) {
     switch (type) {
+    case Type::Associative:
+        return make_lsl_associative_array();
     case Type::Object:
     case Type::ScriptClass:
+    case Type::Interface:
+    case Type::Delegate:
         return LslNullObject{};
     case Type::Integer:
     case Type::Void:
@@ -1405,6 +1485,8 @@ LslValue default_value(Type type) {
 LslValue constructor_storage_value(Type type) {
     // CLR reference arrays are zero-filled before source-order declaration
     // stores run. Keep normal local/declaration defaults in default_value.
+    if (type == Type::Associative)
+        return LslNullObject{};
     if (type == Type::String || type == Type::Key)
         return LslNullString{};
     if (type == Type::List)
@@ -1529,10 +1611,13 @@ struct Instruction {
     std::optional<std::size_t> jump, store;
     Type store_type = Type::Integer;
     ScriptTypeRef store_script_type;
+    DelegateTypeRef store_delegate_type;
     std::array<std::unique_ptr<Expression>, 3> omega;
 };
 
 struct Handler {
+    // Trusted source metadata for the original event-entry prologue only.
+    std::optional<YEngineObjectLocation> source_entry_location;
     std::string parameter;
     std::size_t parameter_count = 0;
     std::vector<Type> local_types;
@@ -1542,12 +1627,20 @@ struct Handler {
     Type return_type = Type::Void;
     ScriptTypeRef return_script_type;
     std::map<std::size_t, ScriptTypeRef> local_script_types;
+    DelegateTypeRef return_delegate_type;
+    std::map<std::size_t, DelegateTypeRef> local_delegate_types;
     bool complex = false;
+    ScriptTypeRef receiver_script_type;
 };
 
 ScriptTypeRef local_script_type(const Handler &handler, std::size_t slot) {
     const auto found = handler.local_script_types.find(slot);
     return found == handler.local_script_types.end() ? ScriptTypeRef{} : found->second;
+}
+
+DelegateTypeRef local_delegate_type(const Handler &handler, std::size_t slot) {
+    const auto found = handler.local_delegate_types.find(slot);
+    return found == handler.local_delegate_types.end() ? DelegateTypeRef{} : found->second;
 }
 
 struct EventWaitSuspended {};
@@ -1831,6 +1924,8 @@ LslValue replace_substring(const std::u16string &source, const std::u16string &p
 }
 
 bool truth(const LslValue &value, Type type) {
+    if (type == Type::Associative)
+        throw std::runtime_error("Unsupported associative array boolean conversion");
     if (std::holds_alternative<LslNullList>(value) || std::holds_alternative<LslNullObject>(value))
         null_string_reference();
     if (is_null_lsl_string(value)) {
@@ -2683,7 +2778,8 @@ std::int32_t direct_event_code(const LslValue &value) {
 }
 
 bool checkpoint_value_matches(Type type, const LslValue &value, const ScriptTypeRef &descriptor = {},
-                              const std::optional<framework::Uuid> &source_owner = {});
+                              const std::optional<framework::Uuid> &source_owner = {},
+                              const DelegateTypeRef &delegate_type = {});
 
 // XMRInstBackend.DetPrmsToObjArr/ObjArrToDetPrms use strict ListInt/ListStr
 // casts; ordinary LSL list conversion helpers intentionally have different rules.
@@ -2791,10 +2887,17 @@ std::string fixed_array_clr_name(LslFixedArrayKind kind) {
 }
 
 std::string object_clr_name(const LslValue &value) {
+    if (const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&object_payload(value));
+        delegate && *delegate)
+        return (*delegate)->delegate_signature;
+    if (std::holds_alternative<std::shared_ptr<const LslInterfaceTable>>(object_payload(value)))
+        return "System.Delegate[]";
     const auto &p = object_payload(value);
     if (const auto *array = std::get_if<std::shared_ptr<const LslFixedArray>>(&p))
         return fixed_array_clr_name((*array)->kind);
 
+    if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(p))
+        return "OpenSim.Region.ScriptEngine.Yengine.XMR_Array";
     if (std::holds_alternative<std::shared_ptr<const LslScriptClass>>(p))
         return "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj";
     if (lsl_string_code_units(p))
@@ -2831,6 +2934,14 @@ bool object_equal(const LslValue &a, const LslValue &b) {
         return *x == std::get<std::shared_ptr<const LslStringReference>>(b);
     if (auto x = std::get_if<std::shared_ptr<const LslFixedArray>>(&a))
         return *x == std::get<std::shared_ptr<const LslFixedArray>>(b);
+    if (auto x = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&a))
+        return *x == std::get<std::shared_ptr<const LslAssociativeArray>>(b);
+    if (auto x = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&a)) {
+        const auto &y = std::get<std::shared_ptr<const LslScriptDelegate>>(b);
+        return *x && y && same_lsl_script_delegate(**x, *y);
+    }
+    if (auto x = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&a))
+        return *x == std::get<std::shared_ptr<const LslInterfaceTable>>(b);
     if (auto x = std::get_if<std::shared_ptr<const LslScriptClass>>(&a))
         return *x == std::get<std::shared_ptr<const LslScriptClass>>(b);
     if (auto x = std::get_if<std::shared_ptr<const LslList>>(&a))
@@ -2850,6 +2961,14 @@ bool object_equal(const LslValue &a, const LslValue &b) {
 }
 
 LslValue convert_object(const LslValue &value, Type target) {
+    if (target == Type::Associative) {
+        if (std::holds_alternative<LslNullObject>(value))
+            return value;
+        if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value))
+            return value;
+        throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + object_clr_name(value) +
+                                 "' to type 'OpenSim.Region.ScriptEngine.Yengine.XMR_Array'.");
+    }
     const bool null = std::holds_alternative<LslNullObject>(value);
     if (target == Type::String || target == Type::Key) {
         if (null)
@@ -2861,6 +2980,8 @@ LslValue convert_object(const LslValue &value, Type target) {
             return make_lsl_cached_array_type_string(static_cast<std::uint8_t>((*array)->kind));
         if (std::holds_alternative<std::shared_ptr<const LslScriptClass>>(p))
             return make_lsl_reference_string(u"OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj");
+        if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(p))
+            return make_lsl_reference_string(u"OpenSim.Region.ScriptEngine.Yengine.XMR_Array");
         if (const auto *box = std::get_if<std::shared_ptr<const LslObjectBox>>(&value); box && (*box)->string_field)
             return (*box)->string_field;
         if (value_holds<std::int32_t>(p))
@@ -3363,6 +3484,49 @@ struct Evaluator {
     std::function<LslValue(const Expression &, const Evaluator &)> event_dequeue;
     std::function<void(const Expression &)> checkpoint_api;
     std::function<void(std::int32_t)> check_class_heap;
+    std::function<std::string(const Expression &, const LslValue &)> virtual_dispatch;
+    std::function<std::pair<std::string, LslValue>(const Expression &, const LslValue &)> interface_dispatch;
+    std::function<LslValue(const ScriptTypeRef &, const LslValue &)> interface_from_object;
+    std::function<LslValue(const Expression &)> script_delegate_bind;
+    std::function<std::string(const Expression &, const LslValue &)> script_delegate_dispatch;
+    std::function<LslValue(std::string_view)> script_delegate_type_name;
+
+    std::shared_ptr<const LslAssociativeArray> associative(const LslValue &value) const {
+        if (std::holds_alternative<LslNullObject>(value))
+            return {};
+        const auto *array = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&value);
+        if (!array)
+            throw std::runtime_error("Invalid associative array carrier");
+        return *array;
+    }
+
+    LslValue associative_object(LslValue value) const {
+        if (std::holds_alternative<LslNullObject>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslObjectBox>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslStringReference>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslList>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslFixedArray>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslInterfaceTable>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslScriptDelegate>>(value) ||
+            std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value))
+            return value;
+        if (is_null_lsl_string(value) || std::holds_alternative<LslNullList>(value))
+            return LslNullObject{};
+        if (lsl_string_code_units(value))
+            return make_lsl_reference_string(*lsl_string_code_units(value));
+        return make_lsl_object_box(std::move(value));
+    }
+
+    LslAssociativeHeapHooks associative_hooks(std::int32_t old = 0) const {
+        LslAssociativeHeapHooks hooks;
+        if (check_class_heap)
+            hooks.check_delta = [check = check_class_heap, old](std::int32_t delta) {
+                check(std::bit_cast<std::int32_t>(static_cast<std::uint32_t>(old) + static_cast<std::uint32_t>(delta)));
+            };
+        hooks.size_of = lsl_script_class_object_size;
+        return hooks;
+    }
 
     LslScriptClassHeapHooks class_heap_hooks() const {
         return {{}, check_class_heap};
@@ -3380,16 +3544,59 @@ struct Evaluator {
 
     struct ClassTarget {
         std::shared_ptr<const LslScriptClass> instance;
-        std::int32_t index = 0;
+        std::vector<std::int32_t> indices;
         std::optional<std::size_t> lane;
         std::size_t field_index = 0;
+        std::optional<std::size_t> component;
+        std::shared_ptr<const LslAssociativeArray> associative_array;
+        // A plain variable is a location, loaded by the final GetByKey/SetByKey
+        // call after key/RHS effects; computed receivers retain their value.
+        const Expression *associative_receiver_location = nullptr;
+        std::optional<LslValue> associative_key;
         ScriptTypeRef element_script_type;
+        DelegateTypeRef element_delegate_type;
+        Type element_type = Type::Integer;
+        std::optional<LslValue> assigned_value;
         LslFixedArrayKind element_kind = LslFixedArrayKind::Integer;
     };
 
+    std::shared_ptr<const LslScriptClass> class_target_receiver(const LslValue &value) const {
+        // A null receiver is evaluated and retained like any other value. Its
+        // dereference faults only after index/value argument evaluation.
+        return std::holds_alternative<LslNullObject>(value) ? nullptr : script_class(value);
+    }
+
+    std::int32_t class_target_index(const ClassTarget &target) const {
+        auto index = target.indices.at(0);
+        for (std::size_t i = 1; i < target.indices.size(); ++i)
+            index = wrap(static_cast<std::uint32_t>(index) * static_cast<std::uint32_t>(value_get<std::int32_t>(
+                                                                 lsl_script_class_field(target.instance, 3, i))) +
+                         static_cast<std::uint32_t>(target.indices[i]));
+        return index;
+    }
+
     ClassTarget resolve_class_target(const Expression &target) const {
+        if (target.op == Expression::Op::AssociativeElement) {
+            ClassTarget resolved;
+            if (target.left->op == Expression::Op::Local)
+                resolved.associative_receiver_location = target.left.get();
+            else
+                resolved.associative_array = associative(evaluate(*target.left));
+            resolved.associative_key = evaluate(*target.right);
+            return resolved;
+        }
+        if (target.op == Expression::Op::Component && target.left->op == Expression::Op::ScriptClassField) {
+            auto resolved = resolve_class_target(*target.left);
+            resolved.component = target.slot;
+            return resolved;
+        }
         ClassTarget resolved;
-        resolved.instance = script_class(evaluate(*target.left));
+        const bool explicit_call =
+            target.op == Expression::Op::ScriptArrayGet || target.op == Expression::Op::ScriptArraySet;
+        // Index syntax retains its receiver before computing indices. Explicit
+        // generated methods compute all arguments before loading the receiver.
+        if (!explicit_call)
+            resolved.instance = class_target_receiver(evaluate(*target.left));
         if (target.op == Expression::Op::ScriptClassField) {
             resolved.lane = target.slot;
             resolved.field_index = target.class_field_index;
@@ -3397,19 +3604,25 @@ struct Evaluator {
             std::vector<std::int32_t> indices{value_get<std::int32_t>(evaluate(*target.right))};
             for (const auto &index : target.elements)
                 indices.push_back(value_get<std::int32_t>(evaluate(*index)));
-            resolved.index = indices[0];
-            for (std::size_t i = 1; i < indices.size(); ++i)
-                resolved.index = wrap(static_cast<std::uint32_t>(resolved.index) *
-                                          static_cast<std::uint32_t>(value_get<std::int32_t>(
-                                              lsl_script_class_field(resolved.instance, 3, i))) +
-                                      static_cast<std::uint32_t>(indices[i]));
+            if (target.op == Expression::Op::ScriptArraySet)
+                resolved.assigned_value = evaluate(*target.z);
+            if (explicit_call)
+                resolved.instance = class_target_receiver(evaluate(*target.left));
+            resolved.indices = std::move(indices);
+            resolved.element_type = target.type;
             const auto &element = target.left->script_type->element_type;
+            // Set expressions have Void result type; the generated accessor's
+            // declared element type determines its boxing and storage rules.
+            if (target.op == Expression::Op::ScriptArraySet)
+                resolved.element_type = target.z->type;
             resolved.element_kind = element == "float"     ? LslFixedArrayKind::Float
                                     : element == "char"    ? LslFixedArrayKind::Character
                                     : element == "integer" ? LslFixedArrayKind::Integer
                                                            : LslFixedArrayKind::Object;
             if (target.type == Type::ScriptClass)
                 resolved.element_script_type = target.script_type;
+            if (target.type == Type::Delegate)
+                resolved.element_delegate_type = target.delegate_type;
         }
         return resolved;
     }
@@ -3420,11 +3633,38 @@ struct Evaluator {
         const auto instance = script_class(value);
         const auto &actual = instance->descriptor;
         const bool known_index = expected->class_index >= 0 && actual->class_index >= 0;
-        if ((known_index && expected->class_index != actual->class_index) ||
-            (!same_script_type(expected, actual) && !(known_index && same_script_layout(expected, actual))))
+        const bool ordinary_subtype = !expected->array_rank && !actual->array_rank &&
+                                      lsl_script_class_is_a(*actual, *expected) && same_script_layout(expected, actual);
+        if (!ordinary_subtype &&
+            ((known_index && expected->class_index != actual->class_index) ||
+             (!same_script_type(expected, actual) && !(known_index && same_script_layout(expected, actual)))))
             throw std::runtime_error("InvalidCastException: invalid cast from " + actual->canonical_name + " to " +
                                      expected->canonical_name);
         return value;
+    }
+
+    LslValue cast_script_delegate(const LslValue &value, const DelegateTypeRef &expected) const {
+        if (std::holds_alternative<LslNullObject>(value))
+            return value;
+        const auto &raw = object_payload(value);
+        const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&raw);
+        if (!delegate || !*delegate || !expected || (*delegate)->delegate_signature != expected->delegate_signature)
+            throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + object_clr_name(raw) +
+                                     "' to type '" + (expected ? expected->delegate_signature : std::string{}) + "'.");
+        return raw;
+    }
+
+    LslValue cast_interface_array_element(const LslValue &value) const {
+        if (std::holds_alternative<LslNullObject>(value))
+            return value;
+        const auto &raw = object_payload(value);
+        const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&raw);
+        if (!table || !*table)
+            throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + object_clr_name(raw) +
+                                     "' to type 'System.Delegate[]'.");
+        // Generated interface-array Get casts only the erased Delegate[] carrier.
+        // The actual source interface method is checked when it is invoked.
+        return raw;
     }
 
     std::shared_ptr<const LslFixedArray> class_target_backing(const ClassTarget &target) const {
@@ -3442,28 +3682,192 @@ struct Evaluator {
         return *array;
     }
 
+    std::shared_ptr<const LslAssociativeArray> associative_target_array(const ClassTarget &target) const {
+        return target.associative_receiver_location ? associative(variable(*target.associative_receiver_location))
+                                                    : target.associative_array;
+    }
+
     LslValue read_class_target(const ClassTarget &target) const {
+        if (target.associative_key)
+            return associative_object(lsl_associative_get(associative_target_array(target), *target.associative_key));
+        if (target.component) {
+            auto base = target;
+            base.component.reset();
+            auto aggregate = read_class_target(base);
+            return component_at(aggregate, *target.component);
+        }
+        if (!target.instance)
+            null_string_reference();
         try {
             if (target.lane)
                 return lsl_script_class_field(target.instance, *target.lane, target.field_index);
-            auto value = lsl_fixed_array_get(class_target_backing(target), static_cast<std::size_t>(target.index));
-            return target.element_script_type ? cast_script_class(std::move(value), target.element_script_type) : value;
+            const auto index = class_target_index(target);
+            const auto backing = class_target_backing(target);
+            auto value = lsl_fixed_array_get(backing, static_cast<std::size_t>(index));
+            if (target.element_script_type)
+                return cast_script_class(std::move(value), target.element_script_type);
+            if (target.element_type == Type::Interface)
+                return cast_interface_array_element(value);
+            if (target.element_type == Type::Delegate)
+                return cast_script_delegate(value, target.element_delegate_type);
+            if (target.element_type == Type::String || target.element_type == Type::Key ||
+                target.element_type == Type::List)
+                return convert_object(value, target.element_type);
+            if (target.element_type == Type::Vector || target.element_type == Type::Rotation) {
+                if (std::holds_alternative<LslNullObject>(value))
+                    null_string_reference();
+                const auto &payload = object_payload(value);
+                if ((target.element_type == Type::Vector && std::holds_alternative<framework::Vector3d>(payload)) ||
+                    (target.element_type == Type::Rotation && std::holds_alternative<LslRotation>(payload)))
+                    return payload;
+                // Generated aggregate getters unbox exactly, rather than using
+                // the source language's more permissive explicit conversions.
+                invalid_object_cast(value, target.element_type);
+            }
+            return value;
         } catch (const std::out_of_range &) {
             throw std::runtime_error("IndexOutOfRangeException: Index was outside the bounds of the array.");
         }
     }
 
     void write_class_target(const ClassTarget &target, const LslValue &value) const {
+        if (target.associative_key) {
+            const auto array = associative_target_array(target);
+            const auto old = array ? array->own_heap : 0;
+            lsl_associative_set(array, *target.associative_key, value, associative_hooks(old));
+            return;
+        }
+        if (target.component) {
+            auto base = target;
+            base.component.reset();
+            auto aggregate = read_class_target(base);
+            component_at(aggregate, *target.component) = value_get<double>(value);
+            write_class_target(base, aggregate);
+            return;
+        }
+        if (!target.instance)
+            null_string_reference();
         try {
             if (target.lane)
                 lsl_script_class_store_field(target.instance, *target.lane, target.field_index, value,
                                              class_heap_hooks());
             else {
-                lsl_fixed_array_set(class_target_backing(target), static_cast<std::size_t>(target.index), value);
+                auto stored = value;
+                if (target.element_type == Type::Vector || target.element_type == Type::Rotation)
+                    stored = make_lsl_object_box(value);
+                else if ((target.element_type == Type::String || target.element_type == Type::Key) &&
+                         is_null_lsl_string(value))
+                    stored = LslNullObject{};
+                else if (target.element_type == Type::List && std::holds_alternative<LslNullList>(value))
+                    stored = LslNullObject{};
+                // The setter body computes its index after the RHS, which may
+                // have changed this retained receiver's public dimensions.
+                const auto index = class_target_index(target);
+                const auto backing = class_target_backing(target);
+                lsl_fixed_array_set(backing, static_cast<std::size_t>(index), stored);
             }
         } catch (const std::out_of_range &) {
             throw std::runtime_error("IndexOutOfRangeException: Index was outside the bounds of the array.");
         }
+    }
+
+    static const Expression &argument_operand(const Expression &argument) {
+        const auto *value = &argument;
+        while (value->implicit_conversion && value->left)
+            value = value->left.get();
+        return *value;
+    }
+
+    static const Expression *argument_location(const Expression &argument) {
+        const auto &value = argument_operand(argument);
+        const auto &target = value.op == Expression::Op::Assign ? *value.left : value;
+        if (target.op == Expression::Op::Local ||
+            (target.op == Expression::Op::Component && target.left->op == Expression::Op::Local))
+            return &target;
+        if (value.op == Expression::Op::ScriptArrayElement || value.op == Expression::Op::ScriptClassField)
+            return &value;
+        return nullptr;
+    }
+
+    void prepare_argument_location(const Expression &target) const {
+        if (target.op != Expression::Op::ScriptArrayElement && target.op != Expression::Op::ScriptClassField)
+            return;
+        if (const auto *base = argument_location(*target.left))
+            prepare_argument_location(*base);
+        else
+            evaluate(*target.left);
+        if (target.op == Expression::Op::ScriptArrayElement) {
+            const auto prepare_index = [&](const Expression &index) {
+                if (const auto *location = argument_location(index))
+                    prepare_argument_location(*location);
+                else if (index.op != Expression::Op::Literal)
+                    evaluate(index);
+            };
+            prepare_index(*target.right);
+            for (const auto &index : target.elements)
+                prepare_index(*index);
+        }
+    }
+
+    LslValue convert_argument_location(const Expression &argument, const Expression &operand,
+                                       const LslValue &value) const {
+        if (&argument == &operand)
+            return value;
+        // Only compiler-inserted unary conversions are transparent locations.
+        // Explicit source casts remain computed values in the normal journal.
+        if (!argument.implicit_conversion || !argument.left)
+            throw std::logic_error("Invalid deferred argument conversion");
+        Expression conversion;
+        conversion.op = argument.op;
+        conversion.type = argument.type;
+        conversion.reference_values = argument.reference_values;
+        conversion.left = std::make_unique<Expression>();
+        conversion.left->type = argument.left->type;
+        conversion.left->clr_boolean = argument.left->clr_boolean;
+        conversion.left->script_type = argument.left->script_type;
+        conversion.left->value = convert_argument_location(*argument.left, operand, value);
+        auto evaluator = *this;
+        evaluator.evaluations = nullptr;
+        return evaluator.evaluate(conversion);
+    }
+
+    std::vector<LslValue> source_arguments(const Expression &call) const {
+        // Match GenerateFromRVal: compute effects and locations first, then
+        // load variables/fields/indexed cells and perform implicit conversions.
+        const auto prepare = [&](const Expression &argument) {
+            const auto &operand = argument_operand(argument);
+            if (operand.op == Expression::Op::Assign)
+                evaluate(operand);
+            else if (const auto *location = argument_location(argument))
+                prepare_argument_location(*location);
+            else
+                evaluate(argument);
+        };
+        const std::size_t first = call.ordinary_member_call ? 1 : 0;
+        for (std::size_t i = first; i < call.elements.size(); ++i)
+            prepare(*call.elements[i]);
+        // Instance-call receivers are the final computed operand, before
+        // plain arguments are loaded. Explicit casts have already run.
+        if (call.ordinary_member_call)
+            prepare(*call.elements[0]);
+        std::vector<LslValue> values;
+        values.reserve(call.elements.size());
+        for (const auto &argument : call.elements) {
+            const auto *location = argument_location(*argument);
+            if (!location) {
+                values.push_back(evaluate(*argument));
+                continue;
+            }
+            LslValue value;
+            if (location->op == Expression::Op::Local)
+                value = variable(*location);
+            else if (location->op == Expression::Op::Component)
+                value = component_at(variable(*location->left), location->slot);
+            else
+                value = read_class_target(resolve_class_target(*location));
+            values.push_back(convert_argument_location(*argument, argument_operand(*argument), value));
+        }
+        return values;
     }
 
     LslValue evaluate(const Expression &e) const {
@@ -3522,12 +3926,28 @@ struct Evaluator {
     LslValue evaluate_value(const Expression &e) const {
 
         switch (e.op) {
+        case Expression::Op::AssociativeNew:
+            return make_lsl_associative_array(associative_hooks());
+        case Expression::Op::AssociativeElement:
+            return read_class_target(resolve_class_target(e));
+        case Expression::Op::AssociativeCount:
+            return lsl_associative_count(associative(evaluate(*e.left)));
+        case Expression::Op::AssociativeClear: {
+            const auto array = associative(evaluate(*e.left));
+            lsl_associative_clear(array, associative_hooks(array ? array->own_heap : 0));
+            return std::int32_t{0};
+        }
+        case Expression::Op::AssociativeIndex:
+        case Expression::Op::AssociativeValue: {
+            const auto index = value_get<std::int32_t>(evaluate(*e.right));
+            const auto array = associative(evaluate(*e.left));
+            return e.op == Expression::Op::AssociativeIndex ? lsl_associative_index(array, index)
+                                                            : lsl_associative_value(array, index);
+        }
         case Expression::Op::ScriptArrayCopy:
         case Expression::Op::ScriptArrayToList:
         case Expression::Op::ListToScriptArray: {
-            std::vector<LslValue> args(e.elements.size());
-            for (std::size_t i = 0; i < args.size(); ++i)
-                args[i] = evaluate(*e.elements[i]);
+            const auto args = source_arguments(e);
             if (e.op == Expression::Op::ScriptArrayToList)
                 return lsl_script_array_to_list(args[0], value_get<std::int32_t>(args[1]),
                                                 value_get<std::int32_t>(args[2]));
@@ -3541,9 +3961,7 @@ struct Evaluator {
         }
         case Expression::Op::CharsToString:
         case Expression::Op::StringToChars: {
-            std::vector<LslValue> args(e.elements.size());
-            for (std::size_t i = 0; i < args.size(); ++i)
-                args[i] = evaluate(*e.elements[i]);
+            const auto args = source_arguments(e);
             if (e.op == Expression::Op::CharsToString)
                 return lsl_chars_to_string(args[0], value_get<std::int32_t>(args[1]), value_get<std::int32_t>(args[2]));
             lsl_string_to_chars(args[0], value_get<std::int32_t>(args[1]), args[2], value_get<std::int32_t>(args[3]),
@@ -3553,26 +3971,7 @@ struct Evaluator {
         case Expression::Op::FixedArrayAlloc:
         case Expression::Op::FixedArrayGet:
         case Expression::Op::FixedArraySet: {
-            const auto reference = [](const Expression &argument) -> const Expression * {
-                const auto &target = argument.op == Expression::Op::Assign ? *argument.left : argument;
-                return target.op == Expression::Op::Local ||
-                               (target.op == Expression::Op::Component && target.left->op == Expression::Op::Local)
-                           ? &target
-                           : nullptr;
-            };
-            for (const auto &argument : e.elements)
-                if (argument->op == Expression::Op::Assign || !reference(*argument))
-                    evaluate(*argument);
-            std::vector<LslValue> arguments;
-            arguments.reserve(e.elements.size());
-            for (const auto &argument : e.elements) {
-                if (const auto *target = reference(*argument))
-                    arguments.push_back(target->op == Expression::Op::Local
-                                            ? variable(*target)
-                                            : LslValue{component_at(variable(*target->left), target->slot)});
-                else
-                    arguments.push_back(evaluate(*argument));
-            }
+            auto arguments = source_arguments(e);
             const auto kind = static_cast<LslFixedArrayKind>(e.slot);
             if (e.op == Expression::Op::FixedArrayAlloc) {
                 const auto count = value_get<std::int32_t>(arguments[0]);
@@ -3606,7 +4005,8 @@ struct Evaluator {
             return convert_object(evaluate(*e.left), e.type);
         case Expression::Op::ObjectCast: {
             auto value = evaluate(*e.left);
-            if (e.left->type == Type::Object)
+            if (e.left->type == Type::Object || e.left->type == Type::Interface || e.left->type == Type::Delegate ||
+                (e.left->type == Type::Associative && std::holds_alternative<LslNullObject>(value)))
                 return value;
             if (e.left->type == Type::String || e.left->type == Type::Key) {
                 if (is_null_lsl_string(value))
@@ -3617,7 +4017,8 @@ struct Evaluator {
             }
             if (e.left->type == Type::List)
                 return std::holds_alternative<LslNullList>(value) ? LslValue{LslNullObject{}} : value;
-            if (std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value))
+            if (std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value) ||
+                std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value))
                 return value;
             if (e.left->clr_boolean)
                 value = LslRawBoolean{value_get<std::int32_t>(value) != 0};
@@ -3648,7 +4049,9 @@ struct Evaluator {
             if (std::holds_alternative<std::shared_ptr<const LslObjectBox>>(value) ||
                 std::holds_alternative<std::shared_ptr<const LslList>>(value) ||
                 std::holds_alternative<std::shared_ptr<const LslFixedArray>>(value) ||
-                std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value))
+                std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value) ||
+                std::holds_alternative<std::shared_ptr<const LslInterfaceTable>>(value) ||
+                std::holds_alternative<std::shared_ptr<const LslScriptDelegate>>(value))
                 return value;
             return make_lsl_object_box(std::move(value));
         }
@@ -3659,12 +4062,27 @@ struct Evaluator {
             const auto &p = object_payload(value);
             if (const auto *array = std::get_if<std::shared_ptr<const LslFixedArray>>(&p))
                 return make_lsl_cached_array_type_string(static_cast<std::uint8_t>((*array)->kind));
+            if (const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&p)) {
+                const auto target = lsl_interface_table_target(*table);
+                if (!target)
+                    null_string_reference();
+                return lsl_script_class_type_name(target->descriptor);
+            }
             if (const auto *object = std::get_if<std::shared_ptr<const LslScriptClass>>(&p))
                 return lsl_script_class_type_name((*object)->descriptor);
+            if (const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&p)) {
+                if (!*delegate)
+                    null_string_reference();
+                if (!script_delegate_type_name)
+                    throw std::runtime_error("Missing caller delegate type-name context");
+                return script_delegate_type_name((*delegate)->delegate_signature);
+            }
             const auto name = object_clr_name(value);
             const auto primitive = [&](std::u16string_view name) -> LslValue {
                 return e.reference_values ? make_lsl_reference_string(name, true) : make_lsl_string(name);
             };
+            if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(p))
+                return primitive(u"array");
             if (name == "System.Int32" || value_holds<std::int32_t>(p))
                 return primitive(u"integer");
             if (name == "System.Double" || name == "System.Single" || value_holds<double>(p))
@@ -3717,6 +4135,11 @@ struct Evaluator {
                     if (!(*array)->identity_hash)
                         (*array)->identity_hash = framework::dotnet_identity_hash();
                     return std::bit_cast<std::int32_t>(*(*array)->identity_hash);
+                }
+                if (auto table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&p)) {
+                    if (!(*table)->identity_hash)
+                        (*table)->identity_hash = framework::dotnet_identity_hash();
+                    return std::bit_cast<std::int32_t>(*(*table)->identity_hash);
                 }
                 if (auto object = std::get_if<std::shared_ptr<const LslScriptClass>>(&p)) {
                     if (!(*object)->identity_hash)
@@ -3810,32 +4233,34 @@ struct Evaluator {
             if (!event_dequeue)
                 throw std::runtime_error("xmrEventDequeue has no execution context");
             return event_dequeue(e, *this);
+        case Expression::Op::ScriptDelegateBind:
+            if (!script_delegate_bind)
+                throw std::runtime_error("Delegate creation has no trusted VM owner");
+            return script_delegate_bind(e);
+        case Expression::Op::ScriptDelegateCast:
+            return cast_script_delegate(evaluate(*e.left), e.delegate_type);
         case Expression::Op::UserFunction: {
-            FunctionCall call{required_text(e.value), e.id, {}};
-            const auto reference = [](const Expression &argument) -> const Expression * {
-                const auto &target = argument.op == Expression::Op::Assign ? *argument.left : argument;
-                return target.op == Expression::Op::Local ||
-                               (target.op == Expression::Op::Component && target.left->op == Expression::Op::Local)
-                           ? &target
-                           : nullptr;
-            };
-            // GenerateFromRVal first computes nontrivial arguments left-to-right.
-            // Plain variable/field locations are loaded only when arguments are
-            // pushed, after later argument computations have completed.
-            for (const auto &argument : e.elements)
-                if (argument->op == Expression::Op::Assign || !reference(*argument))
-                    evaluate(*argument);
-            for (const auto &argument : e.elements) {
-                if (const auto *target = reference(*argument)) {
-                    if (target->op == Expression::Op::Local)
-                        call.arguments.push_back(variable(*target));
-                    else
-                        call.arguments.push_back(component_at(variable(*target->left), target->slot));
-                } else {
-                    call.arguments.push_back(evaluate(*argument));
-                }
+            auto arguments = source_arguments(e);
+            auto function = required_text(e.value);
+            if (e.delegate_call_type) {
+                if (!script_delegate_dispatch || arguments.empty())
+                    throw std::runtime_error("Delegate call has no trusted source context");
+                function = script_delegate_dispatch(e, arguments[0]);
+                arguments.erase(arguments.begin());
             }
-            throw call;
+            if (e.ordinary_interface_slot) {
+                if (!interface_dispatch || arguments.empty())
+                    throw std::runtime_error("Interface call has no trusted source context");
+                auto selected = interface_dispatch(e, arguments[0]);
+                function = std::move(selected.first);
+                arguments[0] = std::move(selected.second);
+            }
+            if (e.ordinary_virtual_slot) {
+                if (!virtual_dispatch || arguments.empty())
+                    throw std::runtime_error("Virtual call has no trusted source context");
+                function = virtual_dispatch(e, arguments[0]);
+            }
+            throw FunctionCall{std::move(function), e.id, std::move(arguments)};
         }
         case Expression::Op::Literal:
             return e.value;
@@ -3846,7 +4271,8 @@ struct Evaluator {
                 const auto &element = *e.elements[i - 1];
                 auto input = evaluate(element);
                 auto item = box_value(input, element.type);
-                if (e.reference_values && element.type != Type::Object && element.type != Type::List) {
+                if (e.reference_values && element.type != Type::Object && element.type != Type::List &&
+                    element.type != Type::Interface && element.type != Type::Delegate) {
                     std::shared_ptr<const LslStringReference> field;
                     if (auto ref = std::get_if<std::shared_ptr<const LslStringReference>>(&input))
                         field = *ref;
@@ -7648,10 +8074,37 @@ struct Evaluator {
             }
         }
         case Expression::Op::ScriptArrayNew: {
+            if (!e.script_type->array_rank) {
+                // Ordinary instance fixed lanes use the same initial admission
+                // rule as generated arrays; pointed-to class objects cost zero.
+                constexpr std::array<std::uint32_t, 11> widths{0, 2, 8, 4, 0, 0, 32, 0, 24, 0, 8};
+                std::uint32_t own = 0;
+                for (std::size_t lane = 0; lane < 11; ++lane)
+                    own += e.script_type->instance_sizes[lane] * widths[lane];
+                if (check_class_heap)
+                    check_class_heap(std::bit_cast<std::int32_t>(own));
+                return make_lsl_script_class(e.script_type);
+            }
             std::vector<std::int32_t> dimensions{value_get<std::int32_t>(evaluate(*e.right))};
             for (const auto &dimension : e.elements)
                 dimensions.push_back(value_get<std::int32_t>(evaluate(*dimension)));
             return make_lsl_script_array(e.script_type, dimensions, class_heap_hooks());
+        }
+        case Expression::Op::InterfaceCast: {
+            const auto value = evaluate(*e.left);
+            if (e.left->type == Type::ScriptClass)
+                return lsl_script_class_cached_interface(script_class(value), e.slot);
+            if (!interface_from_object)
+                throw std::runtime_error("Interface conversion lacks source context");
+            return interface_from_object(e.script_type, value);
+        }
+        case Expression::Op::InterfaceToClass: {
+            const auto value = evaluate(*e.left);
+            const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+            if (!table && !std::holds_alternative<LslNullObject>(value))
+                throw std::invalid_argument("Invalid interface cast carrier");
+            const auto target = lsl_interface_table_target(table ? *table : nullptr);
+            return target ? cast_script_class(target, e.script_type) : LslValue{LslNullObject{}};
         }
         case Expression::Op::ScriptClassCast: {
             return cast_script_class(evaluate(*e.left), e.script_type);
@@ -7661,16 +8114,28 @@ struct Evaluator {
         case Expression::Op::ScriptClassField:
             return read_class_target(resolve_class_target(e));
         case Expression::Op::ScriptArrayLength: {
+            const auto argument = e.right ? std::optional{value_get<std::int32_t>(evaluate(*e.right))} : std::nullopt;
             const auto instance = script_class(evaluate(*e.left));
-            if (e.right)
-                return lsl_script_array_length(instance, value_get<std::int32_t>(evaluate(*e.right)));
-            return lsl_script_array_length(instance);
+            const auto rank = e.left->script_type->array_rank;
+            if (argument) {
+                const auto dimension = *argument;
+                if (dimension < 0 || static_cast<std::uint32_t>(dimension) >= rank)
+                    return std::int32_t{0};
+                return value_get<std::int32_t>(
+                    lsl_script_class_field(instance, 3, static_cast<std::size_t>(dimension)));
+            }
+            std::int32_t length = 1;
+            for (std::uint32_t dimension = 0; dimension < rank; ++dimension)
+                length =
+                    wrap(static_cast<std::uint32_t>(length) * static_cast<std::uint32_t>(value_get<std::int32_t>(
+                                                                  lsl_script_class_field(instance, 3, dimension))));
+            return length;
         }
         case Expression::Op::ScriptArrayIndex: {
-            const auto instance = script_class(evaluate(*e.left));
             std::vector<std::int32_t> indices{value_get<std::int32_t>(evaluate(*e.right))};
             for (const auto &index : e.elements)
                 indices.push_back(value_get<std::int32_t>(evaluate(*index)));
+            const auto instance = script_class(evaluate(*e.left));
             auto index = indices[0];
             for (std::size_t i = 1; i < indices.size(); ++i)
                 index = wrap(static_cast<std::uint32_t>(index) * static_cast<std::uint32_t>(value_get<std::int32_t>(
@@ -7680,7 +8145,7 @@ struct Evaluator {
         }
         case Expression::Op::ScriptArraySet: {
             const auto target = resolve_class_target(e);
-            write_class_target(target, evaluate(*e.z));
+            write_class_target(target, *target.assigned_value);
             return std::int32_t{0};
         }
         case Expression::Op::CompoundAssign: {
@@ -7688,6 +8153,28 @@ struct Evaluator {
             const auto right_value = evaluate(*e.right);
             const auto target = resolve_class_target(*e.left);
             const auto left_value = read_class_target(target);
+            if (e.type != Type::Integer && e.type != Type::Character && e.type != Type::Float) {
+                // Reuse ordinary spatial/text/List operators after resolving
+                // the target once. These literal operands contain the already
+                // evaluated values, so a suspended RHS is never replayed.
+                Expression operation;
+                operation.op = e.compound_operator;
+                operation.type = e.type;
+                operation.reference_values = e.reference_values;
+                operation.left = std::make_unique<Expression>();
+                operation.left->type = e.left->type;
+                operation.left->value = left_value;
+                operation.right = std::make_unique<Expression>();
+                operation.right->type = e.right->type;
+                operation.right->value = right_value;
+                auto evaluator = *this;
+                // Synthetic nodes have no source IDs and must not alias the
+                // source-expression suspension cache.
+                evaluator.evaluations = nullptr;
+                const auto value = evaluator.evaluate(operation);
+                write_class_target(target, value);
+                return value;
+            }
             if (e.type == Type::Float) {
                 const auto numeric_value = [](const LslValue &value) {
                     if (const auto *integer = value_get_if<std::int32_t>(&value))
@@ -7769,7 +8256,7 @@ struct Evaluator {
             return value;
         }
         case Expression::Op::Assign: {
-            if (e.left->op == Expression::Op::ScriptArrayElement || e.left->op == Expression::Op::ScriptClassField) {
+            if (class_storage_target(*e.left)) {
                 // Unlike compound assignment, simple assignment resolves the
                 // receiver and indices before evaluating its RHS.
                 const auto target = resolve_class_target(*e.left);
@@ -7799,7 +8286,7 @@ struct Evaluator {
             return value;
         }
         case Expression::Op::Update: {
-            if (e.left->op == Expression::Op::ScriptArrayElement || e.left->op == Expression::Op::ScriptClassField) {
+            if (class_storage_target(*e.left)) {
                 const auto target = resolve_class_target(*e.left);
                 const auto old_value = read_class_target(target);
                 if (e.left->type == Type::Float) {
@@ -8664,7 +9151,9 @@ struct Evaluator {
             const auto right = evaluate(*e.right);
             const auto left = evaluate(*e.left);
             if (e.left->type == Type::Object || e.right->type == Type::Object || e.left->type == Type::ScriptClass ||
-                e.right->type == Type::ScriptClass) {
+                e.right->type == Type::ScriptClass || e.left->type == Type::Associative ||
+                e.right->type == Type::Associative || e.left->type == Type::Interface ||
+                e.right->type == Type::Interface || e.left->type == Type::Delegate || e.right->type == Type::Delegate) {
                 const auto equal = object_equal(left, right);
                 return std::int32_t(e.op == Expression::Op::Equal ? equal : !equal);
             }
@@ -8758,8 +9247,17 @@ struct Evaluator {
                     if (type == Type::List) {
                         const auto list = list_reference(value);
                         result->items.insert(result->items.end(), list->items.begin(), list->items.end());
-                    } else
-                        result->items.push_back(box_value(value, type));
+                    } else {
+                        auto item = box_value(value, type);
+                        if (e.reference_values && type != Type::Object && type != Type::Interface &&
+                            type != Type::Delegate) {
+                            std::shared_ptr<const LslStringReference> field;
+                            if (const auto *reference = std::get_if<std::shared_ptr<const LslStringReference>>(&value))
+                                field = *reference;
+                            item = make_lsl_object_box(std::move(item), std::move(field));
+                        }
+                        result->items.push_back(std::move(item));
+                    }
                 };
                 append(left, e.left->type);
                 append(right, e.right->type);
@@ -8869,8 +9367,51 @@ struct ScriptState {
     std::uint64_t event_mask = 0;
 };
 
+// Exact copied source spans; all emitted bytes outside these spans are synthetic.
+struct OrdinarySourceSpan {
+    std::size_t lowered_begin = 0, original_begin = 0, length = 0;
+};
+
+struct OrdinaryClassBridge {
+    std::string native_basename;
+    ScriptTypeRef descriptor;
+    std::string receiver_local, allocated_local;
+    std::string original_qualified_signature;
+    std::vector<std::string> source_parameter_types;
+    std::string source_result_type;
+};
+
+struct OrdinaryAbstractVirtualDeclaration {
+    ScriptTypeRef declaring_type;
+    std::size_t slot = 0;
+    LslScriptClassVirtualBinding binding;
+};
+
+LslValue cached_delegate_clr_type_name(std::string_view signature) {
+    static std::mutex cache_mutex;
+    static std::map<std::string, LslValue> cache;
+    const std::lock_guard guard(cache_mutex);
+    const std::string key(signature);
+    if (const auto found = cache.find(key); found != cache.end())
+        return found->second;
+    return cache.emplace(key, make_lsl_reference_string(framework::utf16(key))).first->second;
+}
+
+struct OrdinaryInterfaceCallDeclaration {
+    ScriptTypeRef interface_type;
+    std::size_t slot = 0;
+    std::string source_method, delegate_signature;
+};
+
 class LslProgram {
   public:
+    std::map<std::string, ScriptTypeRef> interface_types;
+    std::map<std::string, DelegateTypeRef> delegate_types;
+    // sdDelTypes belongs to the compiled code object, not its source hash or VM.
+    mutable std::mutex delegate_type_name_mutex;
+    mutable std::map<std::string, LslValue> delegate_type_names;
+    std::map<std::string, OrdinaryInterfaceCallDeclaration> interface_calls;
+    std::map<std::string, OrdinaryAbstractVirtualDeclaration> abstract_virtual_calls;
     std::map<std::string, ScriptState> states;
     std::vector<std::string> state_order{"default"};
     std::vector<Instruction> globals;
@@ -8880,6 +9421,9 @@ class LslProgram {
     std::map<std::string, ScriptTypeRef> script_types;
     std::map<std::string, Handler> functions;
     std::shared_ptr<ExpressionNodes> expressions;
+    std::vector<OrdinarySourceSpan> ordinary_source_spans;
+    std::map<std::string, std::vector<OrdinaryClassBridge>> ordinary_class_bridge;
+    bool ordinary_source_locations_normalized = false;
     bool global_initializer_complex = false;
     Handler global_initializer_handler;
     bool uses_event_dequeue = false;
@@ -8889,8 +9433,856 @@ class LslProgram {
 };
 
 namespace {
+
+bool supported_source_reference_array(const LslProgram &program, const LslScriptClassDescriptor &array) {
+    const auto *current = &array;
+    std::set<std::string> visited;
+    for (std::size_t depth = 0; depth <= program.script_types.size(); ++depth) {
+        if (!visited.insert(current->canonical_name).second)
+            return false;
+        if (const auto element = program.script_types.find(current->element_type);
+            element != program.script_types.end() && element->second) {
+            if (element->second->array_rank) {
+                if (!supported_lsl_generated_array_child_descriptor(*current, *element->second))
+                    return false;
+                current = element->second.get();
+                continue;
+            }
+            if (supported_lsl_generated_class_array_descriptor(*current, *element->second))
+                return true;
+        }
+        if (const auto element = program.interface_types.find(current->element_type);
+            element != program.interface_types.end() && element->second &&
+            supported_lsl_generated_interface_array_descriptor(*current, *element->second))
+            return true;
+        if (const auto element = program.delegate_types.find(current->element_type);
+            element != program.delegate_types.end() && element->second &&
+            supported_lsl_generated_delegate_array_descriptor(*current, *element->second))
+            return true;
+        return false;
+    }
+    return false;
+}
+
+// Bounded ordinary-class lowering keeps execution in the existing resumable
+// source-function engine. Original CLR class-frame import is a separate adapter.
+LslValue restore_interface_parameter(const LslProgram &program, const ScriptTypeRef &expected, const LslValue &value) {
+    if (!expected || !expected->is_interface || !program.interface_types.contains(expected->canonical_name) ||
+        !same_script_type(program.interface_types.at(expected->canonical_name), expected))
+        throw std::invalid_argument("Interface conversion has no trusted source declaration");
+    const auto &raw = object_payload(value);
+    if (std::holds_alternative<LslNullObject>(raw))
+        return LslNullObject{};
+    std::shared_ptr<const LslScriptClass> target;
+    if (const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&raw))
+        target = lsl_interface_table_target(*table);
+    else if (const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&raw))
+        target = *instance;
+    else
+        throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + object_clr_name(raw) +
+                                 "' to type 'OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj'.");
+    return lsl_script_class_named_interface(target, expected->canonical_name);
+}
+
+std::string source_type_name(Type type, const ScriptTypeRef &script = {}, const DelegateTypeRef &delegate_type = {}) {
+    if (delegate_type)
+        return delegate_type->canonical_name;
+    if (script)
+        return script->canonical_name;
+    constexpr std::array<std::string_view, 13> names{"integer",  "float", "string",   "key",  "vector",
+                                                     "rotation", "list",  "void",     "char", "object",
+                                                     "class",    "array", "interface"};
+    return std::string(names.at(static_cast<std::size_t>(type)));
+}
+
+std::string source_function_delegate_signature(const LslProgram &program, const std::string &identity) {
+    const auto &handler = program.functions.at(identity);
+    std::string signature =
+        source_type_name(handler.return_type, handler.return_script_type, handler.return_delegate_type) + "(";
+    for (std::size_t i = 0; i < handler.parameter_count; ++i) {
+        if (i)
+            signature += ',';
+        signature +=
+            source_type_name(handler.local_types.at(i), local_script_type(handler, i), local_delegate_type(handler, i));
+    }
+    return signature + ")";
+}
+
+std::string source_global_function_name(const LslProgram &program, const std::string &identity) {
+    const auto &handler = program.functions.at(identity);
+    const auto colon = identity.find(':');
+    if (colon == std::string::npos || handler.receiver_script_type)
+        throw std::invalid_argument("Not a trusted source global function");
+    const auto signature = source_function_delegate_signature(program, identity);
+    return identity.substr(0, colon) + signature.substr(signature.find('('));
+}
+
+void trusted_script_delegate_continuation(const LslProgram &program, const Expression &call,
+                                          const std::string &callee) {
+    if (!call.delegate_call_type || call.elements.empty() || !call.ordinary_member_call)
+        throw std::invalid_argument("Invalid static delegate continuation metadata");
+    const auto declaration = program.delegate_types.find(call.delegate_call_type->canonical_name);
+    const auto function = program.functions.find(callee);
+    if (declaration == program.delegate_types.end() ||
+        !same_delegate_type(declaration->second, call.delegate_call_type) || function == program.functions.end() ||
+        function->second.receiver_script_type || function->second.parameter_count + 1 != call.elements.size() ||
+        source_function_delegate_signature(program, callee) != call.delegate_call_type->delegate_signature)
+        throw std::invalid_argument("Saved delegate callee differs from source static ABI");
+    (void)source_global_function_name(program, callee);
+}
+
+std::string trusted_script_delegate_function(const LslProgram &program, const LslScriptDelegate &value) {
+    const auto declared = program.delegate_types.find(value.delegate_type_name);
+    if (declared == program.delegate_types.end() || !declared->second ||
+        declared->second->source_hash != program.source_hash || value.program_hash != program.source_hash ||
+        declared->second->delegate_signature != value.delegate_signature)
+        throw std::invalid_argument("Delegate type differs from trusted source declaration");
+    std::optional<std::string> selected;
+    for (const auto &[identity, handler] : program.functions) {
+        if (handler.receiver_script_type)
+            continue;
+        const auto colon = identity.find(':');
+        if (colon == std::string::npos)
+            continue;
+        std::string parameters = "(";
+        for (std::size_t i = 0; i < handler.parameter_count; ++i) {
+            if (i)
+                parameters += ',';
+            parameters += source_type_name(handler.local_types.at(i), local_script_type(handler, i),
+                                           local_delegate_type(handler, i));
+        }
+        parameters += ')';
+        if (identity.substr(0, colon) + parameters != value.source_method ||
+            source_type_name(handler.return_type, handler.return_script_type, handler.return_delegate_type) +
+                    parameters !=
+                value.delegate_signature)
+            continue;
+        if (selected)
+            throw std::invalid_argument("Ambiguous trusted delegate source method");
+        selected = identity;
+    }
+    if (!selected)
+        throw std::invalid_argument("Delegate method is absent from trusted source");
+    if (!value.native_function.empty() && value.native_function != *selected)
+        throw std::invalid_argument("Delegate helper differs from trusted source");
+    return *selected;
+}
+
+std::string normalized_delegate_signature(std::string_view text) {
+    Lexer lexer(text);
+    std::string result;
+    for (auto part = lexer.next(); part.kind != Kind::End; part = lexer.next())
+        result += part.text == "key" ? "string" : part.text == "quaternion" ? "rotation" : part.text;
+    return result;
+}
+
+std::string trusted_class_source_function(const LslProgram &program, std::string_view source_method,
+                                          std::string_view delegate_signature) {
+    const auto paren = source_method.find('(');
+    const auto group = program.ordinary_class_bridge.find(std::string(source_method.substr(0, paren)));
+    if (paren == std::string_view::npos || group == program.ordinary_class_bridge.end())
+        throw std::invalid_argument("Interface delegate has no trusted source method");
+    std::optional<std::string> selected;
+    for (const auto &bridge : group->second) {
+        if (bridge.original_qualified_signature != source_method || bridge.receiver_local.empty() ||
+            !bridge.allocated_local.empty())
+            continue;
+        std::string signature = bridge.source_result_type + "(";
+        for (std::size_t i = 0; i < bridge.source_parameter_types.size(); ++i) {
+            if (i)
+                signature += ',';
+            signature += bridge.source_parameter_types[i];
+        }
+        signature += ')';
+        if (!lsl_interface_implementation_signature_compatible(signature, delegate_signature))
+            continue;
+        for (const auto &[identity, handler] : program.functions) {
+            if (!identity.starts_with(bridge.native_basename + ":") ||
+                handler.parameter_count != bridge.source_parameter_types.size() + 1 ||
+                !same_script_type(handler.receiver_script_type, bridge.descriptor))
+                continue;
+            bool matches =
+                source_type_name(handler.return_type, handler.return_script_type) == bridge.source_result_type;
+            for (std::size_t i = 0; i < bridge.source_parameter_types.size(); ++i)
+                matches =
+                    matches && source_type_name(handler.local_types.at(i + 1), local_script_type(handler, i + 1)) ==
+                                   bridge.source_parameter_types[i];
+            if (!matches)
+                continue;
+            if (selected)
+                throw std::invalid_argument("Interface delegate source helper is ambiguous");
+            selected = identity;
+        }
+    }
+    if (!selected)
+        throw std::invalid_argument("Interface delegate source helper is unavailable");
+    return *selected;
+}
+
+std::string source_class_function_name(const LslProgram &program, const std::string &native_function) {
+    for (const auto &[name, bridges] : program.ordinary_class_bridge)
+        for (const auto &bridge : bridges) {
+            if (!native_function.starts_with(bridge.native_basename + ":"))
+                continue;
+            std::string signature = bridge.source_result_type + "(";
+            for (std::size_t i = 0; i < bridge.source_parameter_types.size(); ++i) {
+                if (i)
+                    signature += ',';
+                signature += bridge.source_parameter_types[i];
+            }
+            signature += ')';
+            try {
+                if (trusted_class_source_function(program, bridge.original_qualified_signature, signature) ==
+                    native_function)
+                    return bridge.original_qualified_signature;
+            } catch (const std::exception &) {
+            }
+        }
+    throw std::invalid_argument("Restored interface callee has no source method identity");
+}
+
+struct ResolvedInterfaceCall {
+    std::string native_function, source_method, delegate_signature;
+    std::shared_ptr<const LslScriptClass> target;
+};
+
+ResolvedInterfaceCall trusted_interface_call(const LslProgram &program, const Expression &call,
+                                             const LslValue &receiver, bool portable_checkpoint = false) {
+    const auto declaration = program.interface_calls.find(required_text(call.value));
+    if (!call.ordinary_interface_slot || !call.ordinary_receiver_static_type || !call.ordinary_member_call ||
+        declaration == program.interface_calls.end() || !call.ordinary_receiver_static_type->is_interface ||
+        declaration->second.slot != *call.ordinary_interface_slot ||
+        !same_script_type(declaration->second.interface_type, call.ordinary_receiver_static_type))
+        throw std::invalid_argument("Interface call differs from trusted static source declaration");
+    if (std::holds_alternative<LslNullObject>(receiver))
+        throw std::runtime_error("NullReferenceException: Object reference not set to an instance of an object.");
+    const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&receiver);
+    if (!table || !*table || !valid_lsl_interface_table_storage(**table))
+        throw std::invalid_argument("Invalid interface table receiver");
+    const auto slot = *call.ordinary_interface_slot;
+    if (slot >= (*table)->methods.size())
+        throw std::runtime_error("IndexOutOfRangeException: Index was outside the bounds of the array.");
+    const auto &method = (*table)->methods[slot];
+    if (!method || !method->target)
+        throw std::runtime_error("NullReferenceException: Object reference not set to an instance of an object.");
+    if (method->delegate_signature != declaration->second.delegate_signature)
+        throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + method->delegate_signature +
+                                 "' to type '" + declaration->second.delegate_signature + "'.");
+    const auto native = trusted_class_source_function(program, method->source_method, method->delegate_signature);
+    const auto &handler = program.functions.at(native);
+    const auto &actual = method->target->descriptor;
+    const auto local = actual ? program.script_types.find(actual->canonical_name) : program.script_types.end();
+    if (!actual || local == program.script_types.end() || !same_script_type(local->second, actual) ||
+        !valid_lsl_script_class_storage(*method->target) || !handler.receiver_script_type ||
+        !lsl_script_class_is_a(*actual, *handler.receiver_script_type) ||
+        (!method->native_function.empty() && method->native_function != native) ||
+        (!portable_checkpoint &&
+         (method->native_function != native || actual->type_name_owner != local->second->type_name_owner)))
+        throw std::invalid_argument("Interface delegate target/helper differs from trusted source");
+    return {native, method->source_method, method->delegate_signature, method->target};
+}
+
+void trusted_interface_continuation(const LslProgram &program, const Expression &call, const std::string &saved_callee,
+                                    const LslValue &saved_this, bool pending_restore,
+                                    const std::optional<framework::Uuid> &source_owner = {}) {
+    const auto declaration = program.interface_calls.find(required_text(call.value));
+    if (!call.ordinary_interface_slot || !call.ordinary_receiver_static_type || !call.ordinary_member_call ||
+        declaration == program.interface_calls.end() || !call.ordinary_receiver_static_type->is_interface ||
+        declaration->second.slot != *call.ordinary_interface_slot ||
+        !same_script_type(declaration->second.interface_type, call.ordinary_receiver_static_type))
+        throw std::invalid_argument("Invalid static interface continuation declaration");
+    const auto found = program.functions.find(saved_callee);
+    if (found == program.functions.end() || !found->second.receiver_script_type ||
+        found->second.parameter_count != call.elements.size())
+        throw std::invalid_argument("Interface continuation has no trusted class Handler");
+    const auto source_method = source_class_function_name(program, saved_callee);
+    if (trusted_class_source_function(program, source_method, declaration->second.delegate_signature) != saved_callee)
+        throw std::invalid_argument("Interface continuation source Handler ABI mismatch");
+    if (std::holds_alternative<LslNullObject>(saved_this)) {
+        if (!pending_restore)
+            throw std::invalid_argument("Interface this placeholder has no pending source restore");
+        return;
+    }
+    const auto *target = std::get_if<std::shared_ptr<const LslScriptClass>>(&saved_this);
+    if (!target || !*target || !(*target)->descriptor || !valid_lsl_script_class_storage(**target))
+        throw std::invalid_argument("Invalid saved interface method target");
+    const auto &actual = (*target)->descriptor;
+    const auto local = program.script_types.find(actual->canonical_name);
+    if (local == program.script_types.end() || !same_script_type(local->second, actual) ||
+        !lsl_script_class_is_a(*actual, *found->second.receiver_script_type) ||
+        (!actual->type_name_owner.is_zero() && actual->type_name_owner != local->second->type_name_owner &&
+         (!source_owner || actual->type_name_owner != *source_owner)))
+        throw std::invalid_argument("Saved interface method target is outside trusted source code ownership");
+}
+
+const LslScriptClassVirtualBinding &trusted_static_virtual_binding(const LslProgram &program, const Expression &call) {
+    if (!call.ordinary_virtual_slot || !call.ordinary_receiver_static_type || !call.ordinary_member_call ||
+        *call.ordinary_virtual_slot >= call.ordinary_receiver_static_type->virtual_slots.size())
+        throw std::invalid_argument("Invalid static virtual source metadata");
+    const auto slot = *call.ordinary_virtual_slot;
+    const auto &expected = *call.ordinary_receiver_static_type;
+    const auto &binding = expected.virtual_slots[slot];
+    const auto identity = required_text(call.value);
+    if (!binding.native_function.empty() && binding.native_function == identity)
+        return binding;
+    const auto declaration = program.abstract_virtual_calls.find(identity);
+    if (declaration == program.abstract_virtual_calls.end() || declaration->second.slot != slot ||
+        !lsl_script_class_is_a(expected, *declaration->second.declaring_type) || !binding.declaring_type.empty() ||
+        !binding.source_method.empty() || !binding.delegate_signature.empty() || !binding.native_function.empty() ||
+        program.functions.contains(identity))
+        throw std::invalid_argument("Abstract static virtual call differs from trusted declaration");
+    return declaration->second.binding;
+}
+
+std::string trusted_virtual_function(const LslProgram &program, const Expression &call, const LslValue &receiver,
+                                     bool portable_checkpoint = false) {
+    if (!call.ordinary_virtual_slot || !call.ordinary_receiver_static_type || !call.ordinary_member_call)
+        throw std::invalid_argument("Invalid ordinary virtual call metadata");
+    if (std::holds_alternative<LslNullObject>(receiver))
+        throw std::runtime_error("NullReferenceException: Object reference not set to an instance of an object.");
+    const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&receiver);
+    if (!instance || !*instance || !(*instance)->descriptor)
+        throw std::invalid_argument("Invalid virtual instance receiver");
+    const auto &actual = (*instance)->descriptor;
+    const auto &expected = call.ordinary_receiver_static_type;
+    const auto slot = *call.ordinary_virtual_slot;
+    if (expected->array_rank || actual->array_rank || !lsl_script_class_is_a(*actual, *expected) ||
+        slot >= expected->virtual_slots.size() || slot >= actual->virtual_slots.size())
+        throw std::invalid_argument("Virtual call static receiver/slot differs from source");
+    const auto &static_binding = trusted_static_virtual_binding(program, call);
+    const auto local = program.script_types.find(actual->canonical_name);
+    if (local == program.script_types.end() || local->second->source_hash != actual->source_hash ||
+        !same_script_type(local->second, actual) || slot >= local->second->virtual_slots.size())
+        throw std::invalid_argument("Virtual receiver has no validated source descriptor");
+    const auto &binding = local->second->virtual_slots[slot];
+    const auto &supplied = actual->virtual_slots[slot];
+    if (supplied.declaring_type != binding.declaring_type || supplied.source_method != binding.source_method ||
+        supplied.delegate_signature != binding.delegate_signature || binding.native_function.empty() ||
+        (!supplied.native_function.empty() && supplied.native_function != binding.native_function) ||
+        (!portable_checkpoint && (supplied.native_function != binding.native_function ||
+                                  actual->type_name_owner != local->second->type_name_owner)))
+        throw std::invalid_argument("Virtual binding is foreign, unbound or differs from trusted source");
+    // Class vtables store the actual override's delegate type. Unlike an
+    // interface's declared mapping, a different anonymous delegate signature
+    // cannot be cast to the static class call's expected delegate type.
+    if (binding.delegate_signature != static_binding.delegate_signature)
+        throw std::runtime_error("InvalidCastException: Unable to cast object of type '" + binding.delegate_signature +
+                                 "' to type '" + static_binding.delegate_signature + "'.");
+    const auto function = program.functions.find(binding.native_function);
+    if (function == program.functions.end() || !function->second.receiver_script_type ||
+        function->second.receiver_script_type->canonical_name != binding.declaring_type)
+        throw std::invalid_argument("Virtual source helper identity is unavailable");
+    return binding.native_function;
+}
+
+struct OrdinaryFieldSyntax {
+    std::string type, name, initializer;
+    std::optional<std::size_t> initializer_original;
+    bool new_member = false;
+};
+
+struct OrdinaryMethodSyntax {
+    std::string name, result, parameters, body, function;
+    bool constructor = false;
+    std::optional<std::size_t> parameters_original, body_original;
+    bool virtual_method = false, override_method = false, new_member = false, abstract_method = false;
+    std::string base_arguments;
+    std::optional<std::size_t> base_arguments_original;
+    bool explicit_base = false;
+    std::vector<std::string> interface_implementations;
+};
+
+struct OrdinaryInterfaceMethodSyntax {
+    std::string name, result, parameters, function;
+};
+
+struct OrdinaryInterfaceSyntax {
+    std::string name;
+    std::vector<OrdinaryInterfaceMethodSyntax> methods;
+};
+
+struct OrdinaryClassSyntax {
+    std::string name, allocator, initializer, factory, receiver, allocated, base_name;
+    std::vector<OrdinaryFieldSyntax> fields;
+    std::vector<OrdinaryMethodSyntax> methods;
+    std::vector<std::string> parents, interfaces;
+};
+
+struct OrdinarySourceSyntax {
+    std::string source;
+    std::vector<OrdinaryClassSyntax> classes;
+    std::vector<std::size_t> allocation_offsets;
+    std::vector<OrdinarySourceSpan> source_spans;
+    std::vector<OrdinaryInterfaceSyntax> interfaces;
+};
+
+OrdinarySourceSyntax lower_ordinary_classes(std::string_view source) {
+    OrdinarySourceSyntax out{std::string(source), {}, {}, {}};
+    if (source.find("class") == std::string_view::npos && source.find("interface") == std::string_view::npos)
+        return out;
+    Lexer lexer(source);
+    std::vector<Token> tokens;
+    for (auto token = lexer.next(); token.kind != Kind::End; token = lexer.next())
+        tokens.push_back(token);
+    tokens.push_back(Token{Kind::End, {}});
+    // Choose a deterministic namespace absent from every original identifier.
+    // Valid source names remain valid; no reserved-prefix rejection is needed.
+    std::string internal_prefix = "__native_class_";
+    while (std::ranges::any_of(tokens, [&](const Token &token) {
+        return token.kind == Kind::Name && token.text.starts_with(internal_prefix);
+    }))
+        internal_prefix += '_';
+    std::vector<std::size_t> lines{0};
+    for (std::size_t i = 0; i < source.size(); ++i)
+        if (source[i] == '\n')
+            lines.push_back(i + 1);
+    auto offset = [&](const Token &t) {
+        auto byte = lines.at(t.line - 1);
+        std::size_t column = 1;
+        while (byte < source.size()) {
+            const auto unit = static_cast<unsigned char>(source[byte]);
+            if (column >= t.column && (unit & 0xc0u) != 0x80u)
+                break;
+            if ((unit & 0xc0u) != 0x80u)
+                column += unit >= 0xf0u && unit <= 0xf4u ? 2 : 1;
+            ++byte;
+        }
+        return byte;
+    };
+    auto reject = [&](const Token &t, std::string message) { fail(t, std::move(message)); };
+    std::vector<std::pair<std::size_t, std::size_t>> erased;
+    std::string functions;
+    const auto append_copy = [&](std::string_view text, const std::optional<std::size_t> original) {
+        if (original && !text.empty())
+            out.source_spans.push_back({functions.size(), *original, text.size()});
+        functions += text;
+    };
+    unsigned depth = 0;
+    for (std::size_t i = 0; i < tokens.size();) {
+        if ((tokens[i].kind == Kind::String || tokens[i].kind == Kind::Character)) {
+            ++i;
+            continue;
+        }
+        if (tokens[i].text == "{") {
+            ++depth;
+            ++i;
+            continue;
+        }
+        if (tokens[i].text == "}") {
+            --depth;
+            ++i;
+            continue;
+        }
+        if (!depth && tokens[i].text == "public" && i + 1 < tokens.size() && tokens[i + 1].text == "interface")
+            reject(tokens[i], "looking for var name, type, state or default, script-defined type declaration");
+        if (!depth && tokens[i].text == "interface") {
+            const auto begin = i++;
+            if (!lexer.arrays_enabled() || i >= tokens.size() || tokens[i].kind != Kind::Name)
+                reject(tokens[begin], "expected enabled source interface name");
+            OrdinaryInterfaceSyntax declaration;
+            declaration.name = tokens[i++].text;
+            if (i >= tokens.size() || tokens[i++].text != "{")
+                reject(tokens[begin], "expected source interface body");
+            while (i < tokens.size() && tokens[i].text != "}") {
+                OrdinaryInterfaceMethodSyntax method;
+                const auto member = i;
+                method.result = tokens[i++].text;
+                while (i < tokens.size() && tokens[i].text == "[") {
+                    method.result += '[';
+                    ++i;
+                    while (i < tokens.size() && tokens[i].text == ",") {
+                        method.result += ',';
+                        ++i;
+                    }
+                    if (i >= tokens.size() || tokens[i].text != "]")
+                        reject(tokens[member], "invalid source interface result rank");
+                    method.result += ']';
+                    ++i;
+                }
+                if (i >= tokens.size() || tokens[i].kind != Kind::Name)
+                    reject(tokens[member], "expected source interface method name");
+                method.name = tokens[i++].text;
+                method.function =
+                    internal_prefix + "interface_" + std::to_string(out.interfaces.size()) + "_" + method.name;
+                if (i >= tokens.size() || tokens[i].text != "(")
+                    reject(tokens[member], "expected source interface method parameters");
+                const auto parameter_begin = offset(tokens[i++]) + 1;
+                while (i < tokens.size() && tokens[i].text != ")")
+                    ++i;
+                if (i >= tokens.size())
+                    reject(tokens[member], "unterminated source interface parameters");
+                method.parameters = std::string(source.substr(parameter_begin, offset(tokens[i]) - parameter_begin));
+                ++i;
+                if (i >= tokens.size() || tokens[i++].text != ";")
+                    reject(tokens[member], "source interface method requires declaration only");
+                declaration.methods.push_back(std::move(method));
+            }
+            if (i >= tokens.size())
+                reject(tokens[begin], "unterminated source interface body");
+            const auto end = offset(tokens[i++]) + 1;
+            erased.emplace_back(offset(tokens[begin]), end);
+            out.interfaces.push_back(std::move(declaration));
+            continue;
+        }
+        if (!depth && tokens[i].text == "abstract" && i + 1 < tokens.size() && tokens[i + 1].text == "class")
+            reject(tokens[i], "looking for var name, type, state or default, script-defined type declaration");
+        if (depth || tokens[i].text != "class") {
+            ++i;
+            continue;
+        }
+        const auto begin = i++;
+        if (!lexer.arrays_enabled())
+            reject(tokens[begin], "ordinary classes require enabled Yengine source extensions");
+        if (i >= tokens.size() || tokens[i].kind != Kind::Name)
+            reject(tokens[begin], "expected ordinary class name");
+        OrdinaryClassSyntax cls;
+        cls.name = tokens[i++].text;
+        const auto prefix = internal_prefix + std::to_string(out.classes.size()) + "_";
+        cls.allocator = prefix + "allocate";
+        cls.initializer = prefix + "initialize_fields";
+        cls.factory = prefix + "new";
+        cls.receiver = prefix + "receiver";
+        cls.allocated = prefix + "allocated";
+        if (i < tokens.size() && tokens[i].text == ":") {
+            ++i;
+            if (i >= tokens.size() || tokens[i].kind != Kind::Name)
+                reject(tokens[begin], "expected ordinary base class name");
+            cls.parents.push_back(tokens[i++].text);
+            while (i < tokens.size() && tokens[i].text == ",") {
+                ++i;
+                if (i >= tokens.size() || tokens[i].kind != Kind::Name)
+                    reject(tokens[begin], "expected class or interface parent name");
+                cls.parents.push_back(tokens[i++].text);
+            }
+        }
+        if (i >= tokens.size() || tokens[i++].text != "{")
+            reject(tokens[begin], "ordinary class requires a single base class and body");
+        bool has_constructor = false;
+        while (i < tokens.size() && tokens[i].text != "}") {
+            if (tokens[i].text != "public")
+                reject(tokens[i], "ordinary class slice requires explicit public members");
+            ++i;
+            const auto declaration = i;
+            OrdinaryMethodSyntax method;
+            while (i < tokens.size() && (tokens[i].text == "virtual" || tokens[i].text == "override" ||
+                                         tokens[i].text == "new" || tokens[i].text == "abstract")) {
+                auto &flag = tokens[i].text == "virtual"    ? method.virtual_method
+                             : tokens[i].text == "override" ? method.override_method
+                             : tokens[i].text == "abstract" ? method.abstract_method
+                                                            : method.new_member;
+                if (flag)
+                    reject(tokens[i], "duplicate ordinary member qualifier");
+                flag = true;
+                ++i;
+            }
+            if ((method.virtual_method && method.override_method) || (method.override_method && method.new_member))
+                reject(tokens[declaration], "conflicting ordinary virtual member qualifiers");
+            if (tokens[i].text == "constructor") {
+                method.constructor = true;
+                method.name = "$ctor";
+                method.result = "";
+                ++i;
+                has_constructor = true;
+            } else {
+                method.result = tokens[i++].text;
+                while (i < tokens.size() && tokens[i].text == "[") {
+                    method.result += '[';
+                    ++i;
+                    while (i < tokens.size() && tokens[i].text == ",") {
+                        method.result += ',';
+                        ++i;
+                    }
+                    if (i >= tokens.size() || tokens[i].text != "]")
+                        reject(tokens[declaration], "invalid field array rank");
+                    method.result += ']';
+                    ++i;
+                }
+                if (i >= tokens.size() || tokens[i].kind != Kind::Name)
+                    reject(tokens[declaration], "expected ordinary field or method name");
+                method.name = tokens[i++].text;
+            }
+            if (i >= tokens.size())
+                reject(tokens[declaration], "incomplete ordinary member");
+            if (tokens[i].text == ";" || tokens[i].text == "=") {
+                if (method.constructor)
+                    reject(tokens[declaration], "constructor requires body");
+                std::string initializer;
+                std::optional<std::size_t> initializer_original;
+                if (tokens[i].text == "=") {
+                    const auto begin = offset(tokens[i++]) + 1;
+                    initializer_original = begin;
+                    unsigned parentheses = 0, brackets = 0, braces = 0;
+                    while (i < tokens.size() && !(tokens[i].text == ";" && !parentheses && !brackets && !braces)) {
+                        if (tokens[i].kind != Kind::String && tokens[i].kind != Kind::Character) {
+                            parentheses += tokens[i].text == "(";
+                            parentheses -= tokens[i].text == ")";
+                            brackets += tokens[i].text == "[";
+                            brackets -= tokens[i].text == "]";
+                            braces += tokens[i].text == "{";
+                            braces -= tokens[i].text == "}";
+                        }
+                        ++i;
+                    }
+                    if (i >= tokens.size())
+                        reject(tokens[declaration], "unterminated field initializer");
+                    initializer = std::string(source.substr(begin, offset(tokens[i]) - begin));
+                }
+                if (method.virtual_method || method.override_method || method.abstract_method)
+                    reject(tokens[declaration], "ordinary field cannot be virtual, override or abstract");
+                cls.fields.push_back(
+                    {method.result, method.name, std::move(initializer), initializer_original, method.new_member});
+                ++i;
+                continue;
+            }
+            if (tokens[i].text != "(")
+                reject(tokens[i], "ordinary member requires a field declaration or method body");
+            const auto opening = i++;
+            const auto parameter_begin = offset(tokens[opening]) + 1;
+            while (i < tokens.size() && tokens[i].text != ")")
+                ++i;
+            if (i >= tokens.size())
+                reject(tokens[opening], "unterminated ordinary method parameters");
+            method.parameters = std::string(source.substr(parameter_begin, offset(tokens[i]) - parameter_begin));
+            method.parameters_original = parameter_begin;
+            ++i;
+            if (i < tokens.size() && tokens[i].text == ":") {
+                if (!method.constructor) {
+                    ++i;
+                    while (i < tokens.size() && tokens[i].kind == Kind::Name) {
+                        method.interface_implementations.push_back(tokens[i++].text);
+                        if (i >= tokens.size() || tokens[i].text != ",")
+                            break;
+                        ++i;
+                    }
+                    if (method.interface_implementations.empty())
+                        reject(tokens[declaration], "expected explicit source interface mapping");
+                } else {
+                    if (cls.parents.empty())
+                        reject(tokens[i], "base constructor initializer requires a derived constructor");
+                    ++i;
+                    if (i + 1 >= tokens.size() || tokens[i].text != "base" || tokens[i + 1].text != "(")
+                        reject(tokens[declaration], "expected base constructor argument list");
+                    i += 2;
+                    method.explicit_base = true;
+                    const auto first = i;
+                    const auto argument_begin = offset(tokens[i - 1]) + 1;
+                    unsigned parentheses = 1;
+                    while (i < tokens.size() && parentheses) {
+                        if (tokens[i].kind != Kind::String && tokens[i].kind != Kind::Character) {
+                            parentheses += tokens[i].text == "(";
+                            parentheses -= tokens[i].text == ")";
+                        }
+                        if (parentheses)
+                            ++i;
+                    }
+                    if (i >= tokens.size())
+                        reject(tokens[first], "unterminated base constructor argument list");
+                    method.base_arguments =
+                        std::string(source.substr(argument_begin, offset(tokens[i]) - argument_begin));
+                    method.base_arguments_original = argument_begin;
+                    ++i;
+                }
+            }
+            method.function = prefix + (method.constructor ? "constructor" : "method_" + method.name);
+            if (method.abstract_method) {
+                if (method.constructor || method.virtual_method || method.override_method || i >= tokens.size() ||
+                    tokens[i].text != ";")
+                    reject(tokens[declaration], "abstract method requires a declaration without a body");
+                ++i;
+                cls.methods.push_back(std::move(method));
+                continue;
+            }
+            if (i >= tokens.size() || tokens[i].text != "{")
+                reject(tokens[declaration], "ordinary method requires body");
+            const auto body_begin = i++;
+            unsigned braces = 1;
+            while (i < tokens.size() && braces) {
+                if ((tokens[i].kind != Kind::String && tokens[i].kind != Kind::Character)) {
+                    braces += tokens[i].text == "{";
+                    braces -= tokens[i].text == "}";
+                }
+                if (braces)
+                    ++i;
+            }
+            if (i >= tokens.size())
+                reject(tokens[body_begin], "unterminated ordinary method body");
+            method.body_original = offset(tokens[body_begin]) + 1;
+            method.body = std::string(
+                source.substr(offset(tokens[body_begin]) + 1, offset(tokens[i]) - offset(tokens[body_begin]) - 1));
+            ++i;
+            method.function = prefix + (method.constructor ? "constructor" : "method_" + method.name);
+            cls.methods.push_back(std::move(method));
+        }
+        if (i >= tokens.size())
+            reject(tokens[begin], "unterminated ordinary class");
+        const auto end = offset(tokens[i++]) + 1;
+        erased.emplace_back(offset(tokens[begin]), end);
+        if (!has_constructor)
+            cls.methods.push_back({"$ctor", "", "", "", prefix + "constructor", true});
+        out.classes.push_back(std::move(cls));
+    }
+    for (auto &cls : out.classes)
+        for (const auto &parent : cls.parents) {
+            const auto interface_decl =
+                std::ranges::find_if(out.interfaces, [&](const auto &candidate) { return candidate.name == parent; });
+            if (interface_decl != out.interfaces.end())
+                cls.interfaces.push_back(parent);
+            else if (cls.base_name.empty())
+                cls.base_name = parent;
+            else
+                fail(tokens.front(), "ordinary classes support one base class");
+        }
+    for (const auto &cls : out.classes) {
+        functions += "\n" + cls.initializer + "(" + cls.name + " " + cls.receiver + "){";
+        for (const auto &field : cls.fields)
+            if (!field.initializer.empty()) {
+                functions += cls.receiver + "." + field.name + "=";
+                append_copy(field.initializer, field.initializer_original);
+                functions += ";";
+            } else if (field.type == "array") {
+                const auto local = cls.allocated + "_array_" + field.name;
+                functions += "array " + local + ";" + cls.receiver + "." + field.name + "=" + local + ";";
+            } else if (field.type == "rotation" || field.type == "quaternion")
+                functions += cls.receiver + "." + field.name + "=ZERO_ROTATION;";
+            else if (field.type == "string" || field.type == "key")
+                functions += cls.receiver + "." + field.name + "=\"\";";
+            else if (field.type == "list")
+                functions += cls.receiver + "." + field.name + "=[];";
+        functions += "}\n";
+        for (const auto &method : cls.methods) {
+            functions += method.result + " " + method.function + "(" + cls.name + " " + cls.receiver;
+            if (!method.parameters.empty()) {
+                functions += ",";
+                append_copy(method.parameters, method.parameters_original);
+            }
+            if (method.abstract_method) {
+                functions += ");\n";
+                continue;
+            }
+            functions += "){";
+            if (method.constructor) {
+                if (method.virtual_method || method.override_method)
+                    fail(tokens.front(), "ordinary constructor cannot be virtual or override");
+                if (!cls.base_name.empty()) {
+                    const auto base = std::ranges::find_if(
+                        out.classes, [&](const auto &candidate) { return candidate.name == cls.base_name; });
+                    if (base == out.classes.end())
+                        fail(tokens.front(), "unknown ordinary base class " + cls.base_name);
+                    const auto constructor = std::ranges::find_if(
+                        base->methods, [](const auto &candidate) { return candidate.constructor; });
+                    functions += constructor->function + "(" + cls.receiver;
+                    if (!method.base_arguments.empty()) {
+                        functions += ",";
+                        append_copy(method.base_arguments, method.base_arguments_original);
+                    }
+                    functions += ");";
+                }
+                functions += cls.initializer + "(" + cls.receiver + ");";
+            }
+            append_copy(method.body, method.body_original);
+            functions += "}\n";
+            if (method.constructor) {
+                functions += cls.name + " " + cls.factory + "(";
+                append_copy(method.parameters, method.parameters_original);
+                functions += "){" + cls.name + " " + cls.allocated + "=";
+                out.allocation_offsets.push_back(functions.size());
+                functions += cls.allocator + "();" + method.function + "(" + cls.allocated;
+                Lexer parameters(method.parameters);
+                auto type = parameters.next();
+                while (type.kind != Kind::End) {
+                    auto name = parameters.next();
+                    if (name.kind != Kind::Name)
+                        reject(tokens.front(), "constructor parameters require simple declared types");
+                    functions += "," + name.text;
+                    const auto separator = parameters.next();
+                    if (separator.kind == Kind::End)
+                        break;
+                    if (separator.text != ",")
+                        reject(tokens.front(), "invalid constructor parameter delimiter");
+                    type = parameters.next();
+                }
+                functions += ");return " + cls.allocated + ";}\n";
+            }
+        }
+    }
+    if (out.classes.empty() && out.interfaces.empty())
+        return out;
+    for (const auto &[first, last] : erased)
+        for (auto i = first; i < last; ++i)
+            if (out.source[i] != '\n' && out.source[i] != '\r')
+                out.source[i] = ' ';
+    Lexer scan(out.source);
+    std::optional<std::size_t> insertion;
+    depth = 0;
+    for (auto token = scan.next(); token.kind != Kind::End; token = scan.next()) {
+        if ((token.kind == Kind::String || token.kind == Kind::Character))
+            continue;
+        if (!depth && token.text == "default") {
+            insertion = offset(token);
+            break;
+        }
+        depth += token.text == "{";
+        depth -= token.text == "}";
+    }
+    if (!insertion)
+        fail(tokens.front(), "ordinary class script requires default state");
+    out.source.insert(*insertion, functions);
+    for (auto &span : out.source_spans)
+        span.lowered_begin += *insertion;
+    if (*insertion)
+        out.source_spans.push_back({0, 0, *insertion});
+    out.source_spans.push_back({*insertion + functions.size(), *insertion, source.size() - *insertion});
+    std::ranges::sort(out.source_spans, {}, &OrdinarySourceSpan::lowered_begin);
+    for (auto &allocation : out.allocation_offsets)
+        allocation += *insertion;
+    return out;
+}
+
 class Parser {
+    std::string original_source;
+    std::vector<OrdinarySourceSpan> ordinary_source_spans;
+    std::map<std::string, std::vector<OrdinaryClassBridge>> ordinary_class_bridge;
+    std::string lowered_source;
     Lexer lexer;
+
+    struct OrdinaryField {
+        SourceType type;
+        std::size_t lane, index;
+    };
+
+    struct OrdinaryInterface {
+        ScriptTypeRef descriptor;
+        std::map<std::string, std::string> methods;
+    };
+
+    struct OrdinaryClass {
+        ScriptTypeRef descriptor;
+        std::map<std::string, OrdinaryField> fields;
+        std::map<std::string, std::string> methods;
+        std::map<std::string, std::string> own_methods;
+        std::vector<LslScriptClassVirtualBinding> virtual_declarations;
+        std::set<std::size_t> abstract_slots;
+        std::string factory, receiver, base_name, constructor;
+        std::map<std::string, std::size_t> own_interfaces;
+    };
+
+    std::map<std::string, OrdinaryClass> ordinary_classes;
+    std::map<std::string, OrdinaryInterface> ordinary_interfaces;
+
+    struct DelegateDeclaration {
+        DelegateTypeRef descriptor;
+        SourceType result;
+        std::vector<SourceType> parameters;
+    };
+
+    std::map<std::string, DelegateDeclaration> delegate_declarations;
+    std::vector<std::string> delegate_declaration_order;
+    std::map<std::string, DelegateTypeRef> global_delegate_types;
+    std::map<std::string, OrdinaryInterfaceCallDeclaration> ordinary_interface_calls;
+    std::map<std::string, std::string> ordinary_function_owners, ordinary_allocators, ordinary_factories;
+    std::set<std::pair<std::size_t, std::size_t>> ordinary_allocation_sites;
+    std::set<std::string> ordinary_abstract_functions;
+    std::string ordinary_owner, parsed_function_name;
     Token token;
     Handler *handler = nullptr;
     std::size_t depth = 0;
@@ -8903,6 +10295,8 @@ class Parser {
     struct Signature {
         Type result = Type::Void;
         ScriptTypeRef result_script_type;
+        DelegateTypeRef result_delegate_type;
+        std::map<std::size_t, DelegateTypeRef> parameter_delegate_types;
         std::vector<ScriptTypeRef> parameter_script_types;
         std::vector<Type> parameters;
         std::string identity;
@@ -8967,6 +10361,8 @@ class Parser {
     }
 
     static std::optional<Type> named_type(std::string_view name, bool characters = false, bool arrays = false) {
+        if (arrays && name == "array")
+            return Type::Associative;
         if (arrays && name == "object")
             return Type::Object;
         if (characters && name == "char")
@@ -8988,7 +10384,63 @@ class Parser {
         return {};
     }
 
+    ScriptTypeRef read_source_reference_array_type(Lexer &input, Token &current, std::string_view element) {
+        if (!input.arrays_enabled())
+            fail(current, "generated arrays require array language support");
+        std::vector<std::uint32_t> ranks;
+        while (current.text == "[") {
+            std::uint32_t rank = 1;
+            current = input.next();
+            while (current.text == ",") {
+                ++rank;
+                current = input.next();
+            }
+            if (current.text != "]")
+                fail(current, "expected generated array rank suffix");
+            ranks.push_back(rank);
+            current = input.next();
+        }
+        std::string nested_element(element);
+        ScriptTypeRef result;
+        for (auto rank = ranks.rbegin(); rank != ranks.rend(); ++rank) {
+            auto descriptor = std::make_shared<LslScriptClassDescriptor>(
+                *make_lsl_script_array_descriptor(descriptor_source_hash, nested_element, *rank));
+            auto [entry, inserted] = script_types.try_emplace(descriptor->canonical_name);
+            if (inserted) {
+                if (class_type_name_owner.is_zero())
+                    class_type_name_owner = framework::Uuid::random();
+                descriptor->class_index =
+                    static_cast<std::int32_t>(script_types.size() - 1 + ordinary_interfaces.size());
+                descriptor->type_name_owner = class_type_name_owner;
+                (void)lsl_script_class_type_name(descriptor);
+                entry->second = std::move(descriptor);
+            }
+            result = entry->second;
+            nested_element = entry->first;
+        }
+        return result;
+    }
+
     std::optional<SourceType> read_source_type(Lexer &input, Token &current) {
+        if (const auto found = delegate_declarations.find(current.text); found != delegate_declarations.end()) {
+            current = input.next();
+            if (current.text == "[")
+                return SourceType{Type::ScriptClass, read_source_reference_array_type(input, current, found->first)};
+            return SourceType{Type::Delegate, {}, found->second.descriptor};
+        }
+        if (const auto found = ordinary_interfaces.find(current.text); found != ordinary_interfaces.end()) {
+            current = input.next();
+            if (current.text == "[")
+                return SourceType{Type::ScriptClass, read_source_reference_array_type(input, current, found->first)};
+            return SourceType{Type::Interface, found->second.descriptor};
+        }
+        if (const auto found = ordinary_classes.find(current.text); found != ordinary_classes.end()) {
+            current = input.next();
+            if (current.text != "[")
+                return SourceType{Type::ScriptClass, found->second.descriptor};
+            return SourceType{Type::ScriptClass, read_source_reference_array_type(
+                                                     input, current, found->second.descriptor->canonical_name)};
+        }
         auto primitive = named_type(current.text, input.chars_enabled(), input.arrays_enabled());
         if (!primitive)
             return {};
@@ -8996,8 +10448,8 @@ class Parser {
         SourceType type{*primitive, {}};
         current = input.next();
         if (current.text == "[" && input.arrays_enabled()) {
-            if (element != "integer" && element != "float" && element != "char")
-                fail(current, "generated array element is not implemented");
+            if (*primitive == Type::Associative)
+                fail(current, "generated arrays of associative arrays are not implemented");
             std::vector<std::uint32_t> ranks;
             while (current.text == "[") {
                 std::uint32_t rank = 1;
@@ -9019,7 +10471,8 @@ class Parser {
                 if (inserted) {
                     if (class_type_name_owner.is_zero())
                         class_type_name_owner = framework::Uuid::random();
-                    descriptor->class_index = static_cast<std::int32_t>(script_types.size() - 1);
+                    descriptor->class_index =
+                        static_cast<std::int32_t>(script_types.size() - 1 + ordinary_interfaces.size());
                     descriptor->type_name_owner = class_type_name_owner;
                     (void)lsl_script_class_type_name(descriptor);
                     entry->second = std::move(descriptor);
@@ -9039,6 +10492,7 @@ class Parser {
             if (const auto type = read_source_type(scan, current)) {
                 signature.result = type->kind;
                 signature.result_script_type = type->script;
+                signature.result_delegate_type = type->delegate;
             }
             const auto name = current;
             if (name.kind != Kind::Name)
@@ -9051,6 +10505,8 @@ class Parser {
                     fail(name, "duplicate global variable");
                 if (signature.result_script_type)
                     global_script_types.emplace(name.text, signature.result_script_type);
+                if (signature.result_delegate_type)
+                    global_delegate_types.emplace(name.text, signature.result_delegate_type);
                 while (current.kind != Kind::End && !(current.kind == Kind::Symbol && current.text == ";"))
                     current = scan.next();
                 if (current.kind == Kind::End)
@@ -9065,6 +10521,8 @@ class Parser {
                     fail(current, "expected function parameter type");
                 signature.parameters.push_back(type->kind);
                 signature.parameter_script_types.push_back(type->script);
+                if (type->delegate)
+                    signature.parameter_delegate_types.emplace(signature.parameters.size() - 1, type->delegate);
                 if (current.kind != Kind::Name)
                     fail(current, "expected function parameter name");
                 current = scan.next();
@@ -9079,6 +10537,9 @@ class Parser {
                 signature.identity += std::to_string(static_cast<int>(signature.parameters[i]));
                 if (signature.parameter_script_types[i])
                     signature.identity += ":" + signature.parameter_script_types[i]->canonical_name;
+                if (const auto nominal = signature.parameter_delegate_types.find(i);
+                    nominal != signature.parameter_delegate_types.end())
+                    signature.identity += ":" + nominal->second->canonical_name;
                 signature.identity += ",";
             }
             auto &overloads = signatures[name.text];
@@ -9086,6 +10547,10 @@ class Parser {
                 fail(name, "duplicate function signature");
             overloads.push_back(std::move(signature));
             current = scan.next();
+            if (current.text == ";" && ordinary_abstract_functions.contains(name.text)) {
+                current = scan.next();
+                continue;
+            }
             if (current.text != "{")
                 fail(current, "expected function body");
             unsigned braces = 1;
@@ -9109,6 +10574,7 @@ class Parser {
         std::size_t slot;
         bool global = false;
         ScriptTypeRef script_type;
+        DelegateTypeRef delegate_type;
     };
 
     std::vector<std::map<std::string, Local>> scopes;
@@ -9225,17 +10691,371 @@ class Parser {
         return e;
     }
 
+    std::unique_ptr<Expression> parse_user_call(const std::string &function,
+                                                std::vector<std::unique_ptr<Expression>> arguments = {},
+                                                bool member = false, std::string_view member_name = {}) {
+        const auto name = token;
+        auto e = std::make_unique<Expression>();
+        e->op = Expression::Op::UserFunction;
+        e->ordinary_member_call = member;
+        if (member && !ordinary_owner.empty()) {
+            const auto &owner = ordinary_classes.at(ordinary_owner);
+            e->ordinary_base_constructor = !owner.base_name.empty() && parsed_function_name == owner.constructor &&
+                                           function == ordinary_classes.at(owner.base_name).constructor;
+        }
+        e->location = {"", static_cast<std::int32_t>(token.line - 1), static_cast<std::int32_t>(token.column - 1)};
+        e->api_call_location = e->location;
+        e->elements = std::move(arguments);
+        require("(");
+        bool first = true;
+        while (!is(")")) {
+            if (!first)
+                require(",");
+            first = false;
+            e->elements.push_back(expression());
+        }
+        require(")");
+        const Signature *selected = nullptr;
+        // Original member lookup prefers an exact source signature, with key
+        // and string equivalent, then requires a unique assignable signature.
+        // It does not rank multiple inexact members by conversion count.
+        const bool ordinary_overload = member || ordinary_factories.contains(function);
+        unsigned best = std::numeric_limits<unsigned>::max();
+        bool ambiguous = false;
+        std::vector<std::string> groups;
+        if (!member_name.empty() && !e->elements.empty() && e->elements[0]->script_type &&
+            e->elements[0]->type != Type::Interface) {
+            for (auto owner_name = e->elements[0]->script_type->canonical_name; !owner_name.empty();) {
+                const auto &owner = ordinary_classes.at(owner_name);
+                if (const auto group = owner.own_methods.find(std::string(member_name));
+                    group != owner.own_methods.end()) {
+                    groups.push_back(group->second);
+                    // Original own-name lookup hides parent groups even when
+                    // argument conversion to that own member is illegal.
+                    break;
+                }
+                owner_name = owner.base_name;
+            }
+        } else
+            groups.push_back(function);
+        for (const auto &group : groups) {
+            for (const auto &candidate : signatures.at(group)) {
+                if (candidate.parameters.size() != e->elements.size())
+                    continue;
+                unsigned score = 0;
+                bool matches = true;
+                for (std::size_t index = 0; index < e->elements.size(); ++index) {
+                    if (!assignable(candidate.parameters[index], *e->elements[index]) ||
+                        (candidate.parameters[index] == Type::ScriptClass && !undefined_object(*e->elements[index]) &&
+                         !lsl_script_class_is_a(*e->elements[index]->script_type,
+                                                *candidate.parameter_script_types[index]))) {
+                        matches = false;
+                        break;
+                    }
+                    if (candidate.parameters[index] == Type::Interface && !undefined_object(*e->elements[index])) {
+                        const auto &argument = *e->elements[index];
+                        const auto &expected = candidate.parameter_script_types[index];
+                        bool compatible =
+                            argument.type == Type::Interface && same_script_type(argument.script_type, expected);
+                        if (argument.type == Type::ScriptClass && argument.script_type && expected) {
+                            const auto owner = ordinary_classes.find(argument.script_type->canonical_name);
+                            compatible = owner != ordinary_classes.end() &&
+                                         owner->second.own_interfaces.contains(expected->canonical_name);
+                        }
+                        if (!compatible) {
+                            matches = false;
+                            break;
+                        }
+                    }
+                    const auto argument_type = e->elements[index]->type;
+                    const bool key_string =
+                        ordinary_overload &&
+                        (candidate.parameters[index] == Type::Key || candidate.parameters[index] == Type::String) &&
+                        (argument_type == Type::Key || argument_type == Type::String);
+                    const bool class_conversion =
+                        ordinary_overload && candidate.parameters[index] == Type::ScriptClass &&
+                        argument_type == Type::ScriptClass &&
+                        !same_script_type(candidate.parameter_script_types[index], e->elements[index]->script_type);
+                    // Hidden receiver conversion does not choose among overloads.
+                    if (!(ordinary_overload && member && index == 0) &&
+                        ((!key_string && candidate.parameters[index] != argument_type) || class_conversion ||
+                         (ordinary_overload && undefined_object(*e->elements[index]))))
+                        ++score;
+                }
+                if (ordinary_overload && score)
+                    score = 1;
+                if (matches && score < best) {
+                    selected = &candidate;
+                    best = score;
+                    ambiguous = false;
+                } else if (matches && score == best)
+                    ambiguous = true;
+            }
+            // Own-name lookup already selected the nearest declaring group.
+            if (selected)
+                break;
+        }
+        if (member && !e->elements.empty())
+            e->ordinary_receiver_static_type = e->elements[0]->script_type;
+        if (ambiguous)
+            fail(name, ordinary_overload ? "more than one matching member" : "ambiguous function overload");
+        if (!selected) {
+            // The original reports the first failed argument conversion, even
+            // if a later argument has a more specific ordinary-class mismatch.
+            // Do not change overload ranking or accepted calls here.
+            if (!member && groups.size() == 1 && signatures.at(groups[0]).size() == 1) {
+                const auto &candidate = signatures.at(groups[0])[0];
+                if (candidate.parameters.size() == e->elements.size())
+                    for (std::size_t i = 0; i < e->elements.size(); ++i) {
+                        const auto &argument = *e->elements[i];
+                        const auto expected_kind = candidate.parameters[i];
+                        const auto &expected = candidate.parameter_script_types[i];
+                        bool compatible = assignable(expected_kind, argument);
+                        if (compatible && expected_kind == Type::ScriptClass && !undefined_object(argument))
+                            compatible = argument.script_type && expected &&
+                                         lsl_script_class_is_a(*argument.script_type, *expected);
+                        if (compatible && expected_kind == Type::Interface && !undefined_object(argument)) {
+                            compatible =
+                                argument.type == Type::Interface && same_script_type(argument.script_type, expected);
+                            if (argument.type == Type::ScriptClass && argument.script_type && expected) {
+                                const auto owner = ordinary_classes.find(argument.script_type->canonical_name);
+                                compatible = owner != ordinary_classes.end() &&
+                                             owner->second.own_interfaces.contains(expected->canonical_name);
+                            }
+                        }
+                        if (compatible && expected_kind == Type::Delegate && !undefined_object(argument) &&
+                            argument.type != Type::Object) {
+                            const auto declaration = candidate.parameter_delegate_types.find(i);
+                            compatible = declaration != candidate.parameter_delegate_types.end() &&
+                                         same_delegate_type(argument.delegate_type, declaration->second);
+                        }
+                        if (compatible)
+                            continue;
+                        const bool nominal_class =
+                            expected_kind == Type::ScriptClass && argument.type == Type::ScriptClass &&
+                            argument.script_type && expected && !argument.script_type->is_interface &&
+                            !expected->is_interface && argument.script_type->source_hash == expected->source_hash;
+                        const bool measured_primitive = expected_kind == Type::Integer && argument.type == Type::Vector;
+                        if (nominal_class || measured_primitive)
+                            fail(name,
+                                 "illegal to cast from " +
+                                     source_type_name(argument.type, argument.script_type, argument.delegate_type) +
+                                     " to " + source_type_name(expected_kind, expected));
+                        break; // Never diagnose a later argument before this failure.
+                    }
+            }
+            // Preserve the original single-member class conversion diagnostic.
+            if (member && groups.size() == 1 && signatures.at(groups[0]).size() == 1) {
+                const auto &candidate = signatures.at(groups[0])[0];
+                if (candidate.parameters.size() == e->elements.size()) {
+                    constexpr std::array<std::string_view, 12> source_names{"integer", "float",    "string", "key",
+                                                                            "vector",  "rotation", "list",   "void",
+                                                                            "char",    "object",   "class",  "array"};
+                    for (std::size_t i = 1; i < e->elements.size(); ++i)
+                        if (candidate.parameters[i] == Type::ScriptClass && !undefined_object(*e->elements[i]) &&
+                            (e->elements[i]->type != Type::ScriptClass || !e->elements[i]->script_type ||
+                             !lsl_script_class_is_a(*e->elements[i]->script_type,
+                                                    *candidate.parameter_script_types[i]))) {
+                            const auto from =
+                                e->elements[i]->script_type
+                                    ? e->elements[i]->script_type->canonical_name
+                                    : std::string(source_names.at(static_cast<std::size_t>(e->elements[i]->type)));
+                            fail(name, "illegal to cast from " + from + " to " +
+                                           candidate.parameter_script_types[i]->canonical_name);
+                        }
+                }
+            }
+            fail(name, "function argument type mismatch");
+        }
+        for (std::size_t i = 0; i < e->elements.size(); ++i)
+            e->elements[i] = coerce_typed(
+                selected->parameters[i], selected->parameter_script_types[i], std::move(e->elements[i]), true,
+                selected->parameter_delegate_types.contains(i) ? selected->parameter_delegate_types.at(i)
+                                                               : DelegateTypeRef{});
+        e->height = 1;
+        for (const auto &argument : e->elements)
+            e->height = std::max(e->height, argument->height + 1);
+        e->value = selected->identity;
+        if (const auto interface_decl = ordinary_interface_calls.find(selected->identity);
+            interface_decl != ordinary_interface_calls.end())
+            e->ordinary_interface_slot = interface_decl->second.slot;
+        e->type = selected->result;
+        e->script_type = selected->result_script_type;
+        e->delegate_type = selected->result_delegate_type;
+        if (e->height > 128)
+            fail(name, "native LSL expression depth exceeded");
+        return e;
+    }
+
+    std::unique_ptr<Expression> ordinary_receiver() {
+        const auto self =
+            ordinary_owner.empty() ? std::optional<Local>{} : local(ordinary_classes.at(ordinary_owner).receiver);
+        if (!self)
+            fail(token, "ordinary instance receiver is unavailable");
+        auto e = std::make_unique<Expression>();
+        e->location = {"<native-class-synthetic>", -1, -1};
+        e->op = Expression::Op::Local;
+        e->type = Type::ScriptClass;
+        e->script_type = self->script_type;
+        e->slot = self->slot;
+        e->global = false;
+        return e;
+    }
+
+    std::unique_ptr<Expression> ordinary_field(std::unique_ptr<Expression> receiver, const OrdinaryField &field,
+                                               std::optional<YEngineObjectLocation> location = {}) {
+        auto e = std::make_unique<Expression>();
+        e->location = location.value_or(YEngineObjectLocation{"<native-class-synthetic>", -1, -1});
+        e->op = Expression::Op::ScriptClassField;
+        e->type = field.type.kind;
+        e->script_type = field.type.script;
+        e->delegate_type = field.type.delegate;
+        e->slot = field.lane;
+        e->class_field_index = field.index;
+        e->left = std::move(receiver);
+        e->height = e->left->height + 1;
+        return e;
+    }
+
     std::unique_ptr<Expression> component_access(std::unique_ptr<Expression> value) {
+        if (value->type == Type::Delegate && is("(")) {
+            if (!value->delegate_type)
+                fail(token, "delegate invocation has no declared type");
+            const auto declaration = delegate_declarations.find(value->delegate_type->canonical_name);
+            if (declaration == delegate_declarations.end())
+                fail(token, "unknown delegate declaration");
+            const auto &decl = declaration->second;
+            auto call = std::make_unique<Expression>();
+            call->op = Expression::Op::UserFunction;
+            call->type = decl.result.kind;
+            call->script_type = decl.result.script;
+            call->delegate_type = decl.result.delegate;
+            call->delegate_call_type = decl.descriptor;
+            call->ordinary_member_call = true;
+            call->location = {"", static_cast<std::int32_t>(token.line - 1),
+                              static_cast<std::int32_t>(token.column - 1)};
+            call->api_call_location = call->location;
+            call->value = "<delegate:" + decl.descriptor->canonical_name + ">";
+            call->elements.push_back(std::move(value));
+            require("(");
+            std::size_t argument = 0;
+            while (!is(")")) {
+                if (argument)
+                    require(",");
+                auto operand = expression();
+                if (argument >= decl.parameters.size())
+                    fail(token, "IndexOutOfRangeException: Index was outside the bounds of the array.");
+                const auto &type = decl.parameters[argument++];
+                if (!assignable(type.kind, *operand))
+                    fail(token, "must explicitly cast from " + source_type_name(operand->type, operand->script_type) +
+                                    " to " + source_type_name(type.kind, type.script));
+                call->elements.push_back(coerce_typed(type.kind, type.script, std::move(operand), true, type.delegate));
+            }
+            require(")");
+            if (argument != decl.parameters.size())
+                fail(token, "stack has " + decl.descriptor->delegate_signature + ", expect Int32");
+            for (const auto &operand : call->elements)
+                call->height = std::max(call->height, operand->height + 1);
+            return component_access(std::move(call));
+        }
+        if (value->type == Type::Associative && (is("[") || is("."))) {
+            auto result = std::make_unique<Expression>();
+            result->left = std::move(value);
+            result->type = Type::Object;
+            result->location = {"", static_cast<std::int32_t>(token.line - 1),
+                                static_cast<std::int32_t>(token.column - 1)};
+            if (is("[")) {
+                advance();
+                result->op = Expression::Op::AssociativeElement;
+                result->right = coerce_expression(Type::Object, expression());
+                require("]");
+            } else {
+                advance();
+                const auto member = token;
+                advance();
+                if (member.text == "count") {
+                    result->op = Expression::Op::AssociativeCount;
+                    result->type = Type::Integer;
+                } else if (member.text == "clear") {
+                    result->op = Expression::Op::AssociativeClear;
+                    result->type = Type::Void;
+                    require("(");
+                    require(")");
+                } else if (member.text == "index" || member.text == "value") {
+                    result->op =
+                        member.text == "index" ? Expression::Op::AssociativeIndex : Expression::Op::AssociativeValue;
+                    require("(");
+                    result->right = expression();
+                    if (result->right->type != Type::Integer)
+                        fail(member, "associative enumeration requires integer");
+                    require(")");
+                } else
+                    fail(member, "unknown associative array member");
+            }
+            result->height = 1 + std::max(result->left->height, result->right ? result->right->height : 0u);
+            return component_access(std::move(result));
+        }
+        if (value->type == Type::Interface && value->script_type && is(".")) {
+            const auto interface_decl = ordinary_interfaces.find(value->script_type->canonical_name);
+            if (interface_decl == ordinary_interfaces.end())
+                fail(token, "unknown source interface");
+            advance();
+            const auto member = token;
+            advance();
+            const auto method = interface_decl->second.methods.find(member.text);
+            if (method == interface_decl->second.methods.end())
+                fail(member, "unknown source interface member");
+            std::vector<std::unique_ptr<Expression>> arguments;
+            arguments.push_back(std::move(value));
+            return component_access(parse_user_call(method->second, std::move(arguments), true, member.text));
+        }
+        if (value->type == Type::ScriptClass && value->script_type && !value->script_type->array_rank &&
+            (is(".") || is("["))) {
+            if (!is("."))
+                fail(token, "ordinary classes have no generated array indexer");
+            const auto declared = ordinary_classes.find(value->script_type->canonical_name);
+            if (declared == ordinary_classes.end())
+                fail(token, "unknown ordinary source class");
+            advance();
+            const auto member = token;
+            advance();
+            if (const auto field = declared->second.fields.find(member.text); field != declared->second.fields.end())
+                return component_access(
+                    ordinary_field(std::move(value), field->second,
+                                   YEngineObjectLocation{"", static_cast<std::int32_t>(member.line - 1),
+                                                         static_cast<std::int32_t>(member.column - 1)}));
+            if (const auto method = declared->second.methods.find(member.text);
+                method != declared->second.methods.end()) {
+                std::vector<std::unique_ptr<Expression>> arguments;
+                arguments.push_back(std::move(value));
+                return component_access(parse_user_call(method->second, std::move(arguments), true, member.text));
+            }
+            fail(member, "unknown ordinary class member");
+        }
         if (value->type == Type::ScriptClass && (is("[") || is("."))) {
             const auto descriptor = value->script_type;
             auto result = std::make_unique<Expression>();
             result->script_type = descriptor;
             const bool nested = descriptor->element_type.find('[') != std::string::npos;
-            const auto element_type = nested                                ? Type::ScriptClass
-                                      : descriptor->element_type == "float" ? Type::Float
-                                      : descriptor->element_type == "char"  ? Type::Character
-                                                                            : Type::Integer;
-            const ScriptTypeRef element_script = nested ? script_types.at(descriptor->element_type) : ScriptTypeRef{};
+            const auto class_element = ordinary_classes.find(descriptor->element_type);
+            const bool ordinary_element = class_element != ordinary_classes.end();
+            const auto interface_element = ordinary_interfaces.find(descriptor->element_type);
+            const auto delegate_element = delegate_declarations.find(descriptor->element_type);
+            const bool source_interface = interface_element != ordinary_interfaces.end();
+            const bool named_delegate = delegate_element != delegate_declarations.end();
+            const auto primitive_element = named_type(descriptor->element_type, true, true);
+            if (!nested && !ordinary_element && !source_interface && !named_delegate && !primitive_element)
+                fail(token, "unsupported generated array element type");
+            const auto element_type = nested || ordinary_element ? Type::ScriptClass
+                                      : source_interface         ? Type::Interface
+                                      : named_delegate           ? Type::Delegate
+                                                                 : *primitive_element;
+            const ScriptTypeRef element_script = nested             ? script_types.at(descriptor->element_type)
+                                                 : ordinary_element ? class_element->second.descriptor
+                                                 : source_interface ? interface_element->second.descriptor
+                                                                    : ScriptTypeRef{};
+            const DelegateTypeRef element_delegate =
+                named_delegate ? delegate_element->second.descriptor : DelegateTypeRef{};
             result->type = element_type;
             result->left = std::move(value);
             const auto indices = [&] {
@@ -9281,6 +11101,8 @@ class Parser {
                                                           : Expression::Op::ScriptArraySet;
                     result->type = member.text == "Get" ? element_type : Type::Integer;
                     if (is("(")) {
+                        result->api_call_location = YEngineObjectLocation{"", static_cast<std::int32_t>(token.line - 1),
+                                                                          static_cast<std::int32_t>(token.column - 1)};
                         advance();
                         if (member.text == "Length") {
                             if (!is(")"))
@@ -9289,7 +11111,8 @@ class Parser {
                             indices();
                         if (member.text == "Set") {
                             require(",");
-                            result->z = coerce_typed(element_type, element_script, expression());
+                            result->z =
+                                coerce_typed(element_type, element_script, expression(), true, element_delegate);
                         }
                         require(")");
                     } else if (member.text != "Length")
@@ -9303,8 +11126,12 @@ class Parser {
             }
             if (result->right && result->right->type != Type::Integer)
                 fail(token, "generated array index requires integer");
-            if (result->type == Type::ScriptClass)
+            if (result->type == Type::ScriptClass || result->type == Type::Interface)
                 result->script_type = element_script;
+            if (result->type == Type::Delegate) {
+                result->script_type.reset();
+                result->delegate_type = element_delegate;
+            }
             result->height = 1 + std::max({result->left->height, result->right ? result->right->height : 0u,
                                            result->z ? result->z->height : 0u});
             for (const auto &index : result->elements)
@@ -9453,7 +11280,10 @@ class Parser {
             call->api_call_location = YEngineObjectLocation{"", static_cast<std::int32_t>(opening.line - 1),
                                                             static_cast<std::int32_t>(opening.column - 1)};
         }
-        if ((result->type == Type::ScriptClass && (is("[") || is("."))) ||
+        if (((result->type == Type::ScriptClass || result->type == Type::Interface ||
+              result->type == Type::Associative) &&
+             (is("[") || is("."))) ||
+            (result->type == Type::Delegate && is("(")) ||
             (is("[") && (result->type == Type::String || result->type == Type::Key ||
                          (result->type == Type::List && lexer.arrays_enabled()))))
             result = component_access(std::move(result));
@@ -9470,11 +11300,46 @@ class Parser {
         auto e = std::make_unique<Expression>();
         e->location = {"", static_cast<std::int32_t>(token.line - 1), static_cast<std::int32_t>(token.column - 1)};
         auto following = lexer;
+        if (is("base") && !ordinary_owner.empty())
+            fail(token, "using 'base' outside method");
+        if (is("this") && !ordinary_owner.empty()) {
+            advance();
+            return component_access(ordinary_receiver());
+        }
+        if (token.kind == Kind::Name && ordinary_allocators.contains(token.text) &&
+            ordinary_allocation_sites.contains({token.line, token.column}) &&
+            ordinary_factories.contains(parsed_function_name) &&
+            ordinary_factories.at(parsed_function_name) == ordinary_allocators.at(token.text)) {
+            const auto descriptor = ordinary_classes.at(ordinary_allocators.at(token.text)).descriptor;
+            advance();
+            require("(");
+            require(")");
+            e->op = Expression::Op::ScriptArrayNew;
+            e->type = Type::ScriptClass;
+            e->script_type = descriptor;
+            return component_access(std::move(e));
+        }
+        if (!ordinary_owner.empty() && token.kind == Kind::Name) {
+            const auto &cls = ordinary_classes.at(ordinary_owner);
+            if (const auto method = cls.methods.find(token.text);
+                method != cls.methods.end() && following.next().text == "(") {
+                advance();
+                std::vector<std::unique_ptr<Expression>> arguments;
+                arguments.push_back(ordinary_receiver());
+                return component_access(parse_user_call(method->second, std::move(arguments), true, method->first));
+            }
+        }
         if (is("new") && lexer.arrays_enabled()) {
             advance();
             const auto declared = read_source_type(lexer, token);
             if (!declared || declared->kind != Type::ScriptClass)
                 fail(token, "new requires a generated array type");
+            if (!declared->script->array_rank) {
+                const auto &cls = ordinary_classes.at(declared->script->canonical_name);
+                if (!cls.abstract_slots.empty())
+                    fail(token, "no member $new() in " + declared->script->canonical_name);
+                return component_access(parse_user_call(cls.factory));
+            }
             e->op = Expression::Op::ScriptArrayNew;
             e->type = Type::ScriptClass;
             e->script_type = declared->script;
@@ -9500,59 +11365,8 @@ class Parser {
         }
         if (token.kind == Kind::Name && signatures.contains(token.text) && following.next().text == "(") {
             const auto name = token;
-            e->op = Expression::Op::UserFunction;
             advance();
-            e->location = {"", static_cast<std::int32_t>(token.line - 1), static_cast<std::int32_t>(token.column - 1)};
-            require("(");
-            while (!is(")")) {
-                if (!e->elements.empty())
-                    require(",");
-                auto argument = expression();
-                e->height = std::max(e->height, argument->height + 1);
-                e->elements.push_back(std::move(argument));
-            }
-            require(")");
-            const Signature *selected = nullptr;
-            unsigned best = std::numeric_limits<unsigned>::max();
-            bool ambiguous = false;
-            for (const auto &candidate : signatures.at(name.text)) {
-                if (candidate.parameters.size() != e->elements.size())
-                    continue;
-                unsigned score = 0;
-                bool matches = true;
-                for (std::size_t index = 0; index < e->elements.size(); ++index) {
-                    if (!assignable(candidate.parameters[index], e->elements[index]->type) ||
-                        (candidate.parameters[index] == Type::ScriptClass &&
-                         !same_script_type(candidate.parameter_script_types[index], e->elements[index]->script_type))) {
-                        matches = false;
-                        break;
-                    }
-                    if (candidate.parameters[index] != e->elements[index]->type)
-                        ++score;
-                }
-                if (matches && score < best) {
-                    selected = &candidate;
-                    best = score;
-                    ambiguous = false;
-                } else if (matches && score == best)
-                    ambiguous = true;
-            }
-            if (ambiguous)
-                fail(name, "ambiguous function overload");
-            if (!selected)
-                fail(name, "function argument type mismatch");
-            for (std::size_t i = 0; i < e->elements.size(); ++i)
-                e->elements[i] = coerce_typed(selected->parameters[i], selected->parameter_script_types[i],
-                                              std::move(e->elements[i]));
-            e->height = 1;
-            for (const auto &argument : e->elements)
-                e->height = std::max(e->height, argument->height + 1);
-            e->value = selected->identity;
-            e->type = selected->result;
-            e->script_type = selected->result_script_type;
-            if (e->height > 128)
-                fail(name, "native LSL expression depth exceeded");
-            return e;
+            return parse_user_call(name.text, {}, ordinary_function_owners.contains(name.text));
         }
         if (is("xmrInteger2String") || is("xmrFloat2String") || is("xmrVector2String") || is("xmrRotation2String")) {
             e->op = is("xmrInteger2String")  ? Expression::Op::FormatInteger
@@ -9845,9 +11659,38 @@ class Parser {
         }
         if (is("(")) {
             advance();
+            // Original cast-result temporaries are attributed to the type
+            // keyword, independently of the expression's opening parenthesis.
+            e->api_call_location = YEngineObjectLocation{"", static_cast<std::int32_t>(token.line - 1),
+                                                         static_cast<std::int32_t>(token.column - 1)};
             auto cast_lexer = lexer;
             auto cast_token = token;
             const auto cast_type = read_source_type(cast_lexer, cast_token);
+            if (cast_type && cast_type->kind == Type::Delegate && cast_token.text == ")") {
+                lexer = cast_lexer;
+                token = cast_token;
+                advance();
+                return coerce_typed(Type::Delegate, {}, unary(), true, cast_type->delegate);
+            }
+            if (cast_type && cast_type->kind == Type::Interface && cast_token.text == ")") {
+                lexer = cast_lexer;
+                token = cast_token;
+                advance();
+                auto value = unary();
+                if (value->type == Type::Object) {
+                    e->op = Expression::Op::InterfaceCast;
+                    e->type = Type::Interface;
+                    e->script_type = cast_type->script;
+                    e->slot = std::numeric_limits<std::size_t>::max();
+                    e->height = value->height + 1;
+                    e->left = std::move(value);
+                    return component_access(std::move(e));
+                }
+                auto converted = coerce_typed(Type::Interface, cast_type->script, std::move(value));
+                converted->implicit_conversion = false;
+                converted->api_call_location = e->api_call_location;
+                return component_access(std::move(converted));
+            }
             if (cast_type && cast_type->kind == Type::ScriptClass && cast_token.text == ")") {
                 lexer = cast_lexer;
                 token = cast_token;
@@ -9856,9 +11699,36 @@ class Parser {
                 e->type = Type::ScriptClass;
                 e->script_type = cast_type->script;
                 e->left = unary();
+                if (e->left->type == Type::Interface) {
+                    const auto target = ordinary_classes.find(cast_type->script->canonical_name);
+                    if (target == ordinary_classes.end() ||
+                        !target->second.own_interfaces.contains(e->left->script_type->canonical_name))
+                        fail(token, "illegal to cast from " + e->left->script_type->canonical_name + " to " +
+                                        cast_type->script->canonical_name);
+                    e->op = Expression::Op::InterfaceToClass;
+                    e->height = e->left->height + 1;
+                    return component_access(std::move(e));
+                }
                 if (e->left->type != Type::Object &&
-                    (e->left->type != Type::ScriptClass || !same_script_type(e->script_type, e->left->script_type)))
+                    (e->left->type != Type::ScriptClass ||
+                     (!same_script_type(e->script_type, e->left->script_type) &&
+                      (e->script_type->array_rank || e->left->script_type->array_rank ||
+                       (!lsl_script_class_is_a(*e->script_type, *e->left->script_type) &&
+                        !lsl_script_class_is_a(*e->left->script_type, *e->script_type))))))
                     fail(token, "invalid generated array cast");
+                e->height = e->left->height + 1;
+                return component_access(std::move(e));
+            }
+            if (is("array") && lexer.arrays_enabled()) {
+                advance();
+                require(")");
+                e->left = unary();
+                if (undefined_object(*e->left))
+                    fail(token, "illegal to cast from undef to array");
+                if (e->left->type != Type::Object && e->left->type != Type::Associative)
+                    fail(token, "array cast requires Object or array");
+                e->op = Expression::Op::ObjectConvert;
+                e->type = Type::Associative;
                 e->height = e->left->height + 1;
                 return component_access(std::move(e));
             }
@@ -14038,13 +15908,61 @@ class Parser {
             advance();
             return e;
         }
+        if (token.kind == Kind::Name && signatures.contains(token.text) && !local(token.text)) {
+            const auto &overloads = signatures.at(token.text);
+            if (overloads.size() != 1 || ordinary_function_owners.contains(token.text))
+                fail(token, "ambiguous script delegate function reference");
+            const auto &function = overloads[0];
+            std::string parameters = "(";
+            for (std::size_t i = 0; i < function.parameters.size(); ++i) {
+                if (i)
+                    parameters += ',';
+                parameters += source_type_name(function.parameters[i], function.parameter_script_types[i]);
+            }
+            parameters += ')';
+            const auto signature = source_type_name(function.result, function.result_script_type) + parameters;
+            DelegateTypeRef nominal;
+            for (const auto &name : delegate_declaration_order)
+                if (delegate_declarations.at(name).descriptor->delegate_signature == signature) {
+                    nominal = delegate_declarations.at(name).descriptor;
+                    break;
+                }
+            if (!nominal)
+                nominal = std::make_shared<const LslDelegateTypeDescriptor>(
+                    LslDelegateTypeDescriptor{descriptor_source_hash, "$anondel$" + signature, signature});
+            e->op = Expression::Op::ScriptDelegateBind;
+            e->type = Type::Delegate;
+            e->delegate_type = nominal;
+            e->delegate_source_method = token.text + parameters;
+            e->value = function.identity;
+            advance();
+            return e;
+        }
         if (token.kind == Kind::Name) {
-            if (const auto variable = local(token.text)) {
+            const auto variable = local(token.text);
+            if (!ordinary_owner.empty() && (!variable || variable->global)) {
+                const auto &fields = ordinary_classes.at(ordinary_owner).fields;
+                if (const auto field = fields.find(token.text); field != fields.end()) {
+                    auto value = ordinary_field(ordinary_receiver(), field->second,
+                                                YEngineObjectLocation{"", static_cast<std::int32_t>(token.line - 1),
+                                                                      static_cast<std::int32_t>(token.column - 1)});
+                    advance();
+                    value = component_access(std::move(value));
+                    if (update_operator()) {
+                        const int delta = is("++") ? 1 : -1;
+                        advance();
+                        return update(std::move(value), delta, true);
+                    }
+                    return value;
+                }
+            }
+            if (variable) {
                 e->op = Expression::Op::Local;
                 e->slot = variable->slot;
                 e->global = variable->global;
                 e->type = variable->type;
                 e->script_type = variable->script_type;
+                e->delegate_type = variable->delegate_type;
                 advance();
                 auto value = component_access(std::move(e));
                 if (update_operator()) {
@@ -14127,12 +16045,17 @@ class Parser {
                                     (left->type == Type::String || right->type == Type::String) &&
                                     left->type != Type::Void && right->type != Type::Void;
             if ((left->type == Type::Object || right->type == Type::Object || left->type == Type::ScriptClass ||
-                 right->type == Type::ScriptClass) &&
+                 left->type == Type::Associative || left->type == Type::Interface || right->type == Type::Interface ||
+                 right->type == Type::ScriptClass || right->type == Type::Associative) &&
                 !assign && op != Op::Equal && op != Op::NotEqual)
                 fail(at, "unsupported object operator");
             if (!assign && (left->type == Type::ScriptClass || right->type == Type::ScriptClass) &&
                 left->type != Type::Object && right->type != Type::Object &&
-                !same_script_type(left->script_type, right->script_type))
+                !same_script_type(left->script_type, right->script_type) &&
+                !(left->script_type && right->script_type && !left->script_type->array_rank &&
+                  !right->script_type->array_rank &&
+                  (lsl_script_class_is_a(*left->script_type, *right->script_type) ||
+                   lsl_script_class_is_a(*right->script_type, *left->script_type))))
                 fail(at, "script class comparison type mismatch");
             const bool list_compare =
                 left->type == Type::List && right->type == Type::List && (op == Op::Equal || op == Op::NotEqual);
@@ -14141,13 +16064,17 @@ class Parser {
                 fail(at, "unsupported constant character operator");
             if (list_operand && !list_add && !list_compare && (binary_op->compound || level > 3))
                 fail(at, "unsupported list operator");
-            if (binary_op->compound && (left->op == Op::ScriptArrayElement || left->op == Op::ScriptClassField)) {
+            if (binary_op->compound && (class_storage_target(*left))) {
                 const bool floating = left->type == Type::Float;
                 const bool bitwise = op == Op::BitAnd || op == Op::BitOr || op == Op::BitXor || op == Op::ShiftLeft ||
                                      op == Op::ShiftRight;
-                if ((floating && (!numeric(right->type) || bitwise)) ||
-                    (!floating && ((left->type != Type::Integer && left->type != Type::Character) ||
-                                   (right->type != Type::Integer && right->type != Type::Character))))
+                const auto spatial = spatial_binary_type(op, left->type, right->type);
+                const bool scalar = floating ? numeric(right->type) && !bitwise
+                                             : (left->type == Type::Integer || left->type == Type::Character) &&
+                                                   (right->type == Type::Integer || right->type == Type::Character);
+                const bool aggregate = (spatial && *spatial == left->type) || (left->type == Type::List && list_add) ||
+                                       (left->type == Type::String && string_add);
+                if (!scalar && !aggregate)
                     fail(at, "generated array compound assignment operand type mismatch");
                 auto result = std::make_unique<Expression>();
                 result->op = Op::CompoundAssign;
@@ -14195,10 +16122,10 @@ class Parser {
                 (left->type == Type::Vector || right->type == Type::Vector || left->type == Type::Rotation ||
                  right->type == Type::Rotation))
                 fail(at, "unsupported vector or rotation operator");
-            if (assign && (!writable(*left) || !assignable(left->type, right->type)))
+            if (assign && (!writable(*left) || !assignable(left->type, *right)))
                 fail(at, "assignment requires a writable variable and compatible value");
             if (assign)
-                right = coerce_typed(left->type, left->script_type, std::move(right));
+                right = coerce_typed(left->type, left->script_type, std::move(right), true, left->delegate_type);
             if (((level >= 4 && level <= 6) || level == 9) &&
                 (left->type != Type::Integer || right->type != Type::Integer))
                 fail(at, "bitwise operators require integers");
@@ -14239,7 +16166,9 @@ class Parser {
 
     std::unique_ptr<Expression> condition_expression() {
         auto value = expression();
-        if (value->type == Type::Object || value->type == Type::ScriptClass)
+        if (value->type == Type::Delegate)
+            fail(token, "illegal to cast from " + value->delegate_type->canonical_name + " to bool");
+        if (value->type == Type::Object || value->type == Type::ScriptClass || value->type == Type::Interface)
             fail(token, "object does not implicitly convert to boolean");
         if (value->type == Type::Character && value->op != Expression::Op::Literal)
             fail(token, "character does not implicitly convert to boolean");
@@ -14393,13 +16322,32 @@ class Parser {
                (target == Type::Float && source == Type::Integer);
     }
 
+    static bool undefined_object(const Expression &value) {
+        return value.op == Expression::Op::Literal && value.type == Type::Object &&
+               std::holds_alternative<LslNullObject>(value.value);
+    }
+
+    static bool assignable(Type target, const Expression &value) {
+        return assignable(target, value.type) || (target == Type::Interface && value.type == Type::ScriptClass) ||
+               ((target == Type::ScriptClass || target == Type::Interface || target == Type::Delegate) &&
+                undefined_object(value)) ||
+               (target == Type::Delegate && value.type == Type::Object);
+    }
+
     std::unique_ptr<Expression> coerce_expression(Type target, std::unique_ptr<Expression> value,
                                                   bool materialize_character = true) {
         if (!assignable(target, value->type))
             fail(token, "implicit conversion operand type mismatch");
-        if ((value->type == Type::Object || value->type == Type::ScriptClass) && target != Type::Object &&
-            target != Type::ScriptClass) {
+        // Identical array references need no CLR conversion. Keeping a synthetic
+        // conversion here duplicates the argument's source/type provenance and
+        // makes original captured array argument temporaries ambiguous.
+        if (target == Type::Associative && value->type == target)
+            return value;
+        if ((value->type == Type::Object || value->type == Type::ScriptClass || value->type == Type::Associative ||
+             value->type == Type::Interface) &&
+            target != Type::Object && target != Type::ScriptClass && target != Type::Interface) {
             auto result = std::make_unique<Expression>();
+            result->implicit_conversion = true;
             result->op = Expression::Op::ObjectConvert;
             result->type = target;
             result->height = value->height + 1;
@@ -14409,6 +16357,7 @@ class Parser {
         }
         if (target == Type::Object && value->type != Type::Object) {
             auto result = std::make_unique<Expression>();
+            result->implicit_conversion = true;
             result->op = Expression::Op::ObjectCast;
             result->type = Type::Object;
             result->height = value->height + 1;
@@ -14421,6 +16370,7 @@ class Parser {
                                       (value->type == Type::String || value->type == Type::Key)))
             return value;
         auto result = std::make_unique<Expression>();
+        result->implicit_conversion = true;
         result->location = value->location;
         result->type = target;
         result->height = value->height + 1;
@@ -14461,24 +16411,100 @@ class Parser {
     }
 
     std::unique_ptr<Expression> coerce_typed(Type target, const ScriptTypeRef &descriptor,
-                                             std::unique_ptr<Expression> value, bool character = true) {
+                                             std::unique_ptr<Expression> value, bool character = true,
+                                             const DelegateTypeRef &delegate_type = {}) {
+        if (target == Type::Delegate) {
+            if (!delegate_type)
+                fail(token, "delegate assignment has no declared type");
+            if (undefined_object(*value)) {
+                value->type = Type::Delegate;
+                value->delegate_type = delegate_type;
+                return value;
+            }
+            if (value->type == Type::Delegate && same_delegate_type(value->delegate_type, delegate_type))
+                return value;
+            if (value->type == Type::Object) {
+                auto converted = std::make_unique<Expression>();
+                converted->op = Expression::Op::ScriptDelegateCast;
+                converted->type = Type::Delegate;
+                converted->delegate_type = delegate_type;
+                converted->location = value->location;
+                converted->height = value->height + 1;
+                converted->left = std::move(value);
+                return converted;
+            }
+            const auto from = value->delegate_type ? value->delegate_type->canonical_name
+                                                   : source_type_name(value->type, value->script_type);
+            fail(token, "illegal to cast from " + from + " to " + delegate_type->canonical_name);
+        }
+        if (target == Type::Interface) {
+            if (undefined_object(*value)) {
+                value->type = Type::Interface;
+                value->script_type = descriptor;
+                return value;
+            }
+            if (value->type == Type::Interface && same_script_type(value->script_type, descriptor))
+                return value;
+            if (value->type == Type::ScriptClass && value->script_type && descriptor) {
+                const auto source = ordinary_classes.find(value->script_type->canonical_name);
+                const auto slot = source == ordinary_classes.end() ? std::optional<std::size_t>{}
+                                                                   : [&]() -> std::optional<std::size_t> {
+                    const auto mapped = source->second.own_interfaces.find(descriptor->canonical_name);
+                    return mapped == source->second.own_interfaces.end() ? std::optional<std::size_t>{}
+                                                                         : mapped->second;
+                }();
+                if (slot) {
+                    auto converted = std::make_unique<Expression>();
+                    converted->location = value->location;
+                    converted->op = Expression::Op::InterfaceCast;
+                    converted->type = Type::Interface;
+                    converted->script_type = descriptor;
+                    converted->slot = *slot;
+                    converted->implicit_conversion = true;
+                    converted->height = value->height + 1;
+                    converted->left = std::move(value);
+                    return converted;
+                }
+            }
+            fail(token, "illegal to cast from " + source_type_name(value->type, value->script_type) + " to " +
+                            descriptor->canonical_name);
+        }
         if (target == Type::ScriptClass) {
-            if (value->type != Type::ScriptClass || !same_script_type(descriptor, value->script_type))
+            if (undefined_object(*value)) {
+                value->type = Type::ScriptClass;
+                value->script_type = descriptor;
+                return value;
+            }
+            if (value->type != Type::ScriptClass || !value->script_type || !descriptor ||
+                !lsl_script_class_is_a(*value->script_type, *descriptor)) {
+                // The original compiler uses the same nominal class diagnostic
+                // for assignments, arguments, returns and generated Set values.
+                // Array-to-array and other reference-kind diagnostics retain
+                // their existing paths until separately measured.
+                if (value->type == Type::ScriptClass && value->script_type && descriptor &&
+                    !value->script_type->array_rank && value->script_type->element_type.empty() &&
+                    !value->script_type->is_interface && !descriptor->array_rank && descriptor->element_type.empty() &&
+                    !descriptor->is_interface && value->script_type->source_hash == descriptor->source_hash)
+                    fail(token, "illegal to cast from " + value->script_type->canonical_name + " to " +
+                                    descriptor->canonical_name);
                 fail(token, "script class assignment type mismatch");
+            }
             return value;
         }
         return coerce_expression(target, std::move(value), character);
     }
 
     Instruction store(Instruction ins, Local variable) {
-        if (ins.text && !assignable(variable.type, ins.text->type))
+        if (ins.text && !assignable(variable.type, *ins.text))
             fail(token, "assignment operand type mismatch");
         if (ins.text)
-            ins.text = coerce_typed(variable.type, variable.script_type, std::move(ins.text));
+            ins.text =
+                coerce_typed(variable.type, variable.script_type, std::move(ins.text), true, variable.delegate_type);
         ins.store = variable.slot;
         ins.global = variable.global;
         ins.store_type = variable.type;
         ins.store_script_type = variable.script_type;
+        ins.store_delegate_type = variable.delegate_type;
         return ins;
     }
 
@@ -14923,15 +16949,22 @@ class Parser {
                 {"", static_cast<std::int32_t>(name.line - 1), static_cast<std::int32_t>(name.column - 1)});
         }
         advance();
-        const Local variable{type, slot, global, declared->script};
+        const Local variable{type, slot, global, declared->script, declared->delegate};
         if (!global && declared->script)
             handler->local_script_types.emplace(slot, declared->script);
+        if (!global && declared->delegate)
+            handler->local_delegate_types.emplace(slot, declared->delegate);
         if (scopes.back().contains(name.text) && !global)
             fail(name, "duplicate variable");
         Instruction ins;
         if (is("=")) {
             advance();
             ins.text = expression();
+        }
+        if (!ins.text && type == Type::Associative) {
+            ins.text = std::make_unique<Expression>();
+            ins.text->op = Expression::Op::AssociativeNew;
+            ins.text->type = Type::Associative;
         }
         scopes.back().emplace(name.text, variable);
         require(";");
@@ -15105,7 +17138,9 @@ class Parser {
         }
         if (is("integer") || is("float") || is("string") || is("key") || is("vector") || is("rotation") ||
             is("quaternion") || is("list") || (is("object") && lexer.arrays_enabled()) ||
-            (is("char") && lexer.chars_enabled())) {
+            (is("char") && lexer.chars_enabled()) || (is("array") && lexer.arrays_enabled()) ||
+            ordinary_classes.contains(token.text) || ordinary_interfaces.contains(token.text) ||
+            delegate_declarations.contains(token.text)) {
             auto instruction = declaration(handler->local_types.size(), false);
             handler->local_types.push_back(instruction.store_type);
             handler->instructions.push_back(std::move(instruction));
@@ -15132,9 +17167,10 @@ class Parser {
             advance();
             if (parsing_function && handler->return_type != Type::Void) {
                 ins.text = expression();
-                if (!assignable(handler->return_type, ins.text->type))
+                if (!assignable(handler->return_type, *ins.text))
                     fail(token, "function return type mismatch");
-                ins.text = coerce_typed(handler->return_type, handler->return_script_type, std::move(ins.text), false);
+                ins.text = coerce_typed(handler->return_type, handler->return_script_type, std::move(ins.text), false,
+                                        handler->return_delegate_type);
             }
             require(";");
             ins.return_event = true;
@@ -16377,21 +18413,741 @@ class Parser {
         handler->instructions.push_back(std::move(ins));
     }
 
+    static std::string declared_type_name(const SourceType &type) {
+        if (type.delegate)
+            return type.delegate->canonical_name;
+        if (type.script)
+            return type.script->canonical_name;
+        constexpr std::array<std::string_view, 13> names{"integer",  "float", "string",   "key",  "vector",
+                                                         "rotation", "list",  "void",     "char", "object",
+                                                         "class",    "array", "interface"};
+        return std::string(names.at(static_cast<std::size_t>(type.kind)));
+    }
+
+    void register_source_interfaces(const OrdinarySourceSyntax &syntax) {
+        for (const auto &source : syntax.interfaces) {
+            auto &interface_decl = ordinary_interfaces.at(source.name);
+            auto descriptor = std::const_pointer_cast<LslScriptClassDescriptor>(interface_decl.descriptor);
+            std::set<std::pair<std::string, std::vector<std::string>>> declared;
+            for (const auto &method : source.methods) {
+                const auto result_text = "YOption allowall;\n" + method.result;
+                Lexer result_lexer(result_text);
+                auto result_token = result_lexer.next();
+                const auto result = read_source_type(result_lexer, result_token);
+                if (!result || result_token.kind != Kind::End)
+                    fail(token, "unsupported source interface result type");
+                Signature signature;
+                signature.result = result->kind;
+                signature.result_script_type = result->script;
+                signature.parameters.push_back(Type::Interface);
+                signature.parameter_script_types.push_back(descriptor);
+                const auto parameter_text = "YOption allowall;\n" + method.parameters;
+                Lexer parameter_lexer(parameter_text);
+                auto parameter = parameter_lexer.next();
+                std::vector<std::string> source_parameters, identity_parameters;
+                while (parameter.kind != Kind::End) {
+                    const auto type = read_source_type(parameter_lexer, parameter);
+                    if (!type || parameter.kind != Kind::Name)
+                        fail(parameter, "invalid source interface parameter declaration");
+                    signature.parameters.push_back(type->kind);
+                    signature.parameter_script_types.push_back(type->script);
+                    auto name = declared_type_name(*type);
+                    source_parameters.push_back(name);
+                    identity_parameters.push_back(name == "key" ? "string" : name);
+                    parameter = parameter_lexer.next();
+                    if (parameter.kind == Kind::End)
+                        break;
+                    if (parameter.text != ",")
+                        fail(parameter, "invalid source interface parameter delimiter");
+                    parameter = parameter_lexer.next();
+                }
+                if (!declared.emplace(method.name, identity_parameters).second)
+                    fail(token, "duplicate source interface method");
+                std::string suffix = "(";
+                for (std::size_t i = 0; i < source_parameters.size(); ++i) {
+                    if (i)
+                        suffix += ',';
+                    suffix += source_parameters[i];
+                }
+                suffix += ')';
+                const auto source_method = source.name + "." + method.name + suffix;
+                const auto delegate_signature = declared_type_name(*result) + suffix;
+                const auto slot = descriptor->interface_methods.size();
+                descriptor->interface_methods.push_back({source_method, delegate_signature});
+                signature.identity = method.function + ":";
+                for (std::size_t i = 0; i < signature.parameters.size(); ++i) {
+                    signature.identity += std::to_string(static_cast<int>(signature.parameters[i]));
+                    if (signature.parameter_script_types[i])
+                        signature.identity += ":" + signature.parameter_script_types[i]->canonical_name;
+                    signature.identity += ',';
+                }
+                ordinary_interface_calls.emplace(
+                    signature.identity,
+                    OrdinaryInterfaceCallDeclaration{descriptor, slot, source_method, delegate_signature});
+                signatures[method.function].push_back(std::move(signature));
+                interface_decl.methods.insert_or_assign(method.name, method.function);
+            }
+        }
+    }
+
+    std::string strip_source_delegates(std::string_view source) {
+        std::string stripped(source);
+        std::vector<std::size_t> lines{0};
+        for (std::size_t i = 0; i < source.size(); ++i)
+            if (source[i] == '\n')
+                lines.push_back(i + 1);
+        const auto offset = [&](const Token &t) {
+            auto byte = lines.at(t.line - 1);
+            std::size_t column = 1;
+            while (byte < source.size()) {
+                const auto unit = static_cast<unsigned char>(source[byte]);
+                if (column >= t.column && (unit & 0xc0u) != 0x80u)
+                    break;
+                if ((unit & 0xc0u) != 0x80u)
+                    column += unit >= 0xf0u && unit <= 0xf4u ? 2 : 1;
+                ++byte;
+            }
+            return byte;
+        };
+        Lexer scan(source);
+        auto current = scan.next();
+        unsigned depth = 0;
+        while (current.kind != Kind::End) {
+            if (!depth && current.text == "delegate") {
+                const auto begin = offset(current);
+                current = scan.next();
+                auto result = read_source_type(scan, current);
+                if (!result && current.kind == Kind::Name) {
+                    // Original void delegate declarations omit a return type.
+                    auto lookahead = scan;
+                    if (lookahead.next().text == "(")
+                        result = SourceType{Type::Void};
+                }
+                if (!result || current.kind != Kind::Name)
+                    fail(current, "invalid named delegate declaration");
+                const auto name = current;
+                current = scan.next();
+                if (current.text != "(")
+                    fail(current, "expected delegate parameter list");
+                current = scan.next();
+                std::vector<SourceType> parameters;
+                while (current.text != ")") {
+                    const auto type = read_source_type(scan, current);
+                    if (!type)
+                        fail(current, "invalid delegate parameter type");
+                    parameters.push_back(*type);
+                    if (current.kind == Kind::Name)
+                        current = scan.next();
+                    if (current.text == ")")
+                        break;
+                    if (current.text != ",")
+                        fail(current, "invalid delegate parameter separator");
+                    current = scan.next();
+                }
+                current = scan.next();
+                if (current.text != ";")
+                    fail(current, "expected delegate declaration terminator");
+                std::string signature = declared_type_name(*result) + "(";
+                for (std::size_t i = 0; i < parameters.size(); ++i) {
+                    if (i)
+                        signature += ',';
+                    signature += declared_type_name(parameters[i]);
+                }
+                signature += ')';
+                auto descriptor = std::make_shared<const LslDelegateTypeDescriptor>(
+                    LslDelegateTypeDescriptor{descriptor_source_hash, name.text, signature});
+                if (!delegate_declarations
+                         .emplace(name.text, DelegateDeclaration{descriptor, *result, std::move(parameters)})
+                         .second)
+                    fail(name, "duplicate delegate declaration");
+                delegate_declaration_order.push_back(name.text);
+                for (auto i = begin; i < offset(current) + 1; ++i)
+                    if (stripped[i] != '\n' && stripped[i] != '\r')
+                        stripped[i] = ' ';
+                current = scan.next();
+                continue;
+            }
+            if (current.text == "{")
+                ++depth;
+            if (current.text == "}" && depth)
+                --depth;
+            current = scan.next();
+        }
+        return stripped;
+    }
+
   public:
-    explicit Parser(std::string_view s) : lexer(s), expression_nodes(std::make_shared<ExpressionNodes>()) {
+    explicit Parser(std::string_view s)
+        : original_source(s), lexer(s), expression_nodes(std::make_shared<ExpressionNodes>()) {
         constructing_expression_nodes = expression_nodes;
         constructing_expression_owner = nullptr;
         descriptor_source_hash = framework::md5(s);
-        scan_signatures(s);
+        const auto delegate_source = strip_source_delegates(s);
+        auto syntax = lower_ordinary_classes(delegate_source);
+        if (!syntax.classes.empty() || !syntax.interfaces.empty()) {
+            class_type_name_owner = framework::Uuid::random();
+            for (const auto &interface_decl : syntax.interfaces) {
+                auto descriptor = std::make_shared<LslScriptClassDescriptor>();
+                descriptor->source_hash = descriptor_source_hash;
+                descriptor->canonical_name = interface_decl.name;
+                descriptor->class_index = static_cast<std::int32_t>(ordinary_interfaces.size());
+                descriptor->type_name_owner = class_type_name_owner;
+                descriptor->is_interface = true;
+                if (!ordinary_interfaces.emplace(interface_decl.name, OrdinaryInterface{descriptor, {}}).second)
+                    fail(token, "duplicate source interface");
+            }
+            for (const auto &cls : syntax.classes) {
+                auto descriptor = std::make_shared<LslScriptClassDescriptor>();
+                descriptor->source_hash = descriptor_source_hash;
+                descriptor->canonical_name = cls.name;
+                descriptor->class_index = static_cast<std::int32_t>(script_types.size() + ordinary_interfaces.size());
+                descriptor->type_name_owner = class_type_name_owner;
+                if (ordinary_interfaces.contains(cls.name) || !script_types.emplace(cls.name, descriptor).second)
+                    fail(token, "duplicate ordinary class");
+                ordinary_classes.emplace(
+                    cls.name, OrdinaryClass{descriptor, {}, {}, {}, {}, {}, cls.factory, cls.receiver, cls.base_name});
+                ordinary_allocators.emplace(cls.allocator, cls.name);
+                ordinary_factories.emplace(cls.factory, cls.name);
+            }
+            register_source_interfaces(syntax);
+            std::map<std::string, const OrdinaryClassSyntax *> declarations;
+            for (const auto &cls : syntax.classes)
+                declarations.emplace(cls.name, &cls);
+            std::set<std::string> assigned;
+            std::vector<const OrdinaryClassSyntax *> class_order;
+            // Match original repeated source-order passes, including forward
+            // bases and siblings sharing the same mutable physical size array.
+            while (class_order.size() != syntax.classes.size()) {
+                const auto before = class_order.size();
+                for (const auto &cls : syntax.classes) {
+                    if (assigned.contains(cls.name))
+                        continue;
+                    if (!cls.base_name.empty()) {
+                        if (!declarations.contains(cls.base_name))
+                            fail(token, "unknown ordinary base class " + cls.base_name);
+                        if (!assigned.contains(cls.base_name))
+                            continue;
+                    }
+                    assigned.insert(cls.name);
+                    class_order.push_back(&cls);
+                }
+                if (class_order.size() == before)
+                    fail(token, "loop in extended classes");
+            }
+            std::map<std::string, std::string> family_roots;
+            std::map<std::string, std::array<std::uint32_t, 11>> family_sizes;
+            constexpr std::array<std::size_t, 14> lanes{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9, 0, 10, 5};
+            for (const auto *ordered : class_order) {
+                const auto &cls = *ordered;
+                auto &declared = ordinary_classes.at(cls.name);
+                auto descriptor = std::const_pointer_cast<LslScriptClassDescriptor>(declared.descriptor);
+                if (!cls.base_name.empty()) {
+                    const auto &parent = ordinary_classes.at(cls.base_name);
+                    declared.fields = parent.fields;
+                    declared.methods = parent.methods;
+                    descriptor->base_types.push_back({cls.base_name, parent.descriptor->class_index});
+                    descriptor->base_types.insert(descriptor->base_types.end(), parent.descriptor->base_types.begin(),
+                                                  parent.descriptor->base_types.end());
+                    descriptor->virtual_slots = parent.descriptor->virtual_slots;
+                    descriptor->interface_implementations = parent.descriptor->interface_implementations;
+                    declared.virtual_declarations = parent.virtual_declarations;
+                    declared.abstract_slots = parent.abstract_slots;
+                    family_roots[cls.name] = family_roots.at(cls.base_name);
+                } else
+                    family_roots[cls.name] = cls.name;
+                auto &shared_sizes = family_sizes[family_roots.at(cls.name)];
+                std::set<std::string> own_fields;
+                for (const auto &field : cls.fields) {
+                    const auto type_text = "YOption allowall;\n" + field.type;
+                    Lexer field_lexer(type_text);
+                    auto field_token = field_lexer.next();
+                    const auto parsed_type = read_source_type(field_lexer, field_token);
+                    if (!parsed_type || field_token.kind != Kind::End)
+                        fail(token, "unsupported ordinary class field type");
+                    const auto type = *parsed_type;
+                    const auto lane = lanes.at(static_cast<std::size_t>(type.kind));
+                    if (!own_fields.insert(field.name).second)
+                        fail(token, "duplicate ordinary field");
+                    if (declared.fields.contains(field.name) && !field.new_member)
+                        fail(token, "inherited field requires new qualifier");
+                    if (shared_sizes[lane] == std::numeric_limits<std::uint32_t>::max())
+                        fail(token, "ordinary physical field count overflow");
+                    const auto index = shared_sizes[lane]++;
+                    declared.fields.insert_or_assign(field.name, OrdinaryField{type, lane, index});
+                }
+                const auto source_parameters = [](std::string_view parameters) {
+                    Lexer parameter_lexer(parameters);
+                    std::vector<std::string> types;
+                    auto type = parameter_lexer.next();
+                    while (type.kind != Kind::End) {
+                        std::string canonical = type.text == "quaternion" ? "rotation" : type.text;
+                        auto name = parameter_lexer.next();
+                        while (name.text == "[") {
+                            canonical += '[';
+                            name = parameter_lexer.next();
+                            while (name.text == ",") {
+                                canonical += ',';
+                                name = parameter_lexer.next();
+                            }
+                            if (name.text != "]")
+                                fail(name, "invalid ordinary source parameter rank");
+                            canonical += ']';
+                            name = parameter_lexer.next();
+                        }
+                        if (name.kind != Kind::Name)
+                            fail(name, "expected ordinary source parameter name");
+                        types.push_back(std::move(canonical));
+                        const auto separator = parameter_lexer.next();
+                        if (separator.kind == Kind::End)
+                            break;
+                        if (separator.text != ",")
+                            fail(separator, "invalid ordinary source parameter delimiter");
+                        type = parameter_lexer.next();
+                    }
+                    return types;
+                };
+                const auto normalized_signature = [](std::string_view text) {
+                    Lexer signature_lexer(text);
+                    std::string result;
+                    for (auto part = signature_lexer.next(); part.kind != Kind::End; part = signature_lexer.next())
+                        result += part.text == "key" ? "string" : part.text;
+                    return result;
+                };
+                const auto bridge = [&](std::string prefix, const std::string &native, const std::string &receiver,
+                                        const std::string &allocated, const std::vector<std::string> &parameters,
+                                        std::string result) {
+                    std::string signature = prefix + "(";
+                    for (std::size_t i = 0; i < parameters.size(); ++i) {
+                        if (i)
+                            signature += ',';
+                        signature += parameters[i];
+                    }
+                    signature += ')';
+                    ordinary_class_bridge[prefix].push_back(OrdinaryClassBridge{native, declared.descriptor, receiver,
+                                                                                allocated, std::move(signature),
+                                                                                parameters, std::move(result)});
+                };
+                bridge(cls.name + ".$instfieldinit", cls.initializer, cls.receiver, {}, {}, "void");
+                ordinary_function_owners.emplace(cls.initializer, cls.name);
+                std::set<std::pair<std::string, std::vector<std::string>>> method_signatures;
+                std::map<std::string, std::string> own_method_groups;
+                for (const auto &method : cls.methods) {
+                    const auto parameters = source_parameters(method.parameters);
+                    auto identity_parameters = parameters;
+                    for (auto &parameter : identity_parameters)
+                        if (parameter == "key")
+                            parameter = "string";
+                    if (!method_signatures.emplace(method.name, std::move(identity_parameters)).second) {
+                        if (method.constructor)
+                            fail(token, "duplicate constructor definition");
+                        std::string signature = method.name + "(";
+                        for (std::size_t i = 0; i < parameters.size(); ++i) {
+                            if (i)
+                                signature += ',';
+                            signature += parameters[i];
+                        }
+                        fail(token, "duplicate method name " + signature + ")");
+                    }
+                    bridge(cls.name + "." + method.name, method.function, cls.receiver, {}, parameters,
+                           method.constructor              ? "void"
+                           : method.result.empty()         ? "void"
+                           : method.result == "quaternion" ? "rotation"
+                                                           : method.result);
+                    if (method.constructor) {
+                        declared.constructor = method.function;
+                        bridge(cls.name + ".$new", cls.factory, {}, cls.allocated, parameters, cls.name);
+                    }
+                    ordinary_function_owners.emplace(method.function, cls.name);
+                    if (method.abstract_method)
+                        ordinary_abstract_functions.insert(method.function);
+                    if (!method.constructor) {
+                        const auto [group, inserted] = own_method_groups.emplace(method.name, method.function);
+                        if (!inserted && group->second != method.function)
+                            fail(token, "ordinary method group has inconsistent native identity");
+                        declared.methods.insert_or_assign(method.name, method.function);
+                        declared.own_methods.insert_or_assign(method.name, method.function);
+                        std::string suffix = method.name + "(";
+                        for (std::size_t i = 0; i < parameters.size(); ++i) {
+                            if (i)
+                                suffix += ',';
+                            suffix += parameters[i];
+                        }
+                        suffix += ')';
+                        const auto result = method.result.empty()           ? std::string("void")
+                                            : method.result == "quaternion" ? std::string("rotation")
+                                                                            : method.result;
+                        const auto delegate = result + suffix.substr(method.name.size());
+                        const OrdinaryMethodSyntax *overridden = nullptr;
+                        if (!method.new_member)
+                            for (auto parent_name = cls.base_name; !parent_name.empty() && !overridden;
+                                 parent_name = declarations.at(parent_name)->base_name) {
+                                const auto *parent = declarations.at(parent_name);
+                                for (const auto &candidate : parent->methods) {
+                                    const auto candidate_result = candidate.result.empty() ? std::string("void")
+                                                                  : candidate.result == "quaternion"
+                                                                      ? std::string("rotation")
+                                                                      : candidate.result;
+                                    if (!candidate.constructor && candidate.name == method.name &&
+                                        candidate_result == result && [&] {
+                                            auto inherited = source_parameters(candidate.parameters);
+                                            auto own = parameters;
+                                            for (auto &type : inherited)
+                                                if (type == "key")
+                                                    type = "string";
+                                            for (auto &type : own)
+                                                if (type == "key")
+                                                    type = "string";
+                                            return inherited == own;
+                                        }()) {
+                                        overridden = &candidate;
+                                        break;
+                                    }
+                                }
+                            }
+                        std::optional<std::size_t> slot;
+                        if (overridden) {
+                            if (overridden->abstract_method && !method.abstract_method && !method.override_method)
+                                fail(token, cls.name + "." + suffix + " overshadows abstract " +
+                                                descriptor->base_types[0].canonical_name +
+                                                " but is not marked abstract, new or override");
+                            if (!overridden->abstract_method && !overridden->virtual_method &&
+                                !overridden->override_method)
+                                fail(token, cls.name + "." + suffix + " overshadows non-virtual " +
+                                                descriptor->base_types[0].canonical_name + " but is not marked new");
+                            if ((!method.override_method && !method.abstract_method) ||
+                                (!overridden->virtual_method && !overridden->override_method &&
+                                 !overridden->abstract_method))
+                                fail(token, "inherited method requires new or a valid override qualifier");
+                            for (std::size_t i = 0; i < descriptor->virtual_slots.size(); ++i) {
+                                const auto &binding = declared.virtual_declarations[i];
+                                const auto dot = binding.source_method.find('.');
+                                if (dot != std::string::npos &&
+                                    normalized_signature(binding.source_method.substr(dot + 1)) ==
+                                        normalized_signature(suffix) &&
+                                    normalized_signature(binding.delegate_signature) ==
+                                        normalized_signature(delegate)) {
+                                    if (slot)
+                                        fail(token, "ambiguous inherited virtual slot");
+                                    slot = i;
+                                }
+                            }
+                            if (!slot)
+                                fail(token, "override has no inherited virtual slot");
+                        } else if (method.override_method)
+                            fail(token, "override has no matching inherited method");
+                        if (method.virtual_method || method.abstract_method)
+                            slot = descriptor->virtual_slots.size();
+                        if (slot) {
+                            LslScriptClassVirtualBinding binding{cls.name, cls.name + "." + suffix, method.function,
+                                                                 delegate};
+                            const auto effective = method.abstract_method ? LslScriptClassVirtualBinding{} : binding;
+                            if (*slot == descriptor->virtual_slots.size()) {
+                                descriptor->virtual_slots.push_back(effective);
+                                declared.virtual_declarations.push_back(binding);
+                            } else {
+                                descriptor->virtual_slots[*slot] = effective;
+                                declared.virtual_declarations[*slot] = binding;
+                            }
+                            if (method.abstract_method)
+                                declared.abstract_slots.insert(*slot);
+                            else
+                                declared.abstract_slots.erase(*slot);
+                        }
+                    }
+                }
+                for (const auto &interface_name : cls.interfaces) {
+                    const auto interface_decl = ordinary_interfaces.find(interface_name);
+                    if (interface_decl == ordinary_interfaces.end())
+                        fail(token, "unknown source interface " + interface_name);
+                    LslScriptClassInterfaceImplementation implementation;
+                    implementation.interface_type = interface_decl->second.descriptor;
+                    for (const auto &declaration : implementation.interface_type->interface_methods) {
+                        const auto dot = declaration.source_method.find('.');
+                        const auto suffix = declaration.source_method.substr(dot + 1);
+                        const auto paren = suffix.find('(');
+                        const auto name = suffix.substr(0, paren);
+                        const OrdinaryMethodSyntax *mapped = nullptr;
+                        for (const auto &method : cls.methods) {
+                            if (method.constructor || method.name != name ||
+                                std::ranges::find(method.interface_implementations, interface_name) ==
+                                    method.interface_implementations.end())
+                                continue;
+                            auto params = source_parameters(method.parameters);
+                            std::string candidate = method.name + "(";
+                            for (std::size_t i = 0; i < params.size(); ++i) {
+                                if (i)
+                                    candidate += ',';
+                                candidate += params[i];
+                            }
+                            candidate += ')';
+                            const auto result = method.result == "quaternion" ? std::string("rotation") : method.result;
+                            if (normalized_signature(candidate) != normalized_signature(suffix))
+                                continue;
+                            const auto expected_result =
+                                declaration.delegate_signature.substr(0, declaration.delegate_signature.find('('));
+                            if (result != expected_result)
+                                fail(token, "return type mismatch, have " + expected_result + ", expect " + result);
+                            if (mapped)
+                                fail(token, "more than one matching member");
+                            mapped = &method;
+                        }
+                        if (!mapped)
+                            fail(token, "does not implement " + declaration.source_method);
+                        LslScriptClassInterfaceBinding binding;
+                        auto mapped_parameters = source_parameters(mapped->parameters);
+                        binding.source_method = cls.name + "." + mapped->name + "(";
+                        for (std::size_t i = 0; i < mapped_parameters.size(); ++i) {
+                            if (i)
+                                binding.source_method += ',';
+                            binding.source_method += mapped_parameters[i];
+                        }
+                        binding.source_method += ')';
+                        const auto mapped_result =
+                            mapped->result == "quaternion" ? std::string("rotation") : mapped->result;
+                        binding.delegate_signature =
+                            mapped_result + binding.source_method.substr(binding.source_method.find('('));
+                        binding.native_function = mapped->function;
+                        for (std::size_t slot = 0; slot < declared.virtual_declarations.size(); ++slot)
+                            if (declared.virtual_declarations[slot].source_method == binding.source_method &&
+                                declared.virtual_declarations[slot].delegate_signature == binding.delegate_signature)
+                                binding.virtual_slot = static_cast<std::int32_t>(slot);
+                        implementation.methods.push_back(std::move(binding));
+                    }
+                    declared.own_interfaces.insert_or_assign(interface_name,
+                                                             descriptor->interface_implementations.size());
+                    descriptor->interface_implementations.push_back(std::move(implementation));
+                }
+                (void)lsl_script_class_type_name(descriptor);
+            }
+            // Original instSizes is shared by reference across the inheritance
+            // family. A standalone Base allocates the final family arena too.
+            for (const auto &cls : syntax.classes)
+                std::const_pointer_cast<LslScriptClassDescriptor>(ordinary_classes.at(cls.name).descriptor)
+                    ->instance_sizes = family_sizes.at(family_roots.at(cls.name));
+            ordinary_source_spans = std::move(syntax.source_spans);
+            lowered_source = std::move(syntax.source);
+            // Record exact generated token provenance. Source-written spellings
+            // can never enter the allocation intrinsic through name lookup alone.
+            std::vector<std::size_t> line_offsets{0};
+            for (std::size_t i = 0; i < lowered_source.size(); ++i)
+                if (lowered_source[i] == '\n')
+                    line_offsets.push_back(i + 1);
+            for (const auto allocation : syntax.allocation_offsets) {
+                const auto line = static_cast<std::size_t>(
+                    std::upper_bound(line_offsets.begin(), line_offsets.end(), allocation) - line_offsets.begin());
+                std::size_t column = 1;
+                for (auto byte = line_offsets.at(line - 1); byte < allocation; ++byte) {
+                    const auto unit = static_cast<unsigned char>(lowered_source[byte]);
+                    if ((unit & 0xc0u) != 0x80u)
+                        column += unit >= 0xf0u && unit <= 0xf4u ? 2 : 1;
+                }
+                ordinary_allocation_sites.emplace(line, column);
+            }
+            lexer = Lexer(lowered_source);
+            scan_signatures(lowered_source);
+        } else {
+            lowered_source = delegate_source;
+            lexer = Lexer(lowered_source);
+            scan_signatures(lowered_source);
+        }
         advance();
+    }
+
+    void normalize_ordinary_locations(LslProgram &program) const {
+        if (ordinary_classes.empty())
+            return;
+        const auto lines = [](std::string_view text) {
+            std::vector<std::size_t> result{0};
+            for (std::size_t i = 0; i < text.size(); ++i)
+                if (text[i] == '\n')
+                    result.push_back(i + 1);
+            return result;
+        };
+        const auto lowered_lines = lines(lowered_source), original_lines = lines(original_source);
+        const auto normalize = [&](YEngineObjectLocation &location) {
+            const YEngineObjectLocation synthetic{"<native-class-synthetic>", -1, -1};
+            if ((location.file.empty() && location.line == 0 && location.column == 0) || location.line < 0 ||
+                location.column < 0 || static_cast<std::size_t>(location.line) >= lowered_lines.size()) {
+                location = synthetic;
+                return;
+            }
+            std::size_t byte = lowered_lines[location.line], column = 0;
+            while (byte < lowered_source.size() && lowered_source[byte] != '\n' &&
+                   column < static_cast<std::size_t>(location.column)) {
+                const auto unit = static_cast<unsigned char>(lowered_source[byte++]);
+                if ((unit & 0xc0u) != 0x80u)
+                    column += unit >= 0xf0u && unit <= 0xf4u ? 2 : 1;
+                while (byte < lowered_source.size() &&
+                       (static_cast<unsigned char>(lowered_source[byte]) & 0xc0u) == 0x80u)
+                    ++byte;
+            }
+            if (column != static_cast<std::size_t>(location.column)) {
+                location = synthetic;
+                return;
+            }
+            const auto after = std::upper_bound(
+                ordinary_source_spans.begin(), ordinary_source_spans.end(), byte,
+                [](std::size_t offset, const OrdinarySourceSpan &span) { return offset < span.lowered_begin; });
+            if (after == ordinary_source_spans.begin()) {
+                location = synthetic;
+                return;
+            }
+            const auto &span = *std::prev(after);
+            if (byte - span.lowered_begin >= span.length) {
+                location = synthetic;
+                return;
+            }
+            const auto original = span.original_begin + byte - span.lowered_begin;
+            const auto line = static_cast<std::size_t>(
+                std::upper_bound(original_lines.begin(), original_lines.end(), original) - original_lines.begin() - 1);
+            std::size_t original_column = 0;
+            for (auto cursor = original_lines[line]; cursor < original; ++cursor) {
+                const auto unit = static_cast<unsigned char>(original_source[cursor]);
+                if ((unit & 0xc0u) != 0x80u)
+                    original_column += unit >= 0xf0u && unit <= 0xf4u ? 2 : 1;
+            }
+            location = {"", static_cast<std::int32_t>(line), static_cast<std::int32_t>(original_column)};
+        };
+        for (const auto &[id, node] : program.expressions->nodes) {
+            auto &expression = *const_cast<Expression *>(node);
+            normalize(expression.location);
+            if (expression.api_call_location)
+                normalize(*expression.api_call_location);
+        }
+        const auto instructions = [&](std::vector<Instruction> &code) {
+            for (auto &instruction : code) {
+                normalize(instruction.location);
+                if (instruction.api_call_location)
+                    normalize(*instruction.api_call_location);
+            }
+        };
+        instructions(program.globals);
+        instructions(program.global_initializer_handler.instructions);
+        for (auto &[name, function] : program.functions)
+            instructions(function.instructions);
+        for (auto &[name, state] : program.states)
+            for (auto &[event, handler] : state.handlers) {
+                if (handler.source_entry_location)
+                    normalize(*handler.source_entry_location);
+                instructions(handler.instructions);
+            }
+        program.ordinary_source_spans = ordinary_source_spans;
+        program.ordinary_class_bridge = ordinary_class_bridge;
+        program.ordinary_source_locations_normalized = true;
+    }
+
+    void bind_ordinary_virtuals(LslProgram &program) {
+        // Resolve source signatures only against this compilation's own helpers.
+        // Serialized native helper names never participate in this binding.
+        const auto source_type = [&](const std::string &name) {
+            const auto source_text = "YOption allowall;\n" + name;
+            Lexer source_lexer(source_text);
+            auto source_token = source_lexer.next();
+            const auto result = read_source_type(source_lexer, source_token);
+            if (!result || source_token.kind != Kind::End)
+                fail(token, "invalid virtual source parameter type");
+            return *result;
+        };
+        for (auto &[name, cls] : ordinary_classes) {
+            auto descriptor = std::const_pointer_cast<LslScriptClassDescriptor>(cls.descriptor);
+            for (std::size_t slot = 0; slot < cls.virtual_declarations.size(); ++slot) {
+                auto &binding = cls.virtual_declarations[slot];
+                const auto paren = binding.source_method.find('(');
+                const auto bridge_group = ordinary_class_bridge.find(binding.source_method.substr(0, paren));
+                if (paren == std::string::npos || bridge_group == ordinary_class_bridge.end())
+                    fail(token, "virtual method has no source bridge");
+                const Signature *selected = nullptr;
+                for (const auto &bridge : bridge_group->second) {
+                    if (bridge.original_qualified_signature != binding.source_method)
+                        continue;
+                    for (const auto &candidate : signatures.at(bridge.native_basename)) {
+                        if (candidate.parameters.size() != bridge.source_parameter_types.size() + 1 ||
+                            candidate.parameters[0] != Type::ScriptClass ||
+                            !same_script_type(candidate.parameter_script_types[0], bridge.descriptor))
+                            continue;
+                        bool matches = true;
+                        for (std::size_t i = 0; i < bridge.source_parameter_types.size(); ++i) {
+                            const auto expected = source_type(bridge.source_parameter_types[i]);
+                            matches = matches && candidate.parameters[i + 1] == expected.kind &&
+                                      (expected.kind != Type::ScriptClass ||
+                                       same_script_type(candidate.parameter_script_types[i + 1], expected.script));
+                        }
+                        if (!matches)
+                            continue;
+                        if (selected ||
+                            (!cls.abstract_slots.contains(slot) && !program.functions.contains(candidate.identity)))
+                            fail(token, "ambiguous virtual source binding");
+                        selected = &candidate;
+                    }
+                }
+                if (!selected)
+                    fail(token, "missing virtual source binding");
+                binding.native_function = selected->identity;
+                if (cls.abstract_slots.contains(slot)) {
+                    auto semantic = binding;
+                    semantic.native_function.clear();
+                    program.abstract_virtual_calls.insert_or_assign(
+                        selected->identity,
+                        OrdinaryAbstractVirtualDeclaration{ordinary_classes.at(binding.declaring_type).descriptor, slot,
+                                                           std::move(semantic)});
+                } else
+                    descriptor->virtual_slots[slot].native_function = selected->identity;
+            }
+        }
+        for (const auto &[id, node] : expression_nodes->nodes) {
+            if (node->op != Expression::Op::UserFunction || !node->ordinary_member_call ||
+                node->ordinary_interface_slot || !node->ordinary_receiver_static_type)
+                continue;
+            auto &call = *const_cast<Expression *>(node);
+            const auto &slots =
+                ordinary_classes.at(call.ordinary_receiver_static_type->canonical_name).virtual_declarations;
+            for (std::size_t slot = 0; slot < slots.size(); ++slot)
+                if (slots[slot].native_function == required_text(call.value)) {
+                    if (call.ordinary_virtual_slot)
+                        fail(token, "ambiguous static virtual source slot");
+                    call.ordinary_virtual_slot = slot;
+                }
+        }
+    }
+
+    void bind_ordinary_interfaces(LslProgram &program) {
+        for (const auto &[name, cls] : ordinary_classes) {
+            auto descriptor = std::const_pointer_cast<LslScriptClassDescriptor>(cls.descriptor);
+            for (auto &implementation : descriptor->interface_implementations)
+                for (auto &method : implementation.methods) {
+                    if (method.virtual_slot >= 0 &&
+                        static_cast<std::size_t>(method.virtual_slot) < descriptor->virtual_slots.size() &&
+                        descriptor->virtual_slots[method.virtual_slot].source_method.empty())
+                        method.native_function.clear();
+                    else {
+                        const bool abstract =
+                            std::ranges::any_of(program.abstract_virtual_calls, [&](const auto &entry) {
+                                return entry.second.binding.source_method == method.source_method &&
+                                       entry.second.binding.delegate_signature == method.delegate_signature;
+                            });
+                        if (abstract && method.virtual_slot >= 0)
+                            method.native_function.clear();
+                        else
+                            method.native_function =
+                                trusted_class_source_function(program, method.source_method, method.delegate_signature);
+                    }
+                }
+        }
     }
 
     std::shared_ptr<LslProgram> parse() {
         auto program = std::make_shared<LslProgram>();
         program->expressions = expression_nodes;
+        program->ordinary_class_bridge = ordinary_class_bridge;
+        program->interface_calls = ordinary_interface_calls;
+        for (const auto &[name, declaration] : delegate_declarations)
+            program->delegate_types.emplace(name, declaration.descriptor);
+        for (const auto &[name, interface_decl] : ordinary_interfaces)
+            program->interface_types.emplace(name, interface_decl.descriptor);
         scopes.emplace_back();
         for (const auto &[name, symbol] : global_symbols)
-            scopes.front().emplace(name, Local{symbol.first, symbol.second, true, global_script_types[name]});
+            scopes.front().emplace(
+                name, Local{symbol.first, symbol.second, true, global_script_types[name], global_delegate_types[name]});
         while (!is("default") && token.kind != Kind::End) {
             auto lookahead = lexer;
             auto following = token;
@@ -16411,6 +19167,47 @@ class Parser {
             if (name.kind != Kind::Name)
                 fail(name, "expected function name");
             const auto &signature = signatures.at(name.text).at(definitions[name.text]++);
+            const auto factory = ordinary_factories.find(name.text);
+            const bool abstract_factory =
+                factory != ordinary_factories.end() && !ordinary_classes.at(factory->second).abstract_slots.empty();
+            auto declaration_end = lexer;
+            unsigned parentheses = 0;
+            auto after_parameters = declaration_end.next();
+            do {
+                parentheses += after_parameters.text == "(";
+                parentheses -= after_parameters.text == ")";
+                after_parameters = declaration_end.next();
+            } while (parentheses && after_parameters.kind != Kind::End);
+            const bool abstract_declaration =
+                ordinary_abstract_functions.contains(name.text) && after_parameters.text == ";";
+            if (abstract_declaration || abstract_factory) {
+                // Generated abstract declarations have signatures and slots,
+                // never executable Handler bodies. Abstract $new is absent too.
+                advance();
+                require("(");
+                while (!is(")")) {
+                    if (token.kind == Kind::End)
+                        fail(token, "unterminated generated abstract declaration");
+                    advance();
+                }
+                require(")");
+                if (abstract_declaration)
+                    require(";");
+                else {
+                    require("{");
+                    unsigned braces = 1;
+                    while (braces) {
+                        if (token.kind == Kind::End)
+                            fail(token, "unterminated generated abstract factory");
+                        if (token.kind != Kind::String && token.kind != Kind::Character) {
+                            braces += token.text == "{";
+                            braces -= token.text == "}";
+                        }
+                        advance();
+                    }
+                }
+                continue;
+            }
             auto [entry, inserted] = program->functions.try_emplace(signature.identity);
             if (!inserted)
                 fail(name, "duplicate function");
@@ -16418,7 +19215,13 @@ class Parser {
             constructing_expression_owner = handler;
             handler->return_type = result_type;
             handler->return_script_type = typed ? declared_type->script : ScriptTypeRef{};
+            handler->return_delegate_type = typed ? declared_type->delegate : DelegateTypeRef{};
             parsing_function = true;
+            parsed_function_name = name.text;
+            ordinary_owner =
+                ordinary_function_owners.contains(name.text) ? ordinary_function_owners.at(name.text) : std::string{};
+            if (!ordinary_owner.empty())
+                handler->receiver_script_type = ordinary_classes.at(ordinary_owner).descriptor;
             scopes.emplace_back();
             advance();
             require("(");
@@ -16429,11 +19232,14 @@ class Parser {
                 const auto parameter = token;
                 if (parameter.kind != Kind::Name ||
                     !scopes.back()
-                         .emplace(parameter.text, Local{type->kind, handler->local_types.size(), false, type->script})
+                         .emplace(parameter.text,
+                                  Local{type->kind, handler->local_types.size(), false, type->script, type->delegate})
                          .second)
                     fail(parameter, "duplicate or invalid function parameter");
                 if (type->script)
                     handler->local_script_types.emplace(handler->local_types.size(), type->script);
+                if (type->delegate)
+                    handler->local_delegate_types.emplace(handler->local_types.size(), type->delegate);
                 handler->local_types.push_back(type->kind);
                 handler->local_names.push_back(parameter.text);
                 handler->local_locations.push_back({"", static_cast<std::int32_t>(parameter.line - 1),
@@ -16482,6 +19288,8 @@ class Parser {
             }
             scopes.pop_back();
             parsing_function = false;
+            ordinary_owner.clear();
+            parsed_function_name.clear();
             handler = nullptr;
             constructing_expression_owner = nullptr;
         }
@@ -16504,11 +19312,46 @@ class Parser {
         for (const auto &target : state_targets)
             if (!program->states.contains(target.text))
                 fail(target, "undefined state");
+        bind_ordinary_virtuals(*program);
+        bind_ordinary_interfaces(*program);
         emit_constant_islands();
         std::map<const Handler *, std::vector<std::string>> calls;
         for (const auto &[id, expression] : expression_nodes->nodes)
-            if (expression->op == Expression::Op::UserFunction)
-                calls[expression->owner].push_back(required_text(expression->value));
+            if (expression->op == Expression::Op::UserFunction) {
+                if (!expression->delegate_call_type &&
+                    !program->abstract_virtual_calls.contains(required_text(expression->value)) &&
+                    !program->interface_calls.contains(required_text(expression->value)))
+                    calls[expression->owner].push_back(required_text(expression->value));
+                if (expression->delegate_call_type) {
+                    for (const auto &[identity, target] : program->functions)
+                        if (!target.receiver_script_type && source_function_delegate_signature(*program, identity) ==
+                                                                expression->delegate_call_type->delegate_signature)
+                            calls[expression->owner].push_back(identity);
+                }
+                if (expression->ordinary_interface_slot) {
+                    const auto &expected = program->interface_calls.at(required_text(expression->value));
+                    // Erased arrays can retain any source-bound delegate of the
+                    // requested signature, independently of nominal cache origin.
+                    for (const auto &[name, cls] : ordinary_classes)
+                        for (const auto &implementation : cls.descriptor->interface_implementations)
+                            for (const auto &method : implementation.methods)
+                                if (method.delegate_signature == expected.delegate_signature) {
+                                    auto function = method.native_function;
+                                    if (method.virtual_slot >= 0 && static_cast<std::size_t>(method.virtual_slot) <
+                                                                        cls.descriptor->virtual_slots.size())
+                                        function = cls.descriptor->virtual_slots[method.virtual_slot].native_function;
+                                    if (!function.empty())
+                                        calls[expression->owner].push_back(function);
+                                }
+                }
+                if (expression->ordinary_virtual_slot)
+                    for (const auto &[name, cls] : ordinary_classes)
+                        if (lsl_script_class_is_a(*cls.descriptor, *expression->ordinary_receiver_static_type) &&
+                            *expression->ordinary_virtual_slot < cls.descriptor->virtual_slots.size() &&
+                            !cls.descriptor->virtual_slots[*expression->ordinary_virtual_slot].native_function.empty())
+                            calls[expression->owner].push_back(
+                                cls.descriptor->virtual_slots[*expression->ordinary_virtual_slot].native_function);
+            }
         std::map<const Handler *, unsigned> visiting;
         std::function<bool(Handler &)> analyze = [&](Handler &body) {
             if (body.complex || visiting[&body] == 1)
@@ -16537,19 +19380,26 @@ class Parser {
         program->uses_fixed_arrays = std::ranges::any_of(program->expressions->nodes, [](const auto &entry) {
             const auto op = entry.second->op;
             return op == Expression::Op::FixedArrayAlloc || op == Expression::Op::FixedArrayGet ||
-                   op == Expression::Op::FixedArraySet || entry.second->type == Type::ScriptClass ||
+                   op == Expression::Op::FixedArraySet ||
+                   (entry.second->type == Type::ScriptClass || entry.second->type == Type::Associative ||
+                    entry.second->type == Type::Interface || entry.second->type == Type::Delegate) ||
                    op == Expression::Op::ScriptArrayElement || op == Expression::Op::ScriptClassField;
         });
         program->uses_object_values =
-            std::ranges::any_of(program->expressions->nodes,
-                                [](const auto &entry) {
-                                    return entry.second->type == Type::Object ||
-                                           entry.second->type == Type::ScriptClass;
-                                }) ||
+            std::ranges::any_of(
+                program->expressions->nodes,
+                [](const auto &entry) {
+                    return entry.second->type == Type::Object ||
+                           (entry.second->type == Type::ScriptClass || entry.second->type == Type::Associative ||
+                            entry.second->type == Type::Interface || entry.second->type == Type::Delegate);
+                }) ||
             std::ranges::any_of(program->globals, [](const auto &g) { return g.store_type == Type::Object; });
         const auto object_handler = [](const Handler &body) {
-            return body.return_type == Type::Object ||
-                   std::ranges::find(body.local_types, Type::Object) != body.local_types.end();
+            return body.return_type == Type::Object || body.return_type == Type::Interface ||
+                   body.return_type == Type::Delegate ||
+                   std::ranges::find(body.local_types, Type::Object) != body.local_types.end() ||
+                   std::ranges::find(body.local_types, Type::Interface) != body.local_types.end() ||
+                   std::ranges::find(body.local_types, Type::Delegate) != body.local_types.end();
         };
         for (const auto &[name, body] : program->functions)
             program->uses_object_values = program->uses_object_values || object_handler(body);
@@ -16569,8 +19419,14 @@ class Parser {
         for (const auto &[name, symbol] : global_symbols)
             program->global_names.at(symbol.second) = name;
         program->script_types = script_types;
-        if (!script_types.empty())
+        for (const auto &[name, interface_decl] : ordinary_interfaces)
+            program->interface_types.emplace(name, interface_decl.descriptor);
+        program->interface_calls = ordinary_interface_calls;
+        for (const auto &[name, declaration] : delegate_declarations)
+            program->delegate_types.emplace(name, declaration.descriptor);
+        if (!script_types.empty() || !ordinary_interfaces.empty())
             program->class_type_name_owner = class_type_name_owner;
+        normalize_ordinary_locations(*program);
         return program;
     }
 
@@ -16590,6 +19446,8 @@ class Parser {
                 fail(at, "duplicate event handler");
             auto [it, inserted] = state.handlers.emplace(event, Handler{});
             handler = &it->second;
+            handler->source_entry_location = YEngineObjectLocation{"", static_cast<std::int32_t>(at.line - 1),
+                                                                   static_cast<std::int32_t>(at.column - 1)};
             constructing_expression_owner = handler;
             scopes.emplace_back();
             require("(");
@@ -16735,6 +19593,23 @@ std::int64_t ticks() {
 }
 
 std::uint32_t heap_value_bytes(const LslValue &value, bool list_entry = false, bool object_entry = false) {
+    if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value)) {
+        if (list_entry)
+            throw std::runtime_error(
+                "Exception: Unknown type in List.Size: OpenSim.Region.ScriptEngine.Yengine.XMR_Array");
+        return 0;
+    }
+
+    if (const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value)) {
+        if (list_entry)
+            lsl_script_delegate_list_size(*delegate);
+        return static_cast<std::uint32_t>(lsl_script_delegate_object_size(*delegate));
+    }
+    if (const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value)) {
+        if (list_entry)
+            lsl_interface_table_list_size(*table);
+        return std::bit_cast<std::uint32_t>(lsl_interface_table_object_size(*table));
+    }
     if (std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value)) {
         if (list_entry)
             throw std::runtime_error(
@@ -16861,6 +19736,7 @@ struct LslInstance::Impl {
     std::shared_ptr<const LslProgram> program;
     LslContext context;
     LslHost host;
+    std::weak_ptr<const LslScriptInstanceTarget> runtime_owner;
     std::deque<LslEvent> queue;
     std::map<std::string, std::int64_t> counts;
     std::optional<LslEvent> active;
@@ -16880,6 +19756,9 @@ struct LslInstance::Impl {
     std::int32_t locals_heap_usage = 0, local_heap_base = 0;
     std::vector<std::optional<std::int32_t>> local_object_heap_usage;
     bool heap_restore_pending = false;
+    bool pending_interface_parameter_restore = false;
+    bool interface_parameter_prefix_pending = false;
+    bool script_delegate_resume_pending = false;
 
     static std::int32_t heap_wrap(std::int64_t value) {
         return std::bit_cast<std::int32_t>(static_cast<std::uint32_t>(value));
@@ -16910,9 +19789,139 @@ struct LslInstance::Impl {
         measure_local_charges(current_handler(), locals, local_object_heap_usage);
     }
 
-    void restore_heap_charges() {
+    void refresh_ordinary_receivers(bool include_interfaces = true) {
+        const auto refresh = [&](const std::string &active_function, std::vector<LslValue> &active_locals,
+                                 std::vector<LslCallFrameCheckpoint> &stack) {
+            for (std::size_t i = 0; i < stack.size(); ++i) {
+                const auto &callee = i + 1 < stack.size() ? stack[i + 1].function : active_function;
+                const auto function = program->functions.find(callee);
+                if (function == program->functions.end() || !function->second.receiver_script_type)
+                    continue;
+                const auto call = program->expressions->nodes.find(stack[i].return_expression);
+                if (call == program->expressions->nodes.end() || !call->second->ordinary_member_call ||
+                    call->second->elements.empty())
+                    continue;
+                const auto &receiver = *call->second->elements[0];
+                if (receiver.op != Expression::Op::Local && !call->second->ordinary_interface_slot)
+                    continue; // Ordinary computed class receivers retain their cached wrapper.
+                auto &locals = i + 1 < stack.size() ? stack[i + 1].locals : active_locals;
+                if (locals.empty())
+                    throw std::runtime_error("Ordinary receiver local missing");
+                if (call->second->ordinary_interface_slot) {
+                    if (!include_interfaces)
+                        continue; // Source interface receivers are reloaded only when execution resumes.
+                    LslValue value;
+                    if (receiver.op == Expression::Op::Local)
+                        value = receiver.global ? globals.at(receiver.slot) : stack[i].locals.at(receiver.slot);
+                    else if (receiver.op == Expression::Op::ScriptClassField && receiver.left &&
+                             receiver.left->op == Expression::Op::Local && receiver.left->global &&
+                             receiver.slot == 10) {
+                        const auto &base = globals.at(receiver.left->slot);
+                        if (std::holds_alternative<LslNullObject>(base))
+                            throw std::runtime_error(
+                                "NullReferenceException: Object reference not set to an instance of an object.");
+                        const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&base);
+                        if (!instance || !*instance)
+                            throw std::runtime_error("Invalid interface field receiver");
+                        value = lsl_script_class_field(*instance, receiver.slot, receiver.class_field_index);
+                    } else {
+                        // The computed receiver was evaluated before suspension.
+                        // Restore its retained table; never invoke Receiver() again.
+                        const auto saved =
+                            std::ranges::find(stack[i].evaluations, receiver.id, &LslEvaluationCheckpoint::expression);
+                        if (saved == stack[i].evaluations.end()) {
+                            if (!std::holds_alternative<LslNullObject>(locals[0]))
+                                continue;
+                            throw std::runtime_error("Missing retained interface receiver");
+                        }
+                        if (std::ranges::count(stack[i].evaluations, receiver.id,
+                                               &LslEvaluationCheckpoint::expression) != 1)
+                            throw std::runtime_error("Ambiguous retained interface receiver");
+                        value = saved->value;
+                    }
+                    const auto selected = trusted_interface_call(*program, *call->second, value);
+                    if (selected.native_function != callee)
+                        throw std::runtime_error("Exception: frame mismatch " +
+                                                 source_class_function_name(*program, callee) + " vs " +
+                                                 selected.source_method);
+                    locals[0] = selected.target;
+                } else
+                    locals[0] = receiver.global ? globals.at(receiver.slot) : stack[i].locals.at(receiver.slot);
+                if (std::holds_alternative<LslNullObject>(locals[0]))
+                    throw std::runtime_error(
+                        "NullReferenceException: Object reference not set to an instance of an object.");
+            }
+        };
+        refresh(function, locals, call_stack);
+        for (auto &context : event_contexts)
+            refresh(context.function, context.locals, context.call_stack);
+    }
+
+    void refresh_script_delegate_calls() {
+        const auto refresh = [&](const std::string &active_function, const auto &stack) {
+            for (std::size_t i = 0; i < stack.size(); ++i) {
+                const auto call = program->expressions->nodes.find(stack[i].return_expression);
+                if (call == program->expressions->nodes.end() || !call->second->delegate_call_type ||
+                    call->second->elements.empty())
+                    continue;
+                const auto &receiver = *call->second->elements[0];
+                LslValue value;
+                if (receiver.op == Expression::Op::Local) {
+                    value = receiver.global ? globals.at(receiver.slot) : stack[i].locals.at(receiver.slot);
+                } else if (receiver.op == Expression::Op::ScriptClassField && receiver.left &&
+                           receiver.left->op == Expression::Op::Local && receiver.slot == 5) {
+                    // Phase98 normal source changes the field inside Work before
+                    // Sleep. Reload that lvalue at genuine wake, not the cached
+                    // value originally used to enter the saved Work frame.
+                    const auto &base = *receiver.left;
+                    const auto &current = base.global ? globals.at(base.slot) : stack[i].locals.at(base.slot);
+                    if (std::holds_alternative<LslNullObject>(current))
+                        throw std::runtime_error(
+                            "NullReferenceException: Object reference not set to an instance of an object.");
+                    const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&current);
+                    if (!instance || !*instance)
+                        throw std::runtime_error("Invalid restored delegate field receiver");
+                    value = lsl_script_class_field(*instance, receiver.slot, receiver.class_field_index);
+                } else if (receiver.op == Expression::Op::UserFunction && receiver.type == Type::Delegate) {
+                    // A returned delegate was retained before the call. Its
+                    // current saved value is authority; never invoke Pick again.
+                    const auto saved =
+                        std::ranges::find(stack[i].evaluations, receiver.id, &LslEvaluationCheckpoint::expression);
+                    if (saved == stack[i].evaluations.end() ||
+                        std::ranges::count(stack[i].evaluations, receiver.id, &LslEvaluationCheckpoint::expression) !=
+                            1)
+                        throw std::runtime_error("Missing or ambiguous retained script delegate receiver");
+                    value = saved->value;
+                } else
+                    continue; // Additional unmeasured producer forms remain separate work.
+                if (std::holds_alternative<LslNullObject>(value))
+                    throw std::runtime_error(
+                        "NullReferenceException: Object reference not set to an instance of an object.");
+                const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value);
+                if (!delegate || !*delegate || (*delegate)->receiving_instance ||
+                    !valid_lsl_script_delegate(**delegate))
+                    throw std::runtime_error("Invalid restored delegate receiver");
+                if ((*delegate)->target != runtime_owner.lock())
+                    throw std::runtime_error(
+                        "Foreign script-instance delegate invocation requires target VM scheduling");
+                const auto selected = trusted_script_delegate_function(*program, **delegate);
+                const auto &saved = i + 1 < stack.size() ? stack[i + 1].function : active_function;
+                trusted_script_delegate_continuation(*program, *call->second, selected);
+                if (selected != saved)
+                    throw std::runtime_error("Exception: frame mismatch " +
+                                             source_global_function_name(*program, saved) + " vs " +
+                                             source_global_function_name(*program, selected));
+            }
+        };
+        for (const auto &outer : event_contexts)
+            refresh(outer.function, outer.call_stack);
+        refresh(function, call_stack);
+    }
+
+    void restore_heap_charges(bool include_interfaces = true) {
         if (!program->uses_fixed_arrays)
             return;
+        refresh_ordinary_receivers(include_interfaces);
         if (active)
             measure_local_charges(current_handler(), locals, local_object_heap_usage);
         for (auto &f : call_stack)
@@ -16944,7 +19953,61 @@ struct LslInstance::Impl {
         heap_restore_pending = false;
     }
 
+    void mark_interface_parameter_restore() {
+        if (program->interface_types.empty())
+            return;
+        for (auto &outer : event_contexts) {
+            outer.pending_interface_parameter_restore = true;
+            for (auto &caller : outer.call_stack)
+                caller.pending_interface_parameter_restore = true;
+        }
+        for (auto &caller : call_stack)
+            caller.pending_interface_parameter_restore = true;
+        if (active || !function.empty() || global_initializer_cursor)
+            pending_interface_parameter_restore = true;
+        for (auto &frame : resume_frames)
+            if (frame.method != "xmrEventDequeue")
+                frame.pending_interface_parameter_restore = true;
+        // Captured CLR member frames store the VM instance, not their hidden
+        // class receiver. Plain interface lvalues are reloaded on source entry.
+        // Dropping this implicit root also avoids serializing an obsolete class
+        // after a method rebound its caller's interface variable before Sleep.
+        const auto drop_receivers = [&](const std::string &name, std::vector<LslValue> &values, auto &callers) {
+            for (std::size_t i = 0; i < callers.size(); ++i) {
+                const auto call = program->expressions->nodes.find(callers[i].return_expression);
+                if (call == program->expressions->nodes.end() || !call->second->ordinary_interface_slot ||
+                    call->second->elements.empty())
+                    continue;
+                const auto &receiver = *call->second->elements[0];
+                if (receiver.op != Expression::Op::Local &&
+                    !(receiver.op == Expression::Op::ScriptClassField && receiver.left &&
+                      receiver.left->op == Expression::Op::Local && receiver.left->global && receiver.slot == 10))
+                    continue;
+                const auto &callee = i + 1 < callers.size() ? callers[i + 1].function : name;
+                const auto body = program->functions.find(callee);
+                if (body == program->functions.end() || !body->second.receiver_script_type)
+                    continue;
+                auto &target = i + 1 < callers.size() ? callers[i + 1].locals : values;
+                if (target.empty())
+                    throw std::runtime_error("Interface receiver local missing");
+                target[0] = LslNullObject{};
+            }
+        };
+        for (auto &outer : event_contexts)
+            drop_receivers(outer.function, outer.locals, outer.call_stack);
+        drop_receivers(function, locals, call_stack);
+        interface_parameter_prefix_pending =
+            pending_interface_parameter_restore || !call_stack.empty() || !event_contexts.empty();
+    }
+
     void unwind_source_heap(bool reset_usage = false) {
+        // Real source suspension rebuilds CLR argument slots on its next entry.
+        // An interpreter-only budget checkpoint does not pass this boundary.
+        if (!reset_usage) {
+            mark_interface_parameter_restore();
+            if (!program->delegate_types.empty() && (active || !function.empty()))
+                script_delegate_resume_pending = true;
+        }
         if (!program->uses_fixed_arrays)
             return;
         // Original frame capture runs in finally, but restoring __curHeap is
@@ -17048,7 +20111,15 @@ struct LslInstance::Impl {
             local_heap_base = frame.local_heap_base.value_or(local_heap_base);
             local_object_heap_usage = std::move(frame.local_object_heap_usage);
         }
+        std::optional<LslValue> entry_receiver;
+        if (frame.pending_interface_parameter_restore && current_handler().receiver_script_type &&
+            !frame.locals.empty() && std::holds_alternative<LslNullObject>(frame.locals[0]) && !locals.empty())
+            entry_receiver = locals[0]; // Freshly selected and checked by enter_function.
         locals = std::move(frame.locals);
+        if (entry_receiver)
+            locals[0] = std::move(*entry_receiver);
+        pending_interface_parameter_restore = frame.pending_interface_parameter_restore;
+        restore_interface_parameter_values(current_handler(), locals, pending_interface_parameter_restore);
         pc = frame.instruction;
         evaluations.clear();
         for (auto &entry : frame.evaluations)
@@ -17073,6 +20144,37 @@ struct LslInstance::Impl {
                 check_stack_limit();
         }
         return true;
+    }
+
+    void restore_interface_parameter_values(const Handler &handler, std::vector<LslValue> &values, bool &pending) {
+        if (!std::exchange(pending, false))
+            return;
+        if (program->interface_types.empty() || values.size() != handler.local_types.size())
+            throw std::runtime_error("Invalid deferred interface parameter restoration");
+        for (std::size_t slot = 0; slot < handler.parameter_count; ++slot)
+            if (handler.local_types[slot] == Type::Interface)
+                values[slot] = restore_interface_parameter(*program, local_script_type(handler, slot), values[slot]);
+    }
+
+    // Original RestoreStackFrame enters outer source methods before their
+    // callees. Do this only after the suspended script actually wakes, so its
+    // post-migration checkpoint still exposes the received parameter aliases.
+    void restore_interface_parameter_prefix() {
+        const auto context = [&](const LslEvent &event, const std::string &name, bool initializing,
+                                 std::vector<LslValue> &values, auto &callers, bool &pending) {
+            for (auto &caller : callers)
+                restore_interface_parameter_values(heap_handler(caller.function, event, initializing), caller.locals,
+                                                   caller.pending_interface_parameter_restore);
+            restore_interface_parameter_values(heap_handler(name, event, initializing), values, pending);
+        };
+        for (auto &outer : event_contexts)
+            context(outer.active_event, outer.function, outer.global_initializer_cursor.has_value(), outer.locals,
+                    outer.call_stack, outer.pending_interface_parameter_restore);
+        if (active || !function.empty() || global_initializer_cursor) {
+            const LslEvent fallback{};
+            context(active ? *active : fallback, function, global_initializer_cursor.has_value(), locals, call_stack,
+                    pending_interface_parameter_restore);
+        }
     }
 
     const Handler &current_handler() const {
@@ -17126,6 +20228,14 @@ struct LslInstance::Impl {
         const auto &target = program->functions.at(call.function);
         if (call.arguments.size() != target.parameter_count)
             throw std::runtime_error("Invalid function argument count");
+        if (target.receiver_script_type) {
+            if (call.arguments.empty() || std::holds_alternative<LslNullObject>(call.arguments[0]))
+                throw std::runtime_error(
+                    "NullReferenceException: Object reference not set to an instance of an object.");
+            const auto receiver = std::get_if<std::shared_ptr<const LslScriptClass>>(&call.arguments[0]);
+            if (!receiver || !*receiver)
+                throw std::runtime_error("Invalid ordinary instance receiver");
+        }
         LslCallFrameCheckpoint caller;
         caller.function = function;
         caller.instruction = function.empty() && global_initializer_cursor ? *global_initializer_cursor : pc - 1;
@@ -17135,8 +20245,38 @@ struct LslInstance::Impl {
             caller.local_object_heap_usage = std::move(local_object_heap_usage);
         }
         caller.locals = std::move(locals);
+        caller.pending_interface_parameter_restore = pending_interface_parameter_restore;
+        pending_interface_parameter_restore = false;
         caller.capture_point = capture_point;
         caller.evaluations = save_evaluations(evaluations);
+        // Original callers retain completed typed array arguments independently
+        // from callee parameters. A callee can clear/rebind its parameter and all
+        // globals while the caller's original argument still roots the old graph.
+        const auto source_call = program->expressions->nodes.find(call.expression);
+        for (std::size_t index = 0; index < call.arguments.size(); ++index) {
+            const auto declared = local_script_type(target, index);
+            if (target.local_types[index] != Type::ScriptClass || !declared ||
+                !supported_source_reference_array(*program, *declared))
+                continue;
+            if (source_call == program->expressions->nodes.end() ||
+                source_call->second->op != Expression::Op::UserFunction ||
+                source_call->second->owner != &current_handler() ||
+                source_call->second->instruction != caller.instruction)
+                throw std::runtime_error("Invalid retained class-array call source");
+            const auto &node = *source_call->second;
+            const std::size_t offset = node.delegate_call_type ? 1 : 0;
+            if (node.elements.size() != call.arguments.size() + offset)
+                throw std::runtime_error("Invalid retained class-array argument count");
+            const auto &argument = *node.elements[index + offset];
+            if (argument.type != Type::ScriptClass || !same_script_type(argument.script_type, declared))
+                throw std::runtime_error("Invalid retained class-array argument type");
+            const auto retained =
+                std::ranges::find(caller.evaluations, argument.id, &LslEvaluationCheckpoint::expression);
+            if (retained == caller.evaluations.end())
+                caller.evaluations.push_back({argument.id, call.arguments[index]});
+            else
+                retained->value = call.arguments[index];
+        }
         call_stack.push_back(std::move(caller));
         function = std::move(call.function);
         pc = 0;
@@ -17178,6 +20318,7 @@ struct LslInstance::Impl {
             local_object_heap_usage = std::move(caller.local_object_heap_usage);
         }
         locals = std::move(caller.locals);
+        pending_interface_parameter_restore = caller.pending_interface_parameter_restore;
         capture_point = std::move(caller.capture_point);
         evaluations.clear();
         for (auto &entry : caller.evaluations)
@@ -17249,6 +20390,9 @@ struct LslInstance::Impl {
             case Type::Rotation:
                 delta = -32;
                 break;
+            case Type::Interface:
+                delta = -8;
+                break;
             case Type::List:
                 // Original ClearOldArrays adds List.Size, even while clearing
                 // the lane. It does not subtract a cached per-slot charge.
@@ -17288,8 +20432,12 @@ struct LslInstance::Impl {
             case Type::Rotation:
                 bytes += 32;
                 break;
+            case Type::Interface:
+                bytes += 8;
+                break;
             default:
-                if (program.globals[i].store_type == Type::Object || lsl_string_code_units(globals[i]) ||
+                if (program.globals[i].store_type == Type::Object || program.globals[i].store_type == Type::Delegate ||
+                    lsl_string_code_units(globals[i]) ||
                     std::holds_alternative<std::shared_ptr<const LslList>>(globals[i]))
                     bytes += heap_value_bytes(globals[i], false, program.globals[i].store_type == Type::Object);
                 break;
@@ -17384,7 +20532,8 @@ struct LslInstance::Impl {
     void check_heap_store(const LslValue &slot, const LslValue &value, Type type, bool global) {
         // YEngine stores global keys in its string array. Its local key type
         // has no heap tracker, unlike local strings and lists.
-        if (type != Type::Object && type != Type::String && type != Type::List && !(global && type == Type::Key))
+        if (type != Type::Object && type != Type::String && type != Type::List &&
+            !(global && (type == Type::Key || type == Type::Delegate)))
             return;
         if (arrays_heap_usage) {
             if (!global) {
@@ -17436,7 +20585,8 @@ struct LslInstance::Impl {
             if (i >= active->arguments.size())
                 throw std::runtime_error("Index was outside the bounds of the array.");
             const auto argument = unbox_value(active->arguments[i]);
-            if (!checkpoint_value_matches(types[i], argument, local_script_type(current_handler(), i))) {
+            if (!checkpoint_value_matches(types[i], argument, local_script_type(current_handler(), i), {},
+                                          local_delegate_type(current_handler(), i))) {
                 if (types[i] == Type::Integer &&
                     (std::holds_alternative<LslRawSingle>(argument) ||
                      std::holds_alternative<LslRawBoolean>(argument) || std::holds_alternative<LslRawUuid>(argument))) {
@@ -17596,6 +20746,8 @@ struct LslInstance::Impl {
             outer.local_object_heap_usage = std::move(local_object_heap_usage);
         }
         outer.locals = std::move(locals);
+        outer.pending_interface_parameter_restore = pending_interface_parameter_restore;
+        pending_interface_parameter_restore = false;
         outer.call_stack = std::move(call_stack);
         outer.evaluations = save_evaluations(evaluations);
         outer.kind = direct_expression ? LslEventContextKind::DirectHandler : LslEventContextKind::DequeueBackground;
@@ -17629,6 +20781,7 @@ struct LslInstance::Impl {
             local_object_heap_usage = std::move(outer.local_object_heap_usage);
         }
         locals = std::move(outer.locals);
+        pending_interface_parameter_restore = outer.pending_interface_parameter_restore;
         capture_point = std::move(outer.capture_point);
         call_stack = std::move(outer.call_stack);
         evaluations.clear();
@@ -17667,7 +20820,8 @@ struct LslInstance::Impl {
             [&](const LslEvent &event, const std::string &name, std::size_t instruction, const auto &values,
                 const auto &journal, const auto &callers, std::optional<std::size_t> cursor,
                 const std::optional<LslCapturePointCheckpoint> &point, bool at_call,
-                std::optional<std::int32_t> heap_base, const std::vector<std::optional<std::int32_t>> &heap_charges) {
+                std::optional<std::int32_t> heap_base, const std::vector<std::optional<std::int32_t>> &heap_charges,
+                bool interface_parameters_pending) {
                 if (cursor && handlers().at(event.name).complex) {
                     LslResumeFrameCheckpoint wrapper;
                     wrapper.method = event_method(event);
@@ -17692,6 +20846,7 @@ struct LslInstance::Impl {
                                         {},
                                         {},
                                         {}});
+                    captured.back().pending_interface_parameter_restore = caller.pending_interface_parameter_restore;
                     if (program->uses_fixed_arrays) {
                         captured.back().local_heap_base = caller.local_heap_base;
                         captured.back().local_object_heap_usage = caller.local_object_heap_usage;
@@ -17701,6 +20856,7 @@ struct LslInstance::Impl {
                     LslResumeFrameCheckpoint frame;
                     frame.method = method_for(event, name, cursor);
                     frame.locals = values;
+                    frame.pending_interface_parameter_restore = interface_parameters_pending;
                     if (program->uses_fixed_arrays) {
                         frame.local_heap_base = heap_base;
                         frame.local_object_heap_usage = heap_charges;
@@ -17724,7 +20880,7 @@ struct LslInstance::Impl {
             append_context(outer.active_event, outer.function, outer.instruction, outer.locals, outer.evaluations,
                            outer.call_stack, outer.global_initializer_cursor, outer.capture_point,
                            outer.kind == LslEventContextKind::DequeueBackground, outer.local_heap_base,
-                           outer.local_object_heap_usage);
+                           outer.local_object_heap_usage, outer.pending_interface_parameter_restore);
             if (outer.kind == LslEventContextKind::DequeueBackground) {
                 LslResumeFrameCheckpoint wait;
                 wait.method = "xmrEventDequeue";
@@ -17737,10 +20893,10 @@ struct LslInstance::Impl {
                 captured.push_back(std::move(wait));
             }
         }
-        append_context(*active, function,
-                       function.empty() && global_initializer_cursor ? *global_initializer_cursor : pc, locals,
-                       save_evaluations(evaluations), call_stack, global_initializer_cursor, capture_point,
-                       event_wait.has_value(), local_heap_base, local_object_heap_usage);
+        append_context(
+            *active, function, function.empty() && global_initializer_cursor ? *global_initializer_cursor : pc, locals,
+            save_evaluations(evaluations), call_stack, global_initializer_cursor, capture_point, event_wait.has_value(),
+            local_heap_base, local_object_heap_usage, pending_interface_parameter_restore);
         if (event_wait) {
             LslResumeFrameCheckpoint wait;
             wait.method = "xmrEventDequeue";
@@ -17767,6 +20923,7 @@ struct LslInstance::Impl {
         for (const auto type : handlers().at(active->name).local_types)
             locals.push_back(instance_default(type));
         resume_frames = std::move(captured);
+        pending_interface_parameter_restore = false;
         resume_entry_pending = true;
         const auto &root_handler = handlers().at(active->name);
         const auto expected = root_handler.complex ? event_method(*active)
@@ -17892,6 +21049,7 @@ struct LslInstance::Impl {
     }
 
     void reset(bool constructing = false) {
+        script_delegate_resume_pending = false;
         if (!constructing && host.clear_listeners)
             host.clear_listeners(context.item);
         if (!constructing && host.clear_targets)
@@ -18266,6 +21424,60 @@ struct LslInstance::Impl {
                 const auto previous = global_heap_bytes();
                 const auto total = heap_wrap(static_cast<std::int64_t>(previous) + delta);
                 check_heap_limit(previous, total);
+            },
+            [this](const Expression &call, const LslValue &receiver) {
+                return trusted_virtual_function(*program, call, receiver);
+            },
+            [&](const Expression &call, const LslValue &receiver) -> std::pair<std::string, LslValue> {
+                const auto selected = trusted_interface_call(*program, call, receiver);
+                return {selected.native_function, selected.target};
+            },
+            [&](const ScriptTypeRef &expected, const LslValue &value) {
+                return restore_interface_parameter(*program, expected, value);
+            },
+            [&](const Expression &binding) -> LslValue {
+                const auto owner = runtime_owner.lock();
+                if (!owner || !binding.delegate_type)
+                    throw std::runtime_error("Missing live script instance owner");
+                auto delegate =
+                    make_lsl_script_delegate(binding.delegate_source_method, binding.delegate_type->canonical_name,
+                                             binding.delegate_type->delegate_signature, required_text(binding.value),
+                                             program->source_hash, owner);
+                (void)trusted_script_delegate_function(*program, *delegate);
+                return delegate;
+            },
+            [&](const Expression &call, const LslValue &value) {
+                if (std::holds_alternative<LslNullObject>(value))
+                    throw std::runtime_error(
+                        "NullReferenceException: Object reference not set to an instance of an object.");
+                const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value);
+                if (!delegate || !*delegate || !valid_lsl_script_delegate(**delegate) ||
+                    (*delegate)->receiving_instance || !call.delegate_call_type)
+                    throw std::runtime_error("Invalid live script delegate receiver");
+                if ((*delegate)->delegate_signature != call.delegate_call_type->delegate_signature)
+                    throw std::runtime_error("InvalidCastException: Unable to cast object of type '" +
+                                             (*delegate)->delegate_signature + "' to type '" +
+                                             call.delegate_call_type->delegate_signature + "'.");
+                if ((*delegate)->target != runtime_owner.lock())
+                    throw std::runtime_error(
+                        "Foreign script-instance delegate invocation requires target VM scheduling");
+                const auto function = trusted_script_delegate_function(*program, **delegate);
+                trusted_script_delegate_continuation(*program, call, function);
+                return function;
+            },
+            [&](std::string_view signature) -> LslValue {
+                for (const auto &[name, declaration] : program->delegate_types) {
+                    if (declaration->delegate_signature != signature)
+                        continue;
+                    const std::lock_guard guard(program->delegate_type_name_mutex);
+                    const std::string key(signature);
+                    if (const auto found = program->delegate_type_names.find(key);
+                        found != program->delegate_type_names.end())
+                        return found->second;
+                    return program->delegate_type_names.emplace(key, make_lsl_reference_string(framework::utf16(name)))
+                        .first->second;
+                }
+                return cached_delegate_clr_type_name(signature);
             }};
         if (instruction.return_event) {
             if (!function.empty() && instruction.text)
@@ -18935,7 +22147,9 @@ struct LslInstance::Impl {
             return;
         }
         if (instruction.store) {
-            LslValue value = instance_default(instruction.store_type);
+            LslValue value = instruction.text && instruction.store_type == Type::Associative
+                                 ? LslValue{LslNullObject{}}
+                                 : instance_default(instruction.store_type);
             if (instruction.text)
                 value = evaluator.evaluate(*instruction.text);
             if (instruction.store_type == Type::Character && (instruction.global || current_handler().complex))
@@ -19535,13 +22749,114 @@ struct LslInstance::Impl {
     }
 };
 
+struct LslInstance::ScriptInstanceOwner final : LslScriptInstanceTarget {
+    std::shared_ptr<Impl> state;
+    const std::string source_hash;
+    mutable std::recursive_mutex mutex;
+
+    explicit ScriptInstanceOwner(std::shared_ptr<Impl> value)
+        : state(std::move(value)), source_hash(state->program->source_hash) {}
+
+    std::string_view script_source_hash() const noexcept override {
+        return source_hash;
+    }
+
+    struct Lease final : LslScriptInstanceGraphLease {
+        std::unique_lock<std::recursive_mutex> lock;
+
+        explicit Lease(std::recursive_mutex &mutex) : lock(mutex, std::try_to_lock) {}
+    };
+
+    std::unique_ptr<LslScriptInstanceGraphLease> try_acquire_graph_lease() const override {
+        auto lease = std::make_unique<Lease>(mutex);
+        if (!lease->lock.owns_lock())
+            return {};
+        return lease;
+    }
+
+    void trace_script_values(const ValueVisitor &visit) const override {
+        const auto event = [&](const LslEvent &value) {
+            for (const auto &argument : value.arguments)
+                visit(argument);
+        };
+        const auto journal = [&](const auto &entries) {
+            for (const auto &entry : entries)
+                visit(entry.value);
+        };
+        const auto point = [&](const auto &value) {
+            if (value)
+                journal(value->evaluations);
+        };
+        const auto frame = [&](const LslCallFrameCheckpoint &value) {
+            for (const auto &local : value.locals)
+                visit(local);
+            journal(value.evaluations);
+            point(value.capture_point);
+        };
+        for (const auto &value : state->globals)
+            visit(value);
+        for (const auto &value : state->locals)
+            visit(value);
+        for (const auto &[id, value] : state->evaluations)
+            visit(value);
+        if (state->returned)
+            visit(*state->returned);
+        if (state->active)
+            event(*state->active);
+        for (const auto &value : state->queue)
+            event(value);
+        for (const auto &value : state->call_stack)
+            frame(value);
+        point(state->capture_point);
+        for (const auto &outer : state->event_contexts) {
+            event(outer.active_event);
+            if (outer.invoked_event)
+                event(*outer.invoked_event);
+            for (const auto &value : outer.locals)
+                visit(value);
+            journal(outer.evaluations);
+            point(outer.capture_point);
+            for (const auto &value : outer.call_stack)
+                frame(value);
+        }
+        for (const auto &value : state->resume_frames) {
+            for (const auto &local : value.locals)
+                visit(local);
+            journal(value.evaluations);
+            if (value.background_event)
+                event(*value.background_event);
+        }
+    }
+
+    void clear_script_values() const noexcept override {
+        // Unified GC calls this only when neither facade, executing owner root,
+        // checkpoint nor exported delegate retains this target graph.
+        state->globals.clear();
+        state->locals.clear();
+        state->evaluations.clear();
+        state->returned.reset();
+        state->active.reset();
+        state->queue.clear();
+        state->call_stack.clear();
+        state->capture_point.reset();
+        state->event_contexts.clear();
+        state->resume_frames.clear();
+    }
+};
+
 LslInstance::LslInstance(std::shared_ptr<const LslProgram> p, LslContext c, const LslHost &h)
     : LslInstance(std::move(p), std::move(c), h, true) {}
 
 LslInstance::LslInstance(std::shared_ptr<const LslProgram> p, LslContext c, const LslHost &h, bool start_running)
-    : impl_(std::make_unique<Impl>()) {
+    : impl_(std::make_shared<Impl>()) {
     if (!p)
         throw std::invalid_argument("null LSL program");
+    std::set<std::string> delegate_signatures;
+    for (const auto &[name, declaration] : p->delegate_types) {
+        if (!delegate_signatures.insert(declaration->delegate_signature).second)
+            throw std::runtime_error("ArgumentException: An item with the same key has already been added. Key: " +
+                                     declaration->delegate_signature);
+    }
     impl_->program = std::move(p);
     impl_->context = std::move(c);
     impl_->host = h;
@@ -19549,60 +22864,93 @@ LslInstance::LslInstance(std::shared_ptr<const LslProgram> p, LslContext c, cons
     impl_->timer_start = impl_->host.monotonic_ticks ? impl_->host.monotonic_ticks() : ticks();
     impl_->control.running = start_running;
     impl_->reset(true);
+    script_owner_ = std::make_shared<ScriptInstanceOwner>(impl_);
+    register_lsl_script_instance_target(script_owner_);
+    impl_->runtime_owner = script_owner_;
 }
 
 LslInstance::~LslInstance() {
-    impl_.reset();
+    auto owner = std::move(script_owner_);
+    if (owner) {
+        std::lock_guard owner_lock(owner->mutex);
+        impl_.reset();
+    }
+    owner.reset();
     collect_lsl_fixed_arrays();
 }
 
 LslInstance::LslInstance(LslInstance &&) noexcept = default;
 
 LslInstance &LslInstance::operator=(LslInstance &&other) noexcept {
+    if (this == &other)
+        return *this;
+    auto old_owner = std::move(script_owner_);
     impl_ = std::move(other.impl_);
+    script_owner_ = std::move(other.script_owner_);
+    old_owner.reset();
     collect_lsl_fixed_arrays();
     return *this;
 }
 
 void LslInstance::reset() {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     impl_->reset();
 }
 
 bool LslInstance::running() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->control.running;
 }
 
 void LslInstance::running(bool value) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     impl_->set_running(value);
 }
 
 bool LslInstance::post_event(LslEvent event) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     // Original PostEvent admits raw payloads; generated handler entrypoints
     // validate required arguments only if the event is actually dispatched.
     return impl_->post(std::move(event), false);
 }
 
 void LslInstance::enqueue_script_event_list(const LslList &list) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     impl_->enqueue_script_event_list(list);
 }
 
 std::size_t LslInstance::queued_events() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->queue.size();
 }
 
 std::int32_t LslInstance::heap_bytes_used() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->heap_bytes_used();
 }
 
 bool LslInstance::handles_event(std::string_view name) const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->handlers().contains(std::string(name));
 }
 
 std::uint64_t LslInstance::event_mask() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->state->event_mask;
 }
 
 std::uint64_t LslInstance::declared_event_mask() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     // The original generated default state_entry exists even when omitted in source.
     std::uint64_t result = std::uint64_t{1} << 30;
     for (const auto &[name, state] : impl_->program->states)
@@ -19611,14 +22959,20 @@ std::uint64_t LslInstance::declared_event_mask() const {
 }
 
 const LslEvent *LslInstance::current_event() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return impl_->active ? &*impl_->active : nullptr;
 }
 
 void LslInstance::set_context(LslContext c) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     impl_->context = std::move(c);
 }
 
 void LslInstance::set_heap_limit_bytes(std::int32_t bytes) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     // Resource limits belong to the receiving host, not serialized script state.
     // Lowering a limit does not allocate, clear storage or recompute old ledgers.
     impl_->host.heap_limit_bytes = bytes;
@@ -19719,7 +23073,24 @@ std::string yengine_source_hash(std::string_view source) {
 }
 
 bool checkpoint_value_matches(Type type, const LslValue &value, const ScriptTypeRef &descriptor,
-                              const std::optional<framework::Uuid> &source_owner) {
+                              const std::optional<framework::Uuid> &source_owner,
+                              const DelegateTypeRef &delegate_type) {
+    if (type == Type::Delegate) {
+        if (!delegate_type)
+            return false;
+        if (std::holds_alternative<LslNullObject>(value))
+            return true;
+        const auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value);
+        return delegate && *delegate && valid_lsl_script_delegate(**delegate) &&
+               (*delegate)->program_hash == delegate_type->source_hash &&
+               (*delegate)->delegate_signature == delegate_type->delegate_signature;
+    }
+    if (type == Type::Interface) {
+        if (std::holds_alternative<LslNullObject>(value))
+            return true;
+        const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+        return descriptor && descriptor->is_interface && table && *table && valid_lsl_interface_table_storage(**table);
+    }
     if (type == Type::ScriptClass) {
         std::lock_guard metadata_lock(lsl_reference_graph_mutex());
         if (std::holds_alternative<LslNullObject>(value))
@@ -19731,29 +23102,35 @@ bool checkpoint_value_matches(Type type, const LslValue &value, const ScriptType
         if (!actual)
             return false;
         const bool known_index = descriptor->class_index >= 0 && actual->class_index >= 0;
-        if (known_index && descriptor->class_index != actual->class_index)
+        const bool ordinary_subtype = !descriptor->array_rank && !actual->array_rank &&
+                                      lsl_script_class_is_a(*actual, *descriptor) &&
+                                      same_script_layout(descriptor, actual);
+        if (!ordinary_subtype && known_index && descriptor->class_index != actual->class_index)
             return false;
         const auto expected_owner = source_owner.value_or(descriptor->type_name_owner);
         const bool foreign_or_unbound = actual->type_name_owner.is_zero() || actual->type_name_owner != expected_owner;
-        if (!same_script_type(descriptor, actual) &&
+        if (!ordinary_subtype && !same_script_type(descriptor, actual) &&
             !(known_index && foreign_or_unbound && same_script_layout(descriptor, actual)))
             return false;
-        for (std::size_t lane = 0; lane < descriptor->instance_sizes.size(); ++lane)
-            if ((*instance)->instance_arrays[lane].size() != descriptor->instance_sizes[lane])
-                return false;
-        if (descriptor->array_rank)
-            for (const auto &dimension : (*instance)->instance_arrays[3])
-                if (!std::holds_alternative<std::int32_t>(dimension))
-                    return false;
+        if (!valid_lsl_script_class_storage(**instance))
+            return false;
         return true;
     }
+    if (type == Type::Associative) {
+        if (std::holds_alternative<LslNullObject>(value))
+            return true;
+        const auto *array = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&value);
+        return array && *array;
+    }
     if (type == Type::Object)
-        return std::holds_alternative<LslNullObject>(value) ||
+        return std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value) ||
+               std::holds_alternative<LslNullObject>(value) ||
                std::holds_alternative<std::shared_ptr<const LslStringReference>>(value) ||
                std::holds_alternative<std::shared_ptr<const LslObjectBox>>(value) ||
                std::holds_alternative<std::shared_ptr<const LslList>>(value) ||
                std::holds_alternative<std::shared_ptr<const LslFixedArray>>(value) ||
-               std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value);
+               std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value) ||
+               std::holds_alternative<std::shared_ptr<const LslInterfaceTable>>(value);
     if (type == Type::String || type == Type::Key)
         return is_null_lsl_string(value) || lsl_string_code_units(value).has_value();
     if (type == Type::Character)
@@ -19769,6 +23146,8 @@ bool checkpoint_value_matches(Type type, const LslValue &value, const ScriptType
 } // namespace
 
 void LslInstance::restore_timer(std::int64_t interval_ticks, std::int64_t remaining_ticks) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     if (interval_ticks <= 0)
         return;
     impl_->timer_interval = interval_ticks;
@@ -19777,6 +23156,8 @@ void LslInstance::restore_timer(std::int64_t interval_ticks, std::int64_t remain
 
 void LslInstance::restore_script_clock(std::optional<std::int64_t> elapsed_ticks,
                                        std::optional<double> minimum_event_delay) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     if (elapsed_ticks && *elapsed_ticks >= 0) {
         const auto now = impl_->host.monotonic_ticks ? impl_->host.monotonic_ticks() : ticks();
         impl_->timer_start = timer_origin(now, *elapsed_ticks);
@@ -19788,6 +23169,8 @@ void LslInstance::restore_script_clock(std::optional<std::int64_t> elapsed_ticks
 }
 
 void LslInstance::restore_queued_events(std::vector<LslEvent> events) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     auto &instance = *impl_;
     for (auto &event : events) {
         const auto *handler = instance.declared_handler(event.name);
@@ -19827,8 +23210,14 @@ YEngineReferenceType reference_type(Type t) {
     switch (t) {
     case Type::Object:
         return YEngineReferenceType::Object;
+    case Type::Associative:
+        return YEngineReferenceType::Associative;
     case Type::ScriptClass:
         return YEngineReferenceType::ScriptClass;
+    case Type::Interface:
+        return YEngineReferenceType::Interface;
+    case Type::Delegate:
+        return YEngineReferenceType::Delegate;
     case Type::Integer:
         return YEngineReferenceType::Integer;
     case Type::Float:
@@ -19858,6 +23247,8 @@ const YEngineManagedArray *managed_object_array(const YEngineManagedRef &value);
 
 bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::string_view source_hash,
                                            std::string_view source) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     YEngineReferenceProjection references;
     const auto checkpoint = project_yengine_base(saved, source_hash, source, references);
     return checkpoint && restore_checkpoint(*checkpoint);
@@ -19876,9 +23267,11 @@ std::optional<LslCheckpoint> LslInstance::project_yengine_base(const YEngineSnap
         return std::nullopt;
 
     // These slots follow XMRInstAbstract.SendArrays. String and key share a slot array.
-    constexpr std::array<std::size_t, 11> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9};
+    constexpr std::array<std::size_t, 14> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9, 0, 10, 5};
     std::array<std::size_t, 11> consumed{};
     LslCheckpoint checkpoint;
+    checkpoint.interface_restore_enabled = !program.interface_types.empty();
+    checkpoint.script_delegate_source_enabled = !program.delegate_types.empty();
     checkpoint.program_hash = program.source_hash;
     checkpoint.state = program.state_order[saved.state_index];
     if (saved.next_state_index) {
@@ -19898,12 +23291,14 @@ std::optional<LslCheckpoint> LslInstance::project_yengine_base(const YEngineSnap
             if (!array || index >= array->size())
                 return std::nullopt;
             auto value = references.project(array->at(index), reference_type(global.store_type));
-            if (!value || !checkpoint_value_matches(global.store_type, *value, global.store_script_type))
+            if (!value || !checkpoint_value_matches(global.store_type, *value, global.store_script_type, {},
+                                                    global.store_delegate_type))
                 return std::nullopt;
             checkpoint.globals.push_back(std::move(*value));
         } else {
             if (index >= saved.globals[slot].size() ||
-                !checkpoint_value_matches(global.store_type, saved.globals[slot][index], global.store_script_type))
+                !checkpoint_value_matches(global.store_type, saved.globals[slot][index], global.store_script_type, {},
+                                          global.store_delegate_type))
                 return std::nullopt;
             checkpoint.globals.push_back(saved.globals[slot][index]);
         }
@@ -19964,8 +23359,22 @@ namespace {
 std::optional<Type> managed_lsl_type(std::string_view type) {
     if (type == "bool")
         return Type::Integer;
-    if (type == "sdtclobj" || type == "integer[]" || type == "float[]" || type == "char[]")
+    if (type == "array" || type == "xmrarray")
+        return Type::Associative;
+    if (type == "sdtclobj")
         return Type::ScriptClass;
+    if (const auto first = type.find('['); first != std::string_view::npos) {
+        const auto close = type.find(']', first);
+        if (close != std::string_view::npos) {
+            auto element = std::string(type.substr(0, first)) + std::string(type.substr(close + 1));
+            const auto rank = close - first;
+            if (rank <= std::numeric_limits<std::uint32_t>::max() &&
+                supported_lsl_generated_array_descriptor(type, element, static_cast<std::uint32_t>(rank)))
+                return Type::ScriptClass;
+        }
+    }
+    if (type == "delarr[]")
+        return Type::Interface;
     if (type == "object" || type == "htobject")
         return Type::Object;
     if (type == "char")
@@ -19991,9 +23400,16 @@ std::optional<Type> managed_lsl_type(std::string_view type) {
 
 // Original key/string declarations share CLR string storage. All other
 // declared result/local kinds must agree exactly with the compiled native type.
-bool managed_storage_matches(std::string_view original, Type native, const ScriptTypeRef &descriptor = {}) {
+bool managed_storage_matches(std::string_view original, Type native, const ScriptTypeRef &descriptor = {},
+                             const DelegateTypeRef &delegate = {}) {
+    if (native == Type::Delegate)
+        return delegate && (original == "sdt$" + delegate->canonical_name || original == delegate->canonical_name);
+    if (native == Type::Interface)
+        return descriptor && descriptor->is_interface &&
+               (original == "delarr[]" || original == descriptor->canonical_name);
     if (native == Type::ScriptClass)
-        return descriptor && (original == "sdtclobj" || original == descriptor->canonical_name);
+        return descriptor && !descriptor->is_interface &&
+               (original == "sdtclobj" || original == descriptor->canonical_name);
     const auto type = managed_lsl_type(original);
     return type && (*type == native ||
                     ((*type == Type::String || *type == Type::Key) && (native == Type::String || native == Type::Key)));
@@ -20337,6 +23753,16 @@ std::optional<OriginalPostApi> original_post_api_check(const YEngineObjectMethod
 // continuation instead of repeating an API call, update or nested user function.
 enum class PendingPrefix { Before, Found, Invalid };
 
+bool contains_location_read(const Expression &node) {
+    if (node.op == Expression::Op::Local || node.op == Expression::Op::ScriptArrayElement ||
+        node.op == Expression::Op::ScriptClassField)
+        return true;
+    for (const auto *child : {node.left.get(), node.right.get(), node.z.get(), node.w.get()})
+        if (child && contains_location_read(*child))
+            return true;
+    return std::ranges::any_of(node.elements, [](const auto &child) { return contains_location_read(*child); });
+}
+
 PendingPrefix verify_pending_prefix(const Expression &node, const Expression &pending,
                                     const std::set<std::size_t> &completed) {
     using Op = Expression::Op;
@@ -20345,19 +23771,36 @@ PendingPrefix verify_pending_prefix(const Expression &node, const Expression &pe
     if (completed.contains(node.id))
         return PendingPrefix::Before;
     std::vector<const Expression *> children;
-    bool effect = false;
+    const bool explicit_cast = node.op == Op::ObjectCast || node.op == Op::ObjectConvert ||
+                               node.op == Op::ScriptClassCast || node.op == Op::InterfaceCast ||
+                               node.op == Op::InterfaceToClass || node.op == Op::StringCast ||
+                               node.op == Op::IntegerCast || node.op == Op::FloatCast || node.op == Op::VectorCast ||
+                               node.op == Op::RotationCast;
+    bool effect = explicit_cast && !node.implicit_conversion && node.api_call_location && node.left &&
+                  contains_location_read(*node.left);
     switch (node.op) {
     case Op::Literal:
     case Op::Local:
         break;
     case Op::UserFunction:
     case Op::EventDequeue:
-        for (const auto &arg : node.elements)
-            children.push_back(arg.get());
+        if (node.op == Op::UserFunction && node.delegate_call_type && node.ordinary_member_call &&
+            !node.elements.empty()) {
+            // Named delegate calls prepare explicit arguments before a computed
+            // receiver. Match source_arguments and the original Arg->Pick proof;
+            // an unfinished receiver must not be fabricated as a completed journal.
+            for (std::size_t index = 1; index < node.elements.size(); ++index)
+                children.push_back(node.elements[index].get());
+            children.push_back(node.elements.front().get());
+        } else {
+            for (const auto &arg : node.elements)
+                children.push_back(arg.get());
+        }
         effect = true;
         break;
     case Op::Assign:
-        if (node.left->op == Op::ScriptArrayElement || node.left->op == Op::ScriptClassField) {
+        if (node.left->op == Op::AssociativeElement || node.left->op == Op::ScriptArrayElement ||
+            node.left->op == Op::ScriptClassField) {
             children.push_back(node.left->left.get());
             children.push_back(node.left->right.get());
             for (const auto &index : node.left->elements)
@@ -20374,6 +23817,8 @@ PendingPrefix verify_pending_prefix(const Expression &node, const Expression &pe
         break;
     case Op::ScriptClassField:
     case Op::ScriptClassCast:
+    case Op::InterfaceCast:
+    case Op::InterfaceToClass:
     case Op::ObjectCast:
     case Op::ObjectConvert:
         children.push_back(node.left.get());
@@ -20384,19 +23829,41 @@ PendingPrefix verify_pending_prefix(const Expression &node, const Expression &pe
             children.push_back(dimension.get());
         effect = true;
         break;
+    case Op::AssociativeNew:
+        effect = true;
+        break;
+    case Op::AssociativeClear:
+        children.push_back(node.left.get());
+        effect = true;
+        break;
+    case Op::AssociativeCount:
+        children.push_back(node.left.get());
+        break;
+    case Op::AssociativeIndex:
+    case Op::AssociativeValue:
+        children = {node.right.get(), node.left.get()};
+        break;
+    case Op::AssociativeElement:
     case Op::ScriptArrayElement:
-    case Op::ScriptArrayGet:
-    case Op::ScriptArrayLength:
-    case Op::ScriptArrayIndex:
         children = {node.left.get(), node.right.get()};
         for (const auto &index : node.elements)
             children.push_back(index.get());
         break;
+    case Op::ScriptArrayGet:
+    case Op::ScriptArrayLength:
+    case Op::ScriptArrayIndex:
+        children.push_back(node.right.get());
+        for (const auto &index : node.elements)
+            children.push_back(index.get());
+        children.push_back(node.left.get());
+        effect = node.api_call_location.has_value();
+        break;
     case Op::ScriptArraySet:
-        children = {node.left.get(), node.right.get()};
+        children.push_back(node.right.get());
         for (const auto &index : node.elements)
             children.push_back(index.get());
         children.push_back(node.z.get());
+        children.push_back(node.left.get());
         effect = true;
         break;
     case Op::CharsToString:
@@ -20507,14 +23974,15 @@ bool yengine_clr_reference_value_matches(const YEngineManagedRef &raw, std::stri
         return raw->kind == Kind::Array &&
                yengine_clr_array_element_assignable(raw->element_type, type.substr(0, type.size() - 2));
     return (type == "st" && raw->kind == Kind::String) || (type == "li" && raw->kind == Kind::LslList) ||
-           (type == "sc" && raw->kind == Kind::ScriptClass);
+           (type == "sc" && raw->kind == Kind::ScriptClass) || (type == "xa" && raw->kind == Kind::AssociativeArray) ||
+           (type == "de" && raw->kind == Kind::Delegate);
 }
 
 bool project_yengine_class_definitions(const YEngineManagedRef &raw, YEngineReferenceProjection &references,
                                        std::set<const YEngineManagedValue *> &seen) {
     if (!raw || !seen.insert(raw.get()).second)
         return true;
-    if (raw->kind == YEngineManagedValue::Kind::ScriptClass)
+    if (raw->kind == YEngineManagedValue::Kind::ScriptClass || raw->kind == YEngineManagedValue::Kind::AssociativeArray)
         return references.project(raw, YEngineReferenceType::Object).has_value();
     if (const auto *values = std::get_if<YEngineManagedArray>(&raw->value)) {
         for (const auto &value : *values)
@@ -20522,39 +23990,289 @@ bool project_yengine_class_definitions(const YEngineManagedRef &raw, YEngineRefe
                 return false;
     } else if (const auto *backing = std::get_if<YEngineManagedRef>(&raw->value)) {
         return project_yengine_class_definitions(*backing, references, seen);
+    } else if (const auto *delegate = std::get_if<YEngineManagedDelegate>(&raw->value)) {
+        return project_yengine_class_definitions(delegate->target, references, seen);
     }
     return true;
+}
+
+bool has_yengine_associative_definition(const YEngineManagedRef &raw, std::set<const YEngineManagedValue *> &seen) {
+    if (!raw || !seen.insert(raw.get()).second)
+        return false;
+    if (raw->kind == YEngineManagedValue::Kind::AssociativeArray)
+        return true;
+    if (const auto *values = std::get_if<YEngineManagedArray>(&raw->value)) {
+        for (const auto &value : *values)
+            if (has_yengine_associative_definition(value, seen))
+                return true;
+    } else if (const auto *backing = std::get_if<YEngineManagedRef>(&raw->value)) {
+        return has_yengine_associative_definition(*backing, seen);
+    } else if (const auto *delegate = std::get_if<YEngineManagedDelegate>(&raw->value)) {
+        return has_yengine_associative_definition(delegate->target, seen);
+    } else if (const auto *instance = std::get_if<YEngineManagedScriptClass>(&raw->value)) {
+        for (const auto &lane : instance->instance_arrays)
+            if (has_yengine_associative_definition(lane, seen))
+                return true;
+    }
+    return false;
 }
 
 std::optional<YEngineScriptClassProjectionContext> generated_class_context(const LslProgram &program,
                                                                            const YEngineObjectCode &object) {
     YEngineScriptClassProjectionContext context;
+    context.script_source_hash = program.source_hash;
+    context.source_delegate_types = program.delegate_types;
     std::set<std::int32_t> indices;
     for (const auto &[name, type] : object.types) {
         if (type.index < 0 || !indices.insert(type.index).second)
             return {};
-        if (type.kind == 1)
+        if (type.kind == 1) {
+            std::string signature = type.return_type + "(";
+            for (std::size_t arg = 0; arg < type.argument_types.size(); ++arg) {
+                if (arg)
+                    signature += ",";
+                signature += type.argument_types[arg];
+            }
+            signature += ")";
+            if (const auto source = program.delegate_types.find(name);
+                source != program.delegate_types.end() &&
+                (!source->second || source->second->source_hash != program.source_hash ||
+                 source->second->canonical_name != name || source->second->delegate_signature != signature))
+                return {};
+            // Names identify original delegate type metadata only. Exact source
+            // callable signatures below supply executable semantic authority.
+            if (name.empty() || !context.delegate_types.emplace(name, signature).second)
+                return {};
             continue;
+        }
+        if (type.kind == 2) {
+            const auto native_interface = program.interface_types.find(name);
+            if (native_interface == program.interface_types.end() || !native_interface->second ||
+                !native_interface->second->is_interface || native_interface->second->canonical_name != name ||
+                native_interface->second->source_hash != program.source_hash ||
+                !valid_lsl_script_class_interfaces(*native_interface->second))
+                return {};
+            context.interfaces.emplace(type.index, native_interface->second);
+            continue;
+        }
         std::array<std::int32_t, 11> sizes{};
-        sizes[3] = type.array_rank;
-        sizes[5] = 1;
         const auto native = program.script_types.find(name);
-        if (type.kind != 0 || !supported_lsl_primitive_array_descriptor(name, type.element_type, type.array_rank) ||
-            type.instance_sizes != sizes || type.virtual_methods != 0 || !type.base_type.empty() ||
-            !type.bindings.empty() || !type.interfaces.empty() || native == program.script_types.end() ||
-            native->second->canonical_name != name || native->second->source_hash != program.source_hash ||
+        const bool ordinary = type.array_rank == 0 && type.element_type.empty() &&
+                              native != program.script_types.end() && native->second->array_rank == 0 &&
+                              native->second->element_type.empty();
+        if (ordinary) {
+            for (std::size_t lane = 0; lane < sizes.size(); ++lane) {
+                const auto count = native->second->instance_sizes[lane];
+                if (count > static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max()))
+                    return {};
+                sizes[lane] = static_cast<std::int32_t>(count);
+            }
+        } else {
+            sizes[3] = type.array_rank;
+            sizes[5] = 1;
+        }
+        const bool source_reference_array =
+            native != program.script_types.end() && supported_source_reference_array(program, *native->second);
+        if (type.kind != 0 ||
+            (!ordinary && !source_reference_array &&
+             !supported_lsl_generated_array_descriptor(name, type.element_type, type.array_rank)) ||
+            type.instance_sizes != sizes ||
+            (!ordinary && (type.virtual_methods != 0 || !type.base_type.empty() || !type.bindings.empty())) ||
+            native == program.script_types.end() || native->second->canonical_name != name ||
+            native->second->source_hash != program.source_hash ||
             native->second->array_rank != static_cast<std::uint32_t>(type.array_rank) ||
             native->second->element_type != type.element_type)
             return {};
+        if (type.interfaces.size() != native->second->interface_implementations.size())
+            return {};
+        for (std::size_t slot = 0; slot < type.interfaces.size(); ++slot) {
+            const auto &original_interface = type.interfaces[slot];
+            const auto &expected_interface = native->second->interface_implementations[slot];
+            if (!expected_interface.interface_type ||
+                original_interface.name != expected_interface.interface_type->canonical_name ||
+                original_interface.methods.size() != expected_interface.methods.size())
+                return {};
+            for (std::size_t method = 0; method < original_interface.methods.size(); ++method) {
+                const auto &actual = original_interface.methods[method];
+                const auto &expected = expected_interface.methods[method];
+                if (actual.virtual_index != expected.virtual_slot || actual.method != expected.source_method ||
+                    actual.signature != expected.delegate_signature)
+                    return {};
+            }
+        }
+        if (ordinary) {
+            const auto &descriptor = *native->second;
+            if (!valid_lsl_script_class_hierarchy(descriptor) || type.virtual_methods < 0 ||
+                static_cast<std::size_t>(type.virtual_methods) != descriptor.virtual_slots.size() ||
+                type.base_type !=
+                    (descriptor.base_types.empty() ? std::string{} : descriptor.base_types[0].canonical_name))
+                return {};
+            // Original indices belong to the original code owner. Compare the
+            // source lineage through canonical names rather than native indices.
+            for (std::size_t i = 0; i < descriptor.base_types.size(); ++i) {
+                const auto &base = descriptor.base_types[i];
+                const auto original_base = object.types.find(base.canonical_name);
+                const auto native_base = program.script_types.find(base.canonical_name);
+                if (original_base == object.types.end() || native_base == program.script_types.end() ||
+                    native_base->second->class_index != base.class_index ||
+                    original_base->second.base_type != (i + 1 == descriptor.base_types.size()
+                                                            ? std::string{}
+                                                            : descriptor.base_types[i + 1].canonical_name))
+                    return {};
+            }
+            std::map<std::size_t, const OrdinaryAbstractVirtualDeclaration *> abstract_own;
+            for (const auto &[identity, declaration] : program.abstract_virtual_calls)
+                if (declaration.declaring_type->canonical_name == name) {
+                    if (declaration.slot >= descriptor.virtual_slots.size() || program.functions.contains(identity) ||
+                        !abstract_own.emplace(declaration.slot, &declaration).second)
+                        return {};
+                    const auto &empty = descriptor.virtual_slots[declaration.slot];
+                    if (!empty.declaring_type.empty() || !empty.source_method.empty() ||
+                        !empty.delegate_signature.empty() || !empty.native_function.empty() ||
+                        object.methods.contains(declaration.binding.source_method))
+                        return {};
+                    context.abstract_virtual_declarations[type.index].push_back(
+                        {declaration.slot, declaration.binding.source_method, declaration.binding.delegate_signature});
+                }
+            std::set<std::size_t> seen_bindings;
+            for (const auto &binding : type.bindings) {
+                if (binding.virtual_index < 0 ||
+                    static_cast<std::size_t>(binding.virtual_index) >= descriptor.virtual_slots.size() ||
+                    !seen_bindings.insert(static_cast<std::size_t>(binding.virtual_index)).second)
+                    return {};
+                if (const auto abstract = abstract_own.find(static_cast<std::size_t>(binding.virtual_index));
+                    abstract != abstract_own.end()) {
+                    if (binding.method != abstract->second->binding.source_method ||
+                        binding.signature != abstract->second->binding.delegate_signature)
+                        return {};
+                } else {
+                    const auto &expected = descriptor.virtual_slots[binding.virtual_index];
+                    if (expected.declaring_type != name || binding.method != expected.source_method ||
+                        binding.signature != expected.delegate_signature)
+                        return {};
+                }
+            }
+            for (std::size_t slot = 0; slot < descriptor.virtual_slots.size(); ++slot)
+                if ((descriptor.virtual_slots[slot].declaring_type == name || abstract_own.contains(slot)) !=
+                    seen_bindings.contains(slot))
+                    return {};
+        }
         for (std::size_t lane = 0; lane < sizes.size(); ++lane)
             if (native->second->instance_sizes[lane] != static_cast<std::uint32_t>(sizes[lane]))
                 return {};
         context.classes.emplace(type.index, native->second);
     }
-    if (context.classes.size() != program.script_types.size())
+    if (context.classes.size() != program.script_types.size() ||
+        context.interfaces.size() != program.interface_types.size())
         return {};
-    if (!context.classes.empty()) {
-        constexpr std::array<std::size_t, 11> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9};
+    const auto canonical_type = [](Type type, const ScriptTypeRef &descriptor) -> std::string {
+        constexpr std::array<std::string_view, 12> names{"integer", "float", "string", "key",    "vector", "rotation",
+                                                         "list",    "void",  "char",   "object", "",       "array"};
+        if (type == Type::ScriptClass || type == Type::Interface)
+            return descriptor ? descriptor->canonical_name : std::string{};
+        return std::string(names.at(static_cast<std::size_t>(type)));
+    };
+    // A raw delegate's source type name and actual CLR signature are separate
+    // facts. Validate every declared nominal type before authorizing global
+    // method bindings; anonymous class/interface delegates retain their own path.
+    for (const auto &[name, descriptor] : program.delegate_types) {
+        const auto original = object.types.find(name);
+        const auto signature = context.delegate_types.find(name);
+        if (!descriptor || descriptor->source_hash != program.source_hash || descriptor->canonical_name != name ||
+            original == object.types.end() || original->second.kind != 1 || signature == context.delegate_types.end() ||
+            signature->second != descriptor->delegate_signature)
+            return {};
+    }
+    if (!program.delegate_types.empty()) {
+        for (const auto &[identity, candidate] : program.functions) {
+            if (candidate.receiver_script_type || identity.find(':') == std::string::npos)
+                continue;
+            const auto qualified = source_global_function_name(program, identity);
+            const auto bracket = qualified.find('(');
+            if (qualified.empty() || bracket == std::string::npos)
+                continue;
+            const auto signature = source_function_delegate_signature(program, identity);
+            if (!std::ranges::any_of(program.delegate_types, [&](const auto &entry) {
+                    return entry.second && entry.second->delegate_signature == signature;
+                }))
+                continue;
+            const auto original = object.methods.find(qualified);
+            if (original == object.methods.end() || !original->second.has_body ||
+                original->second.arguments.size() != candidate.parameter_count + 1 ||
+                original->second.arguments.front().type != "xmrsuper" ||
+                !managed_storage_matches(original->second.return_type, candidate.return_type,
+                                         candidate.return_script_type, candidate.return_delegate_type))
+                return {};
+            for (std::size_t arg = 0; arg < candidate.parameter_count; ++arg)
+                if (!managed_storage_matches(original->second.arguments[arg + 1].type, candidate.local_types[arg],
+                                             local_script_type(candidate, arg), local_delegate_type(candidate, arg)))
+                    return {};
+            if (!context.script_delegate_bindings
+                     .emplace(qualified, YEngineGlobalDelegateProjectionBinding{qualified, signature, identity})
+                     .second)
+                return {};
+        }
+    }
+    if (!context.interfaces.empty())
+        for (const auto &[prefix, bridges] : program.ordinary_class_bridge) {
+            for (const auto &bridge : bridges) {
+                if (bridge.receiver_local.empty() ||
+                    bridge.original_qualified_signature.find(".$ctor(") != std::string::npos ||
+                    bridge.original_qualified_signature.find(".$new(") != std::string::npos)
+                    continue;
+                const auto original = object.methods.find(bridge.original_qualified_signature);
+                if (original == object.methods.end() || !original->second.has_body)
+                    continue; // Abstract declarations do not supply callable targets.
+                const Handler *selected = nullptr;
+                std::string identity;
+                for (const auto &[name, candidate] : program.functions) {
+                    if (!name.starts_with(bridge.native_basename + ":") ||
+                        candidate.parameter_count != bridge.source_parameter_types.size() + 1 ||
+                        candidate.local_types.empty() || candidate.local_types[0] != Type::ScriptClass ||
+                        !same_script_type(local_script_type(candidate, 0), bridge.descriptor) ||
+                        canonical_type(candidate.return_type, candidate.return_script_type) !=
+                            bridge.source_result_type)
+                        continue;
+                    bool matches = true;
+                    for (std::size_t arg = 0; arg < bridge.source_parameter_types.size(); ++arg)
+                        matches = matches && canonical_type(candidate.local_types[arg + 1],
+                                                            local_script_type(candidate, arg + 1)) ==
+                                                 bridge.source_parameter_types[arg];
+                    if (!matches)
+                        continue;
+                    if (selected)
+                        return {};
+                    selected = &candidate;
+                    identity = name;
+                }
+                if (!selected || original->second.arguments.size() != selected->parameter_count ||
+                    original->second.arguments[0].type != "sdtclobj" ||
+                    !managed_storage_matches(original->second.return_type, selected->return_type,
+                                             selected->return_script_type))
+                    return {};
+                for (std::size_t arg = 1; arg < selected->parameter_count; ++arg)
+                    if (!managed_storage_matches(original->second.arguments[arg].type, selected->local_types[arg],
+                                                 local_script_type(*selected, arg)))
+                        return {};
+                std::string signature = bridge.source_result_type + "(";
+                for (std::size_t arg = 0; arg < bridge.source_parameter_types.size(); ++arg) {
+                    if (arg)
+                        signature += ",";
+                    signature += bridge.source_parameter_types[arg];
+                }
+                signature += ")";
+                if (!context.delegate_bindings
+                         .emplace(bridge.original_qualified_signature,
+                                  YEngineScriptDelegateProjectionBinding{
+                                      bridge.descriptor, bridge.original_qualified_signature, signature, identity})
+                         .second)
+                    return {};
+            }
+        }
+    if (!context.classes.empty() || !program.delegate_types.empty() ||
+        std::ranges::any_of(program.globals,
+                            [](const auto &global) { return global.store_type == Type::Associative; })) {
+        constexpr std::array<std::size_t, 14> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9, 0, 10, 5};
         constexpr std::array<std::string_view, 11> names{"iarArrays",  "iarChars",     "iarFloats",     "iarIntegers",
                                                          "iarLists",   "iarObjects",   "iarRotations",  "iarStrings",
                                                          "iarVectors", "iarSDTClObjs", "iarSDTIntfObjs"};
@@ -20583,6 +24301,8 @@ std::optional<YEngineScriptClassProjectionContext> generated_class_context(const
 
 bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::string_view source_hash,
                                            std::string_view source, const YEngineObjectCode &object) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     const auto &program = *impl_->program;
     if ((!saved.lsl_projection_complete && !program.uses_object_values) || object.compiled_version != -11 ||
         object.source_hash != source_hash || object.states != program.state_order ||
@@ -20597,7 +24317,14 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     context->check_heap_total = [phase_global_heap, limit = impl_->host.heap_limit_bytes](std::int32_t total) {
         return limit >= 0 && Impl::heap_wrap(static_cast<std::int64_t>(*phase_global_heap) + total) <= limit;
     };
-    if (!context->classes.empty()) {
+    std::set<const YEngineManagedValue *> associative_definitions;
+    bool associative_heap = has_yengine_associative_definition(saved.managed_event_arguments, associative_definitions);
+    for (const auto &lane : saved.managed_globals)
+        associative_heap = has_yengine_associative_definition(lane, associative_definitions) || associative_heap;
+    for (const auto &frame : saved.managed_frames)
+        associative_heap = has_yengine_associative_definition(frame.slots, associative_definitions) || associative_heap;
+    const bool reference_heap = !context->classes.empty() || associative_heap;
+    if (reference_heap) {
         // RecvArrays casts each received nonempty lane to its declared CLR array
         // type. Matching element values cannot make an Object[] a class array.
         constexpr std::array<std::string_view, 11> lane_types{"xa", "ch", "do", "in", "li",  "ob",
@@ -20621,7 +24348,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     YEngineReferenceProjection references(*context);
     std::optional<YEngineRestoreHeap> restored_heap;
     std::set<const YEngineManagedValue *> class_definitions;
-    if (!context->classes.empty()) {
+    if (reference_heap) {
         *phase_global_heap = Impl::heap_wrap(impl_->global_heap_bytes());
         if (!project_yengine_class_definitions(saved.managed_event_arguments, references, class_definitions))
             return false;
@@ -20644,7 +24371,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     auto exported = project_yengine_base(idle, source_hash, source, references);
     if (!exported)
         return false;
-    if (!context->classes.empty()) {
+    if (reference_heap) {
         const auto residual = *phase_global_heap;
         try {
             *phase_global_heap = Impl::heap_wrap(static_cast<std::int64_t>(residual) +
@@ -20662,9 +24389,21 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     if (saved.managed_frames.empty())
         return restore_checkpoint(*exported, restored_heap);
     std::vector<std::int32_t> class_indices;
+    YEngineOrdinaryClassContinuationContext ordinary_classes;
+    ordinary_classes.object_source_hash = object.source_hash;
+    ordinary_classes.source_hash = program.source_hash;
+    ordinary_classes.abstract_virtual_declarations = context->abstract_virtual_declarations;
+    ordinary_classes.interfaces = context->interfaces;
+    ordinary_classes.source_delegate_types = context->source_delegate_types;
     for (const auto &[index, descriptor] : context->classes)
-        class_indices.push_back(index);
-    const auto metadata = analyze_yengine_continuations(object, class_indices);
+        if (descriptor->array_rank) {
+            class_indices.push_back(index);
+            ordinary_classes.generated_arrays.emplace(index, descriptor);
+        } else {
+            ordinary_classes.classes.emplace(index, descriptor);
+        }
+    // Interface-only source contexts are meaningful even without class values.
+    const auto metadata = analyze_yengine_continuations(object, class_indices, ordinary_classes);
     if (!exported)
         return false;
     auto checkpoint = std::move(*exported);
@@ -20677,7 +24416,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     }
     ManagedLslProjection projection(program.uses_object_values, references);
     if (program.uses_object_values) {
-        constexpr std::array<std::size_t, 11> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9};
+        constexpr std::array<std::size_t, 14> slots{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9, 0, 10, 5};
         std::array<std::size_t, 11> next{};
         for (std::size_t i = 0; i < program.globals.size(); ++i) {
             auto type = program.globals[i].store_type;
@@ -20937,21 +24676,2197 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
     if (generated.empty() || !segments.back().count)
         return false;
 
+    const auto restored_class_target_matches = [&](const YEngineSavedSlot &slot, const ScriptTypeRef &expected) {
+        if (slot.restored_interface_name && (slot.type != "delarr[]" || !expected || !expected->is_interface ||
+                                             expected->canonical_name != *slot.restored_interface_name))
+            return false;
+        if (!slot.restored_class_index)
+            return true;
+        const auto declared = context->classes.find(*slot.restored_class_index);
+        return slot.type == "sdtclobj" && expected && declared != context->classes.end() &&
+               same_script_type(expected, declared->second);
+    };
+
     struct Frame {
         std::string function;
         const Handler *handler = nullptr;
+        const OrdinaryClassBridge *bridge = nullptr;
+        std::optional<std::size_t> receiver_slot, allocated_slot;
         const YEngineMethodContinuation *metadata = nullptr;
         const YEngineCallContinuation *call = nullptr;
         std::vector<LslValue> locals;
         std::vector<LslEvaluationCheckpoint> evaluations;
         std::size_t instruction = 0;
         const Expression *pending = nullptr;
+        bool pending_virtual = false;
+        bool pending_interface = false;
+        bool pending_interface_parameter_restore = false;
+        // Original retained storage slot -> exact completed source expression.
+        // These edges are checked again after the strict journal mapper runs.
+        std::vector<std::pair<std::size_t, std::size_t>> virtual_temporaries;
+        // Named delegate CLR temporaries require an explicit source producer.
+        // They are deferred here, never generally authorized by their name.
+        std::set<std::size_t> unresolved_delegate_temporaries;
+        // Proven pending return slots remain null and must not become journals.
+        std::set<std::size_t> unassigned_delegate_temporaries;
+        std::map<std::size_t, std::size_t> delegate_argument_locals;
         const Expression *waiting_api = nullptr;
         const Expression *completed_api = nullptr;
         std::optional<std::size_t> completed_api_slot;
         std::optional<std::int32_t> local_heap_base;
     };
 
+    const auto factory_object_definition = [&](const YEngineObjectMethod &method, const YEngineSavedSlot &slot,
+                                               const YEngineCallContinuation &call, std::int32_t class_index) {
+        if (slot.storage != YEngineSavedStorage::Local || slot.role != YEngineSavedRole::Local ||
+            slot.name != "$objptr" || slot.type != "sdtclobj")
+            return false;
+        const auto previous = [&](std::size_t from) -> std::optional<std::size_t> {
+            while (from) {
+                --from;
+                if (method.records[from].opcode)
+                    return from;
+            }
+            return {};
+        };
+        const auto integer = [](const YEngineObjectRecord &record) -> std::optional<std::int32_t> {
+            if (!record.opcode)
+                return {};
+            const auto op = static_cast<std::uint16_t>(*record.opcode);
+            if (op == 0x15)
+                return -1;
+            if (op >= 0x16 && op <= 0x1e)
+                return static_cast<std::int32_t>(op - 0x16);
+            if ((op == 0x1f || op == 0x20) && record.integers.size() == 1)
+                return record.integers[0];
+            return {};
+        };
+        if (call.kind != YEngineContinuationKind::InternalCall || call.callee.find(".$ctor(") == std::string::npos ||
+            call.resume_record >= method.records.size())
+            return false;
+        const auto &receiver = method.records[call.resume_record];
+        if (!receiver.opcode)
+            return false;
+        const auto receiver_op = static_cast<std::uint16_t>(*receiver.opcode);
+        const bool allocated_receiver =
+            (receiver_op >= 0x06 && receiver_op <= 0x09 &&
+             static_cast<std::int32_t>(receiver_op - 0x06) == slot.number) ||
+            ((receiver_op == 0x11 || receiver_op == 0xfe0c) && receiver.kind == YEngineObjectRecordKind::EmitLocal &&
+             receiver.integers.size() == 1 && receiver.integers[0] == slot.number);
+        if (!allocated_receiver)
+            return false;
+        unsigned definitions = 0;
+        for (const auto store : slot.definition_records) {
+            if (store >= call.label_record)
+                continue;
+            if (store >= method.records.size())
+                return false;
+            const auto &assignment = method.records[store];
+            if (assignment.kind != YEngineObjectRecordKind::EmitLocal || assignment.integers.size() != 1 ||
+                assignment.integers[0] != slot.number)
+                return false;
+            const auto created = previous(store);
+            if (!created)
+                return false;
+            const auto &allocation = method.records[*created];
+            if (allocation.kind != YEngineObjectRecordKind::EmitConstructor || !allocation.opcode ||
+                static_cast<std::uint16_t>(*allocation.opcode) != 0x73 ||
+                allocation.strings != std::vector<std::string>{"sdtclobj", "xmrinst", "int"} ||
+                !same_source_position(allocation.location, assignment.location))
+                return false;
+            const auto type = previous(*created);
+            if (!type || integer(method.records[*type]) != class_index)
+                return false;
+            const auto instance = previous(*type);
+            if (!instance || !method.records[*instance].opcode ||
+                static_cast<std::uint16_t>(*method.records[*instance].opcode) != 0x02)
+                return false;
+            ++definitions;
+        }
+        return definitions == 1;
+    };
+
+    const auto loaded_variable =
+        [](const YEngineObjectRecord &record) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+        if (!record.opcode)
+            return {};
+        const auto op = static_cast<std::uint16_t>(*record.opcode);
+        if (op >= 0x02 && op <= 0x05)
+            return std::pair{YEngineSavedStorage::Argument, static_cast<std::int32_t>(op - 0x02)};
+        if (op >= 0x06 && op <= 0x09)
+            return std::pair{YEngineSavedStorage::Local, static_cast<std::int32_t>(op - 0x06)};
+        if (record.integers.size() == 1 && record.integers[0] >= 0) {
+            if (op == 0x0e || op == 0xfe09)
+                return std::pair{YEngineSavedStorage::Argument, record.integers[0]};
+            if (op == 0x11 || op == 0xfe0c)
+                return std::pair{YEngineSavedStorage::Local, record.integers[0]};
+        }
+        return {};
+    };
+    const auto integer_operand = [](const YEngineObjectRecord &record) -> std::optional<std::int32_t> {
+        if (!record.opcode)
+            return {};
+        const auto op = static_cast<std::uint16_t>(*record.opcode);
+        if (op == 0x15)
+            return -1;
+        if (op >= 0x16 && op <= 0x1e)
+            return static_cast<std::int32_t>(op - 0x16);
+        if ((op == 0x1f || op == 0x20) && record.integers.size() == 1)
+            return record.integers[0];
+        return {};
+    };
+    // Keep only the straight-line producer ending at the first call. In
+    // particular, never skip a label, branch, exception region or another call.
+    const auto call_operations = [](const YEngineObjectMethod &method, const YEngineCallContinuation &call) {
+        std::vector<const YEngineObjectRecord *> result;
+        for (std::size_t i = call.resume_record; i < method.records.size(); ++i) {
+            const auto &record = method.records[i];
+            if (!record.opcode) {
+                if (record.kind == YEngineObjectRecordKind::DeclareLocal)
+                    continue;
+                return std::vector<const YEngineObjectRecord *>{};
+            }
+            result.push_back(&record);
+            if (record.kind == YEngineObjectRecordKind::EmitInternalMethod ||
+                record.kind == YEngineObjectRecordKind::EmitExternalMethod)
+                return result;
+        }
+        return std::vector<const YEngineObjectRecord *>{};
+    };
+    const auto exact_operation = [](const YEngineObjectRecord &record, YEngineObjectRecordKind kind,
+                                    std::uint16_t opcode, const std::vector<std::string> &strings) {
+        return record.kind == kind && record.opcode && static_cast<std::uint16_t>(*record.opcode) == opcode &&
+               record.strings == strings;
+    };
+    const auto original_virtual_call = [&](Frame &frame, const YEngineObjectMethod &method, const Expression &node) {
+        if (replay_mode || !node.ordinary_member_call || !node.ordinary_virtual_slot ||
+            !node.ordinary_receiver_static_type || node.elements.empty() ||
+            frame.call->kind != YEngineContinuationKind::ExternalCall ||
+            !same_source_position(node.location, frame.call->location))
+            return false;
+        const auto &receiver = *node.elements[0];
+        const auto &declared = *node.ordinary_receiver_static_type;
+        const auto slot = *node.ordinary_virtual_slot;
+        if (slot >= declared.virtual_slots.size() || !receiver.script_type ||
+            !same_script_type(receiver.script_type, node.ordinary_receiver_static_type))
+            return false;
+        const LslScriptClassVirtualBinding *static_binding = nullptr;
+        try {
+            static_binding = &trusted_static_virtual_binding(program, node);
+        } catch (const std::exception &) {
+            return false;
+        }
+        const auto &binding = *static_binding;
+        if (binding.source_method.empty() || binding.delegate_signature.empty())
+            return false;
+        const auto delegate = "sdt$$anondel$" + binding.delegate_signature;
+        if (frame.call->callee != delegate + ":Invoke")
+            return false;
+        const auto signature = object.types.find("$anondel$" + binding.delegate_signature);
+        if (signature == object.types.end() || signature->second.kind != 1 ||
+            signature->second.argument_types.size() + 1 != node.elements.size() ||
+            !managed_storage_matches(signature->second.return_type, node.type, node.script_type))
+            return false;
+        const auto operations = call_operations(method, *frame.call);
+        const bool global_receiver = receiver.op == Expression::Op::Local && receiver.global;
+        const std::size_t producer_size = global_receiver ? 5 : 1;
+        const auto argument_count = signature->second.argument_types.size();
+        if (operations.size() != producer_size + 5 + argument_count)
+            return false;
+        std::vector<std::pair<std::size_t, std::size_t>> retained;
+        const auto saved_load = [&](const YEngineObjectRecord &operation) -> const YEngineSavedSlot * {
+            const auto storage = loaded_variable(operation);
+            if (!storage)
+                return nullptr;
+            const YEngineSavedSlot *result = nullptr;
+            for (const auto &saved : frame.metadata->slots)
+                if (saved.storage == storage->first && saved.number == storage->second) {
+                    if (result)
+                        return nullptr;
+                    result = &saved;
+                }
+            return result;
+        };
+        const auto retained_expression = [&](const YEngineSavedSlot &saved, const Expression &expression) {
+            if (saved.role != YEngineSavedRole::Temporary || saved.storage != YEngineSavedStorage::Local ||
+                !managed_storage_matches(saved.type, expression.type, expression.script_type) ||
+                saved.definitions.size() != saved.definition_records.size() ||
+                expression.op != Expression::Op::UserFunction || expression.ordinary_member_call ||
+                expression.elements.size() > 1)
+                return false;
+            unsigned definitions = 0;
+            std::optional<std::size_t> definition;
+            for (std::size_t i = 0; i < saved.definitions.size(); ++i)
+                if (saved.definition_records[i] < frame.call->label_record) {
+                    if (!same_source_position(saved.definitions[i], expression.location) &&
+                        !(expression.api_call_location &&
+                          same_source_position(saved.definitions[i], *expression.api_call_location)))
+                        return false;
+                    ++definitions;
+                    definition = saved.definition_records[i];
+                }
+            if (definitions != 1 || std::ranges::any_of(retained, [&](const auto &edge) {
+                    return edge.first == saved.index || edge.second == expression.id;
+                }))
+                return false;
+            // A retained value must come from this source call, not just an
+            // arbitrary same-type instruction with a copied source coordinate.
+            const auto function = program.functions.find(required_text(expression.value));
+            if (function == program.functions.end() || function->second.parameter_count != expression.elements.size())
+                return false;
+            const auto separator = function->first.find(':');
+            if (separator == std::string::npos)
+                return false;
+            std::string qualified = function->first.substr(0, separator) + "(";
+            if (!expression.elements.empty()) {
+                const auto &argument = *expression.elements[0];
+                if (argument.op != Expression::Op::Literal || argument.type != Type::Integer ||
+                    !std::holds_alternative<std::int32_t>(argument.value) ||
+                    function->second.local_types[0] != Type::Integer)
+                    return false;
+                qualified += "integer";
+            }
+            qualified += ')';
+            const auto target = object.methods.find(qualified);
+            if (target == object.methods.end() || target->second.arguments.size() != expression.elements.size() + 1 ||
+                target->second.arguments[0].type != "xmrsuper" ||
+                !managed_storage_matches(target->second.return_type, expression.type, expression.script_type) ||
+                (!expression.elements.empty() && target->second.arguments[1].type != "int") || !definition ||
+                *definition >= method.records.size())
+                return false;
+            const auto &store = method.records[*definition];
+            if (store.kind != YEngineObjectRecordKind::EmitLocal || !store.opcode ||
+                static_cast<std::uint16_t>(*store.opcode) != 0xfe0e ||
+                store.integers != std::vector<std::int32_t>{saved.number})
+                return false;
+            const auto previous = [&](std::size_t before) -> std::optional<std::size_t> {
+                while (before) {
+                    --before;
+                    if (method.records[before].opcode)
+                        return before;
+                    if (method.records[before].kind != YEngineObjectRecordKind::DeclareLocal)
+                        return {};
+                }
+                return {};
+            };
+            const auto call = previous(*definition);
+            if (!call ||
+                !exact_operation(method.records[*call], YEngineObjectRecordKind::EmitInternalMethod, 0x28,
+                                 {qualified}) ||
+                (!same_source_position(method.records[*call].location, expression.location) &&
+                 !(expression.api_call_location &&
+                   same_source_position(method.records[*call].location, *expression.api_call_location))))
+                return false;
+            auto instance_record = previous(*call);
+            if (!expression.elements.empty()) {
+                if (!instance_record || integer_operand(method.records[*instance_record]) !=
+                                            std::get<std::int32_t>(expression.elements[0]->value))
+                    return false;
+                instance_record = previous(*instance_record);
+            }
+            if (!instance_record)
+                return false;
+            const auto *instance = saved_load(method.records[*instance_record]);
+            if (!instance || instance->role != YEngineSavedRole::Instance)
+                return false;
+            retained.emplace_back(saved.index, expression.id);
+            return true;
+        };
+        if (global_receiver) {
+            const auto *instance = saved_load(*operations[0]);
+            constexpr std::string_view arrays =
+                "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+            const auto global = integer_operand(*operations[3]);
+            if (!instance || instance->role != YEngineSavedRole::Instance ||
+                receiver.slot >= program.global_names.size() || !global || *global < 0 ||
+                std::ranges::count_if(
+                    object.globals,
+                    [&](const auto &entry) {
+                        return entry.name == program.global_names[receiver.slot] && entry.type == "iarSDTClObjs" &&
+                               entry.index == *global;
+                    }) != 1 ||
+                !exact_operation(*operations[1], YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"}) ||
+                !exact_operation(*operations[2], YEngineObjectRecordKind::EmitField, 0x7b,
+                                 {std::string(arrays), "iarSDTClObjs"}) ||
+                !exact_operation(*operations[4], YEngineObjectRecordKind::EmitType, 0xa3, {"sdtclobj"}))
+                return false;
+        } else {
+            const auto *saved = saved_load(*operations[0]);
+            if (!saved || saved->type != "sdtclobj")
+                return false;
+            if (receiver.op == Expression::Op::Local) {
+                if (!frame.handler || saved->role != YEngineSavedRole::Local ||
+                    saved->storage != YEngineSavedStorage::Local ||
+                    receiver.slot >= frame.handler->local_names.size() ||
+                    frame.handler->local_names[receiver.slot] != saved->name ||
+                    !same_script_type(local_script_type(*frame.handler, receiver.slot), receiver.script_type))
+                    return false;
+            } else if (!retained_expression(*saved, receiver))
+                return false;
+        }
+        if (!exact_operation(*operations[producer_size], YEngineObjectRecordKind::EmitField, 0x7b,
+                             {"sdtclobj", "sdtcVTable"}) ||
+            integer_operand(*operations[producer_size + 1]) != static_cast<std::int32_t>(slot) ||
+            !exact_operation(*operations[producer_size + 2], YEngineObjectRecordKind::EmitType, 0xa3, {"delegate"}) ||
+            !exact_operation(*operations[producer_size + 3], YEngineObjectRecordKind::EmitType, 0x74, {delegate}))
+            return false;
+        std::vector<std::string> invoke{"Invoke", delegate};
+        for (std::size_t argument = 0; argument < argument_count; ++argument) {
+            const auto *saved = saved_load(*operations[producer_size + 4 + argument]);
+            const auto &expression = *node.elements[argument + 1];
+            const auto &type = signature->second.argument_types[argument];
+            // Delegate declarations use LSL names; Invoke/local operands use
+            // CLR names. Admit only the actually proved integer/int ABI here.
+            if (!saved || type != "integer" || expression.type != Type::Integer || saved->type != "int" ||
+                !retained_expression(*saved, expression))
+                return false;
+            invoke.push_back("int");
+        }
+        if (!exact_operation(*operations.back(), YEngineObjectRecordKind::EmitExternalMethod, 0x6f, invoke))
+            return false;
+        frame.virtual_temporaries = std::move(retained);
+        return true;
+    };
+    // Validate the measured interface dispatch producer independently of its
+    // eventual class target. Delegate[] is erased; no table origin tag is used.
+    const auto original_interface_call = [&](Frame &frame, const YEngineObjectMethod &method, const Expression &node) {
+        if (replay_mode || !node.ordinary_member_call || !node.ordinary_interface_slot || node.ordinary_virtual_slot ||
+            node.elements.empty() || !node.ordinary_receiver_static_type ||
+            !node.ordinary_receiver_static_type->is_interface ||
+            frame.call->kind != YEngineContinuationKind::ExternalCall ||
+            !same_source_position(node.location, frame.call->location))
+            return false;
+        const auto declaration = program.interface_calls.find(required_text(node.value));
+        if (declaration == program.interface_calls.end() || !declaration->second.interface_type ||
+            declaration->second.slot != *node.ordinary_interface_slot ||
+            !same_script_type(declaration->second.interface_type, node.ordinary_receiver_static_type))
+            return false;
+        const auto &receiver = *node.elements[0];
+        if (receiver.type != Type::Interface || !receiver.script_type ||
+            !same_script_type(receiver.script_type, node.ordinary_receiver_static_type))
+            return false;
+        const auto &signature = declaration->second.delegate_signature;
+        const auto delegate = "sdt$$anondel$" + signature;
+        const auto declared = object.types.find("$anondel$" + signature);
+        if (signature.empty() || frame.call->callee != delegate + ":Invoke" || declared == object.types.end() ||
+            declared->second.kind != 1 || declared->second.argument_types.size() + 1 != node.elements.size() ||
+            !managed_storage_matches(declared->second.return_type, node.type, node.script_type))
+            return false;
+        const auto operations = call_operations(method, *frame.call);
+        const bool global_receiver = receiver.op == Expression::Op::Local && receiver.global;
+        const bool field_receiver = receiver.op == Expression::Op::ScriptClassField && receiver.left &&
+                                    receiver.left->op == Expression::Op::Local && receiver.left->global &&
+                                    receiver.left->type == Type::ScriptClass && receiver.slot == 10;
+        const auto prefix = field_receiver ? std::size_t{9} : global_receiver ? std::size_t{5} : std::size_t{1};
+        const auto argument_count = declared->second.argument_types.size();
+        if (operations.size() != prefix + 4 + argument_count)
+            return false;
+        std::vector<std::pair<std::size_t, std::size_t>> retained;
+        const auto saved_load = [&](const YEngineObjectRecord &operation) -> const YEngineSavedSlot * {
+            const auto storage = loaded_variable(operation);
+            if (!storage)
+                return nullptr;
+            const YEngineSavedSlot *result = nullptr;
+            for (const auto &saved : frame.metadata->slots)
+                if (saved.storage == storage->first && saved.number == storage->second) {
+                    if (result)
+                        return nullptr;
+                    result = &saved;
+                }
+            return result;
+        };
+        const auto previous = [&](std::size_t before) -> std::optional<std::size_t> {
+            while (before) {
+                --before;
+                if (method.records[before].opcode)
+                    return before;
+                if (method.records[before].kind != YEngineObjectRecordKind::DeclareLocal)
+                    return {};
+            }
+            return {};
+        };
+        constexpr std::string_view arrays =
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+            "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+        const auto global_load = [&](const std::vector<const YEngineObjectRecord *> &ops, const Expression &expression,
+                                     std::string_view lane, std::string_view element, std::uint16_t element_opcode) {
+            if (ops.size() != 5 || expression.op != Expression::Op::Local || !expression.global ||
+                expression.slot >= program.global_names.size())
+                return false;
+            const auto *instance = saved_load(*ops[0]);
+            const auto global = integer_operand(*ops[3]);
+            return instance && instance->role == YEngineSavedRole::Instance && global && *global >= 0 &&
+                   std::ranges::count_if(object.globals,
+                                         [&](const auto &entry) {
+                                             return entry.name == program.global_names[expression.slot] &&
+                                                    entry.type == lane && entry.index == *global;
+                                         }) == 1 &&
+                   exact_operation(*ops[1], YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"}) &&
+                   exact_operation(*ops[2], YEngineObjectRecordKind::EmitField, 0x7b,
+                                   {std::string(arrays), std::string(lane)}) &&
+                   (element.empty() ? exact_operation(*ops[4], YEngineObjectRecordKind::EmitNone, element_opcode, {})
+                                    : exact_operation(*ops[4], YEngineObjectRecordKind::EmitType, element_opcode,
+                                                      {std::string(element)}));
+        };
+        const auto retained_definition = [&](const YEngineSavedSlot &saved,
+                                             const YEngineObjectLocation &location) -> std::optional<std::size_t> {
+            if (saved.role != YEngineSavedRole::Temporary || saved.storage != YEngineSavedStorage::Local ||
+                saved.definitions.size() != saved.definition_records.size())
+                return {};
+            std::optional<std::size_t> definition;
+            for (std::size_t i = 0; i < saved.definitions.size(); ++i)
+                if (saved.definition_records[i] < frame.call->label_record) {
+                    if (definition || !same_source_position(saved.definitions[i], location))
+                        return {};
+                    definition = saved.definition_records[i];
+                }
+            if (!definition || *definition >= method.records.size())
+                return {};
+            const auto &store = method.records[*definition];
+            if (store.kind != YEngineObjectRecordKind::EmitLocal || !store.opcode ||
+                static_cast<std::uint16_t>(*store.opcode) != 0xfe0e ||
+                store.integers != std::vector<std::int32_t>{saved.number})
+                return {};
+            return definition;
+        };
+        if (global_receiver) {
+            if (!global_load(std::vector<const YEngineObjectRecord *>(operations.begin(), operations.begin() + 5),
+                             receiver, "iarSDTIntfObjs", "delarr[]", 0xa3))
+                return false;
+        } else if (field_receiver) {
+            const auto &base = *receiver.left;
+            if (!base.script_type ||
+                !global_load(std::vector<const YEngineObjectRecord *>(operations.begin(), operations.begin() + 5), base,
+                             "iarSDTClObjs", "sdtclobj", 0xa3) ||
+                !exact_operation(*operations[5], YEngineObjectRecordKind::EmitField, 0x7b, {"sdtclobj", "instVars"}) ||
+                !exact_operation(*operations[6], YEngineObjectRecordKind::EmitField, 0x7b,
+                                 {std::string(arrays), "iarSDTIntfObjs"}) ||
+                integer_operand(*operations[7]) != static_cast<std::int32_t>(receiver.class_field_index) ||
+                !exact_operation(*operations[8], YEngineObjectRecordKind::EmitType, 0xa3, {"delarr[]"}))
+                return false;
+            const auto declared_class = object.types.find(base.script_type->canonical_name);
+            if (declared_class == object.types.end() || declared_class->second.kind != 0 ||
+                receiver.class_field_index >= static_cast<std::size_t>(declared_class->second.instance_sizes[10]))
+                return false;
+        } else {
+            const auto *saved = saved_load(*operations[0]);
+            if (!saved || saved->type != "delarr[]")
+                return false;
+            if (receiver.op == Expression::Op::Local) {
+                if (!frame.handler || receiver.slot >= frame.handler->local_names.size() ||
+                    (saved->role != YEngineSavedRole::Local && saved->role != YEngineSavedRole::Parameter) ||
+                    saved->name != frame.handler->local_names[receiver.slot] ||
+                    !same_script_type(local_script_type(*frame.handler, receiver.slot), receiver.script_type))
+                    return false;
+            } else {
+                // Only the measured zero-argument global function returning a
+                // retained interface table is admitted. Never execute it at load.
+                if (receiver.op != Expression::Op::UserFunction || receiver.ordinary_member_call ||
+                    !receiver.elements.empty())
+                    return false;
+                const auto definition = retained_definition(*saved, receiver.location);
+                const auto function = program.functions.find(required_text(receiver.value));
+                if (!definition || function == program.functions.end() || function->second.parameter_count ||
+                    function->second.return_type != Type::Interface ||
+                    !same_script_type(function->second.return_script_type, receiver.script_type))
+                    return false;
+                const auto separator = function->first.find(':');
+                if (separator == std::string::npos)
+                    return false;
+                const auto qualified = function->first.substr(0, separator) + "()";
+                const auto original = object.methods.find(qualified);
+                const auto call = previous(*definition);
+                if (original == object.methods.end() || original->second.return_type != "delarr[]" ||
+                    original->second.arguments.size() != 1 || original->second.arguments[0].type != "xmrsuper" ||
+                    !call ||
+                    !exact_operation(method.records[*call], YEngineObjectRecordKind::EmitInternalMethod, 0x28,
+                                     {qualified}) ||
+                    !same_source_position(method.records[*call].location, receiver.location))
+                    return false;
+                const auto instance_record = previous(*call);
+                const auto *instance = instance_record ? saved_load(method.records[*instance_record]) : nullptr;
+                if (!instance || instance->role != YEngineSavedRole::Instance)
+                    return false;
+                retained.emplace_back(saved->index, receiver.id);
+            }
+        }
+        if (integer_operand(*operations[prefix]) != static_cast<std::int32_t>(*node.ordinary_interface_slot) ||
+            !exact_operation(*operations[prefix + 1], YEngineObjectRecordKind::EmitType, 0xa3, {"delegate"}) ||
+            !exact_operation(*operations[prefix + 2], YEngineObjectRecordKind::EmitType, 0x74, {delegate}))
+            return false;
+        std::vector<std::string> invoke{"Invoke", delegate};
+        for (std::size_t argument = 0; argument < argument_count; ++argument) {
+            const auto &expression = *node.elements[argument + 1];
+            const auto &operand = *operations[prefix + 3 + argument];
+            const auto &type = declared->second.argument_types[argument];
+            if (expression.op != Expression::Op::Literal) {
+                // Phase68 proves one integer global copied into an int local
+                // before the Invoke resume label, with call-site coordinates.
+                const auto *saved = saved_load(operand);
+                if (argument_count != 1 || type != "integer" || expression.type != Type::Integer ||
+                    expression.op != Expression::Op::Local || !expression.global || !saved || saved->type != "int")
+                    return false;
+                const auto definition = retained_definition(*saved, node.location);
+                if (!definition)
+                    return false;
+                std::vector<const YEngineObjectRecord *> producer;
+                auto cursor = *definition;
+                for (std::size_t count = 0; count < 5; ++count) {
+                    const auto prev = previous(cursor);
+                    if (!prev)
+                        return false;
+                    producer.insert(producer.begin(), &method.records[*prev]);
+                    cursor = *prev;
+                }
+                if (!global_load(producer, expression, "iarIntegers", "", 0x94) ||
+                    std::ranges::any_of(retained, [&](const auto &edge) {
+                        return edge.first == saved->index || edge.second == expression.id;
+                    }))
+                    return false;
+                retained.emplace_back(saved->index, expression.id);
+                invoke.push_back("int");
+                continue;
+            }
+            if ((type == "key" || type == "string") &&
+                (expression.type == Type::Key || expression.type == Type::String)) {
+                const auto text = lsl_string_code_units(expression.value);
+                if (!text ||
+                    !exact_operation(operand, YEngineObjectRecordKind::EmitString, 0x72, {framework::utf8(*text)}))
+                    return false;
+                invoke.push_back("string");
+            } else if (type == "integer" && expression.type == Type::Integer &&
+                       std::holds_alternative<std::int32_t>(expression.value)) {
+                if ((operand.kind != YEngineObjectRecordKind::EmitNone &&
+                     operand.kind != YEngineObjectRecordKind::EmitInteger) ||
+                    !operand.strings.empty() || integer_operand(operand) != std::get<std::int32_t>(expression.value))
+                    return false;
+                invoke.push_back("int");
+            } else
+                return false;
+        }
+        if (!exact_operation(*operations.back(), YEngineObjectRecordKind::EmitExternalMethod, 0x6f, invoke))
+            return false;
+        frame.virtual_temporaries = std::move(retained);
+        return true;
+    };
+    const auto delegate_saved_load = [&](const Frame &frame,
+                                         const YEngineObjectRecord &operation) -> const YEngineSavedSlot * {
+        const auto storage = loaded_variable(operation);
+        if (!storage)
+            return nullptr;
+        const YEngineSavedSlot *result = nullptr;
+        for (const auto &saved : frame.metadata->slots)
+            if (saved.storage == storage->first && saved.number == storage->second) {
+                if (result)
+                    return nullptr;
+                result = &saved;
+            }
+        return result;
+    };
+    const auto delegate_previous_op = [](const YEngineObjectMethod &method,
+                                         std::size_t before) -> std::optional<std::size_t> {
+        while (before) {
+            --before;
+            if (method.records[before].opcode)
+                return before;
+            if (method.records[before].kind != YEngineObjectRecordKind::DeclareLocal)
+                return {};
+        }
+        return {};
+    };
+    const auto delegate_temporary_definition =
+        [&](const Frame &frame, const YEngineObjectMethod &method, const YEngineSavedSlot &saved,
+            const DelegateTypeRef &type, const YEngineObjectLocation &location) -> std::optional<std::size_t> {
+        if (!type || type->source_hash != program.source_hash || saved.role != YEngineSavedRole::Temporary ||
+            saved.storage != YEngineSavedStorage::Local || saved.type != "sdt$" + type->canonical_name ||
+            saved.definitions.size() != saved.definition_records.size())
+            return {};
+        std::optional<std::size_t> definition;
+        for (std::size_t index = 0; index < saved.definitions.size(); ++index)
+            if (saved.definition_records[index] < frame.call->label_record) {
+                if (definition || !same_source_position(saved.definitions[index], location))
+                    return {};
+                definition = saved.definition_records[index];
+            }
+        if (!definition || *definition >= method.records.size() ||
+            !exact_operation(method.records[*definition], YEngineObjectRecordKind::EmitLocal, 0xfe0e, {}) ||
+            method.records[*definition].integers != std::vector<std::int32_t>{saved.number})
+            return {};
+        return definition;
+    };
+    const auto delegate_instance_load = [&](const Frame &frame, const YEngineObjectMethod &method,
+                                            const YEngineObjectRecord &operation) {
+        const auto *saved = delegate_saved_load(frame, operation);
+        if (saved)
+            return saved->role == YEngineSavedRole::Instance;
+        return loaded_variable(operation) == std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} &&
+               !method.arguments.empty() && method.arguments.front().type == "xmrsuper";
+    };
+    const auto original_computed_delegate_receiver = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                         const Expression &receiver, const YEngineObjectRecord &load) {
+        if (receiver.op != Expression::Op::UserFunction || receiver.ordinary_member_call ||
+            receiver.delegate_call_type || !receiver.elements.empty() || receiver.type != Type::Delegate ||
+            !receiver.delegate_type)
+            return false;
+        const auto function = program.functions.find(required_text(receiver.value));
+        const auto *saved = delegate_saved_load(frame, load);
+        if (function == program.functions.end() || function->second.receiver_script_type ||
+            function->second.parameter_count || function->second.return_type != Type::Delegate ||
+            !same_delegate_type(function->second.return_delegate_type, receiver.delegate_type) || !saved)
+            return false;
+        const auto definition =
+            delegate_temporary_definition(frame, method, *saved, receiver.delegate_type, receiver.location);
+        const auto qualified = source_global_function_name(program, function->first);
+        const auto original = object.methods.find(qualified);
+        const auto call = definition ? delegate_previous_op(method, *definition) : std::nullopt;
+        const auto instance = call ? delegate_previous_op(method, *call) : std::nullopt;
+        if (!definition || original == object.methods.end() || !original->second.has_body ||
+            !managed_storage_matches(original->second.return_type, Type::Delegate, {}, receiver.delegate_type) ||
+            original->second.arguments.size() != 1 || original->second.arguments.front().type != "xmrsuper" || !call ||
+            !instance ||
+            !exact_operation(method.records[*call], YEngineObjectRecordKind::EmitInternalMethod, 0x28, {qualified}) ||
+            !same_source_position(method.records[*call].location, receiver.location) ||
+            !delegate_instance_load(frame, method, method.records[*instance]))
+            return false;
+        frame.virtual_temporaries.emplace_back(saved->index, receiver.id);
+        return true;
+    };
+    const auto original_bound_delegate_argument = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                      const Expression &call) -> std::optional<bool> {
+        if (call.delegate_call_type || call.ordinary_member_call || call.elements.size() != 1 ||
+            call.elements[0]->type != Type::Delegate)
+            return {};
+        const auto &argument = *call.elements[0];
+        const auto function = program.functions.find(required_text(call.value));
+        if (!frame.handler || argument.op != Expression::Op::Local || argument.global || !argument.delegate_type ||
+            argument.slot >= frame.handler->local_types.size() ||
+            !same_delegate_type(local_delegate_type(*frame.handler, argument.slot), argument.delegate_type) ||
+            function == program.functions.end() || function->second.receiver_script_type ||
+            function->second.parameter_count != 1 || function->second.local_types[0] != Type::Delegate ||
+            !same_delegate_type(local_delegate_type(function->second, 0), argument.delegate_type) ||
+            frame.call->kind != YEngineContinuationKind::InternalCall ||
+            !same_source_position(call.location, frame.call->location))
+            return false;
+        const auto qualified = source_global_function_name(program, function->first);
+        const auto original = object.methods.find(qualified);
+        const auto operations = call_operations(method, *frame.call);
+        if (frame.call->callee != qualified || original == object.methods.end() ||
+            original->second.arguments.size() != 2 || original->second.arguments[0].type != "xmrsuper" ||
+            !managed_storage_matches(original->second.arguments[1].type, Type::Delegate, {}, argument.delegate_type) ||
+            operations.size() != 3 || !delegate_instance_load(frame, method, *operations[0]) ||
+            !exact_operation(*operations[2], YEngineObjectRecordKind::EmitInternalMethod, 0x28, {qualified}))
+            return false;
+        const auto *saved = delegate_saved_load(frame, *operations[1]);
+        if (!saved)
+            return false;
+        const auto definition =
+            delegate_temporary_definition(frame, method, *saved, argument.delegate_type, call.location);
+        if (!definition)
+            return false;
+        const Expression *binding_expression = nullptr;
+        bool uninitialized_declaration = false;
+        std::set<std::size_t> visited;
+        std::size_t instruction = 0;
+        while (instruction != call.instruction) {
+            if (instruction >= call.instruction || instruction >= frame.handler->instructions.size() ||
+                !visited.insert(instruction).second)
+                return false;
+            const auto &candidate = frame.handler->instructions[instruction];
+            if (candidate.switch_dispatch || !candidate.target_state.empty() || candidate.return_event)
+                return false;
+            std::vector<const Expression *> bound_writes;
+            const auto find_bound_writes = [&](const auto &self, const Expression *expression) -> void {
+                if (!expression)
+                    return;
+                if ((expression->op == Expression::Op::Assign || expression->op == Expression::Op::CompoundAssign) &&
+                    expression->left && expression->left->op == Expression::Op::Local && !expression->left->global &&
+                    expression->left->slot == argument.slot)
+                    bound_writes.push_back(expression);
+                self(self, expression->left.get());
+                self(self, expression->right.get());
+                self(self, expression->z.get());
+                self(self, expression->w.get());
+                for (const auto &element : expression->elements)
+                    self(self, element.get());
+            };
+            find_bound_writes(find_bound_writes, candidate.text.get());
+            if (candidate.store && !candidate.global && *candidate.store == argument.slot && !bound_writes.empty())
+                return false;
+            if (candidate.store && !candidate.global && *candidate.store == argument.slot) {
+                if (!candidate.text) {
+                    // Parser-produced no-initializer declarations retain a null
+                    // text pointer. Assignment statements always have an AST.
+                    if (binding_expression || uninitialized_declaration || candidate.store_type != Type::Delegate ||
+                        !same_delegate_type(candidate.store_delegate_type, argument.delegate_type) ||
+                        argument.slot >= frame.handler->local_locations.size())
+                        return false;
+                    const auto &location = frame.handler->local_locations[argument.slot];
+                    std::optional<std::int32_t> declared_local;
+                    for (const auto &[number, variable] : method.locals)
+                        if (variable.name == frame.handler->local_names[argument.slot] &&
+                            variable.type == "sdt$" + argument.delegate_type->canonical_name) {
+                            if (declared_local)
+                                return false;
+                            declared_local = number;
+                        }
+                    if (!declared_local)
+                        return false;
+                    std::size_t declarations = 0;
+                    for (std::size_t record = 0; record < frame.call->label_record; ++record) {
+                        const auto &operation = method.records[record];
+                        if (!exact_operation(operation, YEngineObjectRecordKind::EmitLocal, 0xfe0e, {}) ||
+                            operation.integers != std::vector<std::int32_t>{*declared_local})
+                            continue;
+                        const auto previous = delegate_previous_op(method, record);
+                        if (!same_source_position(operation.location, location) || !previous ||
+                            !exact_operation(method.records[*previous], YEngineObjectRecordKind::EmitNone, 0x14, {}))
+                            return false;
+                        ++declarations;
+                    }
+                    if (declarations != 1)
+                        return false;
+                    uninitialized_declaration = true;
+                    ++instruction;
+                    continue;
+                }
+                if (candidate.text->op == Expression::Op::Literal &&
+                    std::holds_alternative<LslNullObject>(candidate.text->value)) {
+                    if (binding_expression)
+                        return false;
+                } else {
+                    if (binding_expression)
+                        return false;
+                    binding_expression = candidate.text.get();
+                }
+            }
+            if (!bound_writes.empty()) {
+                if (candidate.store || !candidate.text || bound_writes.size() != 1 ||
+                    bound_writes.front() != candidate.text.get() || candidate.text->op != Expression::Op::Assign)
+                    return false;
+                const auto &assignment = *candidate.text;
+                if (!candidate.discard || !assignment.left || !assignment.right ||
+                    assignment.left->op != Expression::Op::Local || assignment.left->global ||
+                    assignment.left->slot != argument.slot || assignment.left->type != Type::Delegate ||
+                    !same_delegate_type(assignment.left->delegate_type, argument.delegate_type) ||
+                    assignment.type != Type::Delegate || assignment.right->op != Expression::Op::ScriptDelegateBind ||
+                    assignment.right->type != Type::Delegate ||
+                    !same_delegate_type(assignment.right->delegate_type, argument.delegate_type) ||
+                    binding_expression || !uninitialized_declaration)
+                    return false;
+                binding_expression = assignment.right.get();
+            }
+            if (candidate.jump) {
+                if (candidate.condition) {
+                    // Only source literal conditions have a compile-time path.
+                    // Never inspect current globals or evaluate source at LOAD.
+                    if (candidate.condition->op != Expression::Op::Literal ||
+                        candidate.condition->type != Type::Integer)
+                        return false;
+                    instruction =
+                        truth(candidate.condition->value, candidate.condition->type) == candidate.jump_when_true
+                            ? *candidate.jump
+                            : instruction + 1;
+                } else
+                    instruction = *candidate.jump;
+            } else
+                ++instruction;
+        }
+        if (!binding_expression || binding_expression->op != Expression::Op::ScriptDelegateBind ||
+            binding_expression->type != Type::Delegate ||
+            !same_delegate_type(binding_expression->delegate_type, argument.delegate_type))
+            return false;
+        const auto &binding = *binding_expression;
+        std::array<std::size_t, 6> producer{};
+        auto cursor = *definition;
+        for (std::size_t reverse = producer.size(); reverse; --reverse) {
+            const auto previous = delegate_previous_op(method, cursor);
+            if (!previous)
+                return false;
+            producer[reverse - 1] = *previous;
+            cursor = *previous;
+        }
+        const auto &dispatch = method.records[producer[0]];
+        const auto &target = method.records[producer[3]];
+        if (!delegate_instance_load(frame, method, dispatch) || !delegate_instance_load(frame, method, target) ||
+            loaded_variable(dispatch) != loaded_variable(target) ||
+            !exact_operation(method.records[producer[1]], YEngineObjectRecordKind::EmitString, 0x72,
+                             {binding.delegate_source_method}) ||
+            !exact_operation(method.records[producer[2]], YEngineObjectRecordKind::EmitString, 0x72,
+                             {argument.delegate_type->canonical_name}) ||
+            !exact_operation(method.records[producer[4]], YEngineObjectRecordKind::EmitExternalMethod, 0x6f,
+                             {"GetScriptMethodDelegate", "xmrinst", "string", "string", "object"}) ||
+            !exact_operation(method.records[producer[5]], YEngineObjectRecordKind::EmitType, 0x74,
+                             {"sdt$" + argument.delegate_type->canonical_name}))
+            return false;
+        for (std::size_t index = 1; index < producer.size(); ++index)
+            if (!same_source_position(method.records[producer[index]].location, binding.location))
+                return false;
+        const auto source_binding =
+            make_lsl_receiving_script_delegate(binding.delegate_source_method, argument.delegate_type->canonical_name,
+                                               argument.delegate_type->delegate_signature, program.source_hash);
+        try {
+            if (trusted_script_delegate_function(program, *source_binding) != required_text(binding.value))
+                return false;
+        } catch (const std::exception &) {
+            return false;
+        }
+        return frame.delegate_argument_locals.emplace(saved->index, argument.slot).second;
+    };
+    // Bounded phase72 producer: named Callback(integer), global/local lvalue,
+    // literal integer argument. A saved Invoke frame proves the static source
+    // ABI and exact global callee; it does not dereference today's receiver.
+    // Phase93 proves a delegate field of a statically declared global class:
+    // VM -> globals -> class slot -> instance Objects lane -> delegate cast.
+    // This checks source/IL provenance only; migration must not read today's h.
+    const auto original_script_delegate_field_receiver = [&](const Frame &frame, const Expression &receiver,
+                                                             const std::vector<const YEngineObjectRecord *> &operations,
+                                                             const std::string &managed) {
+        if (!frame.metadata || receiver.op != Expression::Op::ScriptClassField || receiver.slot != 5 ||
+            !receiver.left || receiver.left->op != Expression::Op::Local || !receiver.left->global ||
+            receiver.left->type != Type::ScriptClass || !receiver.left->script_type || operations.size() < 10)
+            return false;
+        const auto &base = *receiver.left;
+        const auto &type = *base.script_type;
+        const auto source_class = program.script_types.find(type.canonical_name);
+        const auto original_class = object.types.find(type.canonical_name);
+        if (type.source_hash != program.source_hash || type.is_interface || type.array_rank ||
+            !type.element_type.empty() || source_class == program.script_types.end() ||
+            source_class->second != base.script_type || base.slot >= program.globals.size() ||
+            base.slot >= program.global_names.size() || program.globals[base.slot].store_type != Type::ScriptClass ||
+            !same_script_type(program.globals[base.slot].store_script_type, base.script_type) ||
+            original_class == object.types.end() || original_class->second.kind != 0 ||
+            original_class->second.array_rank || !original_class->second.element_type.empty() ||
+            receiver.class_field_index >= type.instance_sizes[5])
+            return false;
+        for (std::size_t lane = 0; lane < type.instance_sizes.size(); ++lane)
+            if (static_cast<std::int64_t>(original_class->second.instance_sizes[lane]) != type.instance_sizes[lane])
+                return false;
+        const auto storage = loaded_variable(*operations[0]);
+        if (!storage)
+            return false;
+        const YEngineSavedSlot *instance = nullptr;
+        for (const auto &slot : frame.metadata->slots)
+            if (slot.storage == storage->first && slot.number == storage->second) {
+                if (instance)
+                    return false;
+                instance = &slot;
+            }
+        const auto global_index = integer_operand(*operations[3]);
+        if (!instance || instance->role != YEngineSavedRole::Instance || !global_index || *global_index < 0 ||
+            std::ranges::count_if(
+                object.globals,
+                [&](const auto &entry) {
+                    return entry.name == program.global_names[base.slot] && entry.type == "iarSDTClObjs" &&
+                           entry.index == *global_index;
+                }) != 1)
+            return false;
+        constexpr std::string_view arrays =
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+            "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+        return exact_operation(*operations[1], YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"}) &&
+               exact_operation(*operations[2], YEngineObjectRecordKind::EmitField, 0x7b,
+                               {std::string(arrays), "iarSDTClObjs"}) &&
+               exact_operation(*operations[4], YEngineObjectRecordKind::EmitType, 0xa3, {"sdtclobj"}) &&
+               exact_operation(*operations[5], YEngineObjectRecordKind::EmitField, 0x7b, {"sdtclobj", "instVars"}) &&
+               exact_operation(*operations[6], YEngineObjectRecordKind::EmitField, 0x7b,
+                               {std::string(arrays), "iarObjects"}) &&
+               integer_operand(*operations[7]) == static_cast<std::int32_t>(receiver.class_field_index) &&
+               exact_operation(*operations[8], YEngineObjectRecordKind::EmitType, 0xa3, {"object"}) &&
+               exact_operation(*operations[9], YEngineObjectRecordKind::EmitType, 0x74, {managed});
+    };
+    const auto original_typed_script_delegate_call = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                         const Expression &node, const std::string &saved_callee) {
+        if (replay_mode || !node.delegate_call_type || !node.ordinary_member_call || node.ordinary_interface_slot ||
+            node.ordinary_virtual_slot || node.elements.empty() ||
+            node.delegate_call_type->source_hash != program.source_hash ||
+            frame.call->kind != YEngineContinuationKind::ExternalCall ||
+            !same_source_position(node.location, frame.call->location))
+            return false;
+        const auto &descriptor = *node.delegate_call_type;
+        const auto declaration = program.delegate_types.find(descriptor.canonical_name);
+        const auto original = object.types.find(descriptor.canonical_name);
+        const std::string managed = "sdt$" + descriptor.canonical_name;
+        // Match the portable writer overload as well as the IL opcode.
+        // EmitInteger/Ldc_I4 is normalized by the original reader to either
+        // operand-free -1..8 or the nonnegative 0..127 short-integer form.
+        const auto typed_integer_operand = [](const YEngineObjectRecord &record) -> std::optional<std::int32_t> {
+            if (!record.opcode || !record.strings.empty() || record.floating_bits)
+                return {};
+            const auto opcode = static_cast<std::uint16_t>(*record.opcode);
+            if (record.kind == YEngineObjectRecordKind::EmitNone && record.integers.empty()) {
+                if (opcode == 0x15)
+                    return -1;
+                if (opcode >= 0x16 && opcode <= 0x1e)
+                    return static_cast<std::int32_t>(opcode - 0x16);
+            }
+            if (record.kind == YEngineObjectRecordKind::EmitInteger && record.integers.size() == 1) {
+                const auto value = record.integers.front();
+                if (opcode == 0x20 || (opcode == 0x1f && value >= 0 && value <= 127))
+                    return value;
+            }
+            return {};
+        };
+        // LocalBuilder operands use portable logical IDs. Operand-free and
+        // numeric local loads use physical declaration ordinals instead.
+        std::vector<std::int32_t> physical_locals;
+        std::set<std::int32_t> declared_locals;
+        for (const auto &record : method.records)
+            if (record.kind == YEngineObjectRecordKind::DeclareLocal) {
+                if (record.integers.size() != 1 || record.integers.front() < 0 || record.strings.size() != 2 ||
+                    !declared_locals.insert(record.integers.front()).second)
+                    return false;
+                const auto found = method.locals.find(record.integers.front());
+                if (found == method.locals.end() || found->second.name != record.strings[0] ||
+                    found->second.type != record.strings[1])
+                    return false;
+                physical_locals.push_back(record.integers.front());
+            }
+        if (physical_locals.size() != method.locals.size())
+            return false;
+        const auto typed_loaded_variable =
+            [&](const YEngineObjectRecord &record) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+            if (!record.opcode || !record.strings.empty() || record.floating_bits)
+                return {};
+            const auto opcode = static_cast<std::uint16_t>(*record.opcode);
+            const auto argument =
+                [&](std::int32_t index) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+                if (index < 0 || static_cast<std::size_t>(index) >= method.arguments.size())
+                    return {};
+                return std::pair{YEngineSavedStorage::Argument, index};
+            };
+            const auto physical_local =
+                [&](std::int32_t index) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+                if (index < 0 || static_cast<std::size_t>(index) >= physical_locals.size())
+                    return {};
+                return std::pair{YEngineSavedStorage::Local, physical_locals[index]};
+            };
+            if (record.kind == YEngineObjectRecordKind::EmitNone && record.integers.empty()) {
+                if (opcode >= 0x02 && opcode <= 0x05)
+                    return argument(static_cast<std::int32_t>(opcode - 0x02));
+                if (opcode >= 0x06 && opcode <= 0x09)
+                    return physical_local(static_cast<std::int32_t>(opcode - 0x06));
+                return {};
+            }
+            if (record.integers.size() != 1 || record.integers.front() < 0)
+                return {};
+            const auto index = record.integers.front();
+            if (record.kind == YEngineObjectRecordKind::EmitLocal && (opcode == 0x11 || opcode == 0xfe0c)) {
+                const auto position = std::ranges::find(physical_locals, index);
+                if (position == physical_locals.end() ||
+                    static_cast<std::size_t>(position - physical_locals.begin()) > (opcode == 0x11 ? 255u : 65535u))
+                    return {};
+                return std::pair{YEngineSavedStorage::Local, index};
+            }
+            if (record.kind != YEngineObjectRecordKind::EmitInteger)
+                return {};
+            if ((opcode == 0x0e && index <= 255) || (opcode == 0xfe09 && index <= 65535))
+                return argument(index);
+            if ((opcode == 0x11 && index <= 255) || (opcode == 0xfe0c && index <= 65535))
+                return physical_local(index);
+            return {};
+        };
+        const auto clr_type = [](Type type) -> std::string {
+            switch (type) {
+            case Type::Integer:
+                return "int";
+            case Type::Float:
+                return "double";
+            case Type::String:
+            case Type::Key:
+                return "string";
+            case Type::Vector:
+                return "lslvec";
+            case Type::Rotation:
+                return "lslrot";
+            case Type::List:
+                return "lsllist";
+            default:
+                return {};
+            }
+        };
+        if (declaration == program.delegate_types.end() || declaration->second != node.delegate_call_type ||
+            original == object.types.end() || original->second.kind != 1 ||
+            (node.type != Type::Void && clr_type(node.type).empty()) ||
+            original->second.return_type != source_type_name(node.type) ||
+            original->second.argument_types.size() + 1 != node.elements.size() ||
+            required_text(node.value) != "<delegate:" + descriptor.canonical_name + ">" ||
+            frame.call->callee != managed + ":Invoke")
+            return false;
+        std::vector<std::string> invoke{"Invoke", managed};
+        for (std::size_t i = 1; i < node.elements.size(); ++i) {
+            const auto type = node.elements[i]->type;
+            if (clr_type(type).empty() || original->second.argument_types[i - 1] != source_type_name(type))
+                return false;
+            invoke.push_back(clr_type(type));
+        }
+        const auto &receiver = *node.elements[0];
+        const bool field_receiver = receiver.op == Expression::Op::ScriptClassField;
+        if ((!field_receiver && receiver.op != Expression::Op::Local && receiver.op != Expression::Op::UserFunction) ||
+            receiver.type != Type::Delegate || receiver.delegate_type != node.delegate_call_type)
+            return false;
+        // These additional producer forms are grounded in the phase126/131
+        // original captures. Broader receiver/signature combinations need their
+        // own source/IL evidence before they enter this migration bridge.
+        if ((field_receiver && descriptor.delegate_signature != "float(float)") ||
+            (receiver.op == Expression::Op::UserFunction && descriptor.delegate_signature != "vector(vector)") ||
+            (node.type == Type::Void && (descriptor.delegate_signature != "void(integer)" ||
+                                         receiver.op != Expression::Op::Local || !receiver.global)))
+            return false;
+        const auto operations = call_operations(method, *frame.call);
+        const auto prefix = field_receiver ? std::size_t{10} : receiver.global ? std::size_t{6} : std::size_t{1};
+        if (operations.size() < prefix + 1 || operations.back()->kind != YEngineObjectRecordKind::EmitExternalMethod ||
+            operations.back()->opcode != 0x6f || operations.back()->strings != invoke ||
+            !same_source_position(operations.back()->location, node.location))
+            return false;
+        const auto saved_load = [&](const YEngineObjectRecord &operation) -> const YEngineSavedSlot * {
+            const auto storage = typed_loaded_variable(operation);
+            if (!storage)
+                return nullptr;
+            const YEngineSavedSlot *result = nullptr;
+            for (const auto &slot : frame.metadata->slots)
+                if (slot.storage == storage->first && slot.number == storage->second) {
+                    if (result)
+                        return nullptr;
+                    result = &slot;
+                }
+            return result;
+        };
+        const auto typed_instance_variable =
+            [&](const YEngineObjectRecord &record) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+            const auto storage = typed_loaded_variable(record);
+            if (!storage)
+                return {};
+            const YEngineSavedSlot *instance = nullptr;
+            for (const auto &candidate : frame.metadata->slots)
+                if (candidate.storage == storage->first && candidate.number == storage->second) {
+                    if (instance)
+                        return {};
+                    instance = &candidate;
+                }
+            if (instance) {
+                if (instance->role != YEngineSavedRole::Instance)
+                    return {};
+                return storage;
+            }
+            if (*storage == std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} && !method.arguments.empty() &&
+                method.arguments.front().type == "xmrsuper")
+                return storage;
+            return {};
+        };
+        const auto canonical_load = [](const YEngineObjectRecord &original,
+                                       const std::pair<YEngineSavedStorage, std::int32_t> &storage) {
+            // Only called after the strict portable decoder has validated the
+            // original kind, operand shape, declaration order, bounds and role.
+            // Legacy proof helpers consume logical LocalBuilder IDs, so adapt
+            // the verified identity without changing coordinates or ordering.
+            auto record = original;
+            record.kind = storage.first == YEngineSavedStorage::Local ? YEngineObjectRecordKind::EmitLocal
+                                                                      : YEngineObjectRecordKind::EmitInteger;
+            record.opcode = static_cast<std::int16_t>(storage.first == YEngineSavedStorage::Local ? 0xfe0c : 0xfe09);
+            record.integers = {storage.second};
+            record.strings.clear();
+            record.floating_bits.reset();
+            return record;
+        };
+        const auto *slot = saved_load(*operations[0]);
+        if (!slot)
+            return false;
+        std::vector<std::pair<std::size_t, std::size_t>> retained_receivers;
+        if (field_receiver) {
+            const auto instance = typed_instance_variable(*operations[0]);
+            if (!instance || slot->role != YEngineSavedRole::Instance || !typed_integer_operand(*operations[3]) ||
+                !typed_integer_operand(*operations[7]))
+                return false;
+            auto normalized = canonical_load(*operations[0], *instance);
+            auto proof_operations = operations;
+            proof_operations[0] = &normalized;
+            if (!original_script_delegate_field_receiver(frame, receiver, proof_operations, managed))
+                return false;
+        } else if (receiver.global) {
+            constexpr std::string_view arrays =
+                "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+            const auto index = typed_integer_operand(*operations[3]);
+            if (slot->role != YEngineSavedRole::Instance || receiver.slot >= program.global_names.size() || !index ||
+                *index < 0 ||
+                std::ranges::count_if(
+                    object.globals,
+                    [&](const auto &entry) {
+                        return entry.name == program.global_names[receiver.slot] && entry.type == "iarObjects" &&
+                               entry.index == *index;
+                    }) != 1 ||
+                !exact_operation(*operations[1], YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"}) ||
+                !exact_operation(*operations[2], YEngineObjectRecordKind::EmitField, 0x7b,
+                                 {std::string(arrays), "iarObjects"}) ||
+                !exact_operation(*operations[4], YEngineObjectRecordKind::EmitType, 0xa3, {"object"}) ||
+                !exact_operation(*operations[5], YEngineObjectRecordKind::EmitType, 0x74, {managed}))
+                return false;
+        } else if (receiver.op == Expression::Op::UserFunction) {
+            const auto definition =
+                delegate_temporary_definition(frame, method, *slot, receiver.delegate_type, receiver.location);
+            const auto call = definition ? delegate_previous_op(method, *definition) : std::nullopt;
+            const auto instance_record = call ? delegate_previous_op(method, *call) : std::nullopt;
+            if (!instance_record)
+                return false;
+            const auto instance = typed_instance_variable(method.records[*instance_record]);
+            const auto receiver_storage = typed_loaded_variable(*operations[0]);
+            if (!instance || !receiver_storage)
+                return false;
+            auto proof_method = method;
+            proof_method.records[*instance_record] = canonical_load(method.records[*instance_record], *instance);
+            const auto proof_load = canonical_load(*operations[0], *receiver_storage);
+            auto proven = frame;
+            if (!original_computed_delegate_receiver(proven, proof_method, receiver, proof_load) ||
+                proven.virtual_temporaries.size() != frame.virtual_temporaries.size() + 1)
+                return false;
+            retained_receivers.push_back(proven.virtual_temporaries.back());
+        } else if (!frame.handler || receiver.slot >= frame.handler->local_names.size() ||
+                   (slot->role != YEngineSavedRole::Local && slot->role != YEngineSavedRole::Parameter) ||
+                   slot->name != frame.handler->local_names[receiver.slot] || slot->type != managed ||
+                   local_delegate_type(*frame.handler, receiver.slot) != node.delegate_call_type)
+            return false;
+        using Predicate = std::function<bool(const YEngineObjectRecord &)>;
+        std::vector<Predicate> expected;
+        auto producer_location = node.location;
+        const auto op = [&](YEngineObjectRecordKind kind, std::int16_t opcode, std::vector<std::string> strings) {
+            expected.push_back([=](const auto &record) {
+                return record.kind == kind && record.opcode == opcode && record.strings == strings &&
+                       same_source_position(record.location, producer_location);
+            });
+        };
+        const auto integer = [&](std::int32_t value) {
+            expected.push_back([&, value, location = producer_location](const auto &record) {
+                return typed_integer_operand(record) == value && same_source_position(record.location, location);
+            });
+        };
+        std::function<bool(const Expression &)> expression;
+        expression = [&](const Expression &value) {
+            if (value.op == Expression::Op::FloatCast && value.left && value.left->op == Expression::Op::Literal &&
+                std::holds_alternative<std::int32_t>(value.left->value)) {
+                const auto bits = std::bit_cast<std::uint64_t>(double(std::get<std::int32_t>(value.left->value)));
+                expected.push_back([bits, location = producer_location](const auto &record) {
+                    return record.kind == YEngineObjectRecordKind::EmitDouble && record.opcode == 0x23 &&
+                           record.floating_bits == bits && same_source_position(record.location, location);
+                });
+                return true;
+            }
+            if (value.op == Expression::Op::Literal) {
+                if (const auto number = std::get_if<std::int32_t>(&value.value))
+                    integer(*number);
+                else if (const auto number = std::get_if<double>(&value.value)) {
+                    const auto bits = std::bit_cast<std::uint64_t>(*number);
+                    expected.push_back([bits, location = producer_location](const auto &record) {
+                        return record.kind == YEngineObjectRecordKind::EmitDouble && record.opcode == 0x23 &&
+                               record.floating_bits == bits && same_source_position(record.location, location);
+                    });
+                } else if (value.type == Type::String)
+                    op(YEngineObjectRecordKind::EmitString, 0x72, {required_text(value.value)});
+                else
+                    return false;
+                return true;
+            }
+            if (value.op == Expression::Op::VectorLiteral) {
+                const bool vector = value.type == Type::Vector;
+                std::vector<const Expression *> components{value.left.get(), value.right.get(), value.z.get()};
+                if (!vector)
+                    components.push_back(value.w.get());
+                for (const auto *component : components) {
+                    if (!component || component->op != Expression::Op::Literal)
+                        return false;
+                    const auto scalar = unbox_lsl_value(component->value);
+                    double number;
+                    if (const auto n = std::get_if<double>(&scalar))
+                        number = *n;
+                    else if (const auto n = std::get_if<std::int32_t>(&scalar))
+                        number = double(*n);
+                    else
+                        return false;
+                    const auto bits = std::bit_cast<std::uint64_t>(number);
+                    expected.push_back([bits, location = producer_location](const auto &record) {
+                        return record.kind == YEngineObjectRecordKind::EmitDouble && record.opcode == 0x23 &&
+                               record.floating_bits == bits && same_source_position(record.location, location);
+                    });
+                }
+                std::vector<std::string> constructor{vector ? "lslvec" : "lslrot"};
+                constructor.resize(components.size() + 1, "double");
+                op(YEngineObjectRecordKind::EmitConstructor, 0x73, std::move(constructor));
+                return true;
+            }
+            if (value.op == Expression::Op::ListLiteral) {
+                producer_location = value.location;
+                integer(static_cast<std::int32_t>(value.elements.size()));
+                op(YEngineObjectRecordKind::EmitType, 0x8d, {"object"});
+                for (std::size_t i = 0; i < value.elements.size(); ++i) {
+                    const auto &element = *value.elements[i];
+                    if (element.type != Type::Integer && element.type != Type::String)
+                        return false;
+                    producer_location = value.location;
+                    op(YEngineObjectRecordKind::EmitNone, 0x25, {});
+                    integer(static_cast<std::int32_t>(i));
+                    producer_location = element.location;
+                    if (!expression(element))
+                        return false;
+                    const auto sdk = element.type == Type::Integer ? "lslint" : "lslstr";
+                    op(YEngineObjectRecordKind::EmitConstructor, 0x73, {sdk, clr_type(element.type)});
+                    op(YEngineObjectRecordKind::EmitType, 0x8c, {sdk});
+                    op(YEngineObjectRecordKind::EmitType, 0xa4, {"object"});
+                }
+                producer_location = value.location;
+                op(YEngineObjectRecordKind::EmitConstructor, 0x73, {"lsllist", "object[]"});
+                return true;
+            }
+            if (value.op == Expression::Op::Local && value.global && value.type == Type::Key &&
+                value.slot < program.global_names.size()) {
+                // The original emits this first Instance load before updating
+                // its location from the preceding assignment to the key
+                // argument. Prove the carried position from that source LHS;
+                // its completed value and operation kind need not match the
+                // current delegate receiver.
+                if (!frame.handler || node.instruction > frame.handler->instructions.size())
+                    return false;
+                std::optional<YEngineObjectLocation> inherited;
+                if (node.instruction) {
+                    const auto &prior = frame.handler->instructions[node.instruction - 1];
+                    if (!prior.text || prior.text->op != Expression::Op::Assign || !prior.text->left ||
+                        !prior.text->right || prior.text->left->op != Expression::Op::Local)
+                        return false;
+                    inherited = prior.text->left->location;
+                } else {
+                    // A first body statement inherits the event prologue's
+                    // source position, not a fabricated preceding assignment.
+                    inherited = frame.handler->source_entry_location;
+                }
+                if (!inherited)
+                    return false;
+                expected.push_back([&, location = *inherited](const auto &record) {
+                    const auto *instance = saved_load(record);
+                    return instance && instance->role == YEngineSavedRole::Instance &&
+                           same_source_position(record.location, location);
+                });
+                op(YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"});
+                constexpr std::string_view arrays =
+                    "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                    "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+                op(YEngineObjectRecordKind::EmitField, 0x7b, {std::string(arrays), "iarStrings"});
+                const auto name = program.global_names[value.slot];
+                std::optional<std::int32_t> index;
+                for (const auto &global : object.globals)
+                    if (global.name == name) {
+                        if (index || global.type != "iarStrings")
+                            return false;
+                        index = global.index;
+                    }
+                if (!index || *index < 0)
+                    return false;
+                integer(*index);
+                op(YEngineObjectRecordKind::EmitType, 0xa3, {"string"});
+                return true;
+            }
+            return false;
+        };
+        std::size_t cursor = prefix;
+        std::vector<std::pair<std::size_t, std::size_t>> retained;
+        for (std::size_t argument = 1; argument < node.elements.size(); ++argument) {
+            const auto &value = *node.elements[argument];
+            expected.clear();
+            producer_location = node.location;
+            if (!expression(value))
+                return false;
+            if (cursor >= operations.size() - 1)
+                return false;
+            const auto *saved = saved_load(*operations[cursor]);
+            if ((value.type == Type::Key || value.type == Type::List) && saved) {
+                if (saved->role != YEngineSavedRole::Temporary || saved->storage != YEngineSavedStorage::Local ||
+                    saved->type != clr_type(value.type) ||
+                    saved->definitions.size() != saved->definition_records.size())
+                    return false;
+                std::optional<std::size_t> definition;
+                for (std::size_t i = 0; i < saved->definitions.size(); ++i)
+                    if (saved->definition_records[i] < frame.call->label_record) {
+                        if (definition ||
+                            !same_source_position(saved->definitions[i],
+                                                  value.type == Type::Key ? node.location : value.location))
+                            return false;
+                        definition = saved->definition_records[i];
+                    }
+                if (!definition || *definition >= method.records.size() ||
+                    !exact_operation(method.records[*definition], YEngineObjectRecordKind::EmitLocal, 0xfe0e, {}) ||
+                    method.records[*definition].integers != std::vector<std::int32_t>{saved->number})
+                    return false;
+                std::vector<const YEngineObjectRecord *> producer;
+                auto before = *definition;
+                while (producer.size() < expected.size() && before) {
+                    const auto &record = method.records[--before];
+                    if (record.opcode)
+                        producer.push_back(&record);
+                    else if (record.kind != YEngineObjectRecordKind::DeclareLocal)
+                        return false;
+                }
+                if (producer.size() != expected.size())
+                    return false;
+                std::ranges::reverse(producer);
+                if (value.type == Type::Key) {
+                    const auto first = static_cast<std::size_t>(producer.front() - method.records.data());
+                    if (!first)
+                        return false;
+                    const auto &previous = method.records[first - 1];
+                    // This preceding operation has completed already. Its
+                    // opcode kind is not authority for the pending key load;
+                    // only the compiler's carried source position is retained.
+                    if (node.instruction) {
+                        if (!previous.opcode ||
+                            !same_source_position(
+                                previous.location,
+                                frame.handler->instructions[node.instruction - 1].text->left->location))
+                            return false;
+                    } else if (!frame.handler->source_entry_location ||
+                               !exact_operation(previous, YEngineObjectRecordKind::EmitExternalMethod, 0x28,
+                                                {"CheckRunStack", "xmrinst"}) ||
+                               !same_source_position(previous.location, *frame.handler->source_entry_location)) {
+                        return false;
+                    }
+                }
+                for (std::size_t i = 0; i < expected.size(); ++i)
+                    if (!expected[i](*producer[i]))
+                        return false;
+                retained.emplace_back(saved->index, value.id);
+                ++cursor;
+            } else {
+                for (const auto &test : expected)
+                    if (cursor >= operations.size() - 1 || !test(*operations[cursor++]))
+                        return false;
+            }
+        }
+        if (cursor != operations.size() - 1)
+            return false;
+        std::optional<std::string> identity;
+        for (const auto &[name, handler] : program.functions) {
+            if (handler.receiver_script_type || name.find(':') == std::string::npos)
+                continue;
+            if (source_global_function_name(program, name) == saved_callee) {
+                if (identity)
+                    return false;
+                identity = name;
+            }
+        }
+        if (!identity)
+            return false;
+        try {
+            trusted_script_delegate_continuation(program, node, *identity);
+        } catch (const std::exception &) {
+            return false;
+        }
+        frame.virtual_temporaries.insert(frame.virtual_temporaries.end(), retained_receivers.begin(),
+                                         retained_receivers.end());
+        frame.virtual_temporaries.insert(frame.virtual_temporaries.end(), retained.begin(), retained.end());
+        return true;
+    };
+    const auto original_script_delegate_call = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                   const Expression &node, const std::string &saved_callee) {
+        if (node.delegate_call_type && node.delegate_call_type->delegate_signature != "integer(integer)")
+            return original_typed_script_delegate_call(frame, method, node, saved_callee);
+        if (replay_mode || !node.delegate_call_type || !node.ordinary_member_call || node.ordinary_interface_slot ||
+            node.ordinary_virtual_slot || node.elements.size() != 2 ||
+            node.delegate_call_type->source_hash != program.source_hash ||
+            node.delegate_call_type->delegate_signature != "integer(integer)" || node.type != Type::Integer ||
+            frame.call->kind != YEngineContinuationKind::ExternalCall ||
+            !same_source_position(node.location, frame.call->location))
+            return false;
+        const auto &descriptor = *node.delegate_call_type;
+        const auto declaration = program.delegate_types.find(descriptor.canonical_name);
+        const auto original = object.types.find(descriptor.canonical_name);
+        const std::string managed = "sdt$" + descriptor.canonical_name;
+        if (declaration == program.delegate_types.end() || declaration->second != node.delegate_call_type ||
+            original == object.types.end() || original->second.kind != 1 || original->second.return_type != "integer" ||
+            original->second.argument_types != std::vector<std::string>{"integer"} ||
+            required_text(node.value) != "<delegate:" + descriptor.canonical_name + ">" ||
+            frame.call->callee != managed + ":Invoke")
+            return false;
+        const auto &receiver = *node.elements[0];
+        const auto &argument = *node.elements[1];
+        const bool field_receiver = receiver.op == Expression::Op::ScriptClassField;
+        if ((!field_receiver && receiver.op != Expression::Op::Local && receiver.op != Expression::Op::UserFunction) ||
+            receiver.type != Type::Delegate || !receiver.delegate_type ||
+            receiver.delegate_type != node.delegate_call_type || argument.type != Type::Integer ||
+            (field_receiver && argument.op != Expression::Op::Literal))
+            return false;
+        const auto operations = call_operations(method, *frame.call);
+        const auto prefix = field_receiver ? std::size_t{10} : receiver.global ? std::size_t{6} : std::size_t{1};
+        if (operations.size() != prefix + 2 ||
+            !exact_operation(*operations.back(), YEngineObjectRecordKind::EmitExternalMethod, 0x6f,
+                             {"Invoke", managed, "int"}))
+            return false;
+        const auto saved_load = [&](const YEngineObjectRecord &operation) -> const YEngineSavedSlot * {
+            const auto storage = loaded_variable(operation);
+            if (!storage)
+                return nullptr;
+            const YEngineSavedSlot *result = nullptr;
+            for (const auto &slot : frame.metadata->slots)
+                if (slot.storage == storage->first && slot.number == storage->second) {
+                    if (result)
+                        return nullptr;
+                    result = &slot;
+                }
+            return result;
+        };
+        const auto *slot = saved_load(*operations[0]);
+        if (!slot)
+            return false;
+        if (field_receiver) {
+            if (!original_script_delegate_field_receiver(frame, receiver, operations, managed))
+                return false;
+        } else if (receiver.global) {
+            constexpr std::string_view arrays =
+                "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+            const auto index = integer_operand(*operations[3]);
+            if (slot->role != YEngineSavedRole::Instance || receiver.slot >= program.global_names.size() || !index ||
+                *index < 0 ||
+                std::ranges::count_if(
+                    object.globals,
+                    [&](const auto &entry) {
+                        return entry.name == program.global_names[receiver.slot] && entry.type == "iarObjects" &&
+                               entry.index == *index;
+                    }) != 1 ||
+                !exact_operation(*operations[1], YEngineObjectRecordKind::EmitField, 0x7b, {"xmrinst", "glblVars"}) ||
+                !exact_operation(*operations[2], YEngineObjectRecordKind::EmitField, 0x7b,
+                                 {std::string(arrays), "iarObjects"}) ||
+                !exact_operation(*operations[4], YEngineObjectRecordKind::EmitType, 0xa3, {"object"}) ||
+                !exact_operation(*operations[5], YEngineObjectRecordKind::EmitType, 0x74, {managed}))
+                return false;
+        } else if (receiver.op == Expression::Op::UserFunction) {
+            if (!original_computed_delegate_receiver(frame, method, receiver, *operations[0]))
+                return false;
+        } else if (!frame.handler || receiver.slot >= frame.handler->local_names.size() ||
+                   (slot->role != YEngineSavedRole::Local && slot->role != YEngineSavedRole::Parameter) ||
+                   slot->name != frame.handler->local_names[receiver.slot] || slot->type != managed ||
+                   local_delegate_type(*frame.handler, receiver.slot) != node.delegate_call_type)
+            return false;
+        std::optional<std::pair<std::size_t, std::size_t>> retained_argument;
+        if (argument.op == Expression::Op::Literal) {
+            if (!std::holds_alternative<std::int32_t>(argument.value) ||
+                integer_operand(*operations[prefix]) != std::get<std::int32_t>(argument.value))
+                return false;
+        } else {
+            // The measured Arg() completes into a typed int temporary BEFORE
+            // this Invoke label and global receiver load. A genuine Arg Sleep
+            // instead pauses at the earlier internal-call label; its unassigned
+            // return temporary must not be treated as a completed journal.
+            if (argument.op != Expression::Op::UserFunction || argument.ordinary_member_call ||
+                argument.delegate_call_type || !argument.elements.empty())
+                return false;
+            const auto function = program.functions.find(required_text(argument.value));
+            const auto *saved = saved_load(*operations[prefix]);
+            if (function == program.functions.end() || function->second.parameter_count ||
+                function->second.return_type != Type::Integer || !saved || saved->type != "int" ||
+                saved->role != YEngineSavedRole::Temporary || saved->storage != YEngineSavedStorage::Local ||
+                saved->definitions.size() != saved->definition_records.size())
+                return false;
+            const auto qualified = source_global_function_name(program, function->first);
+            const auto original_argument = object.methods.find(qualified);
+            if (qualified.empty() || original_argument == object.methods.end() ||
+                original_argument->second.return_type != "int" || original_argument->second.arguments.size() != 1 ||
+                original_argument->second.arguments.front().type != "xmrsuper")
+                return false;
+            std::optional<std::size_t> definition;
+            for (std::size_t index = 0; index < saved->definitions.size(); ++index)
+                if (saved->definition_records[index] < frame.call->label_record) {
+                    if (definition || !same_source_position(saved->definitions[index], argument.location))
+                        return false;
+                    definition = saved->definition_records[index];
+                }
+            const auto previous = [&](std::size_t before) -> std::optional<std::size_t> {
+                while (before) {
+                    --before;
+                    if (method.records[before].opcode)
+                        return before;
+                    if (method.records[before].kind != YEngineObjectRecordKind::DeclareLocal)
+                        return {};
+                }
+                return {};
+            };
+            if (!definition || *definition >= method.records.size() ||
+                !exact_operation(method.records[*definition], YEngineObjectRecordKind::EmitLocal, 0xfe0e, {}) ||
+                method.records[*definition].integers != std::vector<std::int32_t>{saved->number})
+                return false;
+            const auto call = previous(*definition);
+            const auto instance = call ? previous(*call) : std::nullopt;
+            if (!call || !instance ||
+                !exact_operation(method.records[*call], YEngineObjectRecordKind::EmitInternalMethod, 0x28,
+                                 {qualified}) ||
+                !same_source_position(method.records[*call].location, argument.location))
+                return false;
+            const auto *saved_instance = saved_load(method.records[*instance]);
+            if (!(saved_instance && saved_instance->role == YEngineSavedRole::Instance) &&
+                !(loaded_variable(method.records[*instance]) ==
+                      std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} &&
+                  !method.arguments.empty() && method.arguments.front().type == "xmrsuper"))
+                return false;
+            retained_argument = std::pair{saved->index, argument.id};
+        }
+        // A prefix-only check proves the future Invoke producer while Arg is
+        // still asleep. It must not authorize any guessed callee or install the
+        // not-yet-completed Arg temporary into the current frame journal.
+        if (saved_callee.empty())
+            return true;
+        std::optional<std::string> identity;
+        for (const auto &[name, handler] : program.functions) {
+            if (handler.receiver_script_type || name.find(':') == std::string::npos)
+                continue;
+            if (source_global_function_name(program, name) == saved_callee) {
+                if (identity)
+                    return false;
+                identity = name;
+            }
+        }
+        if (!identity)
+            return false;
+        try {
+            trusted_script_delegate_continuation(program, node, *identity);
+        } catch (const std::exception &) {
+            return false;
+        }
+        if (retained_argument)
+            frame.virtual_temporaries.push_back(*retained_argument);
+        return true;
+    };
+    // Source-bound ordinary-class-array caller arguments. Saved temporaries
+    // retain their own old graphs independently of current variables. The
+    // producers are source globals, locals, parameters, global Holder fields
+    // and completed no-argument source functions, proved separately in order.
+    const auto original_class_array_argument = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                   const Expression &node) -> std::optional<bool> {
+        bool relevant = false;
+        for (const auto &argument : node.elements)
+            if (argument->type == Type::ScriptClass && argument->script_type) {
+                relevant = relevant || supported_source_reference_array(program, *argument->script_type);
+            }
+        if (!relevant)
+            return {};
+        if (!frame.metadata || !frame.handler || !frame.call || replay_mode || node.ordinary_member_call ||
+            node.ordinary_virtual_slot || node.ordinary_interface_slot || node.delegate_call_type ||
+            node.elements.empty() || frame.call->kind != YEngineContinuationKind::InternalCall)
+            return false;
+        const auto target = program.functions.find(required_text(node.value));
+        if (target == program.functions.end() || target->second.receiver_script_type ||
+            target->second.parameter_count != node.elements.size())
+            return false;
+        const auto qualified = source_global_function_name(program, target->first);
+        const auto original_target = object.methods.find(qualified);
+        if (frame.call->callee != qualified || original_target == object.methods.end() ||
+            original_target->second.arguments.size() != node.elements.size() + 1 ||
+            original_target->second.arguments[0].type != "xmrsuper" ||
+            !managed_storage_matches(original_target->second.return_type, node.type, node.script_type,
+                                     node.delegate_type))
+            return false;
+        for (std::size_t index = 0; index < node.elements.size(); ++index) {
+            const auto &argument = *node.elements[index];
+            if (argument.type != Type::ScriptClass || !argument.script_type ||
+                target->second.local_types[index] != Type::ScriptClass ||
+                !same_script_type(local_script_type(target->second, index), argument.script_type) ||
+                !managed_storage_matches(original_target->second.arguments[index + 1].type, Type::ScriptClass,
+                                         argument.script_type))
+                return false;
+            if (!supported_source_reference_array(program, *argument.script_type))
+                return false;
+        }
+        const auto typed_integer_operand = [](const YEngineObjectRecord &record) -> std::optional<std::int32_t> {
+            if (!record.opcode || !record.strings.empty() || record.floating_bits)
+                return {};
+            const auto opcode = static_cast<std::uint16_t>(*record.opcode);
+            if (record.kind == YEngineObjectRecordKind::EmitNone && record.integers.empty()) {
+                if (opcode == 0x15)
+                    return -1;
+                if (opcode >= 0x16 && opcode <= 0x1e)
+                    return static_cast<std::int32_t>(opcode - 0x16);
+            }
+            if (record.kind == YEngineObjectRecordKind::EmitInteger && record.integers.size() == 1) {
+                const auto value = record.integers.front();
+                if (opcode == 0x20 || (opcode == 0x1f && value >= 0 && value <= 127))
+                    return value;
+            }
+            return {};
+        };
+        // LocalBuilder operands use portable logical IDs. Operand-free and
+        // numeric local loads use physical declaration ordinals instead.
+        std::vector<std::int32_t> physical_locals;
+        std::set<std::int32_t> declared_locals;
+        for (const auto &record : method.records)
+            if (record.kind == YEngineObjectRecordKind::DeclareLocal) {
+                if (record.integers.size() != 1 || record.integers.front() < 0 || record.strings.size() != 2 ||
+                    !declared_locals.insert(record.integers.front()).second)
+                    return false;
+                const auto found = method.locals.find(record.integers.front());
+                if (found == method.locals.end() || found->second.name != record.strings[0] ||
+                    found->second.type != record.strings[1])
+                    return false;
+                physical_locals.push_back(record.integers.front());
+            }
+        if (physical_locals.size() != method.locals.size())
+            return false;
+        const auto typed_loaded_variable =
+            [&](const YEngineObjectRecord &record) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+            if (!record.opcode || !record.strings.empty() || record.floating_bits)
+                return {};
+            const auto opcode = static_cast<std::uint16_t>(*record.opcode);
+            const auto argument =
+                [&](std::int32_t index) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+                if (index < 0 || static_cast<std::size_t>(index) >= method.arguments.size())
+                    return {};
+                return std::pair{YEngineSavedStorage::Argument, index};
+            };
+            const auto physical_local =
+                [&](std::int32_t index) -> std::optional<std::pair<YEngineSavedStorage, std::int32_t>> {
+                if (index < 0 || static_cast<std::size_t>(index) >= physical_locals.size())
+                    return {};
+                return std::pair{YEngineSavedStorage::Local, physical_locals[index]};
+            };
+            if (record.kind == YEngineObjectRecordKind::EmitNone && record.integers.empty()) {
+                if (opcode >= 0x02 && opcode <= 0x05)
+                    return argument(static_cast<std::int32_t>(opcode - 0x02));
+                if (opcode >= 0x06 && opcode <= 0x09)
+                    return physical_local(static_cast<std::int32_t>(opcode - 0x06));
+                return {};
+            }
+            if (record.integers.size() != 1 || record.integers.front() < 0)
+                return {};
+            const auto index = record.integers.front();
+            if (record.kind == YEngineObjectRecordKind::EmitLocal && (opcode == 0x11 || opcode == 0xfe0c)) {
+                const auto position = std::ranges::find(physical_locals, index);
+                if (position == physical_locals.end() ||
+                    static_cast<std::size_t>(position - physical_locals.begin()) > (opcode == 0x11 ? 255u : 65535u))
+                    return {};
+                return std::pair{YEngineSavedStorage::Local, index};
+            }
+            if (record.kind != YEngineObjectRecordKind::EmitInteger)
+                return {};
+            if ((opcode == 0x0e && index <= 255) || (opcode == 0xfe09 && index <= 65535))
+                return argument(index);
+            if ((opcode == 0x11 && index <= 255) || (opcode == 0xfe0c && index <= 65535))
+                return physical_local(index);
+            return {};
+        };
+        const auto exact = [&](const YEngineObjectRecord &record, YEngineObjectRecordKind kind, std::uint16_t opcode,
+                               const std::vector<std::string> &strings) {
+            return exact_operation(record, kind, opcode, strings) && record.integers.empty() && !record.floating_bits;
+        };
+        const auto saved_load = [&](const YEngineObjectRecord &record) -> const YEngineSavedSlot * {
+            const auto storage = typed_loaded_variable(record);
+            if (!storage)
+                return nullptr;
+            const YEngineSavedSlot *result = nullptr;
+            for (const auto &slot : frame.metadata->slots)
+                if (slot.storage == storage->first && slot.number == storage->second) {
+                    if (result)
+                        return nullptr;
+                    result = &slot;
+                }
+            return result;
+        };
+        const bool source_global_caller = [&] {
+            const auto function = program.functions.find(frame.function);
+            if (frame.function.empty() || frame.bridge || frame.handler->receiver_script_type ||
+                function == program.functions.end() || &function->second != frame.handler || !method.has_body ||
+                method.arguments.size() != frame.handler->parameter_count + 1 ||
+                method.arguments[0].type != "xmrsuper" ||
+                !managed_storage_matches(method.return_type, frame.handler->return_type,
+                                         frame.handler->return_script_type, frame.handler->return_delegate_type))
+                return false;
+            const auto original = object.methods.find(source_global_function_name(program, function->first));
+            if (original == object.methods.end() || &original->second != &method)
+                return false;
+            for (std::size_t index = 0; index < frame.handler->parameter_count; ++index)
+                if (!managed_storage_matches(method.arguments[index + 1].type, frame.handler->local_types[index],
+                                             local_script_type(*frame.handler, index),
+                                             local_delegate_type(*frame.handler, index)))
+                    return false;
+            return true;
+        }();
+        const auto instance_load = [&](const YEngineObjectRecord &record) {
+            const auto slot = saved_load(record);
+            if (slot)
+                return slot->role == YEngineSavedRole::Instance &&
+                       (slot->type == "xmrsuper" || slot->type == "xmrinst");
+            // Global functions receive the source-bound instance as Argument0,
+            // independently of captured values. Never use a captured substitute.
+            const auto loaded = typed_loaded_variable(record);
+            return source_global_caller && loaded &&
+                   *loaded == std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} &&
+                   std::ranges::none_of(frame.metadata->slots, [](const auto &saved) {
+                       return saved.storage == YEngineSavedStorage::Argument && saved.number == 0;
+                   });
+        };
+        const auto previous = [&](std::size_t position) -> std::optional<std::size_t> {
+            while (position) {
+                --position;
+                if (method.records[position].opcode)
+                    return position;
+                if (method.records[position].kind != YEngineObjectRecordKind::DeclareLocal)
+                    return {};
+            }
+            return {};
+        };
+        const auto inherited_instance_location = [&](std::size_t first, std::size_t argument_index,
+                                                     std::optional<std::size_t> prior_definition) {
+            if (argument_index) {
+                const auto prior = previous(first);
+                return prior && prior_definition && *prior == *prior_definition &&
+                       same_source_position(method.records[first].location, node.location) &&
+                       same_source_position(method.records[*prior].location, node.location);
+            }
+            if (node.instruction) {
+                const auto &prior = frame.handler->instructions.at(node.instruction - 1);
+                return prior.text && prior.text->op == Expression::Op::Assign && prior.text->left &&
+                       prior.text->left->op == Expression::Op::Local &&
+                       same_source_position(method.records[first].location, prior.text->left->location);
+            }
+            const auto check = previous(first);
+            return frame.handler->source_entry_location && check &&
+                   exact(method.records[*check], YEngineObjectRecordKind::EmitExternalMethod, 0x28,
+                         {"CheckRunStack", "xmrinst"}) &&
+                   same_source_position(method.records[first].location, *frame.handler->source_entry_location) &&
+                   same_source_position(method.records[*check].location, *frame.handler->source_entry_location);
+        };
+        const auto operations = call_operations(method, *frame.call);
+        if (operations.size() != node.elements.size() + 2 || !instance_load(*operations.front()) ||
+            !exact(*operations.back(), YEngineObjectRecordKind::EmitInternalMethod, 0x28, {qualified}))
+            return false;
+        for (const auto *operation : operations)
+            if (!same_source_position(operation->location, node.location))
+                return false;
+        std::vector<std::pair<std::size_t, std::size_t>> retained_arguments;
+        std::set<std::size_t> saved_indices, expression_ids;
+        std::optional<std::size_t> previous_argument_definition;
+        for (std::size_t argument_index = 0; argument_index < node.elements.size(); ++argument_index) {
+            const auto &argument = *node.elements[argument_index];
+            const auto temporary = saved_load(*operations[argument_index + 1]);
+            if (!temporary || temporary->role != YEngineSavedRole::Temporary ||
+                temporary->storage != YEngineSavedStorage::Local || temporary->type != "sdtclobj" ||
+                !saved_indices.insert(temporary->index).second || !expression_ids.insert(argument.id).second)
+                return false;
+            std::optional<std::size_t> definition;
+            // RestoreStackFrame legitimately writes this local again in its
+            // restore prologue. Uniqueness concerns the completed pre-call body.
+            for (std::size_t index = 0; index < frame.call->label_record; ++index) {
+                const auto &record = method.records[index];
+                if (!record.opcode || !record.strings.empty() || record.floating_bits)
+                    continue;
+                const auto opcode = static_cast<std::uint16_t>(*record.opcode);
+                std::optional<std::int32_t> logical;
+                if (record.kind == YEngineObjectRecordKind::EmitLocal && record.integers.size() == 1 &&
+                    (opcode == 0xfe0e || opcode == 0x13)) {
+                    const auto found = std::ranges::find(physical_locals, record.integers[0]);
+                    if (found != physical_locals.end() &&
+                        static_cast<std::size_t>(found - physical_locals.begin()) <= (opcode == 0x13 ? 255u : 65535u))
+                        logical = record.integers[0];
+                } else if (record.kind == YEngineObjectRecordKind::EmitNone && record.integers.empty() &&
+                           opcode >= 0x0a && opcode <= 0x0d) {
+                    const auto position = static_cast<std::size_t>(opcode - 0x0a);
+                    if (position < physical_locals.size())
+                        logical = physical_locals[position];
+                } else if (record.kind == YEngineObjectRecordKind::EmitInteger && record.integers.size() == 1 &&
+                           record.integers[0] >= 0 && (opcode == 0xfe0e || opcode == 0x13) &&
+                           static_cast<std::uint32_t>(record.integers[0]) <= (opcode == 0x13 ? 255u : 65535u) &&
+                           static_cast<std::size_t>(record.integers[0]) < physical_locals.size()) {
+                    logical = physical_locals[record.integers[0]];
+                }
+                if (logical == temporary->number) {
+                    if (definition || index >= frame.call->label_record)
+                        return false;
+                    definition = index;
+                }
+            }
+            if (!definition || temporary->definition_records.size() != 1 ||
+                temporary->definition_records[0] != *definition || temporary->definitions.size() != 1)
+                return false;
+            if (argument.op == Expression::Op::Local && argument.global) {
+                std::vector<std::size_t> producer{*definition};
+                for (unsigned count = 0; count < 5; ++count) {
+                    const auto prior = previous(producer.back());
+                    if (!prior)
+                        return false;
+                    producer.push_back(*prior);
+                }
+                std::ranges::reverse(producer);
+                if (!instance_load(method.records[producer[0]]) ||
+                    !inherited_instance_location(producer[0], argument_index, previous_argument_definition))
+                    return false;
+                for (std::size_t i = 1; i < producer.size(); ++i)
+                    if (!same_source_position(method.records[producer[i]].location, node.location))
+                        return false;
+                constexpr std::string_view arrays =
+                    "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                    "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+                const auto bank = typed_integer_operand(method.records[producer[3]]);
+                if (argument.slot >= program.globals.size() || argument.slot >= program.global_names.size() ||
+                    program.globals[argument.slot].store_type != Type::ScriptClass ||
+                    !same_script_type(program.globals[argument.slot].store_script_type, argument.script_type) ||
+                    !bank || *bank < 0 ||
+                    std::ranges::count_if(
+                        object.globals,
+                        [&](const auto &entry) {
+                            return entry.name == program.global_names[argument.slot] && entry.type == "iarSDTClObjs" &&
+                                   entry.index == *bank;
+                        }) != 1 ||
+                    !exact(method.records[producer[1]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {"xmrinst", "glblVars"}) ||
+                    !exact(method.records[producer[2]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {std::string(arrays), "iarSDTClObjs"}) ||
+                    !exact(method.records[producer[4]], YEngineObjectRecordKind::EmitType, 0xa3, {"sdtclobj"}))
+                    return false;
+            } else if (argument.op == Expression::Op::Local && !argument.global) {
+                const auto producer = previous(*definition);
+                const auto source = producer ? typed_loaded_variable(method.records[*producer]) : std::nullopt;
+                if (!producer || !source || argument.slot >= frame.handler->local_types.size() ||
+                    argument.slot >= frame.handler->local_names.size() ||
+                    frame.handler->local_types[argument.slot] != Type::ScriptClass ||
+                    !same_script_type(local_script_type(*frame.handler, argument.slot), argument.script_type))
+                    return false;
+                const auto &name = frame.handler->local_names[argument.slot];
+                if (name.empty() || std::ranges::count(frame.handler->local_names, name) != 1 ||
+                    !same_source_position(method.records[*producer].location, node.location) ||
+                    !same_source_position(method.records[*definition].location, node.location))
+                    return false;
+                if (argument_index) {
+                    const auto prior = previous(*producer);
+                    if (!prior || !previous_argument_definition || *prior != *previous_argument_definition)
+                        return false;
+                }
+                if (argument.slot < frame.handler->parameter_count) {
+                    const auto function = program.functions.find(frame.function);
+                    if (frame.function.empty() || frame.bridge || frame.handler->receiver_script_type ||
+                        function == program.functions.end() || &function->second != frame.handler ||
+                        source->first != YEngineSavedStorage::Argument || source->second < 1 ||
+                        static_cast<std::size_t>(source->second) != argument.slot + 1 ||
+                        method.arguments.size() != frame.handler->parameter_count + 1 ||
+                        method.arguments[0].type != "xmrsuper" ||
+                        !managed_storage_matches(method.return_type, frame.handler->return_type,
+                                                 frame.handler->return_script_type,
+                                                 frame.handler->return_delegate_type))
+                        return false;
+                    const auto original_function =
+                        object.methods.find(source_global_function_name(program, function->first));
+                    if (original_function == object.methods.end() || &original_function->second != &method)
+                        return false;
+                    const auto &declaration = method.arguments[static_cast<std::size_t>(source->second)];
+                    if (declaration.name != name ||
+                        !managed_storage_matches(declaration.type, Type::ScriptClass, argument.script_type) ||
+                        std::ranges::count_if(method.arguments,
+                                              [&](const auto &entry) { return entry.name == name; }) != 1)
+                        return false;
+                } else {
+                    // A dead source local need not be captured. Its declaration
+                    // proves the producer; the saved argument temp owns value.
+                    if (source->first != YEngineSavedStorage::Local)
+                        return false;
+                    const auto declaration = method.locals.find(source->second);
+                    if (declaration == method.locals.end() || declaration->second.type != "sdtclobj" ||
+                        declaration->second.name != name ||
+                        std::ranges::count_if(method.locals,
+                                              [&](const auto &entry) { return entry.second.name == name; }) != 1)
+                        return false;
+                }
+            } else if (argument.op == Expression::Op::ScriptClassField && argument.slot == 9 && argument.left &&
+                       argument.left->op == Expression::Op::Local && argument.left->global &&
+                       argument.left->type == Type::ScriptClass && argument.left->script_type) {
+                const auto &base = *argument.left;
+                const auto &owner = *base.script_type;
+                const auto source_class = program.script_types.find(owner.canonical_name);
+                const auto original_class = object.types.find(owner.canonical_name);
+                if (owner.source_hash != program.source_hash || owner.is_interface || owner.array_rank ||
+                    !owner.element_type.empty() || source_class == program.script_types.end() ||
+                    source_class->second != base.script_type || base.slot >= program.globals.size() ||
+                    base.slot >= program.global_names.size() ||
+                    program.globals[base.slot].store_type != Type::ScriptClass ||
+                    !same_script_type(program.globals[base.slot].store_script_type, base.script_type) ||
+                    original_class == object.types.end() || original_class->second.kind != 0 ||
+                    original_class->second.array_rank || !original_class->second.element_type.empty() ||
+                    argument.class_field_index >= owner.instance_sizes[9])
+                    return false;
+                for (std::size_t lane = 0; lane < owner.instance_sizes.size(); ++lane)
+                    if (original_class->second.instance_sizes[lane] !=
+                        static_cast<std::int64_t>(owner.instance_sizes[lane]))
+                        return false;
+                std::vector<std::size_t> producer{*definition};
+                for (unsigned count = 0; count < 9; ++count) {
+                    const auto prior = previous(producer.back());
+                    if (!prior)
+                        return false;
+                    producer.push_back(*prior);
+                }
+                std::ranges::reverse(producer);
+                if (!instance_load(method.records[producer[0]]) ||
+                    !inherited_instance_location(producer[0], argument_index, previous_argument_definition))
+                    return false;
+                for (std::size_t index = 1; index < producer.size(); ++index)
+                    if (!same_source_position(method.records[producer[index]].location, node.location))
+                        return false;
+                constexpr std::string_view arrays =
+                    "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, "
+                    "Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
+                const auto global = typed_integer_operand(method.records[producer[3]]);
+                const auto field = typed_integer_operand(method.records[producer[7]]);
+                if (!global || *global < 0 || !field || *field < 0 ||
+                    static_cast<std::size_t>(*field) != argument.class_field_index ||
+                    std::ranges::count_if(
+                        object.globals,
+                        [&](const auto &entry) {
+                            return entry.name == program.global_names[base.slot] && entry.type == "iarSDTClObjs" &&
+                                   entry.index == *global;
+                        }) != 1 ||
+                    !exact(method.records[producer[1]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {"xmrinst", "glblVars"}) ||
+                    !exact(method.records[producer[2]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {std::string(arrays), "iarSDTClObjs"}) ||
+                    !exact(method.records[producer[4]], YEngineObjectRecordKind::EmitType, 0xa3, {"sdtclobj"}) ||
+                    !exact(method.records[producer[5]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {"sdtclobj", "instVars"}) ||
+                    !exact(method.records[producer[6]], YEngineObjectRecordKind::EmitField, 0x7b,
+                           {std::string(arrays), "iarSDTClObjs"}) ||
+                    !exact(method.records[producer[8]], YEngineObjectRecordKind::EmitType, 0xa3, {"sdtclobj"}))
+                    return false;
+            } else if (argument.op == Expression::Op::UserFunction && argument.elements.empty() &&
+                       !argument.ordinary_member_call && !argument.delegate_call_type &&
+                       !argument.ordinary_interface_slot && !argument.ordinary_virtual_slot) {
+                const auto producer = previous(*definition);
+                const auto instance = producer ? previous(*producer) : std::nullopt;
+                const auto function = program.functions.find(required_text(argument.value));
+                if (!producer || !instance || function == program.functions.end() ||
+                    function->second.receiver_script_type || function->second.parameter_count ||
+                    function->second.return_type != Type::ScriptClass ||
+                    !same_script_type(function->second.return_script_type, argument.script_type) ||
+                    !instance_load(method.records[*instance]) ||
+                    !inherited_instance_location(*instance, argument_index, previous_argument_definition) ||
+                    !exact(method.records[*producer], YEngineObjectRecordKind::EmitInternalMethod, 0x28,
+                           {source_global_function_name(program, function->first)}) ||
+                    !same_source_position(method.records[*producer].location, argument.location) ||
+                    !same_source_position(method.records[*definition].location, argument.location))
+                    return false;
+                const auto original_function =
+                    object.methods.find(source_global_function_name(program, function->first));
+                if (original_function == object.methods.end() || !original_function->second.has_body ||
+                    original_function->second.arguments.size() != 1 ||
+                    original_function->second.arguments[0].type != "xmrsuper" ||
+                    !managed_storage_matches(original_function->second.return_type, Type::ScriptClass,
+                                             argument.script_type))
+                    return false;
+            } else {
+                return false;
+            }
+            retained_arguments.emplace_back(temporary->index, argument.id);
+            previous_argument_definition = *definition;
+        }
+        frame.virtual_temporaries.insert(frame.virtual_temporaries.end(), retained_arguments.begin(),
+                                         retained_arguments.end());
+        return true;
+    };
+    const auto original_script_delegate_pending_receiver = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                               const Expression &receiver) -> std::optional<bool> {
+        const Expression *outer = nullptr;
+        for (const auto &[id, candidate] : program.expressions->nodes)
+            if (candidate->owner == receiver.owner && candidate->delegate_call_type &&
+                candidate->elements.size() == 2 && candidate->elements[0]->id == receiver.id) {
+                if (outer)
+                    return false;
+                outer = candidate;
+            }
+        if (!outer)
+            return {};
+        if (replay_mode || receiver.op != Expression::Op::UserFunction || receiver.ordinary_member_call ||
+            receiver.delegate_call_type || receiver.type != Type::Delegate || !receiver.delegate_type ||
+            !receiver.elements.empty() || frame.call->kind != YEngineContinuationKind::InternalCall ||
+            !same_source_position(frame.call->location, receiver.location))
+            return false;
+        const auto function = program.functions.find(required_text(receiver.value));
+        if (function == program.functions.end() || function->second.receiver_script_type ||
+            function->second.parameter_count || function->second.return_type != Type::Delegate ||
+            !same_delegate_type(function->second.return_delegate_type, receiver.delegate_type))
+            return false;
+        const auto qualified = source_global_function_name(program, function->first);
+        const auto original = object.methods.find(qualified);
+        const auto operations = call_operations(method, *frame.call);
+        if (frame.call->callee != qualified || original == object.methods.end() || !original->second.has_body ||
+            original->second.arguments.size() != 1 || original->second.arguments[0].type != "xmrsuper" ||
+            !managed_storage_matches(original->second.return_type, Type::Delegate, {}, receiver.delegate_type) ||
+            operations.size() != 2 || !delegate_instance_load(frame, method, *operations[0]) ||
+            !exact_operation(*operations[1], YEngineObjectRecordKind::EmitInternalMethod, 0x28, {qualified}) ||
+            !same_source_position(operations[1]->location, receiver.location))
+            return false;
+        const auto current_call = static_cast<std::size_t>(operations[1] - method.records.data());
+        std::optional<std::size_t> unassigned;
+        for (const auto &[number, continuation] : frame.metadata->calls) {
+            if (continuation.kind != YEngineContinuationKind::ExternalCall ||
+                continuation.label_record <= frame.call->label_record)
+                continue;
+            Frame future;
+            future.handler = frame.handler;
+            future.metadata = frame.metadata;
+            future.call = &continuation;
+            if (!original_script_delegate_call(future, method, *outer, {}))
+                continue;
+            if (future.virtual_temporaries.size() != 1 || future.virtual_temporaries[0].second != receiver.id ||
+                unassigned)
+                return false;
+            const auto slot_index = future.virtual_temporaries[0].first;
+            const auto saved = std::ranges::find(frame.metadata->slots, slot_index, &YEngineSavedSlot::index);
+            if (saved == frame.metadata->slots.end())
+                return false;
+            const auto definition =
+                delegate_temporary_definition(future, method, *saved, receiver.delegate_type, receiver.location);
+            if (!definition || *definition <= frame.call->label_record ||
+                delegate_previous_op(method, *definition) != current_call)
+                return false;
+            unassigned = slot_index;
+        }
+        return unassigned && frame.unassigned_delegate_temporaries.insert(*unassigned).second;
+    };
+    const auto original_script_delegate_argument = [&](Frame &frame, const YEngineObjectMethod &method,
+                                                       const Expression &argument) -> std::optional<bool> {
+        const Expression *outer = nullptr;
+        for (const auto &[id, candidate] : program.expressions->nodes)
+            if (candidate->owner == argument.owner && candidate->delegate_call_type &&
+                candidate->elements.size() == 2 && candidate->elements[1]->id == argument.id) {
+                if (outer)
+                    return false;
+                outer = candidate;
+            }
+        if (!outer)
+            return {};
+        if (replay_mode || argument.op != Expression::Op::UserFunction || argument.ordinary_member_call ||
+            !argument.elements.empty() || argument.type != Type::Integer ||
+            frame.call->kind != YEngineContinuationKind::InternalCall ||
+            !same_source_position(frame.call->location, argument.location))
+            return false;
+        const auto qualified = source_global_function_name(program, required_text(argument.value));
+        const auto operations = call_operations(method, *frame.call);
+        if (qualified.empty() || frame.call->callee != qualified || operations.size() != 2 ||
+            !exact_operation(*operations[1], YEngineObjectRecordKind::EmitInternalMethod, 0x28, {qualified}) ||
+            !same_source_position(operations[1]->location, argument.location))
+            return false;
+        const auto loaded = loaded_variable(*operations[0]);
+        if (!loaded)
+            return false;
+        const auto matching_instance = std::ranges::count_if(frame.metadata->slots, [&](const auto &slot) {
+            return slot.storage == loaded->first && slot.number == loaded->second &&
+                   slot.role == YEngineSavedRole::Instance;
+        });
+        if (matching_instance != 1 && !(*loaded == std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} &&
+                                        !method.arguments.empty() && method.arguments.front().type == "xmrsuper"))
+            return false;
+        std::size_t matched = 0;
+        std::optional<std::size_t> future_receiver_slot;
+        for (const auto &[number, continuation] : frame.metadata->calls) {
+            if (continuation.kind != YEngineContinuationKind::ExternalCall ||
+                continuation.label_record <= frame.call->label_record)
+                continue;
+            Frame future;
+            future.handler = frame.handler;
+            future.metadata = frame.metadata;
+            future.call = &continuation;
+            if (!original_script_delegate_call(future, method, *outer, {}))
+                continue;
+            const auto producer = call_operations(method, continuation);
+            const auto prefix = outer->elements[0]->global ? std::size_t{6} : std::size_t{1};
+            const auto returned = loaded_variable(*producer[prefix]);
+            if (!returned)
+                return false;
+            const auto current_call = static_cast<std::size_t>(operations[1] - method.records.data());
+            std::size_t matching_store = 0;
+            for (const auto &slot : frame.metadata->slots)
+                if (slot.storage == returned->first && slot.number == returned->second)
+                    for (const auto definition : slot.definition_records) {
+                        if (definition >= continuation.label_record)
+                            continue;
+                        auto previous = definition;
+                        while (previous && !method.records[--previous].opcode) {
+                            if (method.records[previous].kind != YEngineObjectRecordKind::DeclareLocal)
+                                return false;
+                        }
+                        if (previous == current_call)
+                            ++matching_store;
+                    }
+            if (matching_store != 1)
+                return false;
+            const auto &receiver = *outer->elements[0];
+            if (receiver.op == Expression::Op::UserFunction && receiver.type == Type::Delegate) {
+                // Arg is still active: the later Pick result is not a completed
+                // receiver. Prove its precise future store chain, then require
+                // the raw slot to remain null in the final projection pass.
+                if (future.virtual_temporaries.size() != 1 || future.virtual_temporaries[0].second != receiver.id ||
+                    future_receiver_slot)
+                    return false;
+                const auto slot_index = future.virtual_temporaries[0].first;
+                const auto saved = std::ranges::find(frame.metadata->slots, slot_index, &YEngineSavedSlot::index);
+                if (saved == frame.metadata->slots.end())
+                    return false;
+                const auto definition =
+                    delegate_temporary_definition(future, method, *saved, receiver.delegate_type, receiver.location);
+                const auto pick_call = definition ? delegate_previous_op(method, *definition) : std::nullopt;
+                const auto pick_instance = pick_call ? delegate_previous_op(method, *pick_call) : std::nullopt;
+                const auto arg_store = pick_instance ? delegate_previous_op(method, *pick_instance) : std::nullopt;
+                if (!definition || *definition <= frame.call->label_record || !arg_store ||
+                    delegate_previous_op(method, *arg_store) != current_call ||
+                    !exact_operation(method.records[*arg_store], YEngineObjectRecordKind::EmitLocal, 0xfe0e, {}) ||
+                    method.records[*arg_store].integers != std::vector<std::int32_t>{returned->second} ||
+                    returned->first != YEngineSavedStorage::Local ||
+                    !same_source_position(method.records[*arg_store].location, argument.location))
+                    return false;
+                future_receiver_slot = slot_index;
+            }
+            ++matched;
+        }
+        if (matched != 1)
+            return false;
+        if (future_receiver_slot && !frame.unassigned_delegate_temporaries.insert(*future_receiver_slot).second)
+            return false;
+        return true;
+    };
+    const auto original_base_constructor = [&](const Frame &frame, const YEngineObjectMethod &method,
+                                               const Expression &node, const OrdinaryClassBridge *callee) {
+        if (!node.ordinary_base_constructor || node.ordinary_virtual_slot || !frame.bridge || !frame.receiver_slot ||
+            frame.allocated_slot || !callee || !frame.bridge->descriptor ||
+            frame.bridge->descriptor->base_types.empty() || !callee->descriptor ||
+            frame.bridge->original_qualified_signature.find(".$ctor(") == std::string::npos ||
+            callee->original_qualified_signature.find(".$ctor(") == std::string::npos ||
+            frame.bridge->descriptor->base_types.front().canonical_name != callee->descriptor->canonical_name ||
+            frame.call->kind != YEngineContinuationKind::InternalCall ||
+            frame.call->callee != callee->original_qualified_signature || !node.ordinary_member_call ||
+            node.elements.size() != callee->source_parameter_types.size() + 1 || method.arguments.empty() ||
+            method.arguments[0].type != "sdtclobj")
+            return false;
+        const auto &receiver = *node.elements[0];
+        if (receiver.op != Expression::Op::Local || receiver.global || receiver.slot != *frame.receiver_slot)
+            return false;
+        const auto target = object.methods.find(callee->original_qualified_signature);
+        if (target == object.methods.end() || target->second.arguments.size() != node.elements.size() ||
+            target->second.arguments[0].type != "sdtclobj")
+            return false;
+        const auto operations = call_operations(method, *frame.call);
+        if (operations.size() != node.elements.size() + 1 ||
+            loaded_variable(*operations[0]) != std::pair{YEngineSavedStorage::Argument, std::int32_t{0}} ||
+            !exact_operation(*operations.back(), YEngineObjectRecordKind::EmitInternalMethod, 0x28,
+                             {callee->original_qualified_signature}))
+            return false;
+        for (std::size_t argument = 1; argument < node.elements.size(); ++argument) {
+            const auto storage = loaded_variable(*operations[argument]);
+            if (!storage || storage->first != YEngineSavedStorage::Local)
+                return false;
+            const auto local = method.locals.find(storage->second);
+            if (local == method.locals.end() || local->second.type != target->second.arguments[argument].type ||
+                !std::ranges::any_of(frame.metadata->slots, [&](const auto &saved) {
+                    return saved.role == YEngineSavedRole::Temporary && saved.storage == storage->first &&
+                           saved.number == storage->second && saved.type == local->second.type &&
+                           std::ranges::any_of(saved.definition_records,
+                                               [&](auto record) { return record < frame.call->label_record; });
+                }))
+                return false;
+        }
+        return true;
+    };
+
+    checkpoint.interface_restore_enabled = !program.interface_types.empty();
+    checkpoint.script_delegate_source_enabled = !program.delegate_types.empty();
     std::vector<Frame> frames;
     for (std::size_t index = 0; index < generated.size(); ++index) {
         const auto &raw = *generated[index].raw;
@@ -20993,30 +26908,107 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
             const auto bracket = raw.function.find('(');
             if (bracket == std::string::npos || method->second.arguments.empty())
                 return false;
-            const auto prefix = raw.function.substr(0, bracket) + ":";
-            const auto parameters = method->second.arguments.size() - 1;
-            for (const auto &[identity, candidate] : program.functions) {
-                if (!identity.starts_with(prefix) || candidate.parameter_count != parameters)
-                    continue;
-                bool matches = true;
-                for (std::size_t arg = 0; arg < parameters; ++arg)
-                    if (!managed_storage_matches(method->second.arguments[arg + 1].type, candidate.local_types[arg],
-                                                 local_script_type(candidate, arg))) {
-                        matches = false;
-                        break;
+            const auto original_prefix = raw.function.substr(0, bracket);
+            const auto source_type_name = [](Type type, const ScriptTypeRef &script) -> std::string {
+                constexpr std::array<std::string_view, 12> names{"integer", "float",    "string", "key",
+                                                                 "vector",  "rotation", "list",   "void",
+                                                                 "char",    "object",   "",       "array"};
+                return (type == Type::ScriptClass || type == Type::Interface)
+                           ? (script ? script->canonical_name : std::string{})
+                           : std::string(names.at(static_cast<std::size_t>(type)));
+            };
+            if (const auto bridges = program.ordinary_class_bridge.find(original_prefix);
+                bridges != program.ordinary_class_bridge.end()) {
+                for (const auto &bridge : bridges->second)
+                    if (bridge.original_qualified_signature == raw.function) {
+                        if (frame.bridge)
+                            return false;
+                        frame.bridge = &bridge;
                     }
-                if (!matches)
-                    continue;
-                // CLR key/string parameter storage is identical. Preserve the
-                // source-compiled native identity, but never choose an ambiguous
-                // overload using the erased managed storage type alone.
-                if (frame.handler)
+                if (!frame.bridge)
                     return false;
-                frame.function = identity;
-                frame.handler = &candidate;
+                const auto &bridge = *frame.bridge;
+                const bool receiver = !bridge.receiver_local.empty();
+                const std::size_t offset = receiver ? 1 : 0;
+                if (method->second.arguments.size() != bridge.source_parameter_types.size() + 1 ||
+                    method->second.arguments[0].type != (receiver ? "sdtclobj" : "xmrsuper"))
+                    return false;
+                for (const auto &[identity, candidate] : program.functions) {
+                    if (!identity.starts_with(bridge.native_basename + ":") ||
+                        candidate.parameter_count != bridge.source_parameter_types.size() + offset)
+                        continue;
+                    bool matches = true;
+                    for (std::size_t arg = 0; arg < bridge.source_parameter_types.size(); ++arg) {
+                        const auto local = arg + offset;
+                        const auto canonical =
+                            source_type_name(candidate.local_types[local], local_script_type(candidate, local));
+                        if ((canonical != bridge.source_parameter_types[arg] &&
+                             !(canonical == "rotation" && bridge.source_parameter_types[arg] == "quaternion")) ||
+                            !managed_storage_matches(method->second.arguments[arg + 1].type,
+                                                     candidate.local_types[local],
+                                                     local_script_type(candidate, local))) {
+                            matches = false;
+                            break;
+                        }
+                    }
+                    const auto result = source_type_name(candidate.return_type, candidate.return_script_type);
+                    if (!matches || (result != bridge.source_result_type &&
+                                     !(result == "rotation" && bridge.source_result_type == "quaternion")))
+                        continue;
+                    if (receiver && (!candidate.receiver_script_type || candidate.local_names.empty() ||
+                                     candidate.local_names[0] != bridge.receiver_local ||
+                                     candidate.local_types[0] != Type::ScriptClass ||
+                                     !same_script_type(local_script_type(candidate, 0), bridge.descriptor)))
+                        continue;
+                    if (frame.handler)
+                        return false;
+                    frame.function = identity;
+                    frame.handler = &candidate;
+                }
+                if (!frame.handler)
+                    return false;
+                if (receiver)
+                    frame.receiver_slot = 0;
+                if (!bridge.allocated_local.empty()) {
+                    for (std::size_t local = 0; local < frame.handler->local_names.size(); ++local)
+                        if (frame.handler->local_names[local] == bridge.allocated_local) {
+                            if (frame.allocated_slot || local < frame.handler->parameter_count ||
+                                frame.handler->local_types[local] != Type::ScriptClass ||
+                                !same_script_type(local_script_type(*frame.handler, local), bridge.descriptor))
+                                return false;
+                            frame.allocated_slot = local;
+                        }
+                    if (!frame.allocated_slot)
+                        return false;
+                }
+            } else {
+                const auto prefix = raw.function.substr(0, bracket) + ":";
+                const auto parameters = method->second.arguments.size() - 1;
+                for (const auto &[identity, candidate] : program.functions) {
+                    if (!identity.starts_with(prefix) || candidate.parameter_count != parameters)
+                        continue;
+                    bool matches = true;
+                    for (std::size_t arg = 0; arg < parameters; ++arg)
+                        if (!managed_storage_matches(method->second.arguments[arg + 1].type, candidate.local_types[arg],
+                                                     local_script_type(candidate, arg),
+                                                     local_delegate_type(candidate, arg))) {
+                            matches = false;
+                            break;
+                        }
+                    if (!matches)
+                        continue;
+                    // CLR key/string parameter storage is identical. Preserve the
+                    // source-compiled native identity, but never choose an ambiguous
+                    // overload using the erased managed storage type alone.
+                    if (frame.handler)
+                        return false;
+                    frame.function = identity;
+                    frame.handler = &candidate;
+                }
             }
-            if (!frame.handler || !managed_storage_matches(method->second.return_type, frame.handler->return_type,
-                                                           frame.handler->return_script_type))
+            if (!frame.handler ||
+                !managed_storage_matches(method->second.return_type, frame.handler->return_type,
+                                         frame.handler->return_script_type, frame.handler->return_delegate_type))
                 return false;
         }
         if (frame.handler)
@@ -21044,37 +27036,127 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
                     frame.local_heap_base = value_get<std::int32_t>(*integer);
             } else if (slot.role == YEngineSavedRole::Temporary) {
                 const auto type = managed_lsl_type(slot.type);
-                if (!type || *type == Type::Void || !projection.project(value, *type))
+                if (!type) {
+                    const auto named = std::ranges::find_if(program.delegate_types, [&](const auto &entry) {
+                        return entry.second && slot.type == "sdt$" + entry.first;
+                    });
+                    if (named == program.delegate_types.end() || !projection.project(value, Type::Delegate) ||
+                        !frame.unresolved_delegate_temporaries.insert(slot.index).second)
+                        return false;
+                } else if (*type == Type::Void || !projection.project(value, *type))
                     return false;
             } else if (slot.role == YEngineSavedRole::Local || slot.role == YEngineSavedRole::Parameter) {
                 if (!frame.handler)
                     return false;
                 std::optional<std::size_t> destination;
-                for (std::size_t local = 0; local < frame.handler->local_names.size(); ++local)
+                const bool factory_object = frame.allocated_slot && slot.name == "$objptr";
+                if (factory_object) {
+                    const auto *instance = std::get_if<YEngineManagedScriptClass>(&value->value);
+                    if (value->kind != YEngineManagedValue::Kind::ScriptClass || !instance ||
+                        !factory_object_definition(method->second, slot, *frame.call, instance->class_index))
+                        return false;
+                    const auto type = context->classes.find(instance->class_index);
+                    if (type == context->classes.end() || !same_script_type(type->second, frame.bridge->descriptor))
+                        return false;
+                    destination = frame.allocated_slot;
+                }
+                for (std::size_t local = 0; !factory_object && local < frame.handler->local_names.size(); ++local)
                     if (frame.handler->local_names[local] == slot.name) {
                         if (destination)
                             return false; // Shadowed names require declaration provenance.
                         destination = local;
                     }
-                if (!destination || !managed_storage_matches(slot.type, frame.handler->local_types[*destination],
-                                                             local_script_type(*frame.handler, *destination)))
+                if (!destination ||
+                    !managed_storage_matches(slot.type, frame.handler->local_types[*destination],
+                                             local_script_type(*frame.handler, *destination),
+                                             local_delegate_type(*frame.handler, *destination)) ||
+                    !restored_class_target_matches(slot, local_script_type(*frame.handler, *destination)))
                     return false;
                 auto projected = projection.project(value, frame.handler->local_types[*destination]);
                 if (!projected)
                     return false;
+                if (factory_object) {
+                    const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&*projected);
+                    if (!instance || !*instance ||
+                        !same_script_type((*instance)->descriptor, frame.bridge->descriptor) ||
+                        !std::holds_alternative<LslNullObject>(frame.locals[*destination]))
+                        return false;
+                }
+                if (slot.restored_interface_name)
+                    frame.pending_interface_parameter_restore = true;
                 frame.locals[*destination] = std::move(*projected);
             }
         }
+        if (frame.allocated_slot &&
+            !std::holds_alternative<std::shared_ptr<const LslScriptClass>>(frame.locals[*frame.allocated_slot]))
+            return false;
         if ((replay_mode && frame.call->kind == YEngineContinuationKind::InternalCall) ||
             (!replay_mode && index + 1 < segment.first + segment.count)) {
-            if (!replay_mode && frame.call->callee != generated[index + 1].raw->function)
-                return false;
+            const OrdinaryClassBridge *callee_bridge = nullptr;
+            // A virtual original call names Delegate.Invoke, whereas the next
+            // captured frame names its actual source method. Binding the latter
+            // here never authorizes dispatch; receiver/slot validation follows.
+            const auto &callee_name = !replay_mode ? generated[index + 1].raw->function : frame.call->callee;
+            if (const auto bracket = callee_name.find('('); bracket != std::string::npos) {
+                if (const auto group = program.ordinary_class_bridge.find(callee_name.substr(0, bracket));
+                    group != program.ordinary_class_bridge.end())
+                    for (const auto &candidate : group->second)
+                        if (candidate.original_qualified_signature == callee_name) {
+                            if (callee_bridge)
+                                return false;
+                            callee_bridge = &candidate;
+                        }
+            }
             for (const auto &[id, node] : program.expressions->nodes)
-                if (node->owner == frame.handler && node->op == Expression::Op::UserFunction &&
-                    same_source_position(node->location, frame.call->location)) {
+                if (node->owner == frame.handler && node->op == Expression::Op::UserFunction) {
+                    const auto &identity = required_text(node->value);
+                    const bool semantic = callee_bridge && identity.starts_with(callee_bridge->native_basename + ":");
+                    const bool virtual_call =
+                        node->ordinary_virtual_slot && original_virtual_call(frame, method->second, *node);
+                    if (node->ordinary_virtual_slot && !virtual_call)
+                        continue;
+                    const bool interface_call =
+                        node->ordinary_interface_slot && original_interface_call(frame, method->second, *node);
+                    if (node->ordinary_interface_slot && !interface_call)
+                        continue;
+                    const auto bound_delegate_argument = original_bound_delegate_argument(frame, method->second, *node);
+                    if (bound_delegate_argument && !*bound_delegate_argument)
+                        continue;
+                    const auto pending_delegate_receiver =
+                        original_script_delegate_pending_receiver(frame, method->second, *node);
+                    if (pending_delegate_receiver && !*pending_delegate_receiver)
+                        continue;
+                    const auto delegate_argument = original_script_delegate_argument(frame, method->second, *node);
+                    if (delegate_argument && !*delegate_argument)
+                        continue;
+                    const bool script_delegate_call =
+                        node->delegate_call_type &&
+                        original_script_delegate_call(frame, method->second, *node, callee_name);
+                    if (node->delegate_call_type && !script_delegate_call)
+                        continue;
+                    if (!virtual_call && !interface_call && !script_delegate_call && !replay_mode &&
+                        frame.call->callee != callee_name)
+                        continue;
+                    const bool factory_ctor = frame.bridge && frame.allocated_slot && callee_bridge &&
+                                              same_script_type(callee_bridge->descriptor, frame.bridge->descriptor) &&
+                                              !callee_bridge->receiver_local.empty() &&
+                                              callee_name.find(".$ctor(") != std::string::npos;
+                    const bool base_ctor = original_base_constructor(frame, method->second, *node, callee_bridge);
+                    if ((callee_bridge && !semantic && !virtual_call && !interface_call && !script_delegate_call) ||
+                        (node->ordinary_base_constructor && !base_ctor) ||
+                        (!factory_ctor && !base_ctor && !same_source_position(node->location, frame.call->location)) ||
+                        ((virtual_call || interface_call) && (!callee_bridge || callee_bridge->receiver_local.empty())))
+                        continue;
+                    const auto array_argument = original_class_array_argument(frame, method->second, *node);
+                    if (array_argument && !*array_argument)
+                        continue;
                     if (frame.pending)
                         return false;
                     frame.pending = node;
+                    frame.pending_virtual = virtual_call;
+                    frame.pending_interface = interface_call;
+                    if (script_delegate_call || (delegate_argument && *delegate_argument))
+                        checkpoint.script_delegate_resume_pending = true;
                 }
             if (!frame.pending)
                 return false;
@@ -21166,6 +27248,23 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
             return false; // API-specific continuations need their own verified contract.
         frames.push_back(std::move(frame));
     }
+    // Direct calls retain exact source-signature/native-handler equality.
+    // Virtual edges remain provisional until receiver and slot validation.
+    if (!replay_mode)
+        for (const auto &segment : segments)
+            for (std::size_t i = segment.first; i + 1 < segment.first + segment.count; ++i) {
+                if (!frames[i].pending)
+                    return false;
+                if (frames[i].pending->delegate_call_type) {
+                    try {
+                        trusted_script_delegate_continuation(program, *frames[i].pending, frames[i + 1].function);
+                    } catch (const std::exception &) {
+                        return false;
+                    }
+                } else if (!frames[i].pending_virtual && !frames[i].pending_interface &&
+                           required_text(frames[i].pending->value) != frames[i + 1].function)
+                    return false;
+            }
     // Values retained by original CLR temporaries become completed expression
     // journal entries, so retrying a suspended instruction never repeats a call.
     for (std::size_t i = 0; i < frames.size(); ++i) {
@@ -21175,12 +27274,46 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
         for (const auto &slot : frame.metadata->slots) {
             if (slot.role != YEngineSavedRole::Temporary)
                 continue;
+            if (frame.unassigned_delegate_temporaries.contains(slot.index)) {
+                if (!frame.unresolved_delegate_temporaries.erase(slot.index) || !slots.at(slot.index) ||
+                    slots.at(slot.index)->kind != YEngineManagedValue::Kind::Null)
+                    return false;
+                continue;
+            }
+            if (const auto local = frame.delegate_argument_locals.find(slot.index);
+                local != frame.delegate_argument_locals.end()) {
+                if (!frame.unresolved_delegate_temporaries.erase(slot.index) || !frame.handler ||
+                    local->second >= frame.locals.size())
+                    return false;
+                const auto value = projection.project(slots.at(slot.index), Type::Delegate);
+                if (!value || !checkpoint_value_matches(Type::Delegate, *value, {}, {},
+                                                        local_delegate_type(*frame.handler, local->second)))
+                    return false;
+                frame.locals[local->second] = *value;
+                continue;
+            }
             const Expression *destination = nullptr;
-            for (std::size_t def = 0; def < slot.definitions.size(); ++def) {
+            const auto retained =
+                std::ranges::find(frame.virtual_temporaries, slot.index, &std::pair<std::size_t, std::size_t>::first);
+            if (retained != frame.virtual_temporaries.end()) {
+                const auto proven = program.expressions->nodes.find(retained->second);
+                if (proven == program.expressions->nodes.end() || proven->second->owner != frame.handler ||
+                    proven->second->instruction != frame.instruction ||
+                    !managed_storage_matches(slot.type, proven->second->type, proven->second->script_type,
+                                             proven->second->delegate_type))
+                    return false;
+                destination = proven->second;
+            }
+            for (std::size_t def = 0; retained == frame.virtual_temporaries.end() && def < slot.definitions.size();
+                 ++def) {
                 if (slot.definition_records.at(def) >= frame.call->label_record)
                     continue;
+                // A reference upcast and its producing call can share a source
+                // coordinate. The retained CLR storage type identifies which
+                // completed expression owns the saved argument value.
                 for (const auto &[id, node] : program.expressions->nodes)
                     if (node->owner == frame.handler && node->instruction == frame.instruction &&
+                        managed_storage_matches(slot.type, node->type, node->script_type, node->delegate_type) &&
                         (same_source_position(node->location, slot.definitions[def]) ||
                          (node->api_call_location &&
                           same_source_position(*node->api_call_location, slot.definitions[def])))) {
@@ -21189,6 +27322,8 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
                         destination = node;
                     }
             }
+            if (retained != frame.virtual_temporaries.end() && (!destination || destination->id != retained->second))
+                return false;
             if (!destination)
                 continue; // A temporary may not yet have been assigned.
             // The original call argument temporaries use the call-site coordinate.
@@ -21198,14 +27333,141 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
                 continue;
             if (destination == frame.completed_api && slot.index != frame.completed_api_slot)
                 return false;
-            if (!managed_storage_matches(slot.type, destination->type, destination->script_type))
+            if (!managed_storage_matches(slot.type, destination->type, destination->script_type,
+                                         destination->delegate_type))
                 return false;
             auto value = projection.project(slots.at(slot.index), destination->type);
             if (!value)
                 return false;
             frame.evaluations.push_back({destination->id, std::move(*value)});
+            if (destination->type == Type::Delegate) {
+                if (retained == frame.virtual_temporaries.end() ||
+                    !frame.unresolved_delegate_temporaries.erase(slot.index))
+                    return false;
+            }
+        }
+        if (!frame.unresolved_delegate_temporaries.empty())
+            return false; // A known named type never substitutes for source producer proof.
+        for (const auto &edge : frame.virtual_temporaries)
+            if (std::ranges::count(frame.evaluations, edge.second, &LslEvaluationCheckpoint::expression) != 1)
+                return false;
+    }
+    // Caller argument temporaries and current callee parameters are independent
+    // saved slots. Preserve an alias when raw nodes alias, but phase97 proves a
+    // parameter can be rebound after Sleep without changing the caller temp.
+    // Validate each static type at LOAD; receiver mismatch/null faults wait for wake.
+    for (const auto &segment : segments)
+        for (std::size_t index = segment.first; index + 1 < segment.first + segment.count; ++index) {
+            const auto &caller = frames[index];
+            const auto &callee = frames[index + 1];
+            if (caller.delegate_argument_locals.empty())
+                continue;
+            if (!caller.pending || !callee.handler || callee.handler->parameter_count != 1 || callee.locals.empty() ||
+                callee.handler->local_types[0] != Type::Delegate)
+                return false;
+            for (const auto &[raw_slot, local_slot] : caller.delegate_argument_locals) {
+                const auto caller_type = local_delegate_type(*caller.handler, local_slot);
+                const auto callee_type = local_delegate_type(*callee.handler, 0);
+                if (!same_delegate_type(caller_type, callee_type) ||
+                    !checkpoint_value_matches(Type::Delegate, caller.locals.at(local_slot), {}, {}, caller_type) ||
+                    !checkpoint_value_matches(Type::Delegate, callee.locals[0], {}, {}, callee_type))
+                    return false;
+            }
+        }
+    // CLR capture stores the runtime Instance marker, not $sdtthis. Recover
+    // hidden receivers only from the already validated caller's paused call.
+    // Never execute a receiver expression or search unrelated graph objects.
+    for (const auto &segment : segments) {
+        if (segment.first > frames.size() || segment.count > frames.size() - segment.first)
+            return false;
+        for (std::size_t index = segment.first; index < segment.first + segment.count; ++index) {
+            auto &callee = frames[index];
+            if (!callee.receiver_slot)
+                continue; // Event/global/factory frames have no hidden receiver.
+            if (!callee.bridge || !callee.handler || index == segment.first ||
+                *callee.receiver_slot >= callee.locals.size() ||
+                *callee.receiver_slot >= callee.handler->parameter_count)
+                return false;
+            auto &caller = frames[index - 1];
+            const auto *call = caller.pending;
+            if (!call || call->op != Expression::Op::UserFunction || !call->ordinary_member_call ||
+                call->elements.empty() ||
+                (!caller.pending_virtual && !caller.pending_interface && required_text(call->value) != callee.function))
+                return false;
+            if (caller.pending_interface) {
+                // Migration loads the saved method without entering it. Current
+                // lvalues may already select another class or null; original
+                // receiver/delegate faults occur only when the caller resumes.
+                try {
+                    trusted_interface_continuation(program, *call, callee.function, LslValue{LslNullObject{}}, true,
+                                                   checkpoint.class_type_name_owner);
+                } catch (const std::exception &) {
+                    return false;
+                }
+                callee.locals[*callee.receiver_slot] = LslNullObject{};
+                callee.pending_interface_parameter_restore = true;
+                continue;
+            }
+            const auto &receiver = *call->elements[0];
+            std::optional<LslValue> recovered;
+            if (receiver.op == Expression::Op::Local) {
+                // Global/local lvalues are reloaded at CLR continuation entry.
+                // Outer-to-inner order also recovers implicit `this.Inner()`.
+                const auto &values = receiver.global ? checkpoint.globals : caller.locals;
+                if (receiver.slot >= values.size())
+                    return false;
+                if (caller.bridge && !caller.bridge->allocated_local.empty() &&
+                    (!caller.allocated_slot || receiver.global || receiver.slot != *caller.allocated_slot))
+                    return false; // Factory->ctor must use its validated $objptr.
+                recovered = values[receiver.slot];
+            } else {
+                // A completed computed receiver (e.g. Receiver()) has exactly
+                // one original typed temp, already mapped into this journal.
+                for (const auto &entry : caller.evaluations)
+                    if (entry.expression == receiver.id) {
+                        if (recovered)
+                            return false;
+                        recovered = entry.value;
+                    }
+                if (!recovered)
+                    return false; // No inference/replay for an uncaptured receiver.
+            }
+            if (!recovered || !checkpoint_value_matches(Type::ScriptClass, *recovered, callee.bridge->descriptor))
+                return false;
+            const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&*recovered);
+            if (!instance || !*instance || !valid_lsl_script_class_storage(**instance))
+                return false;
+            if (caller.pending_virtual) {
+                // Reuse the parser/runtime's trusted source rebinding contract.
+                // No decoded native_function string alone can admit this edge.
+                const LslScriptClassVirtualBinding *static_binding = nullptr;
+                try {
+                    static_binding = &trusted_static_virtual_binding(program, *call);
+                    if (trusted_virtual_function(program, *call, *recovered) != callee.function)
+                        return false;
+                } catch (const std::exception &) {
+                    return false;
+                }
+                const auto trusted = program.script_types.find((*instance)->descriptor->canonical_name);
+                const auto slot = *call->ordinary_virtual_slot;
+                if (trusted == program.script_types.end() || slot >= trusted->second->virtual_slots.size() ||
+                    trusted->second->virtual_slots[slot].source_method != generated[index].raw->function ||
+                    trusted->second->virtual_slots[slot].delegate_signature != static_binding->delegate_signature)
+                    return false;
+            }
+            callee.locals[*callee.receiver_slot] = std::move(*recovered);
         }
     }
+    for (const auto &segment : segments)
+        for (std::size_t i = segment.first; i + 1 < segment.first + segment.count; ++i)
+            if (frames[i].allocated_slot && frames[i + 1].receiver_slot) {
+                const auto &allocated = frames[i].locals[*frames[i].allocated_slot];
+                const auto &receiver = frames[i + 1].locals[*frames[i + 1].receiver_slot];
+                const auto *a = std::get_if<std::shared_ptr<const LslScriptClass>>(&allocated);
+                const auto *r = std::get_if<std::shared_ptr<const LslScriptClass>>(&receiver);
+                if (!a || !r || !*a || *a != *r)
+                    return false;
+            }
     for (const auto &frame : frames)
         if (frame.pending || frame.completed_api || frame.waiting_api) {
             const auto &code = frame.handler ? frame.handler->instructions : program.globals;
@@ -21242,6 +27504,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
             for (std::size_t i = segment.first; i < segment.first + segment.count; ++i) {
                 const auto &frame = frames[i];
                 LslResumeFrameCheckpoint resume;
+                resume.pending_interface_parameter_restore = frame.pending_interface_parameter_restore;
                 resume.method = frame.function.empty() ? generated[i].raw->function : frame.function;
                 resume.instruction = frame.instruction;
                 resume.locals = frame.locals;
@@ -21295,6 +27558,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
                 return false;
             callers.push_back({frame.function, frame.instruction, frame.pending->id, std::move(frame.locals),
                                std::move(frame.evaluations)});
+            callers.back().pending_interface_parameter_restore = frame.pending_interface_parameter_restore;
             if (program.uses_fixed_arrays)
                 callers.back().local_heap_base = frame.local_heap_base;
         }
@@ -21308,6 +27572,8 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
                  segment.initializing ? std::optional<std::size_t>(frames[segment.first].instruction) : std::nullopt});
             // The original handwritten callNo1 slot is an authoritative selected
             // event, unlike a legacy native budget checkpoint's mutable child.
+            checkpoint.event_contexts.back().pending_interface_parameter_restore =
+                current.pending_interface_parameter_restore;
             checkpoint.event_contexts.back().invoked_event = segments[part + 1].active;
             if (program.uses_fixed_arrays)
                 checkpoint.event_contexts.back().local_heap_base = current.local_heap_base;
@@ -21316,6 +27582,7 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
             checkpoint.function = current.function;
             checkpoint.instruction = current.instruction;
             checkpoint.locals = std::move(current.locals);
+            checkpoint.pending_interface_parameter_restore = current.pending_interface_parameter_restore;
             if (program.uses_fixed_arrays)
                 checkpoint.local_heap_base = current.local_heap_base;
             checkpoint.call_stack = std::move(callers);
@@ -21346,11 +27613,211 @@ bool LslInstance::restore_yengine_snapshot(const YEngineSnapshot &saved, std::st
 namespace {
 // Copy a checkpoint's mutable lists as one graph so aliases survive without
 // sharing storage with the running VM or with another restored instance.
+// Native persistent decode is VM-independent. Replay only associative quota
+// admissions here, when the receiving VM's real ledger phases are available.
+using AssociativeReceiveMap = std::map<const LslAssociativeArray *, std::shared_ptr<const LslAssociativeArray>>;
+
+class AssociativeReceiveAdmission {
+    using Array = std::shared_ptr<const LslAssociativeArray>;
+    std::map<const LslAssociativeArray *, const LslAssociativeReceiveDefinition *> definitions_;
+    std::set<const LslAssociativeArray *> arrays_;
+    std::set<const LslList *> lists_;
+    std::set<const LslObjectBox *> boxes_;
+    std::set<const LslFixedArray *> fixed_arrays_;
+    std::set<const LslScriptClass *> classes_;
+    std::set<const LslInterfaceTable *> interface_tables_;
+    std::function<void(std::int32_t)> check_own_;
+    AssociativeReceiveMap received_;
+    bool provenance_current_ = false;
+    bool probing_ = false, found_ = false;
+
+    void reset() {
+        arrays_.clear();
+        lists_.clear();
+        boxes_.clear();
+        fixed_arrays_.clear();
+        classes_.clear();
+        interface_tables_.clear();
+    }
+
+    void entry(const Array &scratch, const LslValue &key, const LslValue &stored,
+               const LslAssociativeHeapHooks &hooks) {
+        value(key);
+        (void)lsl_associative_key(key); // Original FixKey precedes value receive.
+        value(stored);
+        lsl_associative_restore_entry(scratch, key, stored, hooks);
+    }
+
+    void dictionary(const Array &array) {
+        if (!array || !arrays_.insert(array.get()).second)
+            return;
+        found_ = true;
+        if (probing_)
+            return;
+        LslAssociativeHeapHooks construct;
+        construct.check_delta = check_own_; // Constructor starts from zero.
+        auto scratch = std::get<Array>(make_lsl_associative_array(construct));
+        // Only an untraced dictionary needs its fresh receive result cloned.
+        // Mixed checkpoints may still have valid provenance for other arrays.
+        if (!definitions_.contains(array.get()))
+            received_.emplace(array.get(), scratch);
+        LslAssociativeHeapHooks receive;
+        receive.check_delta = [this, scratch](std::int32_t delta) {
+            check_own_(std::bit_cast<std::int32_t>(static_cast<std::uint32_t>(scratch->own_heap) +
+                                                   static_cast<std::uint32_t>(delta)));
+        };
+        lsl_associative_clear(scratch, receive); // Separate original RecvArrayObj reset64.
+        if (const auto found = definitions_.find(array.get()); found != definitions_.end()) {
+            if (found->second->entries.size() != array->entries.size())
+                throw std::invalid_argument("Associative receive provenance no longer matches checkpoint");
+            for (const auto &[key, stored] : found->second->entries)
+                entry(scratch, key, stored, receive);
+        } else {
+            // A directly constructed external checkpoint has no decoded wire
+            // provenance; its current enumeration defines a fresh receive order.
+            for (const auto &item : array->entries)
+                entry(scratch, item.key->original, item.value, receive);
+        }
+    }
+
+    void capture(const std::optional<LslCapturePointCheckpoint> &point) {
+        if (point)
+            evaluations(point->evaluations);
+    }
+
+    template <class Frame> void frame(const Frame &saved) {
+        values(saved.locals);
+        evaluations(saved.evaluations);
+        if constexpr (requires { saved.capture_point; })
+            capture(saved.capture_point);
+    }
+
+  public:
+    explicit AssociativeReceiveAdmission(const std::shared_ptr<const LslAssociativeReceiveTrace> &trace,
+                                         std::function<void(std::int32_t)> check_own)
+        : check_own_(std::move(check_own)) {
+        // A public checkpoint can be mutated after decode. Any graph change
+        // makes the old wire receive order stale: use fresh enumeration instead.
+        provenance_current_ = trace && lsl_associative_receive_signature_current(*trace);
+        if (provenance_current_)
+            for (const auto &definition : trace->definitions)
+                if (const auto array = definition.array.lock();
+                    array && !definitions_.emplace(array.get(), &definition).second)
+                    throw std::invalid_argument("Duplicate associative receive provenance");
+    }
+
+    bool uses_original_provenance() const {
+        return provenance_current_;
+    }
+
+    const AssociativeReceiveMap &fresh_receives() const {
+        return received_;
+    }
+
+    void value(const LslValue &saved) {
+        if (const auto *array = std::get_if<Array>(&saved))
+            dictionary(*array);
+        else if (const auto *list = std::get_if<std::shared_ptr<const LslList>>(&saved);
+                 list && *list && lists_.insert(list->get()).second)
+            values((*list)->items);
+        else if (const auto *box = std::get_if<std::shared_ptr<const LslObjectBox>>(&saved);
+                 box && *box && boxes_.insert(box->get()).second)
+            value((*box)->value);
+        else if (const auto *array = std::get_if<std::shared_ptr<const LslFixedArray>>(&saved);
+                 array && *array && fixed_arrays_.insert(array->get()).second) {
+            if (const auto *items = std::get_if<std::vector<LslValue>>(&(*array)->cells))
+                values(*items);
+        } else if (const auto *instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&saved);
+                   instance && *instance && classes_.insert(instance->get()).second) {
+            for (const auto &lane : (*instance)->instance_arrays)
+                values(lane);
+            for (const auto &table : (*instance)->interface_tables)
+                value(LslValue{table});
+        } else if (const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&saved);
+                   table && *table && interface_tables_.insert(table->get()).second)
+            for (const auto &method : (*table)->methods)
+                if (method && method->target)
+                    value(LslValue{method->target});
+    }
+
+    void values(const std::vector<LslValue> &saved) {
+        for (const auto &item : saved)
+            value(item);
+    }
+
+    void evaluations(const std::vector<LslEvaluationCheckpoint> &saved) {
+        for (const auto &item : saved)
+            value(item.value);
+    }
+
+    void remaining(const LslCheckpoint &saved) {
+        values(saved.locals);
+        evaluations(saved.evaluations);
+        capture(saved.capture_point);
+        for (const auto &caller : saved.call_stack)
+            frame(caller);
+        for (const auto &outer : saved.event_contexts) {
+            values(outer.active_event.arguments);
+            frame(outer);
+            if (outer.invoked_event)
+                values(outer.invoked_event->arguments);
+            for (const auto &caller : outer.call_stack)
+                frame(caller);
+        }
+        for (const auto &resume : saved.resume_frames) {
+            frame(resume);
+            if (resume.background_event)
+                values(resume.background_event->arguments);
+        }
+        for (const auto &queued : saved.queued_events)
+            values(queued.arguments);
+    }
+
+    bool contains(const LslCheckpoint &saved) {
+        probing_ = true;
+        if (saved.active_event)
+            values(saved.active_event->arguments);
+        values(saved.globals);
+        remaining(saved);
+        const auto result = found_;
+        probing_ = found_ = false;
+        reset();
+        return result;
+    }
+};
+
 class CheckpointListCopy {
     std::map<const LslList *, std::shared_ptr<const LslList>> copies_;
     std::map<const LslFixedArray *, std::shared_ptr<const LslFixedArray>> arrays_;
     std::map<const LslScriptClass *, std::shared_ptr<const LslScriptClass>> classes_;
+    std::map<const LslInterfaceTable *, std::shared_ptr<const LslInterfaceTable>> interface_tables_;
+    std::map<const LslInterfaceDelegate *, std::shared_ptr<const LslInterfaceDelegate>> interface_delegates_;
+    std::map<const LslScriptDelegate *, std::shared_ptr<const LslScriptDelegate>> script_delegates_;
+    std::shared_ptr<const LslScriptInstanceTarget> receiving_instance_, source_instance_;
+    std::function<bool(const std::shared_ptr<const LslScriptInstanceTarget> &)> trusted_instance_;
+    const LslProgram *program_ = nullptr;
     std::map<const LslObjectBox *, std::shared_ptr<const LslObjectBox>> boxes_;
+    std::map<const LslAssociativeArray *, std::shared_ptr<const LslAssociativeArray>> associative_;
+    std::map<const LslAssociativeKey *, std::shared_ptr<const LslAssociativeKey>> associative_keys_;
+    const AssociativeReceiveMap *received_associatives_ = nullptr;
+    bool detach_mutable_boxes_ = false;
+
+    void detach_key(std::shared_ptr<const LslAssociativeKey> &key) {
+        if (!key)
+            return;
+        if (const auto found = associative_keys_.find(key.get()); found != associative_keys_.end()) {
+            key = found->second;
+            return;
+        }
+        const auto original = key;
+        auto copy = std::make_shared<LslAssociativeKey>(*original);
+        associative_keys_.emplace(original.get(), copy);
+        detach_value(copy->original);
+        for (auto &child : copy->children)
+            detach_key(child);
+        key = std::move(copy);
+    }
+
     using CacheKey = std::tuple<framework::Uuid, std::string, std::string>;
     std::map<CacheKey, ScriptTypeRef> descriptors_;
     std::map<CacheKey, std::shared_ptr<const LslStringReference>> class_names_;
@@ -21360,8 +27827,11 @@ class CheckpointListCopy {
     ScriptTypeRef local_descriptor(const LslClassTypeNameOrigin &origin) const {
         if (!target_types_)
             return {};
-        const auto found = target_types_->find(origin.canonical_name);
-        if (found == target_types_->end() || found->second->source_hash != origin.source_hash)
+        const auto *types = target_types_;
+        if (program_ && program_->interface_types.contains(origin.canonical_name))
+            types = &program_->interface_types;
+        const auto found = types->find(origin.canonical_name);
+        if (found == types->end() || found->second->source_hash != origin.source_hash)
             return {};
         if (!origin.owner.is_zero() && origin.owner != found->second->type_name_owner &&
             (!source_owner_ || origin.owner != *source_owner_))
@@ -21370,11 +27840,12 @@ class CheckpointListCopy {
     }
 
     ScriptTypeRef bind_descriptor(const ScriptTypeRef &original) {
-        if (!target_types_)
+        if (!original || !target_types_)
             return original;
         std::lock_guard metadata_lock(lsl_reference_graph_mutex());
+        const auto *types = original->is_interface && program_ ? &program_->interface_types : target_types_;
         if (original->type_name_owner.is_zero() && original->class_index >= 0)
-            for (const auto &[name, local] : *target_types_)
+            for (const auto &[name, local] : *types)
                 if (local->class_index == original->class_index && same_script_layout(local, original))
                     return local;
         const LslClassTypeNameOrigin origin{original->source_hash, original->canonical_name, original->type_name_owner};
@@ -21425,8 +27896,17 @@ class CheckpointListCopy {
   public:
     CheckpointListCopy() = default;
 
-    CheckpointListCopy(const std::map<std::string, ScriptTypeRef> &types, std::optional<framework::Uuid> source_owner)
-        : target_types_(&types), source_owner_(std::move(source_owner)) {}
+    explicit CheckpointListCopy(bool detach_mutable_boxes) : detach_mutable_boxes_(detach_mutable_boxes) {}
+
+    CheckpointListCopy(
+        const std::map<std::string, ScriptTypeRef> &types, std::optional<framework::Uuid> source_owner,
+        const AssociativeReceiveMap *received_associatives = nullptr, const LslProgram *program = nullptr,
+        std::shared_ptr<const LslScriptInstanceTarget> receiving_instance = {},
+        std::shared_ptr<const LslScriptInstanceTarget> source_instance = {},
+        std::function<bool(const std::shared_ptr<const LslScriptInstanceTarget> &)> trusted_instance = {})
+        : received_associatives_(received_associatives), program_(program), target_types_(&types),
+          source_owner_(std::move(source_owner)), receiving_instance_(std::move(receiving_instance)),
+          source_instance_(std::move(source_instance)), trusted_instance_(std::move(trusted_instance)) {}
 
     void detach_capture_point(std::optional<LslCapturePointCheckpoint> &point) {
         if (point)
@@ -21451,8 +27931,140 @@ class CheckpointListCopy {
     }
 
     void detach_value(LslValue &value) {
+        if (auto *delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value); delegate && *delegate) {
+            const auto original = *delegate;
+            if (const auto found = script_delegates_.find(original.get()); found != script_delegates_.end()) {
+                *delegate = found->second;
+                return;
+            }
+            if (!valid_lsl_script_delegate(*original))
+                throw std::invalid_argument("Invalid script delegate graph storage");
+            auto target = original->target;
+            auto helper = original->native_function;
+            if (program_) {
+                helper = trusted_script_delegate_function(*program_, *original);
+                if (original->receiving_instance || target == source_instance_)
+                    target = receiving_instance_;
+                if (!target || !trusted_instance_ || !trusted_instance_(target))
+                    throw std::invalid_argument("Delegate target is not a trusted script VM owner");
+            }
+            auto copy =
+                original->receiving_instance && !program_
+                    ? make_lsl_receiving_script_delegate(original->source_method, original->delegate_type_name,
+                                                         original->delegate_signature, original->program_hash)
+                    : make_lsl_script_delegate(original->source_method, original->delegate_type_name,
+                                               original->delegate_signature, helper, original->program_hash, target);
+            script_delegates_.emplace(original.get(), copy);
+            *delegate = std::move(copy);
+            return;
+        }
+        if (auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value); table && *table) {
+            const auto original = *table;
+            if (const auto found = interface_tables_.find(original.get()); found != interface_tables_.end()) {
+                *table = found->second;
+                return;
+            }
+            if (!valid_lsl_interface_table_storage(*original))
+                throw std::invalid_argument("Invalid interface table checkpoint storage");
+            auto copy = make_lsl_interface_table(bind_descriptor(original->descriptor), {});
+            interface_tables_.emplace(original.get(), copy);
+            copy->identity_hash = original->identity_hash;
+            for (const auto &method : original->methods) {
+                if (!method) {
+                    copy->methods.push_back(nullptr);
+                    continue;
+                }
+                if (const auto found = interface_delegates_.find(method.get()); found != interface_delegates_.end()) {
+                    copy->methods.push_back(found->second);
+                    continue;
+                }
+                LslValue target = method->target;
+                detach_value(target);
+                // Target recursion may already have cloned this shared node.
+                if (const auto found = interface_delegates_.find(method.get()); found != interface_delegates_.end()) {
+                    copy->methods.push_back(found->second);
+                    continue;
+                }
+                const auto instance = std::get<std::shared_ptr<const LslScriptClass>>(target);
+                auto native = method->native_function;
+                if (!method->marker_interface_dummy && program_ && instance && instance->descriptor) {
+                    const auto local = program_->script_types.find(instance->descriptor->canonical_name);
+                    if (local != program_->script_types.end() &&
+                        instance->descriptor->type_name_owner == local->second->type_name_owner)
+                        native =
+                            trusted_class_source_function(*program_, method->source_method, method->delegate_signature);
+                }
+                auto cloned = method->marker_interface_dummy
+                                  ? make_lsl_interface_marker_delegate(instance)
+                                  : make_lsl_interface_delegate(method->source_method, method->delegate_signature,
+                                                                std::move(native), instance);
+                interface_delegates_.emplace(method.get(), cloned);
+                copy->methods.push_back(std::move(cloned));
+            }
+            *table = std::move(copy);
+            return;
+        }
         if (auto *text = std::get_if<std::shared_ptr<const LslStringReference>>(&value)) {
             bind_string(*text);
+            return;
+        }
+        if (auto *box = std::get_if<std::shared_ptr<const LslObjectBox>>(&value);
+            box && *box &&
+            (std::holds_alternative<std::shared_ptr<const LslList>>((*box)->value) ||
+             std::holds_alternative<std::shared_ptr<const LslFixedArray>>((*box)->value) ||
+             std::holds_alternative<std::shared_ptr<const LslScriptClass>>((*box)->value) ||
+             std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>((*box)->value) ||
+             std::holds_alternative<std::shared_ptr<const LslObjectBox>>((*box)->value))) {
+            if (const auto found = boxes_.find(box->get()); found != boxes_.end()) {
+                *box = found->second;
+                return;
+            }
+            const auto original = *box;
+            auto copy = std::make_shared<LslObjectBox>(*original);
+            register_lsl_associative_graph(std::shared_ptr<const LslObjectBox>(copy));
+            boxes_.emplace(original.get(), copy);
+            detach_value(copy->value);
+            if (copy->string_field)
+                bind_string(copy->string_field);
+            *box = std::move(copy);
+            return;
+        }
+        if (auto *array = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&value); array && *array) {
+            if (const auto found = associative_.find(array->get()); found != associative_.end()) {
+                *array = found->second;
+                return;
+            }
+            const auto original = *array;
+            auto copy = std::get<std::shared_ptr<const LslAssociativeArray>>(make_lsl_associative_array());
+            associative_.emplace(original.get(), copy);
+            auto incoming = original;
+            if (received_associatives_)
+                if (const auto found = received_associatives_->find(original.get());
+                    found != received_associatives_->end())
+                    incoming = found->second;
+            copy->own_heap = incoming->own_heap;
+            copy->entries = incoming->entries;
+            copy->tree_nodes = incoming->tree_nodes;
+            copy->tree_root = incoming->tree_root;
+            for (auto &entry : copy->entries) {
+                detach_key(entry.key);
+                detach_value(entry.value);
+            }
+            *array = std::move(copy);
+            return;
+        }
+        if (auto *box = std::get_if<std::shared_ptr<const LslObjectBox>>(&value);
+            box && *box && detach_mutable_boxes_) {
+            if (const auto found = boxes_.find(box->get()); found != boxes_.end()) {
+                *box = found->second;
+                return;
+            }
+            const auto original = *box;
+            auto copy = std::make_shared<const LslObjectBox>(LslObjectBox{original->value, original->string_field});
+            boxes_.emplace(original.get(), copy);
+            detach_value(copy->value);
+            register_lsl_associative_graph(copy);
+            *box = std::move(copy);
             return;
         }
         if (auto *box = std::get_if<std::shared_ptr<const LslObjectBox>>(&value); box && *box && target_types_) {
@@ -21467,6 +28079,7 @@ class CheckpointListCopy {
             auto copy = field == original->string_field
                             ? original
                             : std::make_shared<const LslObjectBox>(LslObjectBox{original->value, std::move(field)});
+            register_lsl_associative_graph(copy);
             boxes_.emplace(original.get(), copy);
             *box = std::move(copy);
             return;
@@ -21477,14 +28090,24 @@ class CheckpointListCopy {
                 return;
             }
             const auto original = *object;
+            if (!valid_lsl_script_class_storage(*original))
+                throw std::invalid_argument("Invalid script class physical storage");
             auto copy = std::get<std::shared_ptr<const LslScriptClass>>(
-                make_lsl_script_class(bind_descriptor(original->descriptor)));
+                make_lsl_script_class(bind_descriptor(original->descriptor), false));
             classes_.emplace(original.get(), copy);
             copy->arrays_heap_usage = original->arrays_heap_usage;
             copy->identity_hash = original->identity_hash;
             copy->instance_arrays = original->instance_arrays;
             for (auto &lane : copy->instance_arrays)
                 detach(lane);
+            if (program_ && original->interface_tables.empty() && !copy->descriptor->interface_implementations.empty())
+                initialize_lsl_script_class_interfaces(copy);
+            else
+                for (const auto &table : original->interface_tables) {
+                    LslValue cached = table;
+                    detach_value(cached);
+                    copy->interface_tables.push_back(std::get<std::shared_ptr<const LslInterfaceTable>>(cached));
+                }
             *object = std::move(copy);
             return;
         }
@@ -21520,18 +28143,54 @@ class CheckpointListCopy {
     }
 
     void detach(std::vector<LslValue> &values) {
-        for (auto &value : values)
+        for (auto &value : values) {
             detach_value(value);
+            register_lsl_associative_graph(value);
+        }
     }
 };
 } // namespace
 
+// Pure graph detachment, deliberately not a checkpoint codec or parser API.
+LslValue clone_lsl_associative_graph(LslValue value) {
+    std::lock_guard lock(lsl_reference_graph_mutex());
+    CheckpointListCopy copy;
+    copy.detach_value(value);
+    register_lsl_associative_graph(value);
+    return value;
+}
+
+LslStateInspection LslInstance::inspect_state() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
+    // Public carrier mutations use this lock even when another VM owns them.
+    // No execution or host callbacks occur during this detached snapshot.
+    std::lock_guard graph_lock(lsl_reference_graph_mutex());
+    const auto &s = *impl_;
+    LslStateInspection result;
+    result.program_hash = s.program->source_hash;
+    result.script_instance_owner = owner_guard;
+    result.globals = s.globals;
+    result.fault = s.fault;
+    result.global_heap_bytes = s.global_heap_bytes();
+    result.local_heap_bytes = s.local_heap_bytes();
+    result.total_heap_bytes = s.heap_bytes_used();
+    // Reuse the checkpoint's existing pure graph copier across the whole
+    // vector: aliases stay shared within the view, never with live storage.
+    CheckpointListCopy values(true);
+    values.detach(result.globals);
+    return result;
+}
+
 std::optional<LslCheckpoint> LslInstance::checkpoint() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     const auto &s = *impl_;
     if (!s.fault.empty())
         return std::nullopt;
     LslCheckpoint result;
     result.program_hash = s.program->source_hash;
+    result.script_instance_owner = script_owner_;
     if (!s.program->class_type_name_owner.is_zero())
         result.class_type_name_owner = s.program->class_type_name_owner;
     for (const auto &[name, state] : s.program->states) {
@@ -21551,6 +28210,10 @@ std::optional<LslCheckpoint> LslInstance::checkpoint() const {
     if (s.active || !s.function.empty())
         result.locals = s.locals;
     result.function = s.function;
+    result.pending_interface_parameter_restore = s.pending_interface_parameter_restore;
+    result.interface_restore_enabled = !s.program->interface_types.empty();
+    result.script_delegate_source_enabled = !s.program->delegate_types.empty();
+    result.script_delegate_resume_pending = s.script_delegate_resume_pending;
     result.call_stack = s.call_stack;
     result.evaluations = LslInstance::Impl::save_evaluations(s.evaluations);
     result.event_wait = s.event_wait;
@@ -21611,9 +28274,15 @@ std::optional<LslCheckpoint> LslInstance::checkpoint() const {
     return result;
 }
 
-LslInstance::LslInstance(std::unique_ptr<Impl> implementation) : impl_(std::move(implementation)) {}
+LslInstance::LslInstance(std::unique_ptr<Impl> implementation) : impl_(std::move(implementation)) {
+    script_owner_ = std::make_shared<ScriptInstanceOwner>(impl_);
+    register_lsl_script_instance_target(script_owner_);
+    impl_->runtime_owner = script_owner_;
+}
 
 std::optional<LslCheckpoint> LslInstance::persistent_checkpoint() const {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     if (!impl_->fault.empty())
         return std::nullopt;
     // Legacy budget checkpoints did not retain the independently selected BG
@@ -21628,14 +28297,21 @@ std::optional<LslCheckpoint> LslInstance::persistent_checkpoint() const {
     copy.impl_->unwind_source_heap();
     copy.impl_->capture_direct_call_chain();
     copy.impl_->reset_execution_slice();
-    return copy.checkpoint();
+    auto captured = copy.checkpoint();
+    if (captured)
+        captured->script_instance_owner = script_owner_;
+    return captured;
 }
 
 bool LslInstance::restore_checkpoint(const LslCheckpoint &input) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     return restore_checkpoint(input, std::nullopt);
 }
 
 bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<YEngineRestoreHeap> original_heap) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
     auto &current = *impl_;
     const auto &program = *current.program;
     auto saved = input;
@@ -21673,6 +28349,23 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
         }
         saved.initialized_globals = program.globals.size();
     }
+    if (saved.script_delegate_source_enabled != !program.delegate_types.empty() ||
+        (saved.script_delegate_resume_pending && !saved.script_delegate_source_enabled))
+        return false;
+    const auto has_pending_interface_frames = [](const auto &frames) {
+        return std::ranges::any_of(frames, [](const auto &frame) { return frame.pending_interface_parameter_restore; });
+    };
+    const bool pending_interface_restore =
+        saved.pending_interface_parameter_restore || has_pending_interface_frames(saved.call_stack) ||
+        has_pending_interface_frames(saved.resume_frames) ||
+        std::ranges::any_of(saved.event_contexts, [&](const auto &outer) {
+            return outer.pending_interface_parameter_restore || has_pending_interface_frames(outer.call_stack);
+        });
+    if (saved.interface_restore_enabled != !program.interface_types.empty() ||
+        (pending_interface_restore && !saved.interface_restore_enabled) ||
+        (saved.pending_interface_parameter_restore && !saved.active_event && saved.function.empty() &&
+         !saved.global_initializer_cursor))
+        return false;
     if (saved.program_hash != program.source_hash || saved.globals.size() != program.globals.size() ||
         saved.initialized_globals != saved.globals.size() || saved.sleep_remaining < 0 || saved.timer_interval < 0 ||
         saved.timer_remaining < 0 || saved.timer_elapsed < 0 || !std::isfinite(saved.minimum_event_delay) ||
@@ -21685,7 +28378,8 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
         return false;
     for (std::size_t i = 0; i < saved.globals.size(); ++i)
         if (!checkpoint_value_matches(program.globals[i].store_type, saved.globals[i],
-                                      program.globals[i].store_script_type, saved.class_type_name_owner) ||
+                                      program.globals[i].store_script_type, saved.class_type_name_owner,
+                                      program.globals[i].store_delegate_type) ||
             (program.globals[i].store_type == Type::Character &&
              !std::holds_alternative<LslCharacter>(saved.globals[i])))
             return false;
@@ -21694,7 +28388,7 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
             return false;
         for (std::size_t i = 0; i < handler->parameter_count; ++i)
             if (!checkpoint_value_matches(handler->local_types[i], event.arguments[i], local_script_type(*handler, i),
-                                          saved.class_type_name_owner))
+                                          saved.class_type_name_owner, local_delegate_type(*handler, i)))
                 return false;
         return true;
     };
@@ -21715,100 +28409,132 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
                 !(node->second->type == Type::Void
                       ? value_holds<std::int32_t>(entry.value)
                       : checkpoint_value_matches(node->second->type, entry.value, node->second->script_type,
-                                                 saved.class_type_name_owner)))
+                                                 saved.class_type_name_owner, node->second->delegate_type)))
                 return false;
         }
         return true;
     };
-    const auto validate_execution =
-        [&](const LslEvent *active, const std::string &function, std::size_t instruction,
-            const std::vector<LslValue> &locals, const std::vector<LslEvaluationCheckpoint> &evaluations,
-            const std::vector<LslCallFrameCheckpoint> &call_stack, const LslEventWaitCheckpoint *wait,
-            std::optional<std::size_t> initializer_cursor, const std::optional<LslCapturePointCheckpoint> &point) {
-            if (!active && (!function.empty() || !locals.empty() || !evaluations.empty() || !call_stack.empty() ||
-                            wait || initializer_cursor))
+    const auto validate_execution = [&](const LslEvent *active, const std::string &function, std::size_t instruction,
+                                        const std::vector<LslValue> &locals,
+                                        const std::vector<LslEvaluationCheckpoint> &evaluations,
+                                        const std::vector<LslCallFrameCheckpoint> &call_stack,
+                                        const LslEventWaitCheckpoint *wait,
+                                        std::optional<std::size_t> initializer_cursor,
+                                        const std::optional<LslCapturePointCheckpoint> &point,
+                                        bool pending_interface_parameter_restore) {
+        if (!active && (!function.empty() || !locals.empty() || !evaluations.empty() || !call_stack.empty() || wait ||
+                        initializer_cursor))
+            return false;
+        if (initializer_cursor && (!active || saved.state != "default" || active->name != "state_entry" ||
+                                   *initializer_cursor >= program.globals.size() || !saved.next_state.empty()))
+            return false;
+        if (active) {
+            const auto handler = state->second.handlers.find(active->name);
+            if (!matches_parameters(*active, handler == state->second.handlers.end() ? nullptr : &handler->second))
                 return false;
-            if (initializer_cursor && (!active || saved.state != "default" || active->name != "state_entry" ||
-                                       *initializer_cursor >= program.globals.size() || !saved.next_state.empty()))
-                return false;
-            if (active) {
-                const auto handler = state->second.handlers.find(active->name);
-                if (!matches_parameters(*active, handler == state->second.handlers.end() ? nullptr : &handler->second))
-                    return false;
+        }
+        const auto find_handler = [&](const std::string &name) -> const Handler * {
+            if (!name.empty()) {
+                const auto found = program.functions.find(name);
+                return found == program.functions.end() ? nullptr : &found->second;
             }
-            const auto find_handler = [&](const std::string &name) -> const Handler * {
-                if (!name.empty()) {
-                    const auto found = program.functions.find(name);
-                    return found == program.functions.end() ? nullptr : &found->second;
-                }
-                return active && !initializer_cursor ? &state->second.handlers.at(active->name) : nullptr;
-            };
-            const auto validate_frame = [&](const std::string &name, std::size_t pc, const auto &values,
-                                            const auto &journal, bool caller) {
-                const auto *handler = find_handler(name);
-                if (!name.empty() && !handler)
-                    return false;
-                if (handler) {
-                    if (pc > handler->instructions.size() || (caller && pc == handler->instructions.size()) ||
-                        values.size() != handler->local_types.size())
-                        return false;
-                    for (std::size_t i = 0; i < values.size(); ++i)
-                        if (!checkpoint_value_matches(handler->local_types[i], values[i],
-                                                      local_script_type(*handler, i), saved.class_type_name_owner) ||
-                            (handler->complex && handler->local_types[i] == Type::Character &&
-                             !std::holds_alternative<LslCharacter>(values[i])))
-                            return false;
-                } else if (!values.empty() || pc != initializer_cursor.value_or(0))
-                    return false;
-                std::set<std::size_t> unique;
-                for (const auto &entry : journal) {
-                    const auto node = program.expressions->nodes.find(entry.expression);
-                    if (!unique.insert(entry.expression).second || node == program.expressions->nodes.end() ||
-                        node->second->owner != handler ||
-                        node->second->instruction != (handler ? pc : initializer_cursor.value_or(0)) ||
-                        !(node->second->type == Type::Void
-                              ? value_holds<std::int32_t>(entry.value)
-                              : checkpoint_value_matches(node->second->type, entry.value, node->second->script_type,
-                                                         saved.class_type_name_owner)))
-                        return false;
-                }
-                return true;
-            };
-            if ((!active && point) || !validate_point(point, find_handler(function)) ||
-                !validate_frame(function, instruction, locals, evaluations, false) ||
-                (function.empty() != call_stack.empty()))
+            return active && !initializer_cursor ? &state->second.handlers.at(active->name) : nullptr;
+        };
+        const auto validate_frame = [&](const std::string &name, std::size_t pc, const auto &values,
+                                        const auto &journal, bool caller) {
+            const auto *handler = find_handler(name);
+            if (!name.empty() && !handler)
                 return false;
-            for (std::size_t i = 0; i < call_stack.size(); ++i) {
-                const auto &caller = call_stack[i];
-                if ((i == 0) != caller.function.empty() ||
-                    !validate_frame(caller.function, caller.instruction, caller.locals, caller.evaluations, true) ||
-                    !validate_point(caller.capture_point, find_handler(caller.function)))
+            if (handler) {
+                if (pc > handler->instructions.size() || (caller && pc == handler->instructions.size()) ||
+                    values.size() != handler->local_types.size())
                     return false;
-                const auto node = program.expressions->nodes.find(caller.return_expression);
-                const auto &callee = i + 1 < call_stack.size() ? call_stack[i + 1].function : function;
-                if (node == program.expressions->nodes.end() || node->second->owner != find_handler(caller.function) ||
-                    node->second->instruction != caller.instruction ||
-                    node->second->op != Expression::Op::UserFunction || required_text(node->second->value) != callee)
-                    return false;
-            }
-            if (wait) {
-                const auto node = program.expressions->nodes.find(wait->expression);
-                const auto *owner = find_handler(function);
-                const auto pc = owner ? instruction : initializer_cursor.value_or(0);
-                if (!active || wait->deadline_utc_ticks < 0 || wait->deadline_utc_ticks > 3155378975999999999LL ||
-                    (wait->return_mask1 & wait->background_mask1) || (wait->return_mask2 & wait->background_mask2) ||
-                    node == program.expressions->nodes.end() || node->second->op != Expression::Op::EventDequeue ||
-                    node->second->owner != owner || node->second->instruction != pc ||
-                    std::ranges::any_of(evaluations,
-                                        [&](const auto &entry) { return entry.expression == wait->expression; }))
+                for (std::size_t i = 0; i < values.size(); ++i)
+                    if (!checkpoint_value_matches(handler->local_types[i], values[i], local_script_type(*handler, i),
+                                                  saved.class_type_name_owner, local_delegate_type(*handler, i)) ||
+                        (handler->complex && handler->local_types[i] == Type::Character &&
+                         !std::holds_alternative<LslCharacter>(values[i])))
+                        return false;
+            } else if (!values.empty() || pc != initializer_cursor.value_or(0))
+                return false;
+            std::set<std::size_t> unique;
+            for (const auto &entry : journal) {
+                const auto node = program.expressions->nodes.find(entry.expression);
+                if (!unique.insert(entry.expression).second || node == program.expressions->nodes.end() ||
+                    node->second->owner != handler ||
+                    node->second->instruction != (handler ? pc : initializer_cursor.value_or(0)) ||
+                    !(node->second->type == Type::Void
+                          ? value_holds<std::int32_t>(entry.value)
+                          : checkpoint_value_matches(node->second->type, entry.value, node->second->script_type,
+                                                     saved.class_type_name_owner, node->second->delegate_type)))
                     return false;
             }
             return true;
         };
+        if ((!active && point) || !validate_point(point, find_handler(function)) ||
+            !validate_frame(function, instruction, locals, evaluations, false) ||
+            (function.empty() != call_stack.empty()))
+            return false;
+        for (std::size_t i = 0; i < call_stack.size(); ++i) {
+            const auto &caller = call_stack[i];
+            if ((i == 0) != caller.function.empty() ||
+                !validate_frame(caller.function, caller.instruction, caller.locals, caller.evaluations, true) ||
+                !validate_point(caller.capture_point, find_handler(caller.function)))
+                return false;
+            const auto node = program.expressions->nodes.find(caller.return_expression);
+            const auto &callee = i + 1 < call_stack.size() ? call_stack[i + 1].function : function;
+            if (node == program.expressions->nodes.end() || node->second->owner != find_handler(caller.function) ||
+                node->second->instruction != caller.instruction || node->second->op != Expression::Op::UserFunction)
+                return false;
+            if (node->second->delegate_call_type) {
+                try {
+                    trusted_script_delegate_continuation(program, *node->second, callee);
+                } catch (const std::exception &) {
+                    return false;
+                }
+            } else if (node->second->ordinary_interface_slot) {
+                const auto &callee_locals = i + 1 < call_stack.size() ? call_stack[i + 1].locals : locals;
+                const bool pending = i + 1 < call_stack.size() ? call_stack[i + 1].pending_interface_parameter_restore
+                                                               : pending_interface_parameter_restore;
+                if (callee_locals.empty())
+                    return false;
+                try {
+                    trusted_interface_continuation(program, *node->second, callee, callee_locals[0], pending,
+                                                   saved.class_type_name_owner);
+                } catch (const std::exception &) {
+                    return false;
+                }
+            } else if (node->second->ordinary_virtual_slot) {
+                const auto &callee_locals = i + 1 < call_stack.size() ? call_stack[i + 1].locals : locals;
+                if (callee_locals.empty())
+                    return false;
+                try {
+                    if (trusted_virtual_function(program, *node->second, callee_locals[0], true) != callee)
+                        return false;
+                } catch (const std::exception &) {
+                    return false;
+                }
+            } else if (required_text(node->second->value) != callee)
+                return false;
+        }
+        if (wait) {
+            const auto node = program.expressions->nodes.find(wait->expression);
+            const auto *owner = find_handler(function);
+            const auto pc = owner ? instruction : initializer_cursor.value_or(0);
+            if (!active || wait->deadline_utc_ticks < 0 || wait->deadline_utc_ticks > 3155378975999999999LL ||
+                (wait->return_mask1 & wait->background_mask1) || (wait->return_mask2 & wait->background_mask2) ||
+                node == program.expressions->nodes.end() || node->second->op != Expression::Op::EventDequeue ||
+                node->second->owner != owner || node->second->instruction != pc ||
+                std::ranges::any_of(evaluations,
+                                    [&](const auto &entry) { return entry.expression == wait->expression; }))
+                return false;
+        }
+        return true;
+    };
     if (!validate_execution(saved.active_event ? &*saved.active_event : nullptr, saved.function, saved.instruction,
                             saved.locals, saved.evaluations, saved.call_stack,
                             saved.event_wait ? &*saved.event_wait : nullptr, saved.global_initializer_cursor,
-                            saved.capture_point))
+                            saved.capture_point, saved.pending_interface_parameter_restore))
         return false;
     if (saved.event_contexts.size() > 65536)
         return false;
@@ -21816,7 +28542,8 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
         const auto &outer = saved.event_contexts[i];
         if (!validate_execution(&outer.active_event, outer.function, outer.instruction, outer.locals, outer.evaluations,
                                 outer.call_stack, outer.event_wait ? &*outer.event_wait : nullptr,
-                                outer.global_initializer_cursor, outer.capture_point) ||
+                                outer.global_initializer_cursor, outer.capture_point,
+                                outer.pending_interface_parameter_restore) ||
             (outer.kind == LslEventContextKind::DequeueBackground &&
              (!outer.event_wait || !(outer.event_wait->background_mask1 || outer.event_wait->background_mask2))))
             return false;
@@ -21906,6 +28633,8 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
         return false;
     for (const auto &frame : saved.resume_frames) {
         if (frame.method == "xmrEventDequeue") {
+            if (frame.pending_interface_parameter_restore)
+                return false;
             if (!frame.event_wait || frame.instruction || !frame.locals.empty() || !frame.evaluations.empty() ||
                 frame.check_stack || frame.global_initializer_cursor ||
                 frame.background_event.has_value() == frame.complete_restore)
@@ -21952,10 +28681,46 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
             return false;
         for (std::size_t i = 0; i < frame.locals.size(); ++i)
             if (!checkpoint_value_matches(shape->local_types[i], frame.locals[i], local_script_type(*shape, i),
-                                          saved.class_type_name_owner))
+                                          saved.class_type_name_owner, local_delegate_type(*shape, i)))
                 return false;
         if (!validate_point(LslCapturePointCheckpoint{frame.instruction, frame.evaluations, frame.check_stack}, owner))
             return false;
+    }
+
+    AssociativeReceiveMap associative_receives;
+    // Original imports already ran receive admissions in their raw projection;
+    // internal checkpoints keep their existing ledgers and do not deserialize.
+    if (!original_heap && !saved.arrays_heap_usage && !saved.locals_heap_usage) {
+        try {
+            std::int32_t phase = Impl::heap_wrap(current.global_heap_bytes());
+            AssociativeReceiveAdmission receive(saved.associative_receive_trace, [&](std::int32_t own) {
+                const auto total = Impl::heap_wrap(static_cast<std::int64_t>(phase) + own);
+                if (current.host.heap_limit_bytes < 0 || total > current.host.heap_limit_bytes)
+                    throw std::runtime_error("Associative receive exceeds receiving heap limit");
+            });
+            if (receive.contains(saved)) {
+                if (saved.active_event)
+                    receive.values(saved.active_event->arguments);
+                const auto residual = current.global_clear_residual();
+                if (current.host.heap_limit_bytes < 0 ||
+                    Impl::heap_wrap(static_cast<std::int64_t>(phase) + residual) > current.host.heap_limit_bytes)
+                    return false;
+                phase = residual;
+                constexpr std::array<std::size_t, 14> physical_lanes{3, 2, 7, 7, 8, 6, 4, 0, 1, 5, 9, 0, 10, 5};
+                for (std::size_t lane = 0; lane < 11; ++lane)
+                    for (std::size_t slot = 0; slot < saved.globals.size(); ++slot)
+                        if (physical_lanes.at(static_cast<std::size_t>(program.globals[slot].store_type)) == lane)
+                            receive.value(saved.globals[slot]);
+                phase = Impl::heap_wrap(static_cast<std::int64_t>(residual) +
+                                        Impl::untracked_global_heap_bytes(program, saved.globals));
+                if (Impl::heap_wrap(static_cast<std::int64_t>(residual) + phase) > current.host.heap_limit_bytes)
+                    return false;
+                receive.remaining(saved);
+                associative_receives = receive.fresh_receives();
+            }
+        } catch (const std::exception &) {
+            return false;
+        }
     }
 
     auto restored = std::make_unique<Impl>();
@@ -21983,11 +28748,25 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
     restored->call_stack = saved.call_stack;
     restored->event_wait = saved.event_wait;
     restored->event_contexts = saved.event_contexts;
+    restored->pending_interface_parameter_restore = saved.pending_interface_parameter_restore;
+    restored->script_delegate_resume_pending = saved.script_delegate_resume_pending;
+    const auto pending_callers = [](const auto &frames) {
+        return std::ranges::any_of(frames, [](const auto &frame) { return frame.pending_interface_parameter_restore; });
+    };
+    restored->interface_parameter_prefix_pending =
+        saved.pending_interface_parameter_restore || pending_callers(saved.call_stack) ||
+        std::ranges::any_of(saved.event_contexts, [&](const auto &outer) {
+            return outer.pending_interface_parameter_restore || pending_callers(outer.call_stack);
+        });
     for (const auto &entry : saved.evaluations)
         restored->evaluations.emplace(entry.expression, entry.value);
     restored->queue.assign(saved.queued_events.begin(), saved.queued_events.end());
     try {
-        CheckpointListCopy lists(program.script_types, saved.class_type_name_owner);
+        CheckpointListCopy lists(program.script_types, saved.class_type_name_owner, &associative_receives, &program,
+                                 script_owner_, saved.script_instance_owner, [&](const auto &target) {
+                                     const auto owner = std::dynamic_pointer_cast<const ScriptInstanceOwner>(target);
+                                     return owner && owner->source_hash == program.source_hash;
+                                 });
         lists.detach(restored->globals);
         lists.detach(restored->locals);
         for (auto &frame : restored->call_stack) {
@@ -22063,7 +28842,7 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
                     original_heap ? original_heap->global : Impl::heap_wrap(restored->global_heap_bytes());
                 restored->locals_heap_usage = original_heap ? original_heap->locals : 0;
                 restored->local_heap_base = saved.local_heap_base.value_or(0);
-                restored->restore_heap_charges();
+                restored->restore_heap_charges(false);
             } catch (const std::exception &) {
                 return false;
             }
@@ -22107,10 +28886,15 @@ bool LslInstance::restore_checkpoint(const LslCheckpoint &input, std::optional<Y
     // shrank. Resume at their saved continuations; only a new complex method's
     // CheckRunStack may fault, so already-entered frames can unwind normally.
     impl_ = std::move(restored);
+    script_owner_->state = impl_;
+    impl_->runtime_owner = script_owner_;
     return true;
 }
 
 LslRunResult LslInstance::run(std::size_t budget) {
+    const auto owner_guard = script_owner_;
+    std::lock_guard owner_lock(owner_guard->mutex);
+
     struct CollectArraysAtReturn {
         ~CollectArraysAtReturn() {
             collect_lsl_fixed_arrays();
@@ -22149,6 +28933,12 @@ LslRunResult LslInstance::run(std::size_t budget) {
                 out.status = LslRunStatus::Sleeping;
                 return out;
             }
+            if (std::exchange(s.interface_parameter_prefix_pending, false)) {
+                s.restore_interface_parameter_prefix();
+                s.refresh_ordinary_receivers();
+            }
+            if (std::exchange(s.script_delegate_resume_pending, false))
+                s.refresh_script_delegate_calls();
             if (s.heap_restore_pending)
                 s.restore_heap_charges();
             if (s.active || !s.function.empty())

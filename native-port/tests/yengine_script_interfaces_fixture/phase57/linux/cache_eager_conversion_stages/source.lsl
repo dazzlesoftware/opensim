@@ -1,0 +1,2 @@
+YOption allowall;
+interface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer n=5;public integer Read():Reader{return n;}public integer Write():Writer{return n+1;}}Box a;Reader reader;Reader again;Writer writer;object boxed;integer h0;integer h1;integer h2;integer after;default{state_entry(){a=new Box();h0=xmrHeapUsed();llSleep(0.1);reader=a;boxed=reader;h1=xmrHeapUsed();llSleep(0.1);again=a;writer=a;h2=xmrHeapUsed();after=1;}}

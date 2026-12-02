@@ -1,0 +1,47 @@
+[
+  [
+    "string_defaults_box_alias",
+    "YOption allowall;\nstring[] a; string missing; string empty; string result; object first; object second; object boxed; integer counter; integer after;\n\ndefault{state_entry(){a=new string[](3);missing=a.Get(0);a[1]=\"\";empty=a[1];first=\"equal\"+(string)counter;second=\"equal\"+(string)counter;a.Set(2,(string)first);boxed=a.Get(2);llSleep(0.1);result=a[2];after=1;}}\n",
+    true
+  ],
+  [
+    "key_defaults_box",
+    "YOption allowall;\nkey[] a; key missing; key result; object boxed; integer after;\n\ndefault{state_entry(){a=new key[](2);missing=a.Get(0);a.Set(1,(key)\"01234567-89ab-cdef-0123-456789abcdef\");boxed=a.Get(1);llSleep(0.1);result=a[1];after=1;}}\n",
+    true
+  ],
+  [
+    "string_list_copy",
+    "YOption allowall;\nstring[] a; string[] b; list input; list output; string result; integer after;\n\ndefault{state_entry(){a=new string[](2);b=new string[](2);input=[\"alpha\",\" \"];xmrList2Array(input,0,a,0,2);output=xmrArray2List(a,0,2);llSleep(0.1);xmrArrayCopy(a,0,b,0,2);result=b.Get(1);after=1;}}\n",
+    true
+  ],
+  [
+    "key_list_string_payload",
+    "YOption allowall;\nkey[] a; key[] b; list input; list output; key result; integer after;\n\ndefault{state_entry(){a=new key[](1);b=new key[](1);input=[\"01234567-89ab-cdef-0123-456789abcdef\"];xmrList2Array(input,0,a,0,1);output=xmrArray2List(a,0,1);llSleep(0.1);xmrArrayCopy(a,0,b,0,1);result=b[0];after=1;}}\n",
+    true
+  ],
+  [
+    "string_wrong_backing",
+    "YOption allowall;\nstring[] a; string result; integer after;\n\ndefault{state_entry(){a=new string[](1);a.obj=xmrFixedArrayAllocI(1);llSleep(0.1);result=a.Get(0);after=1;}}\n",
+    true
+  ],
+  [
+    "string_wrong_cell",
+    "YOption allowall;\nstring[] a; string result; integer after;\n\ndefault{state_entry(){a=new string[](1);xmrFixedArraySetO(a.obj,0,19);llSleep(0.1);result=a[0];after=1;}}\n",
+    true
+  ],
+  [
+    "key_sdk_list_cell",
+    "YOption allowall;\nkey[] a; list input; key result; object boxed; integer after;\n\ndefault{state_entry(){a=new key[](1);input=[(key)\"01234567-89ab-cdef-0123-456789abcdef\"];xmrList2Array(input,0,a,0,1);boxed=xmrFixedArrayGetO(a.obj,0);llSleep(0.1);result=a.Get(0);after=1;}}\n",
+    true
+  ],
+  [
+    "string_null_array2list",
+    "YOption allowall;\nstring[] a; list output; integer after;\n\ndefault{state_entry(){a=new string[](1);llSleep(0.1);output=xmrArray2List(a,0,1);after=1;}}\n",
+    true
+  ],
+  [
+    "mixed_text_numeric_list",
+    "YOption allowall;\nstring[] a; key[] b; integer[] c; list input; list output; string left; string right; integer after;\ndefault{state_entry(){a=new string[](2);b=new key[](2);c=new integer[](1);input=[19,2.5];xmrList2Array(input,0,a,0,2);left=a.Get(0);right=a[1];output=xmrArray2List(a,0,2);llSleep(0.1);xmrArrayCopy(a,0,b,0,2);after=1;}}\n",
+    true
+  ]
+]

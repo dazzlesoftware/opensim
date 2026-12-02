@@ -1,0 +1,1049 @@
+{
+  "asOf": "2026-11-27",
+  "status": "provisional_AI_wall_time_forecast",
+  "observed": [
+    {
+      "phase": 27,
+      "report": "capacity-phase27-verification.json",
+      "time": "2026-11-26T22:52:35.662191+00:00"
+    },
+    {
+      "phase": 28,
+      "report": "capacity-phase28-verification.json",
+      "time": "2026-11-26T23:04:57.754657+00:00"
+    },
+    {
+      "phase": 29,
+      "report": "collection-phase29-verification.json",
+      "time": "2026-11-26T23:23:46.194085+00:00"
+    },
+    {
+      "phase": 30,
+      "report": "queue-phase30-verification.json",
+      "time": "2026-11-26T23:47:30.590664+00:00"
+    },
+    {
+      "phase": 31,
+      "report": "queue-phase31-verification.json",
+      "time": "2026-11-27T00:03:12.783536+00:00"
+    },
+    {
+      "phase": 32,
+      "report": "script-class-phase32-verification.json",
+      "time": "2026-11-27T00:39:54.930232+00:00"
+    },
+    {
+      "phase": 33,
+      "report": "script-class-phase33-verification.json",
+      "time": "2026-11-27T01:16:23.133977+00:00"
+    },
+    {
+      "phase": 34,
+      "report": "script-array-phase34-verification.json",
+      "time": "2026-11-27T01:41:37.644604+00:00"
+    },
+    {
+      "phase": 35,
+      "report": "script-array-typename-phase35-verification.json",
+      "time": "2026-11-27T02:53:21.940417+00:00"
+    },
+    {
+      "phase": 36,
+      "report": "script-array-import-phase36-verification.json",
+      "time": "2026-11-27T03:25:47.408063+00:00"
+    },
+    {
+      "phase": 37,
+      "report": "script-class-heap-phase37-verification.json",
+      "time": "2026-11-27T03:55:04.865614+00:00"
+    },
+    {
+      "phase": 38,
+      "report": "script-old-heap-phase38-verification.json",
+      "time": "2026-11-27T04:22:30.918342+00:00"
+    },
+    {
+      "phase": 39,
+      "report": "script-primitives-phase39-verification.json",
+      "time": "2026-11-27T04:54:44.514925+00:00"
+    },
+    {
+      "phase": 40,
+      "report": "script-array-conversions-phase40-verification.json",
+      "time": "2026-11-27T05:26:06.916856+00:00"
+    },
+    {
+      "phase": 41,
+      "report": "script-array-elements-phase41-verification.json",
+      "time": "2026-11-27T05:55:35.969593+00:00"
+    },
+    {
+      "phase": 42,
+      "report": "script-array-foreign-rank-phase42-verification.json",
+      "time": "2026-11-27T06:18:29.616216+00:00"
+    },
+    {
+      "phase": 43,
+      "report": "script-array-accessor-evaluation-phase43-verification.json",
+      "time": "2026-11-27T06:37:06.631300+00:00"
+    }
+  ],
+  "observedIntervals": 16,
+  "observedElapsedHours": 7.741935863611111,
+  "meanMinutesPerCompletedMilestone": 29.03225948854167,
+  "medianMinutes": 28.36258565833333,
+  "remainingMilestoneEquivalents": [
+    307,
+    630
+  ],
+  "taskSizing": [
+    {
+      "id": "R-OAR",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-IAR",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-LIGHTSHARE",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "R-MOD",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-API",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-EVENTS",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "R-LANGUAGE",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-ARRAYS",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-VM",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-TEXTURE",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "R-TRANSFER",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-MONITOR",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-THROTTLE",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "R-INVENTORY",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-NAMES",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-IO",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "R-HOOKS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "R-TESTS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "S01",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S02",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "S03",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "S04",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S05",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S06",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "S07",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S08",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S09",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S10",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "S11",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "S12",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "S13",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "V01",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "V02",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "V03",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-legacy-tests",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "scene-bullet-backend",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "scene-basic-backend",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "scene-pos-backend",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "scene-vehicle-state",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "scene-ode-abi",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "scene-ubode-controller",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-meshing",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-physics-contracts",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "scene-keyframed-motion",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-terrain-formats",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-terrain",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-attachments",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-appearance",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-avatar-animation",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-land-estates",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-environment",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-maps",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-wind",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-vegetation",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-asset-transfer-and-agent",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-avatar-modules",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-scene-objects",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "scene-physics-ray-query",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "IRCSTACK",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "IRCBRIDGE",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "CONCIERGE",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "ETCD",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "JSONSTORE",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "UI",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "AUTOBACKUP",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "TREES",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "WORLDVIEW",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "WEBSTATS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "WEBSOCKET",
+      "package": "Services and databases",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "VIVOX",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "WEBRTC",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "FREESWITCH",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "SNAPSHOT",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "MATERIALS",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "PRIMLIMITS",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "NPC",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "MONEY",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "GROUPSV2",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "XMLRPCGROUPS",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "OFFLINE",
+      "package": "Optional communications",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "DIAGNOSTICS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "AVATARCOMMANDS",
+      "package": "Scene, terrain and viewer",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "SCENECOMMANDS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "READY",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "ROUTER",
+      "package": "Scripting and VM",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "PHYSICSCOMMANDS",
+      "package": "Physics and vehicles",
+      "milestoneEquivalentRange": [
+        1,
+        3
+      ],
+      "sizingBasis": "Narrow adapter/config/callback contract; 1\u20133 recent-sized milestones."
+    },
+    {
+      "id": "NATIVE-MODULES",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        8,
+        16
+      ],
+      "sizingBasis": "Several source/runtime/protocol paths, failure behavior and two-platform acceptance; 8\u201316 recent-sized milestones."
+    },
+    {
+      "id": "MONITORING",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "REMOTEADMIN",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "TOOLS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "VALIDATION",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "F-MODELS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-CAPS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-COLLECTIONS",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-CONSOLE",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-CONFIG",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-ARCHIVES",
+      "package": "Archives and rendering",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-NETUTIL",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "F-SCALARUTIL",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        3,
+        6
+      ],
+      "sizingBasis": "Feature boundary with happy/error/lifecycle and two-platform cases; 3\u20136 recent-sized milestones."
+    },
+    {
+      "id": "F-INTERFACES",
+      "package": "Operations and framework",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Absorbed/reference: no extra implementation budget."
+    },
+    {
+      "id": "FINAL",
+      "package": "Final integration",
+      "milestoneEquivalentRange": [
+        0,
+        0
+      ],
+      "sizingBasis": "Separately budgeted active-hour integration allowance."
+    }
+  ],
+  "domainTransferMultiplier": [
+    1.25,
+    2.0
+  ],
+  "finalIntegrationActiveHours": [
+    24,
+    60
+  ],
+  "forecastActiveHours": [
+    209.68549297879773,
+    669.6774492593751
+  ],
+  "calendarWeeksAtDailyActiveHours": {
+    "4": [
+      7.5,
+      23.9
+    ],
+    "8": [
+      3.7,
+      12.0
+    ],
+    "12": [
+      2.5,
+      8.0
+    ],
+    "24": [
+      1.2,
+      4.0
+    ]
+  },
+  "scope": "Full observable Windows/Linux parity, including original optional modules/providers and interoperability; macOS/ARM64 excluded. Equivalent native implementation allowed; no identical internal C# machinery requirement.",
+  "limitations": [
+    "Milestone equivalents are judgment sizing, not observed future work or a statistical confidence interval.",
+    "Recent sample is one scripting-heavy session, not representative coverage of every remaining domain.",
+    "Verification timestamps measure intervals between recorded completions; they do not prove uninterrupted model compute or capture work before phase27.",
+    "No automatic background execution is implied. Calendar scenarios require the stated active work hours every day.",
+    "No validated actual throughput yet for remaining external-provider integrations; access/waiting can extend elapsed time.",
+    "This estimate supersedes human engineer-day scenarios as the relevant planning model for AI delivery; it does not turn them into observed AI velocity."
+  ]
+}

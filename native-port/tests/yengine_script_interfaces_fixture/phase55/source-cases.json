@@ -1,0 +1,57 @@
+[
+  {
+    "name": "interface_repeated_object_roundtrip",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Box a;Box back;Reader first;Reader second;Reader restored;object boxed;integer result;integer after;default{state_entry(){a=new Box();first=a;second=a;boxed=first;restored=(Reader)boxed;back=(Box)first;llSleep(0.1);result=first.Read()+second.Read()+restored.Read()+back.n;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_distinct_tables",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer n=5;public integer Read():Reader{return n;}public integer Write():Writer{return n+1;}}Box a;Reader reader;Writer writer;Reader again;object boxed;integer result;integer after;default{state_entry(){a=new Box();reader=a;writer=a;boxed=writer;again=(Reader)boxed;llSleep(0.1);result=reader.Read()+writer.Write()+again.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_local_parameter_return",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Reader Echo(Reader p){Reader local=p;llSleep(0.1);return local;}Box a;Reader alias;Reader returned;integer result;integer after;default{state_entry(){a=new Box();alias=a;returned=Echo(alias);result=returned.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_null_object_roundtrip",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Reader empty;Reader casted;object boxed;integer after;default{state_entry(){boxed=empty;casted=(Reader)boxed;llSleep(0.1);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_null_to_class",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Reader empty;Box back;integer after;default{state_entry(){llSleep(0.1);back=(Box)empty;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_wrong_class",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}class Other{}Box a;Reader alias;Other back;integer after;default{state_entry(){a=new Box();alias=a;llSleep(0.1);back=(Other)alias;after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_object_to_class",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Box a;Reader alias;object boxed;Box back;integer after;default{state_entry(){a=new Box();alias=a;boxed=alias;llSleep(0.1);back=(Box)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_wrong_object",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Reader alias;object boxed;integer after;default{state_entry(){boxed=3;llSleep(0.1);alias=(Reader)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_missing_object_mapping",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}class Other{}Other a;Reader alias;object boxed;integer after;default{state_entry(){a=new Other();boxed=a;llSleep(0.1);alias=(Reader)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_post_restore_conversion",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Box a;Reader first;Reader again;Reader throughObject;object boxed;integer after;default{state_entry(){a=new Box();first=a;boxed=first;llSleep(0.1);again=a;throughObject=(Reader)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_null_class_conversion",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Box empty;Reader alias;object boxed;integer after;default{state_entry(){alias=(Reader)empty;boxed=alias;llSleep(0.1);after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

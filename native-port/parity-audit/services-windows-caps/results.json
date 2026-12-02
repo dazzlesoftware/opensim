@@ -1,0 +1,36 @@
+{
+  "binarySha256": "96f7da3f8b77b9d1eb56c40a3843ab321b93df77db4ff1db11bcfce25521cee8",
+  "requested": [
+    "GetObjectPhysicsData",
+    "GetObjectCost",
+    "ResourceCostSelected",
+    "HomeLocation",
+    "GroupMemberData",
+    "LandResources",
+    "AttachmentResources",
+    "NewFileAgentInventory",
+    "CopyInventoryFromNotecard",
+    "GetDisplayNames",
+    "CreateInventoryCategory",
+    "DispatchRegionInfo",
+    "EventQueueGet"
+  ],
+  "offered": [
+    "CreateInventoryCategory",
+    "DispatchRegionInfo",
+    "EventQueueGet"
+  ],
+  "notOffered": [
+    "GetObjectPhysicsData",
+    "GetObjectCost",
+    "ResourceCostSelected",
+    "HomeLocation",
+    "GroupMemberData",
+    "LandResources",
+    "AttachmentResources",
+    "NewFileAgentInventory",
+    "CopyInventoryFromNotecard",
+    "GetDisplayNames"
+  ],
+  "scope": "Explicit localhost switches set for HomeLocation, GroupMemberData, LandResources, AttachmentResources; defaults for BunchOfCaps handlers. Seed activation uses actual UDP arrival."
+}

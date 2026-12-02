@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "10actualoriginal source-generated vector/rotation/list array cases perOS; member/rank2/copy/Listconversion, strictnull/unbox/backingfaults,RHSyieldonce,staleownheap/externalrecompute and read-only physicalreference-pair observations. No backend field injection.",
+  "generatorSha256": "ee80a5e0cc83020dcafe48df45224ffca174fa232d43b76ff148d331c1c6ea4c",
+  "generatorAssemblySha256": "f5fd94e0617c99d9b07b8395f2ad4d93faf5ba09a18fedb6f4e76157107604c0",
+  "verifierSha256": "fa30ed74c19d333cc6e8c07ef589e5fb299133e9c60d597ac5c1d08d3839fb7b",
+  "originalBackendAssemblySha256": {
+    "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+    "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a"
+  },
+  "originalSourceSha256": {
+    "OpenSim/Region/ScriptEngine/YEngine/MMRScriptReduce.cs": "7830d49846c4050ec71af9b3e16c8b281a4b775b7842497f99a29787511c3c9d",
+    "OpenSim/Region/ScriptEngine/YEngine/MMRScriptCompValu.cs": "fdcdd217a80052b3f36f4cc16a41a680b10795b7adbc9374c3c211c17ba43705",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRHeapTracker.cs": "c04982ce71c32699438ad3e9aa5821a7262fe8ba65e6684db02171dec0489ef3",
+    "OpenSim/Region/ScriptEngine/Shared/LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781"
+  },
+  "platforms": {
+    "windows": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "cases": [
+        {
+          "name": "vector_rank_members_copy",
+          "sourceSha256": "9c87ce94842cc1c167b700c06aa927c68b96d47f582e0355ee0dc8e7225c9a55",
+          "objectSha256": "e25ecef9e977ff374265a60424a8e5076f64290dd03d48831cefc4f7257c00a0",
+          "snapshotSha256": "e7c884dd9b1900bc58c547dab2ad687fc5ba0d2d430c04d9ddda2883b48502f4",
+          "metadataSha256": "bf3bce096926af3b4a6188eef176aee1b9f08e0d1cd29945757a8f965b4d4a80",
+          "fault": null
+        },
+        {
+          "name": "vector_null_get",
+          "sourceSha256": "28deb0e1083844058d5f395844c5a99c3e81c23fded2232556c0c4395bc5301c",
+          "objectSha256": "48a75577491958ae64131ee795f9fa7f976d178707cf2334bcfea5f781d66399",
+          "snapshotSha256": "371765687052823f18fb7e20fd7f494bd55d1ce8c1e4bfd898e763c68e43679e",
+          "metadataSha256": "02cc264050d7ed1bebe155a767d8f28b0ebb2314166fbee953282ba12ca05568",
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          }
+        },
+        {
+          "name": "vector_rhs_yield_rebind",
+          "sourceSha256": "5206c9bc0999384271994647eeeb0eba5152b5c5c6c98c654ebdf364f0b0dd4b",
+          "objectSha256": "65decdbcd413164f9c5b1669b3576c1fa8f2a795f21400ee72ce2357e0883510",
+          "snapshotSha256": "59bbd9c7fb518db31b9f2333020054c816d0800f3a1c1fe46a9325b9c84940cb",
+          "metadataSha256": "f09c6a2ad528ff742b9a7fcbb850651d11488cc0e774775faa15524263009d0f",
+          "fault": null
+        },
+        {
+          "name": "vector_raw_double_cell",
+          "sourceSha256": "3df698176af54cb4d263ec3984d2100509a6171a63cfdf88a3f2ce3954d8b60b",
+          "objectSha256": "36fc40a907bb2d9e75b8243a320f2a6a35d7215a58e397c761847bddfa660632",
+          "snapshotSha256": "6981ab84dd471ded43be67452996b4040bdc64202b1033139f6015be95dab04d",
+          "metadataSha256": "396524e308073a21d320b7806d1210594385a0e04faa30165e12d311974b4929",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Double' to type 'Vector3'."
+          }
+        },
+        {
+          "name": "rotation_members_copy",
+          "sourceSha256": "a7e9cff81dece6b3936922f74df1cfa7355f22cca7c2ce7436677f885a4b83b6",
+          "objectSha256": "232056230e181da1f538ea0683b6a7b749b1537d345ef75123cfa0be1fa6f3aa",
+          "snapshotSha256": "df48bbb62287a21f3e76f722f15b065293937c96531442cc2b5471dffe0e3d80",
+          "metadataSha256": "2580ffb5b00a4a03f9359abb19148b50d40f1f39e2e4913eee55a41670885762",
+          "fault": null
+        },
+        {
+          "name": "rotation_null_get",
+          "sourceSha256": "e410ac6616dd80731808e5abc6771bd138d4d4cee2700e2e1be896ad32547bd8",
+          "objectSha256": "0c25350a401fb8407f9eca0f077c1cf011f3934a9f6c49aaf71a17cc31a31a5f",
+          "snapshotSha256": "730ec42a233cde2730e806ee41a8dcc87a8a2c0f51632cdfa52bd3cacfd8f429",
+          "metadataSha256": "bd7b83b66b8d06f47a2b08532f6f8ccf611f159a25d93d54bd95fb73f7f43d97",
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          }
+        },
+        {
+          "name": "rotation_wrong_backing",
+          "sourceSha256": "ec0e566db8de50b95bb4e1c5de22b51ef4a3ba6e745361560aff9b590d444daf",
+          "objectSha256": "9182916d6aa1a96ff4a4d36e36c79729f1e7df49a2f3515883df4e84a410ef5a",
+          "snapshotSha256": "5270fa6679ebbf9972f0ad65dba25526a96b0fc0ed4b71b33cc87d2d5ac6f457",
+          "metadataSha256": "77fd704f8e9ad6da2a0add6414bce01522af694da85310926e34a3bcda9e6ea4",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Int32[]' to type 'System.Object[]'."
+          }
+        },
+        {
+          "name": "list_null_get",
+          "sourceSha256": "8b54300aeaac993e42b9f393b9b497c7956fb8b2545f308ea6a3afc26b06169e",
+          "objectSha256": "0bbdf2469f95707f6c64cccb462ce47c3f88924b5ddccec7e0c49bd0d0b95400",
+          "snapshotSha256": "28b649bd129c83332c1ff3ef62d2323346dea92c49ff63d3ec8e9087c61d6f54",
+          "metadataSha256": "cf262d4c8dfcb0cfd0200089343787da1772acc0be032533cc50d91c532084ee",
+          "fault": null
+        },
+        {
+          "name": "list_alias_mutation_conversion_fault",
+          "sourceSha256": "aadd7235e05eee20c32c511ec92f68420731f05ab326fc4b6921e4a7f1286fea",
+          "objectSha256": "516b4a6fab67ee65190ed91b5e698b5d5124995dd1ac46609b106d420587eaa9",
+          "snapshotSha256": "af560d054609818b02c269ae97d2d1cd3b7e5b56b6387a65de7da7d40e620a89",
+          "metadataSha256": "1cf3cddeb0493b8f9eb2774939b580e8c9bca68d917847b76817842c24031316",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "invalid element 0 type list"
+          }
+        },
+        {
+          "name": "list_raw_string_cell",
+          "sourceSha256": "be5d65e18fd2333c9991eae8ad26cc3729ad11fb6dbe2ee7aa68533946c7b6b0",
+          "objectSha256": "167a44d6dc660d0098246975e1098f1b1f1cb82b4b27fd9d96f315116a5bec9d",
+          "snapshotSha256": "7e0016109780611ee45ea00e61e3b3336624cec9a0ab6a03bf9b0cb8500fd716",
+          "metadataSha256": "4954d7e0fef4372c0b76b94a9878b2e6c8ef0cb325e7763f4eb1bc951304c7b1",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.String' to type 'list'."
+          }
+        }
+      ]
+    },
+    "linux": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "cases": [
+        {
+          "name": "vector_rank_members_copy",
+          "sourceSha256": "9c87ce94842cc1c167b700c06aa927c68b96d47f582e0355ee0dc8e7225c9a55",
+          "objectSha256": "e25ecef9e977ff374265a60424a8e5076f64290dd03d48831cefc4f7257c00a0",
+          "snapshotSha256": "e7c884dd9b1900bc58c547dab2ad687fc5ba0d2d430c04d9ddda2883b48502f4",
+          "metadataSha256": "7e92d87df0e426d0360bae328f3ff4f4e16c028bbd1b0d49e3029083b038374c",
+          "fault": null
+        },
+        {
+          "name": "vector_null_get",
+          "sourceSha256": "28deb0e1083844058d5f395844c5a99c3e81c23fded2232556c0c4395bc5301c",
+          "objectSha256": "48a75577491958ae64131ee795f9fa7f976d178707cf2334bcfea5f781d66399",
+          "snapshotSha256": "371765687052823f18fb7e20fd7f494bd55d1ce8c1e4bfd898e763c68e43679e",
+          "metadataSha256": "beb459647f5d677dbe84d49b40e0510cd537155d246dd8a87e174c0277a9f856",
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          }
+        },
+        {
+          "name": "vector_rhs_yield_rebind",
+          "sourceSha256": "5206c9bc0999384271994647eeeb0eba5152b5c5c6c98c654ebdf364f0b0dd4b",
+          "objectSha256": "65decdbcd413164f9c5b1669b3576c1fa8f2a795f21400ee72ce2357e0883510",
+          "snapshotSha256": "59bbd9c7fb518db31b9f2333020054c816d0800f3a1c1fe46a9325b9c84940cb",
+          "metadataSha256": "5941c375fb730bd06cab20db00fb2a57c5d999598736a1e28c786e51c108c442",
+          "fault": null
+        },
+        {
+          "name": "vector_raw_double_cell",
+          "sourceSha256": "3df698176af54cb4d263ec3984d2100509a6171a63cfdf88a3f2ce3954d8b60b",
+          "objectSha256": "36fc40a907bb2d9e75b8243a320f2a6a35d7215a58e397c761847bddfa660632",
+          "snapshotSha256": "6981ab84dd471ded43be67452996b4040bdc64202b1033139f6015be95dab04d",
+          "metadataSha256": "e2a048406940bb0fe98fab76c4ffe8a084a4702c421e3969988fbcf2f3ff3aa0",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Double' to type 'Vector3'."
+          }
+        },
+        {
+          "name": "rotation_members_copy",
+          "sourceSha256": "a7e9cff81dece6b3936922f74df1cfa7355f22cca7c2ce7436677f885a4b83b6",
+          "objectSha256": "232056230e181da1f538ea0683b6a7b749b1537d345ef75123cfa0be1fa6f3aa",
+          "snapshotSha256": "df48bbb62287a21f3e76f722f15b065293937c96531442cc2b5471dffe0e3d80",
+          "metadataSha256": "f10017d0d29f1a1b693ad9ddecac0ffa349ae124101597075f32419bafadf0b0",
+          "fault": null
+        },
+        {
+          "name": "rotation_null_get",
+          "sourceSha256": "e410ac6616dd80731808e5abc6771bd138d4d4cee2700e2e1be896ad32547bd8",
+          "objectSha256": "0c25350a401fb8407f9eca0f077c1cf011f3934a9f6c49aaf71a17cc31a31a5f",
+          "snapshotSha256": "730ec42a233cde2730e806ee41a8dcc87a8a2c0f51632cdfa52bd3cacfd8f429",
+          "metadataSha256": "ffe498172359df9db001e18e294b173ffd5c6b738f3998d1c3236127a57852b3",
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "Object reference not set to an instance of an object."
+          }
+        },
+        {
+          "name": "rotation_wrong_backing",
+          "sourceSha256": "ec0e566db8de50b95bb4e1c5de22b51ef4a3ba6e745361560aff9b590d444daf",
+          "objectSha256": "9182916d6aa1a96ff4a4d36e36c79729f1e7df49a2f3515883df4e84a410ef5a",
+          "snapshotSha256": "5270fa6679ebbf9972f0ad65dba25526a96b0fc0ed4b71b33cc87d2d5ac6f457",
+          "metadataSha256": "81a8a4bf9641a898475a9fdf149f2a45e5209344e82be71ba3c08f3e303056cb",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.Int32[]' to type 'System.Object[]'."
+          }
+        },
+        {
+          "name": "list_null_get",
+          "sourceSha256": "8b54300aeaac993e42b9f393b9b497c7956fb8b2545f308ea6a3afc26b06169e",
+          "objectSha256": "0bbdf2469f95707f6c64cccb462ce47c3f88924b5ddccec7e0c49bd0d0b95400",
+          "snapshotSha256": "28b649bd129c83332c1ff3ef62d2323346dea92c49ff63d3ec8e9087c61d6f54",
+          "metadataSha256": "8f85d73c70cce10602a1a041741a4bcf20f646546fd64e55bac6d331337b018c",
+          "fault": null
+        },
+        {
+          "name": "list_alias_mutation_conversion_fault",
+          "sourceSha256": "aadd7235e05eee20c32c511ec92f68420731f05ab326fc4b6921e4a7f1286fea",
+          "objectSha256": "516b4a6fab67ee65190ed91b5e698b5d5124995dd1ac46609b106d420587eaa9",
+          "snapshotSha256": "af560d054609818b02c269ae97d2d1cd3b7e5b56b6387a65de7da7d40e620a89",
+          "metadataSha256": "1e80e48300e187b5fdb3057a5f2ec73a45ee1b875aeccf95bd7e136e0ad7457d",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "invalid element 0 type list"
+          }
+        },
+        {
+          "name": "list_raw_string_cell",
+          "sourceSha256": "be5d65e18fd2333c9991eae8ad26cc3729ad11fb6dbe2ee7aa68533946c7b6b0",
+          "objectSha256": "167a44d6dc660d0098246975e1098f1b1f1cb82b4b27fd9d96f315116a5bec9d",
+          "snapshotSha256": "7e0016109780611ee45ea00e61e3b3336624cec9a0ab6a03bf9b0cb8500fd716",
+          "metadataSha256": "2a14f1002ad88dba86f838c7944670f232c78b5ac8fc74b0cd706e5a72cb7b5b",
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.String' to type 'list'."
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Allaggregatewrappers useSystem.Object[] backing initializednull. Vector/rotationGetnull unboxfaults NullReference; listGetnull succeeds.",
+    "TypedSet and shallowArrayCopy leaveOWNledgerconstructor-only:vectorrank2input8/copyrank1=4 vs104/100external;rotation2 live4vsexternal68;List1 live4vsexternal16.",
+    "Vectorrank2 rowmajorLength4/dim1=2/Index(1,0)=2; ArrayCopytoflat andArray2List preserveVectorboxaliases live.",
+    "VectorcompoundRHSyieldrebind evaluatesRightonce beforeIndexonce(order21), updatesnewinput101/202/303 andkeepsoldalias4/5/6.",
+    "Vector/Rotationboxes input.obj/copy.obj/Array2List output/globalObject aliasesretainlive, splitonexternalmigration; class/backingaliasesremain.",
+    "Listappend += clones/rebindssharedvariable; array-heldList remainslength1 andprevious/copyreferencesame, sharedlength3aftertwoappends. InnerSDKIntboxalias shared.data0/previous.data0 splits externally whileListreferencealiasesremain.",
+    "RawDoublecell VectorGet failsDouble->Vector3; Stringcell ListGet failsString->list; wrongInt[]backingaggregateGet failsInt32[]->Object[]; Array2List Listcellsreject."
+  ],
+  "observerHistory": "Initialsourcecaptures preserved; finalcomplete observers add read-only class/backing/ListData referencepairs and source postresume identity flags. Authoritativefolders windows-complete/linux-complete.",
+  "pending": [
+    "No native aggregate-array execution/parity claim.",
+    "No defaultidentitynormalization beyondmeasuredunitrotations or arbitraryaggregatearrayranks/heaplimits.",
+    "No macOS/ARM64 checks."
+  ]
+}

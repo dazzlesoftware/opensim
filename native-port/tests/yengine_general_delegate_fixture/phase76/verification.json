@@ -1,0 +1,722 @@
+{
+  "scope": "Original backend only, named Callback(integer), plain global receiver and real argument/callee scheduling. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "acceptedSources": 8,
+  "originalCaptures": 8,
+  "originalFreshImports": 8,
+  "normalTerminalRuns": 8,
+  "compileRejects": 10,
+  "observedArgumentOrder": "Evaluate and resume argument before loading the plain global delegate receiver. Null check/Invoke fault follows argument completion.",
+  "nullFault": {
+    "type": "System.NullReferenceException",
+    "message": "Object reference not set to an instance of an object."
+  },
+  "truthConversion": "Callback to bool rejected by original compiler; same declared Callback equality accepted and true for aliases.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "null_constant",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "result": 0,
+        "trace": 0
+      },
+      "final": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "result": 0,
+        "trace": 0
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "bc956c1fb051299eeed3e2e719458e67169663e8c6eaf476959be487882c1866",
+      "metadataSha256": "0316bde7aa75de2d054ce9fc8d4ccc9174d14504126d4ede67d0308a4629dda9",
+      "initialFrames": []
+    },
+    {
+      "platform": "windows",
+      "name": "null_sideeffect_argument",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "af247e0958201c2be90c24e9d425b2953782e3f588c9178140162709db1c4992",
+      "metadataSha256": "11d692bdaa4c3d53f98e3f26ff684bedf2447bfb5ed197aabf04038e8939c19b",
+      "initialFrames": []
+    },
+    {
+      "platform": "windows",
+      "name": "null_argument_sleep",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 12
+      },
+      "initialFault": null,
+      "resumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "liveResumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "sourceSha256": "68d175bc3ba12dbf498df24f04065596ce7a9242728bcbc668666c9547d5f9f1",
+      "metadataSha256": "5d87587bd79da5ce4034e040a889b8d4ff56fab97581a86211d5b1d7a90dcc3e",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "72c26e5f2b5143690cceba902fa6e4cd95c9d75f2c106f376ff12900cb03e2d0",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "null_argument_sets_receiver",
+      "captured": false,
+      "initial": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 13
+      },
+      "final": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 13
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "843d773600ed2d7db4ebcbbbf2cc3fdb846d957662dc5dc79c0aa04e2b135ab8",
+      "metadataSha256": "241aabd4a1e893ffd73cbc4bf622de0295fa52ae239e509d58707969b7ae1d49",
+      "initialFrames": []
+    },
+    {
+      "platform": "windows",
+      "name": "nonnull_argument_clears_receiver",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "7d46671791db2bccfe9a59ed20b9c3d33e33096c7e2a3e4063d657985381cf34",
+      "metadataSha256": "9fd814f69138474cf21ce30daa2501da12e7623c635a5833f1d6250d71fb0504",
+      "initialFrames": []
+    },
+    {
+      "platform": "windows",
+      "name": "nonnull_argument_sleep_clears_receiver",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 12
+      },
+      "initialFault": null,
+      "resumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "liveResumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "sourceSha256": "a5c7094e598b3b35e75332f3d059d6a01c8441763841979e848235b0344b480c",
+      "metadataSha256": "bb281aa892ff200d0b07da1439e8c3014814b2e07448305b4e660663d137c175",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "804581bc8423ff3db23ecd95c444879adb9f52294280b38708b0e2c6bf334a12",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "nonnull_equality",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "equal": 1,
+        "result": 0,
+        "trace": 0,
+        "truth": 0
+      },
+      "final": {
+        "after": 1,
+        "args": 0,
+        "calls": 1,
+        "equal": 1,
+        "result": 5,
+        "trace": 0,
+        "truth": 0
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "6937cbfb93777442b57debdfdcf7cfbad862bcd15938806ce4b580d27abd7637",
+      "metadataSha256": "4bd9eaafa0ed2ff9113bf25f41344b5b068aa9c0ca8d0d25d46c9c4cf8de233f",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "7b6ee6408e52081a12b2c81369c21d9328ed4a658e2855e6c4050536783e20d5",
+      "freshMetadataSha256": "f67e0b7a83e531210689b409594eec68d54d742378843d9a9d6cf62e3b7fe07d",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "null_sleep_argument_sets_receiver",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 123
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "c4f13f6e8f218884673e3a0fd38b5806b83fddc0bcf415ad9b787d6a48c9de94",
+      "metadataSha256": "193bdcce47f70bfb802b11552dc1ced4b7f34efd8ba00e99fd601e46f6ed4c26",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "939bfd5525de829f86f97bcb5ee30f0fa007e060a064571816a0ac4d2661f155",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "null_constant",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "result": 0,
+        "trace": 0
+      },
+      "final": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "result": 0,
+        "trace": 0
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "bc956c1fb051299eeed3e2e719458e67169663e8c6eaf476959be487882c1866",
+      "metadataSha256": "d715e1a234bc22667d1eecf2af33da31af58fe07ea187bf6e81c94497af870fa",
+      "initialFrames": []
+    },
+    {
+      "platform": "linux",
+      "name": "null_sideeffect_argument",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "af247e0958201c2be90c24e9d425b2953782e3f588c9178140162709db1c4992",
+      "metadataSha256": "886bee64dc0c9d15abb39907c6c6f6e026403652f86aa9892f482c2b97f794d5",
+      "initialFrames": []
+    },
+    {
+      "platform": "linux",
+      "name": "null_argument_sleep",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 12
+      },
+      "initialFault": null,
+      "resumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "liveResumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "sourceSha256": "68d175bc3ba12dbf498df24f04065596ce7a9242728bcbc668666c9547d5f9f1",
+      "metadataSha256": "3b32fec02c0b8e80dc7820049059f8bf19a1f42560ec22fff7ae296ac881a05d",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "4a7321478cc30191e752f6488ec6d5bd31712ce4554ad3e47246a9d6a04e314a",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "null_argument_sets_receiver",
+      "captured": false,
+      "initial": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 13
+      },
+      "final": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 13
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "843d773600ed2d7db4ebcbbbf2cc3fdb846d957662dc5dc79c0aa04e2b135ab8",
+      "metadataSha256": "165e03c234f1c76039aa74e7b62d390a2f7e0ea98a127c6d1ec9c346a5705dda",
+      "initialFrames": []
+    },
+    {
+      "platform": "linux",
+      "name": "nonnull_argument_clears_receiver",
+      "captured": false,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "initialFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "7d46671791db2bccfe9a59ed20b9c3d33e33096c7e2a3e4063d657985381cf34",
+      "metadataSha256": "5a2f4c19c2058dbfb377cd0ffb0d9e9b53887c5d4d622e19c314bb7abe96c658",
+      "initialFrames": []
+    },
+    {
+      "platform": "linux",
+      "name": "nonnull_argument_sleep_clears_receiver",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 12
+      },
+      "initialFault": null,
+      "resumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "liveResumeFault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "sourceSha256": "a5c7094e598b3b35e75332f3d059d6a01c8441763841979e848235b0344b480c",
+      "metadataSha256": "508de1611271660fe4f9a8c0fc2a50356a79a683f86c5b9226cc3bbd624ff5e5",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "b00517bfb57843b53078962159ea8c846e7282e3d1e1f430c5b45030229919ac",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "nonnull_equality",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 0,
+        "calls": 0,
+        "equal": 1,
+        "result": 0,
+        "trace": 0,
+        "truth": 0
+      },
+      "final": {
+        "after": 1,
+        "args": 0,
+        "calls": 1,
+        "equal": 1,
+        "result": 5,
+        "trace": 0,
+        "truth": 0
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "6937cbfb93777442b57debdfdcf7cfbad862bcd15938806ce4b580d27abd7637",
+      "metadataSha256": "e0daf88addb63e46a2c24fbeb93634fe13cf1c0f4da18a9f87997590657ef806",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "7b6ee6408e52081a12b2c81369c21d9328ed4a658e2855e6c4050536783e20d5",
+      "freshMetadataSha256": "e50bb6a6c38a27c52952e8aaae40d8a9d9043d6e6aca626d09be032cde1bd63e",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "null_sleep_argument_sets_receiver",
+      "captured": true,
+      "initial": {
+        "after": 0,
+        "args": 1,
+        "calls": 0,
+        "result": 0,
+        "trace": 1
+      },
+      "final": {
+        "after": 1,
+        "args": 1,
+        "calls": 1,
+        "result": 5,
+        "trace": 123
+      },
+      "initialFault": null,
+      "resumeFault": null,
+      "liveResumeFault": null,
+      "sourceSha256": "c4f13f6e8f218884673e3a0fd38b5806b83fddc0bcf415ad9b787d6a48c9de94",
+      "metadataSha256": "649bb2c0ef970f2c2b3ed482d541a153b25c50210e00ba9ccf2fbd086d899efa",
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Arg()",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32"
+          ]
+        }
+      ],
+      "snapshotSha256": "0d2e0f4ead8bd08b590d8247df1e85b01a0145518a9e7105b928328c5e922839",
+      "freshMetadataSha256": "c625ba2f72027719b13d631e6ca82fba3d3401c8d7eb37248f1d82078e96c214",
+      "freshTerminalMatches": true,
+      "liveTerminalMatches": true
+    }
+  ],
+  "rejections": [
+    {
+      "platform": "windows",
+      "name": "nonnull_truth_equality",
+      "diagnostics": [
+        "illegal to cast from Callback to bool"
+      ],
+      "exception": null
+    },
+    {
+      "platform": "windows",
+      "name": "wrong_arity_zero",
+      "diagnostics": [],
+      "exception": {
+        "type": "System.Exception",
+        "message": "stack has integer(integer), expect Int32",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.StackDepth.ExpectedVsOnStack(Type ex, Type st, Boolean stBoxed) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 214\r\n   at OpenSim.Region.ScriptEngine.Yengine.StackDepth.Pop(ParameterInfo[] pis) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 74\r\n   at OpenSim.Region.ScriptEngine.Yengine.GraphNodeEmitExtMeth.ChainLin() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 1965\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCollector.Emit(Token errorAt, OpCode opcode, MethodInfo method) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 2453\r\n   at OpenSim.Region.ScriptEngine.Yengine.CompValu.CallPost(ScriptCodeGen scg, Token errorAt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCompValu.cs:line 201\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateACall(CompValu method, CompValu[] argRVals, Token call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4759\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValCall(TokenRValCall call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4688\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4035\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValOpBin(TokenRValOpBin token) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4124\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4051\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4006\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtRVal(TokenStmtRVal rValStmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 2501\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmt(TokenStmt stmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1855\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtBlock(TokenStmtBlock stmtBlock) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1906\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFuncBody(Boolean IsEventFunction) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1420\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateEventHandler(String statename, TokenDeclVar declFunc) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 997\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStateEventHandlers(String statename, TokenStateBody body) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 938\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.PerformCompilation() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 879\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen..ctor(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 206\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.CodeGen(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 151\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-controls-phase76-reference\\Reference.cs:line 520"
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "wrong_arity_two",
+      "diagnostics": [],
+      "exception": {
+        "type": "System.IndexOutOfRangeException",
+        "message": "Index was outside the bounds of the array.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateACall(CompValu method, CompValu[] argRVals, Token call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4706\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValCall(TokenRValCall call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4688\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4035\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValOpBin(TokenRValOpBin token) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4124\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4051\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4006\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtRVal(TokenStmtRVal rValStmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 2501\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmt(TokenStmt stmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1855\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtBlock(TokenStmtBlock stmtBlock) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1906\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFuncBody(Boolean IsEventFunction) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1420\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateEventHandler(String statename, TokenDeclVar declFunc) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 997\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStateEventHandlers(String statename, TokenStateBody body) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 938\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.PerformCompilation() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 879\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen..ctor(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 206\r\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.CodeGen(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 151\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-controls-phase76-reference\\Reference.cs:line 520"
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "wrong_parameter_string",
+      "diagnostics": [
+        "must explicitly cast from string to integer"
+      ],
+      "exception": null
+    },
+    {
+      "platform": "windows",
+      "name": "wrong_method_parameter",
+      "diagnostics": [
+        "illegal to cast from $anondel$integer(string) to Callback"
+      ],
+      "exception": null
+    },
+    {
+      "platform": "linux",
+      "name": "nonnull_truth_equality",
+      "diagnostics": [
+        "illegal to cast from Callback to bool"
+      ],
+      "exception": null
+    },
+    {
+      "platform": "linux",
+      "name": "wrong_arity_zero",
+      "diagnostics": [],
+      "exception": {
+        "type": "System.Exception",
+        "message": "stack has integer(integer), expect Int32",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.StackDepth.ExpectedVsOnStack(Type ex, Type st, Boolean stBoxed) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 214\n   at OpenSim.Region.ScriptEngine.Yengine.StackDepth.Pop(ParameterInfo[] pis) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 74\n   at OpenSim.Region.ScriptEngine.Yengine.GraphNodeEmitExtMeth.ChainLin() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 1965\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCollector.Emit(Token errorAt, OpCode opcode, MethodInfo method) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCollector.cs:line 2453\n   at OpenSim.Region.ScriptEngine.Yengine.CompValu.CallPost(ScriptCodeGen scg, Token errorAt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCompValu.cs:line 201\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateACall(CompValu method, CompValu[] argRVals, Token call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4759\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValCall(TokenRValCall call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4688\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4035\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValOpBin(TokenRValOpBin token) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4124\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4051\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4006\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtRVal(TokenStmtRVal rValStmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 2501\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmt(TokenStmt stmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1855\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtBlock(TokenStmtBlock stmtBlock) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1906\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFuncBody(Boolean IsEventFunction) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1420\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateEventHandler(String statename, TokenDeclVar declFunc) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 997\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStateEventHandlers(String statename, TokenStateBody body) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 938\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.PerformCompilation() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 879\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen..ctor(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 206\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.CodeGen(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 151\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-controls-phase76-reference\\Reference.cs:line 520"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "wrong_arity_two",
+      "diagnostics": [],
+      "exception": {
+        "type": "System.IndexOutOfRangeException",
+        "message": "Index was outside the bounds of the array.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateACall(CompValu method, CompValu[] argRVals, Token call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4706\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValCall(TokenRValCall call) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4688\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4035\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRValOpBin(TokenRValOpBin token) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4124\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal, TokenType[] argsig) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4051\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFromRVal(TokenRVal rVal) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 4006\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtRVal(TokenStmtRVal rValStmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 2501\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmt(TokenStmt stmt) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1855\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStmtBlock(TokenStmtBlock stmtBlock) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1906\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateFuncBody(Boolean IsEventFunction) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 1420\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateEventHandler(String statename, TokenDeclVar declFunc) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 997\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.GenerateStateEventHandlers(String statename, TokenStateBody body) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 938\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.PerformCompilation() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 879\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen..ctor(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 206\n   at OpenSim.Region.ScriptEngine.Yengine.ScriptCodeGen.CodeGen(TokenScript tokenScript, BinaryWriter objFileWriter, String sourceHash) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\MMRScriptCodeGen.cs:line 151\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-controls-phase76-reference\\Reference.cs:line 520"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "wrong_parameter_string",
+      "diagnostics": [
+        "must explicitly cast from string to integer"
+      ],
+      "exception": null
+    },
+    {
+      "platform": "linux",
+      "name": "wrong_method_parameter",
+      "diagnostics": [
+        "illegal to cast from $anondel$integer(string) to Callback"
+      ],
+      "exception": null
+    }
+  ],
+  "provenance": {
+    "generatorSha256": "20c10dc4c2db1584f675633b531dc7d2a48273064a55c8a6622d8bdfb7c33e77",
+    "generatorAssemblySha256": "baa9c7d80e22adc76dbd7c8212c51b093c6edb342fe61164498c42350b8dd72e",
+    "originalYengineAssemblySha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "originalRuntimeSourceSha256": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00"
+  },
+  "limitations": [
+    "No computed/local/field delegate receiver argument-order generalization.",
+    "Wrong arity original diagnostics include compiler exceptions; these are not successful source compilation.",
+    "Fresh outputs for uncaptured sources are repeated normal controls, excluded from fresh-import count.",
+    "Initial syntax attempts retained separately and excluded from final counts."
+  ]
+}

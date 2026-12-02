@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 3,
+  "sourceRuns": 6,
+  "freshProcessImports": 6,
+  "runtime": ".NET 8.0.34",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "Unchanged original source associative deletion and reinsertion with nontransitive Int32 comparer; exact live/production migration ordering and existing/missing lookups.",
+  "findings": [
+    "Delete missing key still performs original red-black rebalancing. After missing2/deleteMAX/reinsertMAX, MIN remains enumerated but Get(MIN) returns null live.",
+    "Production migration rebuild makes MIN reachable again.",
+    "Delete/reinsert MIN or zero preserves count5/own104 and exact original enumeration transitions."
+  ],
+  "pending": [
+    "Native parity",
+    "Broader deletion/permutation/comparator families"
+  ],
+  "generatorSha256": "07127d783846c69e23426ddd44c47e45005baca4330852a983bf2135eb07f644",
+  "assemblySha256": "505bcee726a93e656060b9bf8b89188a33acc8c4d0136b0081243dbfa9606b39",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "verifierSha256": "8d93178fa7f85fe00f3f986563d89728fea16ef4aab7db31dcf6f612c46c943a",
+  "originalArraySourceSha256": "356e3094b582efebfcc5503f6242153f0d3ea3c6ce804ff7fe6e84a5c27d390a",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "remove_min_reinsert",
+      "metadataSha256": "9fc0c0452f868d8df92005439b2f9a6ea6f35fb1c0c3c0ba99d0f08123497736",
+      "sourceSha256": "e1da1cdc64a9937bbe9f4bf29a707efbee4ac954fa4577d1af660ca8c8508b1a",
+      "objectSha256": "efd735a080f4c1ffeef3d062c12c84deb5995ba66d288f47099e220bd8458d71",
+      "snapshotSha256": "e12f699a26672dc6dbe244d7dafa5a9f2338c3e0f77b8d58e1b1d6a1c5d4c21d",
+      "liveOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "migratedOrder": [
+        0,
+        1,
+        2147483647,
+        -2147483648,
+        -1
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "remove_zero_reinsert",
+      "metadataSha256": "c9b16f03479d0d1931b3d311604215a9f3fdffc0ab1111096268716bc6ee9bcf",
+      "sourceSha256": "c71aac4bf116fd69976d2efc3570794c34cf71b4c968ff2a29cf64e00b6ae781",
+      "objectSha256": "4479f92d9ff9aaaa20defe204cea0800471603ade786fcfb37b5185f15cc9d5c",
+      "snapshotSha256": "90f1e3e1c7dfdf383c73fdb8b0580d070621e816dc2e677740754c72226bf5f5",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows",
+      "name": "missing_remove_max_reinsert",
+      "metadataSha256": "1e99be96459f7dc8e43efede9398a5600e4b0cbf8c8ee2ffd04ee1ba9f3dc3ce",
+      "sourceSha256": "6737c86abad56c8705a9c39b1572ddc46259569afbe91c4c8da997a88ac83fb3",
+      "objectSha256": "5d41bafa6ef363b39e2c732ce0f8b47656006761a4f6d0a5183d3d20286d600b",
+      "snapshotSha256": "1308405edd8dcef4755e948d5cd6fe634e950fc0a11c1504bffba250e2e2be99",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "remove_min_reinsert",
+      "metadataSha256": "dd4a462d62411d94ed50e4610b2d04522f2ea1e131d10bede4b645e9dae34ae9",
+      "sourceSha256": "e1da1cdc64a9937bbe9f4bf29a707efbee4ac954fa4577d1af660ca8c8508b1a",
+      "objectSha256": "efd735a080f4c1ffeef3d062c12c84deb5995ba66d288f47099e220bd8458d71",
+      "snapshotSha256": "e12f699a26672dc6dbe244d7dafa5a9f2338c3e0f77b8d58e1b1d6a1c5d4c21d",
+      "liveOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "migratedOrder": [
+        0,
+        1,
+        2147483647,
+        -2147483648,
+        -1
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "remove_zero_reinsert",
+      "metadataSha256": "4529c904e06b3e54807760c0a37657ef9420bfa4c3dc76336dd99c87a63d6b2c",
+      "sourceSha256": "c71aac4bf116fd69976d2efc3570794c34cf71b4c968ff2a29cf64e00b6ae781",
+      "objectSha256": "4479f92d9ff9aaaa20defe204cea0800471603ade786fcfb37b5185f15cc9d5c",
+      "snapshotSha256": "90f1e3e1c7dfdf383c73fdb8b0580d070621e816dc2e677740754c72226bf5f5",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "linux",
+      "name": "missing_remove_max_reinsert",
+      "metadataSha256": "d24f7f5209047a043f66a42654d09e2752d05669c555620dcda2bfbb55c6a7ba",
+      "sourceSha256": "6737c86abad56c8705a9c39b1572ddc46259569afbe91c4c8da997a88ac83fb3",
+      "objectSha256": "5d41bafa6ef363b39e2c732ce0f8b47656006761a4f6d0a5183d3d20286d600b",
+      "snapshotSha256": "1308405edd8dcef4755e948d5cd6fe634e950fc0a11c1504bffba250e2e2be99",
+      "liveOrder": [
+        -1,
+        0,
+        1,
+        2147483647,
+        -2147483648
+      ],
+      "migratedOrder": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2147483647
+      ],
+      "existingLookupsAllFound": true,
+      "missingLookupsNull": true
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "remove_min_reinsert",
+      "metadataSha256": "d0e1b806430e0a11556ffe27ab1135bb3f2544715aa5b760da26589ec8c16659",
+      "importedSnapshotSha256": "e12f699a26672dc6dbe244d7dafa5a9f2338c3e0f77b8d58e1b1d6a1c5d4c21d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "remove_zero_reinsert",
+      "metadataSha256": "f6289125fcf332525f340ce7ab5d9c48341ea0951e3ebe956a67028799673820",
+      "importedSnapshotSha256": "90f1e3e1c7dfdf383c73fdb8b0580d070621e816dc2e677740754c72226bf5f5"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "missing_remove_max_reinsert",
+      "metadataSha256": "cf0e145926b2b86924ca10abd0edc562b2061dd6fe1f25ad95e85f8cfde4b046",
+      "importedSnapshotSha256": "1308405edd8dcef4755e948d5cd6fe634e950fc0a11c1504bffba250e2e2be99"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "remove_min_reinsert",
+      "metadataSha256": "5520772473583c19337203be4557494bea7d28e9357074d047263ba2cbaedc26",
+      "importedSnapshotSha256": "e12f699a26672dc6dbe244d7dafa5a9f2338c3e0f77b8d58e1b1d6a1c5d4c21d"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "remove_zero_reinsert",
+      "metadataSha256": "574c20908eb67acaf41098771d1d172db7cdda9e5c37fc65b6dba63983e7205b",
+      "importedSnapshotSha256": "90f1e3e1c7dfdf383c73fdb8b0580d070621e816dc2e677740754c72226bf5f5"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "missing_remove_max_reinsert",
+      "metadataSha256": "171dd92f617fa279be273a59bac0567d46074c1208356a70f78d74bbb8722d17",
+      "importedSnapshotSha256": "1308405edd8dcef4755e948d5cd6fe634e950fc0a11c1504bffba250e2e2be99"
+    }
+  ]
+}

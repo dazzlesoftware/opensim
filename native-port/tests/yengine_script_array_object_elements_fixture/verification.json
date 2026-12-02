@@ -1,0 +1,718 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "generatorSha256": "516e0b029cf18e65b2947bddf3064cf659f5f1662b6fb17cd454be83520fa385",
+  "generatorAssemblySha256": "a97f72042130f55ea3e8f1578739e820311ef7889744fae9ff06ccba007008b1",
+  "decoderSha256": "a761826b1c9f1c97398ff14298fccce94a12f782fe301c445eb0435edd7afc0f",
+  "verifierSha256": "95631c96844f772eced5b6927465d72d3933292e7b0ef11ffd5186f56f3c8f55",
+  "platforms": {
+    "windows": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "sourceCaptures": 8,
+      "sourceResumeFaults": 2,
+      "structuralCycleObservations": 2,
+      "cases": [
+        {
+          "name": "object_default",
+          "sourceHash": "57533E90B5BF6C75F5A414B3719DF734",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "1112b0fe35eb4eb5ee869bc79d263964a541ed3eab88acf2c951614037c6dbbb",
+            "cycle-structural-observations.json": "d22757e1df9c10297c2e2ddbbb36dae7f90f5489976d1e5ceeb90899accfe963",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "70647f94c2a7f4266145b852838bc81dd11b9983ecaa366a6813130d17388ed1",
+            "original.il.txt": "3874258d94c2fb4d121220d8b126b7fe4f169368ed7d70ae2e1ce1a3628324e5",
+            "original.yobj": "3fa9ce514035e7ab37d4ebb69bbece3c883c248600959005dda5e4392cf3ee01",
+            "permissive-control.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "snapshot.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "source.lsl": "b37a10a7bbed03da7e77591c4b49d8ce21fa71c8c39c827b49151b4e87316b36"
+          }
+        },
+        {
+          "name": "object_scalars",
+          "sourceHash": "0AAE95DDAEE54EA0359E7F518782021B",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 146
+            },
+            "live_resume": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 146
+            }
+          },
+          "files": {
+            "cache_key.txt": "aa03487a505564602dcf55d9d9ba439953b323a99518ce073a8af44d9b464385",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "0c571b60585cb0d003b61936cba57fa1135154556b51e6e6b3479b0eb5c39d14",
+            "original.il.txt": "f448c99858163b6fe34e6b093c5d6e2788de8df877926848113204124f8988f5",
+            "original.yobj": "107495eb087193a11980e9d5802705c520d7b91630d05883968b62935c4588a4",
+            "permissive-control.bin": "dcb56ba2a8e8ed4ef3502426512570e442a3258c7ac8bf36edb87af78cd2cf58",
+            "snapshot.bin": "dcb56ba2a8e8ed4ef3502426512570e442a3258c7ac8bf36edb87af78cd2cf58",
+            "source.lsl": "923c12cc25ec60a6aea5dba3fc30435a9183b2d79f3ecd9cee003a61d3bbd16c"
+          }
+        },
+        {
+          "name": "object_shared",
+          "sourceHash": "CD0BA345D30DC5B57A8595633E1A08F1",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 64
+            },
+            "live_resume": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 64
+            }
+          },
+          "files": {
+            "cache_key.txt": "92acca1205559eef59cd254f3a6ff3251fc6816e50f9c498d0a9abb1e3fb52cb",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "811944539c18c558e556263640b844ee3747b3726bfadaba9e406d7060cb0d70",
+            "original.il.txt": "991eeaf47e23c557eb0f57f0c7117b0c46ad6e821f92dadbfbffd991c72bf1ff",
+            "original.yobj": "e127ca9f431358bc709d9b5d6992e1be9efa11c5c1c295ea6c4b3aee34b9deab",
+            "permissive-control.bin": "e2434d673a8203a38e8dff64caf07396011e395fe78dc641bc8c20bb8c3f9ac0",
+            "snapshot.bin": "e2434d673a8203a38e8dff64caf07396011e395fe78dc641bc8c20bb8c3f9ac0",
+            "source.lsl": "6ecc2d74801980424b02a088aa963c77c556d7dea1dbaa83144db9e24717e177"
+          }
+        },
+        {
+          "name": "object_mutate",
+          "sourceHash": "0EFCFB0AF6787B7558F91F75AA0B8ED0",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 16,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 16,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "9315f94f1c5ec293568a8fd94bed738da1c2208faa98d90085a2f346f1585893",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "6dbf44b8ad392f4dcd01e67a13ca16c7903a65f9f9e484f779400853ad55ce23",
+            "original.il.txt": "9d2311040affafacb2cff9fc830f4b402faf36e373c4e70a2d39951fd705fca5",
+            "original.yobj": "3bfc2ae62a30aa9cb7c2a8948f74ba008968665929a6b7d7235f25be13f16262",
+            "permissive-control.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "snapshot.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "source.lsl": "a39512aa257a202f4c2fd2a2a0ae71239cc1f5e80ab91d8c4f0e6677be83ddfd"
+          }
+        },
+        {
+          "name": "object_jagged",
+          "sourceHash": "23374D6AEF5418A7A429F61762FF4A9C",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "73f1988eaf800e2e14982a6615a0206a684116d37e54a761b1b8cb4f66a4df7d",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "5c043c6994fc756af68a06719e255e099c231c460d4e6037a8d192bcf4a20baf",
+            "original.il.txt": "5e7fd8ee67d4f8418a0ef16ca43311312b12f2ea73eb2278ac707dfbc2de1ea6",
+            "original.yobj": "604a1c161c575114c7730072c6d4f0b1497c10503fbb83c9a16c284a1b293248",
+            "permissive-control.bin": "be7a5424dd59138d5a974efeca54ea8bf01466a5830c130c3e03d2c5d90ca7ea",
+            "snapshot.bin": "be7a5424dd59138d5a974efeca54ea8bf01466a5830c130c3e03d2c5d90ca7ea",
+            "source.lsl": "ca389c567a6bb455699d70ef3059a370aeec18b99b3339b988b82c433e23ca33"
+          }
+        },
+        {
+          "name": "object_conversions",
+          "sourceHash": "3044BB2B92E805561D1300A68E4615E4",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 42,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 42,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "93538747685066e34d9c80901b16d1891bdfe794691cf29b9dedb2219c6ae82e",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "63def188422cdabb43130b74c87fb5d5e286caa1bc459650b6bbd2eb0d4e841f",
+            "original.il.txt": "a8bbb79976f4ac4122df1bd9c09b67dfca4a4f481c51e60b25d89a719319ab3d",
+            "original.yobj": "0b6fc68e07b8060762d841d9174c42066f78692c1d5ebdbe7259bf32e4df1d73",
+            "permissive-control.bin": "a71db0120d571a48b2e62e0f951c564d51af960b46bfd0ba4a894fbb6afc425c",
+            "snapshot.bin": "a71db0120d571a48b2e62e0f951c564d51af960b46bfd0ba4a894fbb6afc425c",
+            "source.lsl": "dd31bf329b079b2f1643d8e67641d27505dbf4d7f299846fc99840570e46bed4"
+          }
+        },
+        {
+          "name": "object_null_list_fault",
+          "sourceHash": "4878B993AB8746C5BB92E9F8FB860A61",
+          "snapshotClassDefinitions": 1,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "null element 0"
+          },
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "7033d3ed093a98202f9e1d6675adc14b5ca630fa28cd2d46a294ad8468894fcd",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "e31f627c3f16f30f2f8862443f44bc176dffb20a24370780b7428c30eb06c800",
+            "original.il.txt": "6e47f1debfba766852e838bc5f2a653fee4e48308d5e05824c0258f0770f480f",
+            "original.yobj": "4dbae2ebd1ce9bbc4f88b8c0e86083330b847560330656f48482423b980f9a22",
+            "permissive-control.bin": "12c668675c237c1eee1fa84939d74e6b41f459f3b5d6d744caf32cb6c8d3dbbb",
+            "snapshot.bin": "12c668675c237c1eee1fa84939d74e6b41f459f3b5d6d744caf32cb6c8d3dbbb",
+            "source.lsl": "1ddb30507cf0c7fa01505fc142761d85f4f105210ca25895cc8f98b5a6d9fd42"
+          }
+        },
+        {
+          "name": "object_wrong_backing_fault",
+          "sourceHash": "CB6EEF8BD091CC13B27EB16AE28DBD5D",
+          "snapshotClassDefinitions": 1,
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.String' to type 'System.Object[]'."
+          },
+          "stages": {
+            "initial": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "after_load": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "live_resume": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "final": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            }
+          },
+          "files": {
+            "cache_key.txt": "771c94d29f8fccb77dac297e2e00adfb2a18f4c1c7ab159876d5f2da2f554500",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "0107aa8512593ccd2888a7cc67a733f72d9f17ae7b04d0b888936b73c946bdca",
+            "original.il.txt": "925e4c314ea2bd56f3be7441d29a1303fc670195bf67df2ae399f728b13d1e9a",
+            "original.yobj": "c428d6580416941555571dd8e3dd1d97e6248a5ee87410a8ce98862aa72f1247",
+            "permissive-control.bin": "175fdf03dac90e0dc274497966ed24350d4afdd29a5102bc2e84644cc3f74304",
+            "snapshot.bin": "175fdf03dac90e0dc274497966ed24350d4afdd29a5102bc2e84644cc3f74304",
+            "source.lsl": "d93dad5808307db14e207d11870617c7e95f70dfe60fb18044a86193052b921c"
+          }
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "sourceCaptures": 8,
+      "sourceResumeFaults": 2,
+      "structuralCycleObservations": 2,
+      "cases": [
+        {
+          "name": "object_default",
+          "sourceHash": "57533E90B5BF6C75F5A414B3719DF734",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "1112b0fe35eb4eb5ee869bc79d263964a541ed3eab88acf2c951614037c6dbbb",
+            "cycle-structural-observations.json": "56eac7a72eb01f9f65b495b67ed1768edce3ba7ae13cf0142423e4a4bc932f26",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "35b7eb2f8c5d754b0b9258c86a7c528e9f63383d057f5cc0c99a98787892f0e2",
+            "original.il.txt": "9b1fed46dc7e72b9b176cdc1adfac23ed8246f8490cea56ac4e48359b30e96a2",
+            "original.yobj": "3fa9ce514035e7ab37d4ebb69bbece3c883c248600959005dda5e4392cf3ee01",
+            "permissive-control.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "snapshot.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "source.lsl": "b37a10a7bbed03da7e77591c4b49d8ce21fa71c8c39c827b49151b4e87316b36"
+          }
+        },
+        {
+          "name": "object_scalars",
+          "sourceHash": "0AAE95DDAEE54EA0359E7F518782021B",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 146
+            },
+            "live_resume": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 154,
+              "localHeap": 0,
+              "inputOwnHeap": 146
+            }
+          },
+          "files": {
+            "cache_key.txt": "aa03487a505564602dcf55d9d9ba439953b323a99518ce073a8af44d9b464385",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "7f97417924b022b4e856cbaccb15a35d319188d5edfffad8e02857460bf6a86b",
+            "original.il.txt": "74c4ab0909b0075d89b48dc9d1fea0e98958af672097b2a907ace8ea62895bda",
+            "original.yobj": "107495eb087193a11980e9d5802705c520d7b91630d05883968b62935c4588a4",
+            "permissive-control.bin": "dcb56ba2a8e8ed4ef3502426512570e442a3258c7ac8bf36edb87af78cd2cf58",
+            "snapshot.bin": "dcb56ba2a8e8ed4ef3502426512570e442a3258c7ac8bf36edb87af78cd2cf58",
+            "source.lsl": "923c12cc25ec60a6aea5dba3fc30435a9183b2d79f3ecd9cee003a61d3bbd16c"
+          }
+        },
+        {
+          "name": "object_shared",
+          "sourceHash": "CD0BA345D30DC5B57A8595633E1A08F1",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 64
+            },
+            "live_resume": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 114,
+              "localHeap": 0,
+              "inputOwnHeap": 64
+            }
+          },
+          "files": {
+            "cache_key.txt": "92acca1205559eef59cd254f3a6ff3251fc6816e50f9c498d0a9abb1e3fb52cb",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "fac87ac95d5f16e56f8d8850c342283e467b89a3e766c55322a1e6ae06810c9e",
+            "original.il.txt": "bb4e4fd447f4c45af8c2ef251e908a7ddf473d2e4a5cd70cc9533daaed94d1dd",
+            "original.yobj": "e127ca9f431358bc709d9b5d6992e1be9efa11c5c1c295ea6c4b3aee34b9deab",
+            "permissive-control.bin": "e2434d673a8203a38e8dff64caf07396011e395fe78dc641bc8c20bb8c3f9ac0",
+            "snapshot.bin": "e2434d673a8203a38e8dff64caf07396011e395fe78dc641bc8c20bb8c3f9ac0",
+            "source.lsl": "6ecc2d74801980424b02a088aa963c77c556d7dea1dbaa83144db9e24717e177"
+          }
+        },
+        {
+          "name": "object_mutate",
+          "sourceHash": "0EFCFB0AF6787B7558F91F75AA0B8ED0",
+          "snapshotClassDefinitions": 1,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 16,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 16,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "9315f94f1c5ec293568a8fd94bed738da1c2208faa98d90085a2f346f1585893",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "4ed679b06a015a1c4be54bab084e1a11d3d6f3269e4f4c37ff59a3d56c2c5eeb",
+            "original.il.txt": "08be665a7ae0c54dfa873b9c5f1e9c1b3099889648e7cd74ddf10f9413595184",
+            "original.yobj": "3bfc2ae62a30aa9cb7c2a8948f74ba008968665929a6b7d7235f25be13f16262",
+            "permissive-control.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "snapshot.bin": "a964984e6a60bc7d9f8bbb53849a9d5bab51af8e359d15f6c15da7be6f81ee60",
+            "source.lsl": "a39512aa257a202f4c2fd2a2a0ae71239cc1f5e80ab91d8c4f0e6677be83ddfd"
+          }
+        },
+        {
+          "name": "object_jagged",
+          "sourceHash": "23374D6AEF5418A7A429F61762FF4A9C",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 8,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "73f1988eaf800e2e14982a6615a0206a684116d37e54a761b1b8cb4f66a4df7d",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "05dd4d8fd3a3771ec8f6400158fd3307929b9b5947c161c629320fb76a3c4169",
+            "original.il.txt": "379c81695e5e9238531b9b0f938093de259681ab5abba959710f703a6d8e01cb",
+            "original.yobj": "604a1c161c575114c7730072c6d4f0b1497c10503fbb83c9a16c284a1b293248",
+            "permissive-control.bin": "be7a5424dd59138d5a974efeca54ea8bf01466a5830c130c3e03d2c5d90ca7ea",
+            "snapshot.bin": "be7a5424dd59138d5a974efeca54ea8bf01466a5830c130c3e03d2c5d90ca7ea",
+            "source.lsl": "ca389c567a6bb455699d70ef3059a370aeec18b99b3339b988b82c433e23ca33"
+          }
+        },
+        {
+          "name": "object_conversions",
+          "sourceHash": "3044BB2B92E805561D1300A68E4615E4",
+          "snapshotClassDefinitions": 2,
+          "fault": null,
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 42,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 42,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "93538747685066e34d9c80901b16d1891bdfe794691cf29b9dedb2219c6ae82e",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "db1dba5c10be3c1c3f1e31ac437098c609fc26047def9d00e59afb0c389580f0",
+            "original.il.txt": "e2469805d871a0d04739aeae6f329673ac2671e3babce3c51abfa0a99fbac4ad",
+            "original.yobj": "0b6fc68e07b8060762d841d9174c42066f78692c1d5ebdbe7259bf32e4df1d73",
+            "permissive-control.bin": "a71db0120d571a48b2e62e0f951c564d51af960b46bfd0ba4a894fbb6afc425c",
+            "snapshot.bin": "a71db0120d571a48b2e62e0f951c564d51af960b46bfd0ba4a894fbb6afc425c",
+            "source.lsl": "dd31bf329b079b2f1643d8e67641d27505dbf4d7f299846fc99840570e46bed4"
+          }
+        },
+        {
+          "name": "object_null_list_fault",
+          "sourceHash": "4878B993AB8746C5BB92E9F8FB860A61",
+          "snapshotClassDefinitions": 1,
+          "fault": {
+            "type": "System.NullReferenceException",
+            "message": "null element 0"
+          },
+          "stages": {
+            "initial": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "after_load": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "live_resume": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            },
+            "final": {
+              "globalHeap": 4,
+              "localHeap": 0,
+              "inputOwnHeap": 4
+            }
+          },
+          "files": {
+            "cache_key.txt": "7033d3ed093a98202f9e1d6675adc14b5ca630fa28cd2d46a294ad8468894fcd",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "80d4c93b5634b954123908a5ac6da66befd836601dbb0f7e75803d91c17445a0",
+            "original.il.txt": "2aa054e3fc4a60d6366254680f6d5150a34cba2a6085df1108d3a55d1e7c3bd2",
+            "original.yobj": "4dbae2ebd1ce9bbc4f88b8c0e86083330b847560330656f48482423b980f9a22",
+            "permissive-control.bin": "12c668675c237c1eee1fa84939d74e6b41f459f3b5d6d744caf32cb6c8d3dbbb",
+            "snapshot.bin": "12c668675c237c1eee1fa84939d74e6b41f459f3b5d6d744caf32cb6c8d3dbbb",
+            "source.lsl": "1ddb30507cf0c7fa01505fc142761d85f4f105210ca25895cc8f98b5a6d9fd42"
+          }
+        },
+        {
+          "name": "object_wrong_backing_fault",
+          "sourceHash": "CB6EEF8BD091CC13B27EB16AE28DBD5D",
+          "snapshotClassDefinitions": 1,
+          "fault": {
+            "type": "System.InvalidCastException",
+            "message": "Unable to cast object of type 'System.String' to type 'System.Object[]'."
+          },
+          "stages": {
+            "initial": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "after_load": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "live_resume": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            },
+            "final": {
+              "globalHeap": 14,
+              "localHeap": 0,
+              "inputOwnHeap": 14
+            }
+          },
+          "files": {
+            "cache_key.txt": "771c94d29f8fccb77dac297e2e00adfb2a18f4c1c7ab159876d5f2da2f554500",
+            "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+            "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+            "metadata.json": "6be25d12c1f6f7f7292a7a8c264b92e08aa22664d175d4959ef51d2a7c9b661b",
+            "original.il.txt": "f67cbe3dc445c01fe5b7c71775213a451abec0987705a143dd9d2c0f8d060f1a",
+            "original.yobj": "c428d6580416941555571dd8e3dd1d97e6248a5ee87410a8ce98862aa72f1247",
+            "permissive-control.bin": "175fdf03dac90e0dc274497966ed24350d4afdd29a5102bc2e84644cc3f74304",
+            "snapshot.bin": "175fdf03dac90e0dc274497966ed24350d4afdd29a5102bc2e84644cc3f74304",
+            "source.lsl": "d93dad5808307db14e207d11870617c7e95f70dfe60fb18044a86193052b921c"
+          }
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "boundaries": [
+    "Eight actual original source captures per OS, all compiled and production-migrated; two expected source-resume faults per OS.",
+    "object[][] is an actual source-generated jagged wrapper: outerindex1/elementobject[],innerindex0/object; backing remains System.Object[].",
+    "Source key conversion to Object is raw System.String; direct SDK key boxing from phase40 is a distinct scope.",
+    "Element Set leaves own ledger stale4; external migration recomputes Object-backed own charges, e.g.scalars146/shared64.",
+    "Self-class/raw-backing cycles are explicit backend injections observed structurally only; raw self-cycle Size, admission and production migration deliberately untested; cycles broken after observation.",
+    "No forcedGC, exhaustive CLR type/rank matrix or native parity claim."
+  ]
+}

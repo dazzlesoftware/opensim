@@ -1,0 +1,2 @@
+YOption allowall;
+integer baseCalls;integer derivedCalls;interface Reader{integer Read();}class Base:Reader{public integer Read():Reader{baseCalls+=1;llSleep(0.1);return 1;}}class Derived:Base,Reader{public new integer Read():Reader{derivedCalls+=1;llSleep(0.1);return 2;}}integer Echo(Reader p){return p.Read();}Derived a;Base baseAlias;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();baseAlias=a;alias=baseAlias;result=Echo(alias);after=1;}}

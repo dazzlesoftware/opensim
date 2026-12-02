@@ -1,0 +1,179 @@
+Windows/Linux services parity review
+Exact coverage: 5508 original members / 476 source files, plus 269 supplementary declarations.
+Practical family dispositions complete; parity verification and implementation remain open. No claim of 5508 individual body reads.
+Unknown family buckets: 0. Each remaining family is assigned bounded implementation or verification work.
+
+Primary disposition counts:
+implemented_family_verification_gap: 3374
+interface_contract_shared_implementation: 616
+confirmed_partial_or_missing_normal_path: 901
+legacy_test_not_runtime_obligation: 26
+bounded_implementation_and_verification: 591
+
+Supplementary:
+event_contract_shared_dispatch_verification: 263
+confirmed_missing_family: 1
+shared_native_RAII_equivalent: 2
+value_operator_contract: 2
+confirmed_missing_region_cache_wrapper: 1
+
+Runtime finding: both actual Windows/Linux UDP logins omit ten original capabilities (see result JSON hashes).
+Existing controls: CreateInventoryCategory, DispatchRegionInfo and EventQueueGet offered.
+
+S01 Bind ten original viewer capabilities and implement their observable contracts
+Both isolated Windows/Linux seed probes omitted ten active original capability names. Existing CreateInventoryCategory/DispatchRegionInfo/EventQueueGet controls worked. UpdateAnimSetTaskInventory original registration is commented out and is excluded.
+Source methods: 19; exact membership and source lines in JSON. Judgement: 9-20 engineer days.
+Native: native-port/src/main.cpp:region capability setup; native-port/src/inventory_caps.cpp; native-port/src/region_runtime.cpp; native-port/parity-audit/services-windows-caps/results.json; native-port/parity-audit/services-linux-caps/results.json
+  - Real UDP login -> seed -> POST each capability on Windows/Linux
+  - Object costs/physics: linked parts, missing UUIDs, malformed LLSD
+  - Land/attachment resources: own vs foreign parcel, estate/group permission, memory/URL counts, temporary caps
+  - Home: telehub/land permissions, local vs foreign user, grid-user persisted home
+  - Group roster: roles/default powers/titles and missing group
+  - Upload: economy/model-cost factors, multipart resources, finish/error asset+inventory writes
+  - Notecard: embedded item permissions, object/user source and notifications
+  - Display names: query IDs, timestamps/status, empty/unknown IDs
+
+S02 Restore region remote-account wrapper cache/write policy
+Generic remote connector may setaccount. Original region RemoteUserAccountServicesConnector intentionally refuses StoreUserAccount and adds UUID/name/null TTL cache plus OnNewClient invalidation; current selected AccountStore backend is the generic writer.
+Source methods: 22; exact membership and source lines in JSON. Judgement: 2-4 engineer days.
+Native: native-port/src/main.cpp:1404; native-port/src/remote_accounts.cpp; native-port/src/account_store.cpp
+  - Region wrapper StoreUserAccount sends zero remote requests and returns false; generic remote adapter still writes
+  - UUID/name paired cache, null600/local3600/alien172800-second expiry, OnNewClient invalidation
+  - Concurrent account searches and two hosted regions
+
+S03 Expose original non-SQLite provider configurations
+Native SQL support is selective: MySQL/PostgreSQL assets/FS-assets/presence/grid-user/HG-travel/offline-IM/mute-list exist; account/auth/avatar/friends/profiles/grid-region are SQLite-oriented in normal main dispatch. Original plugin provider matrices extend beyond these. Missing selection is a host-level gap independently of reusable generic SQL internals.
+Source methods: 584; exact membership and source lines in JSON. Judgement: 15-35 engineer days.
+Native: native-port/src/main.cpp:1112 authentication,1230 friends,1292 grid-user,1336 region,1401 account,1415 avatar,1835 profiles; native-port/src/mysql_asset_store.cpp; native-port/src/sql_grid_user_store.cpp; native-port/src/postgres_connection.cpp
+  - Enumerate every original provider/service module selection against supported native config, including Null and compile-time driver unavailable errors
+  - Implement reachable auth/account/avatar/friends/profiles/grid-region providers; integrate simulation/inventory/estate/groups ownership with other domain reviewer
+  - Original-managed-created database -> native read/write -> managed read/write
+  - Historical schema versions, mixed null/case/UUID/timestamp/blob values, rollback/retry/concurrent startup
+  - Run driver-enabled Windows and Linux MariaDB/PostgreSQL jobs, plus driver-disabled diagnostic jobs
+
+S04 Restore legacy REST inventory inbound adapter
+Original InventoryServerInConnector registers typed XML POST routes including /SystemFolders/, /GetFolderContent/, /UpdateFolder/, /MoveFolder/, /PurgeFolder/, /DeleteFolders/, /DeleteItem/, /QueryItem/, /QueryFolder/, /CreateInventory/, /CreateFolder/, /GetItems/, /MoveItems/, /ActiveGestures/, /AssetPermissions/. Native xinventory is a different protocol. CheckAuthSession returns true in original; do not invent a new session auth requirement.
+Source methods: 19; exact membership and source lines in JSON. Judgement: 3-6 engineer days.
+Native: native-port/src/remote_inventory.cpp; native-port/src/inventory_service.cpp; native-port/src/http_route_registry.cpp
+  - Original managed connector against native routes and native client against managed peer
+  - Typed XML UUID/list/folder/item round trips and null/empty results
+  - CheckTrustSource optional DNS/peer restriction; original no-op CheckAuthSession
+  - Owner/Zero-principal forwarding and moves/deletes of empty lists
+
+S05 Restore selectable OpenID provider HTTP service
+Login openid_url fields do not implement original GET /users, GET/POST /openid/server. Original handler implements account identity path parsing, password login and DotNetOpenAuth association protocol with expiry.
+Source methods: 10; exact membership and source lines in JSON. Judgement: 5-10 engineer days.
+Native: native-port/src/main.cpp:8373 OpenIDServerURL field only; native-port/src/login_response.cpp
+  - Association issue/read/remove/expiry and protocol replay/error cases
+  - Claimed /users/First_Last identity, original password encoding, response headers/status/body
+  - GET/POST interoperability with original relying party on Windows/Linux
+
+S06 Restore authorization service connector/endpoint selection
+Original local AuthorizationService returns true; remote connector calls XML POST /authorization with configurable ResponseOnFailure default true. Restore selectable policy and transport, not fictitious local policy engine.
+Source methods: 31; exact membership and source lines in JSON. Judgement: 1-3 engineer days.
+Native: native-port/src/main.cpp service selection lacks AuthorizationService; native-port/src/http_route_registry.cpp
+  - Local allow contract and fixed endpoint response message
+  - Remote allow/deny, malformed/null response, timeout and ResponseOnFailure true/false
+  - Managed peer compatibility
+
+S07 Restore grid MapImageService multiresolution tile service
+Existing native region terrain/warp images do not supply original grid POST /map tile add/remove/get and filesystem multi-resolution hierarchy. Original source queues rebuilds, loads four children/water fallback and JPEG-resamples.
+Source methods: 50; exact membership and source lines in JSON. Judgement: 4-8 engineer days.
+Native: native-port/src/map_tile.cpp (simulator map only); native-port/src/main.cpp
+  - Add/remove/get 256m and larger tile hierarchy across scopes and negative/edge coordinates
+  - File naming, JPEG/water fallback, pending rebuild persistence/restart
+  - Managed MapImage connector -> native HTTP; remote source/IP check, malformed base64
+
+S08 Implement HGSuitcaseInventoryService policy and bind login callback
+Native HGInventoryBroker routes services and caches folders; it is not the restricted suitcase-root service. Original suitcase methods filter hierarchy, item/folder moves and ownership. Login suitcase_root callback is declared but no main binding found.
+Source methods: 29; exact membership and source lines in JSON. Judgement: 4-8 engineer days.
+Native: native-port/src/hg_inventory_broker.cpp; native-port/include/opensim/services/login_orchestration.hpp; native-port/src/main.cpp
+  - Fresh foreign/local suitcase creation/system folders/root selection
+  - Deny traversal/move/delete/read outside allowed hierarchy, permission propagation
+  - Native guest on managed grid and managed guest on native grid, return/relogin
+  - Appearance attachment assets across inventory-service URLs
+
+S09 Restore legacy XAssetService selection/chained migration
+Original XAssetService exposes UUID-deduplicating store with chained-service import and different data plugin. Regular AssetService and FSAssetService implementations do not by themselves satisfy this selectable service.
+Source methods: 49; exact membership and source lines in JSON. Judgement: 3-6 engineer days.
+Native: native-port/src/asset_storage_factory.cpp; native-port/src/main.cpp
+  - Duplicate UUID/store/update/delete metadata/data behavior
+  - Chained miss -> imported local object, missing/corrupt content
+  - Managed XAsset database/import compatibility and configured module selection
+
+S10 Implement actual WebSocket upgrade/frame handler in native host
+Native capability route registry explicitly leaves WebSocket to host callbacks; no live host upgrade/frame implementation found. Source wraps raw stream, negotiates RFC6455, exposes events/send/read/close/dispose.
+Source methods: 25; exact membership and source lines in JSON. Judgement: 3-6 engineer days.
+Native: native-port/include/opensim/server/http_route_registry.hpp:71; native-port/src/async_http_server.cpp
+  - Handshake key/version/origin errors
+  - Masked/unmasked frames, partial header/payload reads, ping/pong, fragmentation, large payloads
+  - Close/dispose/timeouts under concurrent disconnect on Windows/Linux
+
+S11 Complete LLClientView packet sender/dispatch matrix
+97 original methods reference actual PacketType values after excluding throttle enums. 25 methods have at least one missing native live packet reference; schema definitions alone are insufficient. Remaining packet mentions prove possible paths, not field/ordering parity.
+Source methods: 512; exact membership and source lines in JSON. Judgement: 7-16 engineer days.
+Native: native-port/parity-audit/services-packet-contracts.json; native-port/src/lludp_schema.inc (schema only); native-port/src/circuit_transport.cpp; native-port/src/region_runtime.cpp
+  - Implement/verify 25 exact method packet families from services-packet-contracts.json; group accounting/roles/notices, directory/event/places replies, calling cards, teleport progress/transfer abort, camera/followcam/map layer
+  - Replay original recorded packets against native decoder and compare native outputs to managed peers
+  - Reliable ACK/resend/zerocode/MTU/batching, duplicate/out-of-order/malformed traffic
+  - Two avatars and simultaneous region crossings, scene lifecycle callback event wiring
+
+S12 Restore region grid wrapper lookup/cache policy
+Original RegionInfoCache indexes UUID/name/root/inner handles, 120-second ordinary expiry and longer-lived local/neighbour records with scoped lookup wrapper. Native main only shows neighbour-handle cache plus generic remote grid service; no complete region cache wrapper found.
+Source methods: 69; exact membership and source lines in JSON. Judgement: 2-5 engineer days.
+Native: native-port/src/main.cpp:4157 cached_neighbour_at; native-port/src/grid_service.cpp; native-port/src/grid_service.cpp
+  - Count remote requests UUID/name/position/URI/range/default/fallback/online/hyperlinks
+  - Scope and varregion interior-handle lookup, local/near-neighbour lifetime, region-up/removal invalidation
+  - Register/deregister and source wrapper refusal/default behavior
+
+S13 Verify region remote inventory wrapper refusals and HG cache contracts
+Original region RemoteXInventory connector refuses CreateUserInventory and HasInventoryForUser while generic native remote adapter sends CREATEUSERINVENTORY. HG broker root/type and connector caches ARE implemented, including source integer TTL60000 seconds and final-client-close invalidation.
+Source methods: 79; exact membership and source lines in JSON. Judgement: 2-4 engineer days.
+Native: native-port/src/remote_inventory.cpp:256; native-port/src/hg_inventory_broker.cpp:13-108; native-port/src/main.cpp inventory module selection
+  - Region wrapper CreateUserInventory=false sends no request; standalone generic connector remains functional
+  - Null/empty Add/Move/Delete arguments and multiple-items result ordering
+  - Root/type caches TTL60000, inventory collection TTL120, final root client close across regions
+  - Local/foreign service resolution URL updates and unavailable peer
+
+V01 Run complete service connector/endpoint interoperability matrix
+Normal native endpoints/connectors exist for account/auth/avatar/assets/friends/grid/grid-user/presence/estate/inventory/agent preferences/mute/land/neighbour/simulation/HG/Freeswitch/profiles. Generic shared codecs/providers may replace multiple source wrappers. Test names are not a completion claim.
+Source methods: 2129; exact membership and source lines in JSON. Judgement: 6-14 engineer days.
+Native: native-port/src/main.cpp service factories and route registration; native-port/src/*_endpoint.cpp; native-port/src/*_connector.cpp; native-port/src/remote_*.cpp; native-port/src/basic_profile_runtime.cpp; native-port/src/flotsam_cache_module.cpp
+  - For every source interface operation: native caller -> managed service and managed caller -> native service, with auth headers and configured defaults
+  - Success/not-found/null/empty/partial lists, malformed fields, timeout/retry/status and exception handling
+  - HG gatekeeper/user-agent/friends/asset/IM handoff with genuinely separate original-managed peer, foreign user/account URLs and logout cleanup
+  - Profiles: basic fallback vs advanced remote configured URL, picks/classifieds/notes/interests, permissions and asynchronous close
+  - Freeswitch XML/data routes/config override and remote peer failure
+  - Flotsam disk/memory expiry, miss/update/delete/remote fallback and command lifecycle
+
+V02 Verify SQLite migrations and represented SQL stores against managed databases
+Migration parser/engine and SQLite migration wrappers exist; multiple native stores embed original migration resources. Existence does not verify every historical upgrade/import path.
+Source methods: 1219; exact membership and source lines in JSON. Judgement: 4-9 engineer days.
+Native: native-port/src/migration.cpp; native-port/src/sqlite_migration.cpp; native-port/src/mysql_asset_store.cpp:105; native-port/src/sqlite_friends_plugin.cpp:14
+  - Capture migration-version table/schema/data before and after each supported historical resource boundary
+  - Managed -> native -> managed roundtrip including legacy inventory/schema aliases and serialized simulation blobs
+  - Interrupted upgrade retry/DDL commit semantics, concurrent startup lock and backup restore
+  - Fresh and populated MySQL/PostgreSQL matrices for present stores; missing provider families remain S03
+
+V03 Verify HTTP/UDP infrastructure observable contracts
+Native HTTP host/parser/route/poll/response/range/auth/DOS and UDP circuit/queues/throttle implementations replace C# framework classes. CLR event/delegate/property/lock internals need no independent feature clone, but callable wire behavior and cancellation must match.
+Source methods: 1087; exact membership and source lines in JSON. Judgement: 4-9 engineer days.
+Native: native-port/src/async_http_server.cpp; native-port/src/http_route_registry.cpp; native-port/src/http_response.cpp; native-port/src/poll_http_service.cpp; native-port/src/circuit_transport.cpp; native-port/src/lludp.cpp; native-port/src/client_packet_queue.cpp
+  - Original route precedence, longest prefix, method-specific selection, XML-RPC/JSON-RPC/LLSD encoding and errors
+  - HTTP partial/chunked/keepalive/close/range/cookies/headers/TLS/basic-auth/DOS limits and cancelled poll
+  - UDP queue rates/MTU/zerocode/ACK/retransmission timeout/concurrency/disposal; no duplicate scene login callbacks
+  - Use actual managed reference fixtures and live Windows/Linux sockets; WebSocket separate S10
+
+No full-project calendar ETA. Provider, packet and scene-feature work overlaps other reviewers; deduplicate first.
+Snapshot hashes cover all cohort source files and critical native dispatch files. No runtime/canonical files edited.
+
+Fixture evidence inspected (no fresh rerun claimed):
+native-port/tests/compare_profiles_service.py
+Compiles unchanged original UserProfilesService and interface/data contracts; 18 operation IDs x10 provider modes x4 email x8 account x4 flags x2 seeds. Provider is injected fake and service base is substituted.
+Limits: Does not prove real provider, hosted JSON-RPC dispatch, async viewer wiring, managed-peer or Windows/Linux runtime parity. No fresh rerun claimed.
+native-port/tests/compare_authentication_connector.py
+Compiles unchanged AuthenticationServicesConnector/BaseServiceConnector plus extracted query/XML/config helper bodies; compares form bytes, URI initialization, strict token/result behavior and no-request administration.
+Limits: Transport/auth object/logger controlled; fixture scope explicitly leaves global runtime/auth/logging/concurrency and Unix pending. No fresh rerun claimed.
+native-port/tests/compare_migration_engine.py
+Compiles original Migration.cs and runs with actual managed System.Data.SQLite provider, compares execution observations including schema/version operations.
+Limits: Finite supplied scripts, not exhaustive historical production schema/data imports or all MariaDB/PostgreSQL stores. No fresh rerun claimed.

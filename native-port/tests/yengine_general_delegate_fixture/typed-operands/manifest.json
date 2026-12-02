@@ -1,0 +1,1450 @@
+{
+  "cases": [
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "full_i4_two",
+      "accepted": true,
+      "file": "windows/two_local/full_i4_two.yobj",
+      "sha256": "b03d8a0aa6cede2684b35e75e0152d936a7e059a83dc4bac8fcf15d948af4a6d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 32,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "compact_none_two",
+      "accepted": true,
+      "file": "windows/two_local/compact_none_two.yobj",
+      "sha256": "92c743425eef9b9dfd8b50f479f376af6f16cb1e62db0a3ae1a61646abcf4db0",
+      "target": 55,
+      "kind": 7,
+      "opcode": 24,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "short_integer_two",
+      "accepted": true,
+      "file": "windows/two_local/short_integer_two.yobj",
+      "sha256": "d2a17fcb1428fbecf54b1c6e3088e68746fc79475904433e834c79bd6f6d323a",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "string_compact_two",
+      "accepted": false,
+      "file": "windows/two_local/string_compact_two.yobj",
+      "sha256": "167509580d61236b643301df72c0ad35315baae6baafd64a18613191add4ec49",
+      "target": 55,
+      "kind": 18,
+      "opcode": 24,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "integer_compact_two",
+      "accepted": false,
+      "file": "windows/two_local/integer_compact_two.yobj",
+      "sha256": "a715ef4756591eff118608ee77d6bb23e51870d7781020ff67c64a10b58b8056",
+      "target": 55,
+      "kind": 17,
+      "opcode": 24,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "none_indexed_i4",
+      "accepted": false,
+      "file": "windows/two_local/none_indexed_i4.yobj",
+      "sha256": "124c7689b19f6124c1e13de4c7e40f3dcb7de6eaccea944d31cf7d3312b64cac",
+      "target": 55,
+      "kind": 7,
+      "opcode": 32,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "string_indexed_i4",
+      "accepted": false,
+      "file": "windows/two_local/string_indexed_i4.yobj",
+      "sha256": "480cac641c5505527d1cc9becac69aa0d949476b86ca8abd8264ff7dd7bef097",
+      "target": 55,
+      "kind": 18,
+      "opcode": 32,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "short_integer_negative",
+      "accepted": false,
+      "file": "windows/two_local/short_integer_negative.yobj",
+      "sha256": "a902e8eca210950fa1aef7530c44054219af39ffae0404895bf9c20b71e251ba",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "two_local",
+      "label": "short_integer_128",
+      "accepted": false,
+      "file": "windows/two_local/short_integer_128.yobj",
+      "sha256": "968048ee0adcb198776e94aa15c58d6f5eccbe14066bb8315131c7389abbd82d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        128
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_builder_long",
+      "accepted": true,
+      "file": "windows/float_global/original_builder_long.yobj",
+      "sha256": "f16e191f06eec1547b1c56440550a1741637cc261137e5053ec2de0597380779",
+      "target": 55,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_physical_long",
+      "accepted": true,
+      "file": "windows/float_global/original_physical_long.yobj",
+      "sha256": "74de4df5bfc0d4f9909df57de9870f538ab8817c690619d7d55917e4c385cc76",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_physical_short",
+      "accepted": true,
+      "file": "windows/float_global/original_physical_short.yobj",
+      "sha256": "b9b9fa4f956d8455b26872a2f96f783cd5937a030caa5622aff38e076a4ae8bb",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_physical_compact",
+      "accepted": true,
+      "file": "windows/float_global/original_physical_compact.yobj",
+      "sha256": "032f6e760bbcf24080595fc7bd7b1ef4aa90ca11a4cd1af5d8be67051ce9b893",
+      "target": 55,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_string_compact",
+      "accepted": false,
+      "file": "windows/float_global/original_string_compact.yobj",
+      "sha256": "1bc932538d2bf2a015efb3ce2e668fb555cb8b28c992216548386da13ac07b97",
+      "target": 55,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_integer_compact",
+      "accepted": false,
+      "file": "windows/float_global/original_integer_compact.yobj",
+      "sha256": "cd167c976126c39fce5fdb4f7bdac42cbcea9287dbf3ccc2f1573826de4c594f",
+      "target": 55,
+      "kind": 17,
+      "opcode": 6,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_string_indexed",
+      "accepted": false,
+      "file": "windows/float_global/original_string_indexed.yobj",
+      "sha256": "116435255d495a88bc609f5389f500585c3a4cf94a80d6563d87af6b08ccd1dd",
+      "target": 55,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_physical_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/original_physical_out_of_range.yobj",
+      "sha256": "74377b43b62c7f848cae6d7d4e46c40e6edd5baec20546928a2405efa135fbcf",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_physical_negative",
+      "accepted": false,
+      "file": "windows/float_global/original_physical_negative.yobj",
+      "sha256": "6a09d000cadf48a964c0e22765aae787590124c3237fdb832f796dd9ddc566fa",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_short_local_256",
+      "accepted": false,
+      "file": "windows/float_global/original_short_local_256.yobj",
+      "sha256": "12b310f4987d71cfb53090e1afcb145ba02828f56f4728f1f7c4cdd3b9f4db60",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_argument_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/original_argument_out_of_range.yobj",
+      "sha256": "d444a6567e6cbda7f97cf3bd58a4255cdebbc5138bb2604cbc371662df9fef9d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_short_argument_256",
+      "accepted": false,
+      "file": "windows/float_global/original_short_argument_256.yobj",
+      "sha256": "79e48c5dcce2ed3694c9bd2c5ab12f49d6653f568b37169531e8a651205b8da6",
+      "target": 55,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_builder_long",
+      "accepted": true,
+      "file": "windows/float_global/renumbered_builder_long.yobj",
+      "sha256": "93a8c20ad8dcfe16f26e023f086e6d38d6f2abdefa74e117ff9da5db5a0b4ade",
+      "target": 55,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_physical_long",
+      "accepted": true,
+      "file": "windows/float_global/renumbered_physical_long.yobj",
+      "sha256": "1281c92c8f76bd964c6f48f15b1a7ab8fafeb768b7c8d54b139a853156969748",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_physical_short",
+      "accepted": true,
+      "file": "windows/float_global/renumbered_physical_short.yobj",
+      "sha256": "a3113e289751ccdd962f16f34a696d02ea00a29836910794f458263415e9af28",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_physical_compact",
+      "accepted": true,
+      "file": "windows/float_global/renumbered_physical_compact.yobj",
+      "sha256": "ac215894840566b8cc5bd6f2878dcfb0426b91eb3d5fb0c6d04d4b10c62a7f0d",
+      "target": 55,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_string_compact",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_string_compact.yobj",
+      "sha256": "e2232d869f2f2cd09d18cd0d41164515bff7bbffc269f03b2a47814e9e41dc6f",
+      "target": 55,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_integer_compact",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_integer_compact.yobj",
+      "sha256": "fc7a6ae5f097432005d1dd61f54f7dc7f96ee0b822a858ac722889624cb4f358",
+      "target": 55,
+      "kind": 17,
+      "opcode": 6,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_string_indexed",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_string_indexed.yobj",
+      "sha256": "1c85f901928628cc2363b478e16b92be2091492bf8cdc05904cfcde6926a054e",
+      "target": 55,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_physical_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_physical_out_of_range.yobj",
+      "sha256": "210f0161822a56d50225e0adcff0e8dd71d3401ca44658fbba0ee6f7ccc396bd",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_physical_negative",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_physical_negative.yobj",
+      "sha256": "66328283a730cf3a4a559b6c68e97badb826d0337d844d3acf8060be0de043ab",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_short_local_256",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_short_local_256.yobj",
+      "sha256": "563dbf405e76f86148ffb86a272a42f03ae14e7cccbc58db5365b5941f609d1b",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_argument_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_argument_out_of_range.yobj",
+      "sha256": "d2b3b50de0fa4f8a71f6c947a37f171ce3db244df9b9444ef01fd4ce45e8118a",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_short_argument_256",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_short_argument_256.yobj",
+      "sha256": "acaca1b2dfc6568e33ba9973bc24eba1350994899a933cf3e6cefa410fd73365",
+      "target": 55,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_logical_as_physical",
+      "accepted": false,
+      "file": "windows/float_global/renumbered_logical_as_physical.yobj",
+      "sha256": "42959a12ee19f84038a06b67a622a6dd7ed1a25c689e091fdb8c2690231a7715",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_builder_long",
+      "accepted": true,
+      "file": "windows/float_global/reordered_builder_long.yobj",
+      "sha256": "f0b7d7434e2edaaf9fdf581f773141a0bb883f6fd9537c2fd3461c281904485e",
+      "target": 56,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_physical_long",
+      "accepted": true,
+      "file": "windows/float_global/reordered_physical_long.yobj",
+      "sha256": "35f71a9f877f11a5bf80f0917c2421c244f80d6794c7c51d514547e55499f445",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_physical_short",
+      "accepted": true,
+      "file": "windows/float_global/reordered_physical_short.yobj",
+      "sha256": "aebbd8aeaf7a840f365087f627bc2bac4684624661574c0d28cbb78d54f043d5",
+      "target": 56,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_physical_compact",
+      "accepted": true,
+      "file": "windows/float_global/reordered_physical_compact.yobj",
+      "sha256": "8b9acfa2e75724d335c73b7635edc234066c4cd53f7ca8e1491cf58e6c1bd12a",
+      "target": 56,
+      "kind": 7,
+      "opcode": 8,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_string_compact",
+      "accepted": false,
+      "file": "windows/float_global/reordered_string_compact.yobj",
+      "sha256": "8ddcddd80fd5e9a071b85170e717868e66fa039c5801d2da3551c8bea8f75cde",
+      "target": 56,
+      "kind": 18,
+      "opcode": 8,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_integer_compact",
+      "accepted": false,
+      "file": "windows/float_global/reordered_integer_compact.yobj",
+      "sha256": "14bddbfdcbf2d7a6032e86f2b085ae3c2db561c329e660705e93c2ac804f3a0c",
+      "target": 56,
+      "kind": 17,
+      "opcode": 8,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_string_indexed",
+      "accepted": false,
+      "file": "windows/float_global/reordered_string_indexed.yobj",
+      "sha256": "012b2697e57a9205f3c1b7a0c973446fa82635157820d0359f20a760aaac4bdd",
+      "target": 56,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_physical_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/reordered_physical_out_of_range.yobj",
+      "sha256": "3e4a526ecad481a80a0f5ff355087405be39edf17e1d5cb2df52602c6806f9c2",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_physical_negative",
+      "accepted": false,
+      "file": "windows/float_global/reordered_physical_negative.yobj",
+      "sha256": "25d1e753d49a81bf783ade50debf8cfa6367eb987b99695541e17f9ee64d277f",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_short_local_256",
+      "accepted": false,
+      "file": "windows/float_global/reordered_short_local_256.yobj",
+      "sha256": "904f4023d560f96a15962d83abcc0df493e5e93fcd6a4bf47b7d205a84b792e2",
+      "target": 56,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_argument_out_of_range",
+      "accepted": false,
+      "file": "windows/float_global/reordered_argument_out_of_range.yobj",
+      "sha256": "a1e3b8260220723697a1bed1cee40cde07f43c1e6b2722ee1e6cd5e8ca6367b6",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_short_argument_256",
+      "accepted": false,
+      "file": "windows/float_global/reordered_short_argument_256.yobj",
+      "sha256": "684a6450e697b0ef6e917c28fbd45cfe2845ddaefb53522dd83a2b8c23085409",
+      "target": 56,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_wrong_physical_role",
+      "accepted": false,
+      "file": "windows/float_global/reordered_wrong_physical_role.yobj",
+      "sha256": "70ce0ee99c455e3a5a136f2ded3f51b8ed7f053894878fb4016f68b69a51918e",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_wrong_compact_physical_role",
+      "accepted": false,
+      "file": "windows/float_global/reordered_wrong_compact_physical_role.yobj",
+      "sha256": "48b97319357e2a920c05d81168b1a06138e10b8e64cff24c3b198027f37ae18f",
+      "target": 56,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_logical_as_physical",
+      "accepted": false,
+      "file": "windows/float_global/reordered_logical_as_physical.yobj",
+      "sha256": "1117975d4fac7315dbd09d0ca4f330cbb666fed0ea44682dcaafee1e0c247c0b",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "full_i4_two",
+      "accepted": true,
+      "file": "linux/two_local/full_i4_two.yobj",
+      "sha256": "b03d8a0aa6cede2684b35e75e0152d936a7e059a83dc4bac8fcf15d948af4a6d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 32,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "compact_none_two",
+      "accepted": true,
+      "file": "linux/two_local/compact_none_two.yobj",
+      "sha256": "92c743425eef9b9dfd8b50f479f376af6f16cb1e62db0a3ae1a61646abcf4db0",
+      "target": 55,
+      "kind": 7,
+      "opcode": 24,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "short_integer_two",
+      "accepted": true,
+      "file": "linux/two_local/short_integer_two.yobj",
+      "sha256": "d2a17fcb1428fbecf54b1c6e3088e68746fc79475904433e834c79bd6f6d323a",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "string_compact_two",
+      "accepted": false,
+      "file": "linux/two_local/string_compact_two.yobj",
+      "sha256": "167509580d61236b643301df72c0ad35315baae6baafd64a18613191add4ec49",
+      "target": 55,
+      "kind": 18,
+      "opcode": 24,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "integer_compact_two",
+      "accepted": false,
+      "file": "linux/two_local/integer_compact_two.yobj",
+      "sha256": "a715ef4756591eff118608ee77d6bb23e51870d7781020ff67c64a10b58b8056",
+      "target": 55,
+      "kind": 17,
+      "opcode": 24,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "none_indexed_i4",
+      "accepted": false,
+      "file": "linux/two_local/none_indexed_i4.yobj",
+      "sha256": "124c7689b19f6124c1e13de4c7e40f3dcb7de6eaccea944d31cf7d3312b64cac",
+      "target": 55,
+      "kind": 7,
+      "opcode": 32,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "string_indexed_i4",
+      "accepted": false,
+      "file": "linux/two_local/string_indexed_i4.yobj",
+      "sha256": "480cac641c5505527d1cc9becac69aa0d949476b86ca8abd8264ff7dd7bef097",
+      "target": 55,
+      "kind": 18,
+      "opcode": 32,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "short_integer_negative",
+      "accepted": false,
+      "file": "linux/two_local/short_integer_negative.yobj",
+      "sha256": "a902e8eca210950fa1aef7530c44054219af39ffae0404895bf9c20b71e251ba",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "two_local",
+      "label": "short_integer_128",
+      "accepted": false,
+      "file": "linux/two_local/short_integer_128.yobj",
+      "sha256": "968048ee0adcb198776e94aa15c58d6f5eccbe14066bb8315131c7389abbd82d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 31,
+      "integers": [
+        128
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_builder_long",
+      "accepted": true,
+      "file": "linux/float_global/original_builder_long.yobj",
+      "sha256": "f16e191f06eec1547b1c56440550a1741637cc261137e5053ec2de0597380779",
+      "target": 55,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_physical_long",
+      "accepted": true,
+      "file": "linux/float_global/original_physical_long.yobj",
+      "sha256": "74de4df5bfc0d4f9909df57de9870f538ab8817c690619d7d55917e4c385cc76",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_physical_short",
+      "accepted": true,
+      "file": "linux/float_global/original_physical_short.yobj",
+      "sha256": "b9b9fa4f956d8455b26872a2f96f783cd5937a030caa5622aff38e076a4ae8bb",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_physical_compact",
+      "accepted": true,
+      "file": "linux/float_global/original_physical_compact.yobj",
+      "sha256": "032f6e760bbcf24080595fc7bd7b1ef4aa90ca11a4cd1af5d8be67051ce9b893",
+      "target": 55,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_string_compact",
+      "accepted": false,
+      "file": "linux/float_global/original_string_compact.yobj",
+      "sha256": "1bc932538d2bf2a015efb3ce2e668fb555cb8b28c992216548386da13ac07b97",
+      "target": 55,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_integer_compact",
+      "accepted": false,
+      "file": "linux/float_global/original_integer_compact.yobj",
+      "sha256": "cd167c976126c39fce5fdb4f7bdac42cbcea9287dbf3ccc2f1573826de4c594f",
+      "target": 55,
+      "kind": 17,
+      "opcode": 6,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_string_indexed",
+      "accepted": false,
+      "file": "linux/float_global/original_string_indexed.yobj",
+      "sha256": "116435255d495a88bc609f5389f500585c3a4cf94a80d6563d87af6b08ccd1dd",
+      "target": 55,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_physical_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/original_physical_out_of_range.yobj",
+      "sha256": "74377b43b62c7f848cae6d7d4e46c40e6edd5baec20546928a2405efa135fbcf",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_physical_negative",
+      "accepted": false,
+      "file": "linux/float_global/original_physical_negative.yobj",
+      "sha256": "6a09d000cadf48a964c0e22765aae787590124c3237fdb832f796dd9ddc566fa",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_short_local_256",
+      "accepted": false,
+      "file": "linux/float_global/original_short_local_256.yobj",
+      "sha256": "12b310f4987d71cfb53090e1afcb145ba02828f56f4728f1f7c4cdd3b9f4db60",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_argument_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/original_argument_out_of_range.yobj",
+      "sha256": "d444a6567e6cbda7f97cf3bd58a4255cdebbc5138bb2604cbc371662df9fef9d",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_short_argument_256",
+      "accepted": false,
+      "file": "linux/float_global/original_short_argument_256.yobj",
+      "sha256": "79e48c5dcce2ed3694c9bd2c5ab12f49d6653f568b37169531e8a651205b8da6",
+      "target": 55,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_builder_long",
+      "accepted": true,
+      "file": "linux/float_global/renumbered_builder_long.yobj",
+      "sha256": "93a8c20ad8dcfe16f26e023f086e6d38d6f2abdefa74e117ff9da5db5a0b4ade",
+      "target": 55,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_physical_long",
+      "accepted": true,
+      "file": "linux/float_global/renumbered_physical_long.yobj",
+      "sha256": "1281c92c8f76bd964c6f48f15b1a7ab8fafeb768b7c8d54b139a853156969748",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_physical_short",
+      "accepted": true,
+      "file": "linux/float_global/renumbered_physical_short.yobj",
+      "sha256": "a3113e289751ccdd962f16f34a696d02ea00a29836910794f458263415e9af28",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_physical_compact",
+      "accepted": true,
+      "file": "linux/float_global/renumbered_physical_compact.yobj",
+      "sha256": "ac215894840566b8cc5bd6f2878dcfb0426b91eb3d5fb0c6d04d4b10c62a7f0d",
+      "target": 55,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_string_compact",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_string_compact.yobj",
+      "sha256": "e2232d869f2f2cd09d18cd0d41164515bff7bbffc269f03b2a47814e9e41dc6f",
+      "target": 55,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_integer_compact",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_integer_compact.yobj",
+      "sha256": "fc7a6ae5f097432005d1dd61f54f7dc7f96ee0b822a858ac722889624cb4f358",
+      "target": 55,
+      "kind": 17,
+      "opcode": 6,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_string_indexed",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_string_indexed.yobj",
+      "sha256": "1c85f901928628cc2363b478e16b92be2091492bf8cdc05904cfcde6926a054e",
+      "target": 55,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_physical_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_physical_out_of_range.yobj",
+      "sha256": "210f0161822a56d50225e0adcff0e8dd71d3401ca44658fbba0ee6f7ccc396bd",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_physical_negative",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_physical_negative.yobj",
+      "sha256": "66328283a730cf3a4a559b6c68e97badb826d0337d844d3acf8060be0de043ab",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_short_local_256",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_short_local_256.yobj",
+      "sha256": "563dbf405e76f86148ffb86a272a42f03ae14e7cccbc58db5365b5941f609d1b",
+      "target": 55,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_argument_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_argument_out_of_range.yobj",
+      "sha256": "d2b3b50de0fa4f8a71f6c947a37f171ce3db244df9b9444ef01fd4ce45e8118a",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_short_argument_256",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_short_argument_256.yobj",
+      "sha256": "acaca1b2dfc6568e33ba9973bc24eba1350994899a933cf3e6cefa410fd73365",
+      "target": 55,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_logical_as_physical",
+      "accepted": false,
+      "file": "linux/float_global/renumbered_logical_as_physical.yobj",
+      "sha256": "42959a12ee19f84038a06b67a622a6dd7ed1a25c689e091fdb8c2690231a7715",
+      "target": 55,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_builder_long",
+      "accepted": true,
+      "file": "linux/float_global/reordered_builder_long.yobj",
+      "sha256": "f0b7d7434e2edaaf9fdf581f773141a0bb883f6fd9537c2fd3461c281904485e",
+      "target": 56,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_physical_long",
+      "accepted": true,
+      "file": "linux/float_global/reordered_physical_long.yobj",
+      "sha256": "35f71a9f877f11a5bf80f0917c2421c244f80d6794c7c51d514547e55499f445",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_physical_short",
+      "accepted": true,
+      "file": "linux/float_global/reordered_physical_short.yobj",
+      "sha256": "aebbd8aeaf7a840f365087f627bc2bac4684624661574c0d28cbb78d54f043d5",
+      "target": 56,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_physical_compact",
+      "accepted": true,
+      "file": "linux/float_global/reordered_physical_compact.yobj",
+      "sha256": "8b9acfa2e75724d335c73b7635edc234066c4cd53f7ca8e1491cf58e6c1bd12a",
+      "target": 56,
+      "kind": 7,
+      "opcode": 8,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_string_compact",
+      "accepted": false,
+      "file": "linux/float_global/reordered_string_compact.yobj",
+      "sha256": "8ddcddd80fd5e9a071b85170e717868e66fa039c5801d2da3551c8bea8f75cde",
+      "target": 56,
+      "kind": 18,
+      "opcode": 8,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_integer_compact",
+      "accepted": false,
+      "file": "linux/float_global/reordered_integer_compact.yobj",
+      "sha256": "14bddbfdcbf2d7a6032e86f2b085ae3c2db561c329e660705e93c2ac804f3a0c",
+      "target": 56,
+      "kind": 17,
+      "opcode": 8,
+      "integers": [
+        2
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_string_indexed",
+      "accepted": false,
+      "file": "linux/float_global/reordered_string_indexed.yobj",
+      "sha256": "012b2697e57a9205f3c1b7a0c973446fa82635157820d0359f20a760aaac4bdd",
+      "target": 56,
+      "kind": 18,
+      "opcode": 65036,
+      "integers": [],
+      "strings": [
+        "junk"
+      ]
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_physical_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/reordered_physical_out_of_range.yobj",
+      "sha256": "3e4a526ecad481a80a0f5ff355087405be39edf17e1d5cb2df52602c6806f9c2",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        5
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_physical_negative",
+      "accepted": false,
+      "file": "linux/float_global/reordered_physical_negative.yobj",
+      "sha256": "25d1e753d49a81bf783ade50debf8cfa6367eb987b99695541e17f9ee64d277f",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        -1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_short_local_256",
+      "accepted": false,
+      "file": "linux/float_global/reordered_short_local_256.yobj",
+      "sha256": "904f4023d560f96a15962d83abcc0df493e5e93fcd6a4bf47b7d205a84b792e2",
+      "target": 56,
+      "kind": 17,
+      "opcode": 17,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_argument_out_of_range",
+      "accepted": false,
+      "file": "linux/float_global/reordered_argument_out_of_range.yobj",
+      "sha256": "a1e3b8260220723697a1bed1cee40cde07f43c1e6b2722ee1e6cd5e8ca6367b6",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65033,
+      "integers": [
+        1
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_short_argument_256",
+      "accepted": false,
+      "file": "linux/float_global/reordered_short_argument_256.yobj",
+      "sha256": "684a6450e697b0ef6e917c28fbd45cfe2845ddaefb53522dd83a2b8c23085409",
+      "target": 56,
+      "kind": 17,
+      "opcode": 14,
+      "integers": [
+        256
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_wrong_physical_role",
+      "accepted": false,
+      "file": "linux/float_global/reordered_wrong_physical_role.yobj",
+      "sha256": "70ce0ee99c455e3a5a136f2ded3f51b8ed7f053894878fb4016f68b69a51918e",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_wrong_compact_physical_role",
+      "accepted": false,
+      "file": "linux/float_global/reordered_wrong_compact_physical_role.yobj",
+      "sha256": "48b97319357e2a920c05d81168b1a06138e10b8e64cff24c3b198027f37ae18f",
+      "target": 56,
+      "kind": 7,
+      "opcode": 6,
+      "integers": [],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_logical_as_physical",
+      "accepted": false,
+      "file": "linux/float_global/reordered_logical_as_physical.yobj",
+      "sha256": "1117975d4fac7315dbd09d0ca4f330cbb666fed0ea44682dcaafee1e0c247c0b",
+      "target": 56,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    }
+  ]
+}

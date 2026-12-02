@@ -1,0 +1,3802 @@
+{
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "interface_ranked_field",
+      "captured": true,
+      "firstFreshImported": true,
+      "sourceHash": "F60459A49D756FB0203CC8582BB2622C",
+      "stages": [
+        {
+          "stage": "initial",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 8,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 16,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "live_resume",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 8,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "final",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 16,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        }
+      ],
+      "pins": {
+        "cache_key.txt": "6435667293fc97a989d8239f5c4d621314bee52019e409a31b1ad28c3ede7858",
+        "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+        "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+        "original.il.txt": "20e3a785a12528d5a6b777926d43cd18b44388969f73d52ccde521c5c661470a",
+        "original.yobj": "d3c80e663b6d13338e954281a2f2b5943e5983e9d33d7ff1cbeabd183134457e",
+        "permissive-control.bin": "434ddbbd8928be9b4594b323a4bd0cdf4c89508486ab466b653db79cc40fd004",
+        "snapshot.bin": "434ddbbd8928be9b4594b323a4bd0cdf4c89508486ab466b653db79cc40fd004",
+        "source.lsl": "15c00854a3ab24a956f4fb00b6bda2c6f283738a4b431f10b49cc3ca3bcbf4b6",
+        "generator_source": "635cc11d004d82a65a43209800c2917abf124cc7753c6e2fd036914457f2d4e6",
+        "generator_assembly": "b2a56920a41a6438bfcd16957673594991e755f5e8f736f7f1429c7983d072d9",
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "delegate_nested_suspended_return",
+      "captured": true,
+      "firstFreshImported": true,
+      "sourceHash": "059EAD913D026CBA1AD9051F41E77EAD",
+      "stages": [
+        {
+          "stage": "initial",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "arrayAlias": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "child": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[]",
+              "class_index": 1,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 2
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 2,
+                    "items": [
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      },
+                      {
+                        "type": "delegate",
+                        "clr": "integer(integer)",
+                        "reference_id": 3,
+                        "method": "Work(integer)",
+                        "delegate_type": "integer(integer)",
+                        "target": {
+                          "type": "unsupported",
+                          "clr": "EventHelpersInstance",
+                          "value": "EventHelpersInstance"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                2
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            },
+            {
+              "function": "Make()",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "script_class",
+                  "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                  "reference_id": 4,
+                  "script_type": "Callback[][]",
+                  "class_index": 2,
+                  "base_type": null,
+                  "virtual_slots": null,
+                  "rank": 1,
+                  "element_type": "Callback[]",
+                  "arrays_heap_use": 4,
+                  "instance_fields": {
+                    "iarArrays": [],
+                    "iarChars": [],
+                    "iarFloats": [],
+                    "iarIntegers": [
+                      {
+                        "type": "integer",
+                        "clr": "System.Int32",
+                        "value": 3
+                      }
+                    ],
+                    "iarLists": [],
+                    "iarObjects": [
+                      {
+                        "type": "clr_array",
+                        "clr": "System.Object[]",
+                        "reference_id": 5,
+                        "element_type": "System.Object",
+                        "length": 3,
+                        "items": [
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "null",
+                            "clr": null,
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "iarRotations": [],
+                    "iarStrings": [],
+                    "iarVectors": [],
+                    "iarSDTClObjs": [],
+                    "iarSDTIntfObjs": []
+                  },
+                  "integers": [
+                    3
+                  ],
+                  "objects": [
+                    {
+                      "type": "array_reference",
+                      "clr": "System.Object[]",
+                      "reference_id": 5
+                    }
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "arrayAlias": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "child": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[]",
+              "class_index": 1,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback",
+              "arrays_heap_use": 12,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 2
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 2,
+                    "items": [
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      },
+                      {
+                        "type": "delegate",
+                        "clr": "integer(integer)",
+                        "reference_id": 3,
+                        "method": "Work(integer)",
+                        "delegate_type": "integer(integer)",
+                        "target": {
+                          "type": "unsupported",
+                          "clr": "EventHelpersInstance",
+                          "value": "EventHelpersInstance"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                2
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            },
+            {
+              "function": "Make()",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "script_class",
+                  "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                  "reference_id": 4,
+                  "script_type": "Callback[][]",
+                  "class_index": 2,
+                  "base_type": null,
+                  "virtual_slots": null,
+                  "rank": 1,
+                  "element_type": "Callback[]",
+                  "arrays_heap_use": 4,
+                  "instance_fields": {
+                    "iarArrays": [],
+                    "iarChars": [],
+                    "iarFloats": [],
+                    "iarIntegers": [
+                      {
+                        "type": "integer",
+                        "clr": "System.Int32",
+                        "value": 3
+                      }
+                    ],
+                    "iarLists": [],
+                    "iarObjects": [
+                      {
+                        "type": "clr_array",
+                        "clr": "System.Object[]",
+                        "reference_id": 5,
+                        "element_type": "System.Object",
+                        "length": 3,
+                        "items": [
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "null",
+                            "clr": null,
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "iarRotations": [],
+                    "iarStrings": [],
+                    "iarVectors": [],
+                    "iarSDTClObjs": [],
+                    "iarSDTIntfObjs": []
+                  },
+                  "integers": [
+                    3
+                  ],
+                  "objects": [
+                    {
+                      "type": "array_reference",
+                      "clr": "System.Object[]",
+                      "reference_id": 5
+                    }
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "live_resume",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "child": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[][]",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback[]",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 3
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 3,
+                    "items": [
+                      {
+                        "type": "script_class",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3,
+                        "script_type": "Callback[]",
+                        "class_index": 1,
+                        "base_type": null,
+                        "virtual_slots": null,
+                        "rank": 1,
+                        "element_type": "Callback",
+                        "arrays_heap_use": 4,
+                        "instance_fields": {
+                          "iarArrays": [],
+                          "iarChars": [],
+                          "iarFloats": [],
+                          "iarIntegers": [
+                            {
+                              "type": "integer",
+                              "clr": "System.Int32",
+                              "value": 2
+                            }
+                          ],
+                          "iarLists": [],
+                          "iarObjects": [
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Object[]",
+                              "reference_id": 4,
+                              "element_type": "System.Object",
+                              "length": 2,
+                              "items": [
+                                {
+                                  "type": "null",
+                                  "clr": null,
+                                  "value": null
+                                },
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer(integer)",
+                                  "reference_id": 5,
+                                  "method": "Work(integer)",
+                                  "delegate_type": "integer(integer)",
+                                  "target": {
+                                    "type": "unsupported",
+                                    "clr": "EventHelpersInstance",
+                                    "value": "EventHelpersInstance"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "iarRotations": [],
+                          "iarStrings": [],
+                          "iarVectors": [],
+                          "iarSDTClObjs": [],
+                          "iarSDTIntfObjs": []
+                        },
+                        "integers": [
+                          2
+                        ],
+                        "objects": [
+                          {
+                            "type": "array_reference",
+                            "clr": "System.Object[]",
+                            "reference_id": 4
+                          }
+                        ]
+                      },
+                      {
+                        "type": "script_class_reference",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3
+                      },
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                3
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "final",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "child": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[][]",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback[]",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 3
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 3,
+                    "items": [
+                      {
+                        "type": "script_class",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3,
+                        "script_type": "Callback[]",
+                        "class_index": 1,
+                        "base_type": null,
+                        "virtual_slots": null,
+                        "rank": 1,
+                        "element_type": "Callback",
+                        "arrays_heap_use": 12,
+                        "instance_fields": {
+                          "iarArrays": [],
+                          "iarChars": [],
+                          "iarFloats": [],
+                          "iarIntegers": [
+                            {
+                              "type": "integer",
+                              "clr": "System.Int32",
+                              "value": 2
+                            }
+                          ],
+                          "iarLists": [],
+                          "iarObjects": [
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Object[]",
+                              "reference_id": 4,
+                              "element_type": "System.Object",
+                              "length": 2,
+                              "items": [
+                                {
+                                  "type": "null",
+                                  "clr": null,
+                                  "value": null
+                                },
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer(integer)",
+                                  "reference_id": 5,
+                                  "method": "Work(integer)",
+                                  "delegate_type": "integer(integer)",
+                                  "target": {
+                                    "type": "unsupported",
+                                    "clr": "EventHelpersInstance",
+                                    "value": "EventHelpersInstance"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "iarRotations": [],
+                          "iarStrings": [],
+                          "iarVectors": [],
+                          "iarSDTClObjs": [],
+                          "iarSDTIntfObjs": []
+                        },
+                        "integers": [
+                          2
+                        ],
+                        "objects": [
+                          {
+                            "type": "array_reference",
+                            "clr": "System.Object[]",
+                            "reference_id": 4
+                          }
+                        ]
+                      },
+                      {
+                        "type": "script_class_reference",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3
+                      },
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                3
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        }
+      ],
+      "pins": {
+        "cache_key.txt": "4667944cfcaddd4b578454d7bc14094b99ed4abd9e22f02b433afb44738b1d36",
+        "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+        "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+        "original.il.txt": "463053ded74aaa2074dc4420e49970a6a02189272db036019573c514c2bea91c",
+        "original.yobj": "64635134dc288fe29a715a20e59934437a18f5ae61d11327de7174866ec78540",
+        "permissive-control.bin": "b6739bd3c27074bba85df305c3b32bbe6f1f74836a76ede5bd45c8cba09e64ef",
+        "snapshot.bin": "b6739bd3c27074bba85df305c3b32bbe6f1f74836a76ede5bd45c8cba09e64ef",
+        "source.lsl": "abb426c8f3bf7f7b067e8e7eaa873b19d252c86dea682ae94aa47b64ee2a1b9f",
+        "generator_source": "635cc11d004d82a65a43209800c2917abf124cc7753c6e2fd036914457f2d4e6",
+        "generator_assembly": "b2a56920a41a6438bfcd16957673594991e755f5e8f736f7f1429c7983d072d9",
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "interface_ranked_field",
+      "captured": true,
+      "firstFreshImported": true,
+      "sourceHash": "F60459A49D756FB0203CC8582BB2622C",
+      "stages": [
+        {
+          "stage": "initial",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 8,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 16,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "live_resume",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 8,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        },
+        {
+          "stage": "final",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 2
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "flat": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "held": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 6
+            },
+            "holder": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Holder",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 0,
+              "element_type": null,
+              "arrays_heap_use": 0,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [],
+                "iarLists": [],
+                "iarObjects": [],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [
+                  {
+                    "type": "script_class",
+                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                    "reference_id": 2,
+                    "script_type": "Reader[,]",
+                    "class_index": 3,
+                    "base_type": null,
+                    "virtual_slots": null,
+                    "rank": 2,
+                    "element_type": "Reader",
+                    "arrays_heap_use": 16,
+                    "instance_fields": {
+                      "iarArrays": [],
+                      "iarChars": [],
+                      "iarFloats": [],
+                      "iarIntegers": [
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 2
+                        },
+                        {
+                          "type": "integer",
+                          "clr": "System.Int32",
+                          "value": 3
+                        }
+                      ],
+                      "iarLists": [],
+                      "iarObjects": [
+                        {
+                          "type": "clr_array",
+                          "clr": "System.Object[]",
+                          "reference_id": 3,
+                          "element_type": "System.Object",
+                          "length": 6,
+                          "items": [
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "null",
+                              "clr": null,
+                              "value": null
+                            },
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Delegate[]",
+                              "reference_id": 4,
+                              "element_type": "System.Delegate",
+                              "length": 1,
+                              "items": [
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer()",
+                                  "reference_id": 5,
+                                  "method": "Item.Read()",
+                                  "delegate_type": "integer()",
+                                  "target": {
+                                    "type": "script_class",
+                                    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                                    "reference_id": 6,
+                                    "script_type": "Item",
+                                    "class_index": 1,
+                                    "base_type": null,
+                                    "virtual_slots": null,
+                                    "rank": 0,
+                                    "element_type": null,
+                                    "arrays_heap_use": 0,
+                                    "instance_fields": {
+                                      "iarArrays": [],
+                                      "iarChars": [],
+                                      "iarFloats": [],
+                                      "iarIntegers": [],
+                                      "iarLists": [],
+                                      "iarObjects": [],
+                                      "iarRotations": [],
+                                      "iarStrings": [],
+                                      "iarVectors": [],
+                                      "iarSDTClObjs": [],
+                                      "iarSDTIntfObjs": []
+                                    },
+                                    "integers": [],
+                                    "objects": []
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "iarRotations": [],
+                      "iarStrings": [],
+                      "iarVectors": [],
+                      "iarSDTClObjs": [],
+                      "iarSDTIntfObjs": []
+                    },
+                    "integers": [
+                      2,
+                      3
+                    ],
+                    "objects": [
+                      {
+                        "type": "array_reference",
+                        "clr": "System.Object[]",
+                        "reference_id": 3
+                      }
+                    ]
+                  }
+                ],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [],
+              "objects": []
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "total": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 6
+            },
+            "view": {
+              "type": "array_reference",
+              "clr": "System.Delegate[]",
+              "reference_id": 4
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            48,
+            48,
+            0
+          ]
+        }
+      ],
+      "pins": {
+        "cache_key.txt": "6435667293fc97a989d8239f5c4d621314bee52019e409a31b1ad28c3ede7858",
+        "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+        "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+        "original.il.txt": "8fc237abd4fb8c654a32399b3c7d786b20b606122b7ecfad6af69136a01945f6",
+        "original.yobj": "d3c80e663b6d13338e954281a2f2b5943e5983e9d33d7ff1cbeabd183134457e",
+        "permissive-control.bin": "434ddbbd8928be9b4594b323a4bd0cdf4c89508486ab466b653db79cc40fd004",
+        "snapshot.bin": "434ddbbd8928be9b4594b323a4bd0cdf4c89508486ab466b653db79cc40fd004",
+        "source.lsl": "15c00854a3ab24a956f4fb00b6bda2c6f283738a4b431f10b49cc3ca3bcbf4b6",
+        "generator_source": "635cc11d004d82a65a43209800c2917abf124cc7753c6e2fd036914457f2d4e6",
+        "generator_assembly": "b2a56920a41a6438bfcd16957673594991e755f5e8f736f7f1429c7983d072d9",
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "delegate_nested_suspended_return",
+      "captured": true,
+      "firstFreshImported": true,
+      "sourceHash": "059EAD913D026CBA1AD9051F41E77EAD",
+      "stages": [
+        {
+          "stage": "initial",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "arrayAlias": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "child": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[]",
+              "class_index": 1,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 2
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 2,
+                    "items": [
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      },
+                      {
+                        "type": "delegate",
+                        "clr": "integer(integer)",
+                        "reference_id": 3,
+                        "method": "Work(integer)",
+                        "delegate_type": "integer(integer)",
+                        "target": {
+                          "type": "unsupported",
+                          "clr": "EventHelpersInstance",
+                          "value": "EventHelpersInstance"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                2
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            },
+            {
+              "function": "Make()",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "script_class",
+                  "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                  "reference_id": 4,
+                  "script_type": "Callback[][]",
+                  "class_index": 2,
+                  "base_type": null,
+                  "virtual_slots": null,
+                  "rank": 1,
+                  "element_type": "Callback[]",
+                  "arrays_heap_use": 4,
+                  "instance_fields": {
+                    "iarArrays": [],
+                    "iarChars": [],
+                    "iarFloats": [],
+                    "iarIntegers": [
+                      {
+                        "type": "integer",
+                        "clr": "System.Int32",
+                        "value": 3
+                      }
+                    ],
+                    "iarLists": [],
+                    "iarObjects": [
+                      {
+                        "type": "clr_array",
+                        "clr": "System.Object[]",
+                        "reference_id": 5,
+                        "element_type": "System.Object",
+                        "length": 3,
+                        "items": [
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "null",
+                            "clr": null,
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "iarRotations": [],
+                    "iarStrings": [],
+                    "iarVectors": [],
+                    "iarSDTClObjs": [],
+                    "iarSDTIntfObjs": []
+                  },
+                  "integers": [
+                    3
+                  ],
+                  "objects": [
+                    {
+                      "type": "array_reference",
+                      "clr": "System.Object[]",
+                      "reference_id": 5
+                    }
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "arrayAlias": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "child": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[]",
+              "class_index": 1,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback",
+              "arrays_heap_use": 12,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 2
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 2,
+                    "items": [
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      },
+                      {
+                        "type": "delegate",
+                        "clr": "integer(integer)",
+                        "reference_id": 3,
+                        "method": "Work(integer)",
+                        "delegate_type": "integer(integer)",
+                        "target": {
+                          "type": "unsupported",
+                          "clr": "EventHelpersInstance",
+                          "value": "EventHelpersInstance"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                2
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 3
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 0
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          },
+          "frames": [
+            {
+              "function": "default state_entry",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "unsupported",
+                  "clr": "EventHelpersInstance",
+                  "value": "EventHelpersInstance"
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            },
+            {
+              "function": "Make()",
+              "call_no": 1,
+              "slots": 2,
+              "slot_types": [
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ],
+              "slot_values": [
+                {
+                  "type": "script_class",
+                  "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                  "reference_id": 4,
+                  "script_type": "Callback[][]",
+                  "class_index": 2,
+                  "base_type": null,
+                  "virtual_slots": null,
+                  "rank": 1,
+                  "element_type": "Callback[]",
+                  "arrays_heap_use": 4,
+                  "instance_fields": {
+                    "iarArrays": [],
+                    "iarChars": [],
+                    "iarFloats": [],
+                    "iarIntegers": [
+                      {
+                        "type": "integer",
+                        "clr": "System.Int32",
+                        "value": 3
+                      }
+                    ],
+                    "iarLists": [],
+                    "iarObjects": [
+                      {
+                        "type": "clr_array",
+                        "clr": "System.Object[]",
+                        "reference_id": 5,
+                        "element_type": "System.Object",
+                        "length": 3,
+                        "items": [
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "script_class_reference",
+                            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                            "reference_id": 1
+                          },
+                          {
+                            "type": "null",
+                            "clr": null,
+                            "value": null
+                          }
+                        ]
+                      }
+                    ],
+                    "iarRotations": [],
+                    "iarStrings": [],
+                    "iarVectors": [],
+                    "iarSDTClObjs": [],
+                    "iarSDTIntfObjs": []
+                  },
+                  "integers": [
+                    3
+                  ],
+                  "objects": [
+                    {
+                      "type": "array_reference",
+                      "clr": "System.Object[]",
+                      "reference_id": 5
+                    }
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "clr": "System.Int32",
+                  "value": 0
+                }
+              ],
+              "wait_deadline_utc_ticks": null
+            }
+          ],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "live_resume",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "child": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[][]",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback[]",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 3
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 3,
+                    "items": [
+                      {
+                        "type": "script_class",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3,
+                        "script_type": "Callback[]",
+                        "class_index": 1,
+                        "base_type": null,
+                        "virtual_slots": null,
+                        "rank": 1,
+                        "element_type": "Callback",
+                        "arrays_heap_use": 4,
+                        "instance_fields": {
+                          "iarArrays": [],
+                          "iarChars": [],
+                          "iarFloats": [],
+                          "iarIntegers": [
+                            {
+                              "type": "integer",
+                              "clr": "System.Int32",
+                              "value": 2
+                            }
+                          ],
+                          "iarLists": [],
+                          "iarObjects": [
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Object[]",
+                              "reference_id": 4,
+                              "element_type": "System.Object",
+                              "length": 2,
+                              "items": [
+                                {
+                                  "type": "null",
+                                  "clr": null,
+                                  "value": null
+                                },
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer(integer)",
+                                  "reference_id": 5,
+                                  "method": "Work(integer)",
+                                  "delegate_type": "integer(integer)",
+                                  "target": {
+                                    "type": "unsupported",
+                                    "clr": "EventHelpersInstance",
+                                    "value": "EventHelpersInstance"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "iarRotations": [],
+                          "iarStrings": [],
+                          "iarVectors": [],
+                          "iarSDTClObjs": [],
+                          "iarSDTIntfObjs": []
+                        },
+                        "integers": [
+                          2
+                        ],
+                        "objects": [
+                          {
+                            "type": "array_reference",
+                            "clr": "System.Object[]",
+                            "reference_id": 4
+                          }
+                        ]
+                      },
+                      {
+                        "type": "script_class_reference",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3
+                      },
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                3
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        },
+        {
+          "stage": "final",
+          "globals": {
+            "after": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "alias": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "arrayAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1
+            },
+            "calls": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "child": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "childAlias": {
+              "type": "script_class_reference",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 3
+            },
+            "held": {
+              "type": "delegate_reference",
+              "clr": "integer(integer)",
+              "reference_id": 5
+            },
+            "makes": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "missing": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "missingChild": {
+              "type": "null",
+              "clr": null,
+              "value": null
+            },
+            "result": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 5
+            },
+            "sleeps": {
+              "type": "integer",
+              "clr": "System.Int32",
+              "value": 1
+            },
+            "values": {
+              "type": "script_class",
+              "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+              "reference_id": 1,
+              "script_type": "Callback[][]",
+              "class_index": 2,
+              "base_type": null,
+              "virtual_slots": null,
+              "rank": 1,
+              "element_type": "Callback[]",
+              "arrays_heap_use": 4,
+              "instance_fields": {
+                "iarArrays": [],
+                "iarChars": [],
+                "iarFloats": [],
+                "iarIntegers": [
+                  {
+                    "type": "integer",
+                    "clr": "System.Int32",
+                    "value": 3
+                  }
+                ],
+                "iarLists": [],
+                "iarObjects": [
+                  {
+                    "type": "clr_array",
+                    "clr": "System.Object[]",
+                    "reference_id": 2,
+                    "element_type": "System.Object",
+                    "length": 3,
+                    "items": [
+                      {
+                        "type": "script_class",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3,
+                        "script_type": "Callback[]",
+                        "class_index": 1,
+                        "base_type": null,
+                        "virtual_slots": null,
+                        "rank": 1,
+                        "element_type": "Callback",
+                        "arrays_heap_use": 12,
+                        "instance_fields": {
+                          "iarArrays": [],
+                          "iarChars": [],
+                          "iarFloats": [],
+                          "iarIntegers": [
+                            {
+                              "type": "integer",
+                              "clr": "System.Int32",
+                              "value": 2
+                            }
+                          ],
+                          "iarLists": [],
+                          "iarObjects": [
+                            {
+                              "type": "clr_array",
+                              "clr": "System.Object[]",
+                              "reference_id": 4,
+                              "element_type": "System.Object",
+                              "length": 2,
+                              "items": [
+                                {
+                                  "type": "null",
+                                  "clr": null,
+                                  "value": null
+                                },
+                                {
+                                  "type": "delegate",
+                                  "clr": "integer(integer)",
+                                  "reference_id": 5,
+                                  "method": "Work(integer)",
+                                  "delegate_type": "integer(integer)",
+                                  "target": {
+                                    "type": "unsupported",
+                                    "clr": "EventHelpersInstance",
+                                    "value": "EventHelpersInstance"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "iarRotations": [],
+                          "iarStrings": [],
+                          "iarVectors": [],
+                          "iarSDTClObjs": [],
+                          "iarSDTIntfObjs": []
+                        },
+                        "integers": [
+                          2
+                        ],
+                        "objects": [
+                          {
+                            "type": "array_reference",
+                            "clr": "System.Object[]",
+                            "reference_id": 4
+                          }
+                        ]
+                      },
+                      {
+                        "type": "script_class_reference",
+                        "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                        "reference_id": 3
+                      },
+                      {
+                        "type": "null",
+                        "clr": null,
+                        "value": null
+                      }
+                    ]
+                  }
+                ],
+                "iarRotations": [],
+                "iarStrings": [],
+                "iarVectors": [],
+                "iarSDTClObjs": [],
+                "iarSDTIntfObjs": []
+              },
+              "integers": [
+                3
+              ],
+              "objects": [
+                {
+                  "type": "array_reference",
+                  "clr": "System.Object[]",
+                  "reference_id": 2
+                }
+              ]
+            }
+          },
+          "frames": [],
+          "VMledgers": [
+            36,
+            36,
+            0
+          ]
+        }
+      ],
+      "pins": {
+        "cache_key.txt": "4667944cfcaddd4b578454d7bc14094b99ed4abd9e22f02b433afb44738b1d36",
+        "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+        "event-queue.xml": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+        "original.il.txt": "cdc64b31e16d26ef56d439dcfd6d2d277e6f577f0a8e7240e24e0ba2b5dd88f5",
+        "original.yobj": "64635134dc288fe29a715a20e59934437a18f5ae61d11327de7174866ec78540",
+        "permissive-control.bin": "b6739bd3c27074bba85df305c3b32bbe6f1f74836a76ede5bd45c8cba09e64ef",
+        "snapshot.bin": "b6739bd3c27074bba85df305c3b32bbe6f1f74836a76ede5bd45c8cba09e64ef",
+        "source.lsl": "abb426c8f3bf7f7b067e8e7eaa873b19d252c86dea682ae94aa47b64ee2a1b9f",
+        "generator_source": "635cc11d004d82a65a43209800c2917abf124cc7753c6e2fd036914457f2d4e6",
+        "generator_assembly": "b2a56920a41a6438bfcd16957673594991e755f5e8f736f7f1429c7983d072d9",
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  ],
+  "actualCaptures": 4,
+  "independentFirstFreshImports": 4,
+  "allAccepted": true,
+  "sourceSleepEntryCount": 1,
+  "callCountAtCapture": 0,
+  "callCountAtFinal": 1,
+  "suspendedProducerCount": 1,
+  "nativeVerified": false,
+  "fullParity": false,
+  "distinctionFrom254": "254 passes global arrays as parameters. Here Holder stores the ranked wrapper, and Make retains an unfinished returned outer array in its own frame while caller values/arrayAlias remain null."
+}

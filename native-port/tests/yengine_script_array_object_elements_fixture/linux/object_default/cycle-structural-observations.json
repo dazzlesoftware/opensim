@@ -1,0 +1,85 @@
+{
+  "boundary": "Backend-injected public raw backing references; structural observation only; no GetSize, heap admission, production migration or source syntax claim for raw self-cycle",
+  "wrapper_alias": true,
+  "raw_alias": true,
+  "wrapper_cycle": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 1,
+    "script_type": "object[]",
+    "class_index": 0,
+    "rank": 1,
+    "element_type": "object",
+    "arrays_heap_use": 4,
+    "integers": [
+      3
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Object[]",
+        "reference_id": 2,
+        "element_type": "System.Object",
+        "length": 3,
+        "items": [
+          {
+            "type": "script_class_reference",
+            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+            "reference_id": 1
+          },
+          {
+            "type": "script_class_reference",
+            "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+            "reference_id": 1
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        ]
+      }
+    ]
+  },
+  "raw_cycle": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 1,
+    "script_type": "object[]",
+    "class_index": 0,
+    "rank": 1,
+    "element_type": "object",
+    "arrays_heap_use": 4,
+    "integers": [
+      3
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Object[]",
+        "reference_id": 2,
+        "element_type": "System.Object",
+        "length": 3,
+        "items": [
+          {
+            "type": "array_reference",
+            "clr": "System.Object[]",
+            "reference_id": 2
+          },
+          {
+            "type": "array_reference",
+            "clr": "System.Object[]",
+            "reference_id": 2
+          },
+          {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        ]
+      }
+    ]
+  },
+  "own_cached": 4,
+  "global_cached": 4
+}

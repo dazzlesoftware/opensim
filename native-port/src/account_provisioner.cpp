@@ -24,11 +24,7 @@ AccountProvisioner::create(framework::Uuid scope, framework::Uuid principal, std
         return {};
     if (operations_.set_password)
         operations_.set_password(framework::Uuid(account->principal_id), std::move(password));
-    if (operations_.default_regions) {
-        auto regions = operations_.default_regions({});
-        if (!regions.empty() && regions.front())
-            operations_.set_home(account->principal_id, regions.front()->id, {128, 128, 0}, {0, 1, 0});
-    }
+    initialize_home(account->principal_id);
     if (operations_.create_inventory) {
         operations_.create_inventory(framework::Uuid(account->principal_id));
         // A false inventory result does not suppress default appearance setup.
@@ -40,5 +36,13 @@ AccountProvisioner::create(framework::Uuid scope, framework::Uuid principal, std
         }
     }
     return account;
+}
+
+void AccountProvisioner::initialize_home(const std::string &principal) {
+    if (operations_.default_regions) {
+        auto regions = operations_.default_regions({});
+        if (!regions.empty() && regions.front())
+            operations_.set_home(principal, regions.front()->id, {128, 128, 0}, {0, 1, 0});
+    }
 }
 } // namespace opensim::services

@@ -56,11 +56,22 @@ class TracedViewer(Viewer):
         return USE + struct.pack('<I', int(self.login['circuit_code'])) + \
             uuid.UUID(self.login['session_id']).bytes + uuid.UUID(self.login['agent_id']).bytes
 
-    def connect_gap(self, gap_ms):
+    def connect_gap(self, gap_ms, movement_first=False, retry_early_movement=False):
+        movement = MOVEMENT + self.credentials() + struct.pack('<I', int(self.login['circuit_code']))
+        if movement_first:
+            self.send(movement)
+            movement_sequence = self.sequence
         for _ in range(3):
             self.send(self.circuit())
         time.sleep(gap_ms / 1000)
-        self.send(MOVEMENT + self.credentials() + struct.pack('<I', int(self.login['circuit_code'])))
+        if not movement_first:
+            self.send(movement)
+        elif retry_early_movement:
+            # The original server drops non-circuit packets from an unbound
+            # endpoint. Model the viewer's reliable retry with the same sequence.
+            time.sleep(.1)
+            self.record('resend', message=MOVEMENT.hex(), sequence=movement_sequence)
+            self.socket.sendto(struct.pack('>BIB', 0x60, movement_sequence, 0) + movement, self.endpoint)
         self.wait(HANDSHAKE)
         self.send(bytes.fromhex('ffff0095') + self.credentials() + struct.pack('<I', 0))
         self.wait(bytes.fromhex('ffff00fa'))
@@ -109,6 +120,10 @@ def main():
     parser.add_argument('--native', required=True, type=Path)
     parser.add_argument('--work', required=True, type=Path)
     parser.add_argument('--cycles', type=int, default=3)
+    parser.add_argument('--arrival-order', choices=('circuit-first', 'movement-first'), default='circuit-first',
+                        help='Packet order for each fresh session; the old session always connects circuit-first')
+    parser.add_argument('--retry-early-movement', action='store_true',
+                        help='Retry the early reliable movement packet with its original sequence after circuit setup')
     parser.add_argument('--reference', type=Path, help='Original distribution bin directory for existing baseline helper')
     parser.add_argument('--dotnet', default='dotnet')
     args = parser.parse_args()
@@ -223,12 +238,14 @@ AssetLoaderArgs={control}
                 fresh = login()
             check(fresh.login['session_id'] != old.login['session_id'], 'Overlap reused credentials')
             check(fresh.socket.getsockname() != old.socket.getsockname(), 'Overlap reused UDP endpoint')
-            fresh.connect_gap(0)
+            movement_first = args.arrival_order == 'movement-first'
+            fresh.connect_gap(0, movement_first=movement_first, retry_early_movement=args.retry_early_movement)
             old.drain(.25)
             report['cases'].append(dict(cycle=cycle, passed=True, oldSession=old.login['session_id'],
                 freshSession=fresh.login['session_id'], oldSocket=old.identity, freshSocket=fresh.identity,
                 activeLoginRefused=active_refused, closingLoginRefused=closing_refused,
-                freshArrivalAfterLogoutRequest=active_refused, movementFirst=True, duplicateUseCircuitRequests=3,
+                freshArrivalAfterLogoutRequest=active_refused, movementFirst=movement_first, duplicateUseCircuitRequests=3,
+                earlyMovementRetried=movement_first and args.retry_early_movement,
                 oldDisabled=any(packet.startswith(bytes.fromhex('ffff0098')) for packet in old.received)))
             fresh.send(bytes.fromhex('ffff00fc') + fresh.credentials())
             fresh.wait(bytes.fromhex('ffff00fd'))

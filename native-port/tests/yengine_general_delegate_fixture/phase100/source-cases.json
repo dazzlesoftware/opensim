@@ -1,0 +1,14 @@
+[
+  [
+    "null_base",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nclass Holder {\n    public Callback held;\n}\nHolder h;\nHolder emptyHolder;\nCallback empty;\ninteger calls;\ninteger otherCalls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    h = emptyHolder;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Other(integer x) {\n    otherCalls += 1;\n    llSleep(0.1);\n    return x + 9;\n}\ndefault {\n    state_entry() {\n        h = new Holder();\n        h.held = Work;\n        result = h.held(3);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "replaced_other",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nclass Holder {\n    public Callback held;\n}\nHolder h;\nHolder emptyHolder;\nCallback empty;\ninteger calls;\ninteger otherCalls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    Holder replacement = new Holder();\n    replacement.held = Other;\n    h = replacement;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Other(integer x) {\n    otherCalls += 1;\n    llSleep(0.1);\n    return x + 9;\n}\ndefault {\n    state_entry() {\n        h = new Holder();\n        h.held = Work;\n        result = h.held(3);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "replaced_null",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nclass Holder {\n    public Callback held;\n}\nHolder h;\nHolder emptyHolder;\nCallback empty;\ninteger calls;\ninteger otherCalls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    Holder replacement = new Holder();\n    replacement.held = empty;\n    h = replacement;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Other(integer x) {\n    otherCalls += 1;\n    llSleep(0.1);\n    return x + 9;\n}\ndefault {\n    state_entry() {\n        h = new Holder();\n        h.held = Work;\n        result = h.held(3);\n        after = 1;\n    }\n}\n"
+  ]
+]

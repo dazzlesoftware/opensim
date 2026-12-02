@@ -1,0 +1,6 @@
+[
+  [
+    "void_implicit",
+    "YOption allowall;\ndelegate Callback(integer x);\nCallback held;\ninteger calls;\ninteger seen;\ninteger after;\nWork(integer x) {\n    calls += 1;\n    seen = x;\n    llSleep(0.1);\n    return;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        held(3);\n        after = 1;\n    }\n}\n"
+  ]
+]

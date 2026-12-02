@@ -1,0 +1,15 @@
+{
+  "supersedes": "235 context probe input only; frozen235 preserved",
+  "oldDefect": "Absent raw pointer rejects independently of context, invalidating healthy/null context controls.",
+  "correction": "Every context probe now uses a nonnull managed Null node with monostate payload. Three healthy contexts additionally require exact LslNullObject results; all seven malformed contexts receive the same valid raw node.",
+  "unchanged": [
+    "All116 genuine wire bytes/inventory",
+    "12 healthy/fresh import groups",
+    "Fixed clocks/byte+actualowner/API atomic checks",
+    "All semantic helper bodies"
+  ],
+  "compileOnlyPassed": true,
+  "nativeExecuted": false,
+  "productSourceChanged": false,
+  "fullParity": false
+}

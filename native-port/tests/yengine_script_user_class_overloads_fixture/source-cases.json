@@ -1,0 +1,42 @@
+[
+  {
+    "name": "numeric_integer_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(integer n){trace=trace*10+1;calls++;llSleep(0.1);return n+10;}public float Pick(float n){trace=trace*10+2;calls++;return n+20.5;}} Box a; integer result;float floating;\ndefault{state_entry(){a=new Box();floating=a.Pick(2.0);result=a.Pick(3);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "numeric_float_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(integer n){trace=trace*10+1;calls++;return n+10;}public float Pick(float n){trace=trace*10+2;calls++;llSleep(0.1);return n+20.5;}} Box a; integer result;float floating;\ndefault{state_entry(){a=new Box();result=a.Pick(3);floating=a.Pick(2.0);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "leaf_overload_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Leaf{public integer number;}class Branch{public integer number;}class Box{public integer Pick(Leaf n){trace=trace*10+5;calls++;llSleep(0.1);return n.number+50;}public integer Pick(Branch n){trace=trace*10+6;calls++;return n.number+60;}} Box a;Leaf leaf;Branch branch;integer leaf_result;integer branch_result;\ndefault{state_entry(){a=new Box();leaf=new Leaf();branch=new Branch();leaf.number=5;branch.number=6;branch_result=a.Pick(branch);leaf_result=a.Pick(leaf);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "branch_overload_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Leaf{public integer number;}class Branch{public integer number;}class Box{public integer Pick(Leaf n){trace=trace*10+5;calls++;return n.number+50;}public integer Pick(Branch n){trace=trace*10+6;calls++;llSleep(0.1);return n.number+60;}} Box a;Leaf leaf;Branch branch;integer leaf_result;integer branch_result;\ndefault{state_entry(){a=new Box();leaf=new Leaf();branch=new Branch();leaf.number=5;branch.number=6;leaf_result=a.Pick(leaf);branch_result=a.Pick(branch);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "key_arity_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(key n){trace=trace*10+3;calls++;llSleep(0.1);return 33;}public integer Pick(string n,integer extra){trace=trace*10+4;calls++;return 40+extra;}} Box a;integer key_result;integer string_result;\ndefault{state_entry(){a=new Box();string_result=a.Pick(\"text\",4);key_result=a.Pick((key)\"keytext\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "string_arity_sleep",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(key n){trace=trace*10+3;calls++;return 33;}public integer Pick(string n,integer extra){trace=trace*10+4;calls++;llSleep(0.1);return 40+extra;}} Box a;integer key_result;integer string_result;\ndefault{state_entry(){a=new Box();key_result=a.Pick((key)\"keytext\");string_result=a.Pick(\"text\",4);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "key_string_duplicate",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(key n){trace=trace*10+3;calls++;llSleep(0.1);return 33;}public integer Pick(string n){trace=trace*10+4;calls++;return 44;}} Box a;integer key_result;integer string_result;\ndefault{state_entry(){a=new Box();string_result=a.Pick(\"text\");key_result=a.Pick((key)\"keytext\");after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "ambiguous_numeric",
+    "source": "YOption allowall;\ninteger trace; integer calls; integer after;\nclass Box{public integer Pick(integer x,float y){return 1;}public integer Pick(float x,integer y){return 2;}}Box a;integer result;default{state_entry(){a=new Box();llSleep(0.1);result=a.Pick(1,1);after=1;}}\n",
+    "expectedAccepted": false
+  }
+]

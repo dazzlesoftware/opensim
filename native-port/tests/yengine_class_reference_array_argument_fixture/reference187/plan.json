@@ -1,0 +1,13 @@
+{
+  "scope": "Unchanged-original one-dimensional ordinary-class array argument contexts only; no native edits or parity claim.",
+  "cases": [
+    "caller_local_argument",
+    "holder_field_argument",
+    "two_distinct_arguments",
+    "two_aliased_arguments"
+  ],
+  "harnessBase": "native-port\\build-https\\script-reference-arrays-phase148-reference",
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "harnessChange": "Only the source-case list is replaced.",
+  "required": "Both platforms, genuine Sleep capture, exact source/graph/ledger observations and independent FIRST fresh process import; preserve all rejections."
+}

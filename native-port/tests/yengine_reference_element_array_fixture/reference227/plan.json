@@ -1,0 +1,5 @@
+{
+  "scope": "Original interface/delegate array contexts with explicit source Sleep-entry counter.",
+  "preserves": "Unfrozen initial226 measurements preserved; new227 sources add only source-visible sleeps count before their single Sleep.",
+  "nativeVerified": false
+}

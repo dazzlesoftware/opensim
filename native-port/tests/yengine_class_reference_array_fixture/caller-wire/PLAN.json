@@ -1,0 +1,13 @@
+{
+  "status": "Frozen V2 wire controls; final MSVC compile-only PASS, no native execution.",
+  "correction": "Replace unknown Missing methods in wrong_callee and wrong_completed_helper with genuine declared Item.$new(), so public decoding reaches source-provenance admission.",
+  "preserved": "All healthy-before-negative, fixed-clock byte/owner/API0 and operand shape checks; prior179/failed evidence unchanged.",
+  "required": "10 healthy genuine imports,30 canonical wire positives,116 atomic wire rejections.",
+  "arguments": [
+    "phase155 root",
+    "phase175 root",
+    "this controls root"
+  ],
+  "wireDirectory": "wire-v3",
+  "noActiveChanges": true
+}

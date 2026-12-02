@@ -1,0 +1,17 @@
+{
+  "test": "array_admission_tests",
+  "buildExit": 0,
+  "inputs": {
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-interface-delegate-array-admission-phase237-tests-v2\\array_admission_tests.cpp": "834dfcb4c189c0f7c9f5c13166d0a3f21b8dddc13fc56407e133349027c1db42",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_runtime.hpp": "ed898a851c3b02177c9a6ef3a508c582042c76ec66be2431045e6ce7654d765a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_script_delegate.hpp": "a96fb96a7a603641a87236cfb93e2cdcac5ea8353f71d644f7e1a8f67255cc2a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_fixed_array.hpp": "051c3928c29fed5443e1180a1de82911854914b8e9de0c474aae4fecf775cad2",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-interface-delegate-arrays-shared-phase234-v3-draft\\current-source\\include\\opensim\\script\\lsl_script_class.hpp": "f9fbff36540886b73963a136b5da5e75ae6e76fa88d251b122a674c4bbaf2f4d",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-interface-delegate-arrays-shared-phase234-v3-draft\\current-source\\include\\opensim\\script\\yengine_continuation.hpp": "cb89db0268fdd7b48d816e20c93121a0e87fd003ed29e19226eb4fcd0b360024",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-interface-delegate-arrays-shared-phase234-v3-draft\\current-source\\include\\opensim\\script\\yengine_reference_projection.hpp": "eece599dd5efa76f3276e0a2b8b09442656e7e5022f2f610872f1f4e4b377d10"
+  },
+  "executed": false,
+  "compileOnly": true,
+  "inputHashesUnchanged": true,
+  "candidateLibrariesUnchanged": null
+}

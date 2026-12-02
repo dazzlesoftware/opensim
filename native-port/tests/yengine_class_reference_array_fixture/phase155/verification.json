@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "fullParity": false,
+  "acceptedCasesPerOriginalHost": 4,
+  "realSleepCaptures": 6,
+  "independentFIRSTFreshImports": 6,
+  "normalNoCaptureFaults": 2,
+  "freshProcessFaultRerunsNotImports": 2,
+  "compileRejections": 0,
+  "scope": "Genuine original one-dimensional ordinary-class local/parameter/member array storage and default-null method fault.",
+  "methodology": "Only source-case list changed in unchanged original observation harness. No native source edits or builds. Primary and fresh invocations are independent processes; Linux processes use separate containers.",
+  "limitations": [
+    "No native parity claim",
+    "Null-element fault has no fabricated snapshot or fresh import",
+    "No covariance, ranked/nested or conversion behavior measured"
+  ],
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "local_array",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "71ad360a87378a4570a3079b09508271219c9d3a7f56266a6a375e0959115c61",
+      "objectSha256": "49fb4412f0bde9ac10b493b3da676a6816287e911476ff1a47076654558599bd",
+      "snapshotSha256": "434ba54282372485297b81d313953cc38273fee9d98070bebd5b0112f26e0859",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry"
+      ],
+      "retainedFrameAliasesToGlobalArray": 1,
+      "elementAliasShared": true
+    },
+    {
+      "platform": "windows",
+      "name": "array_parameter",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "c2925c7671fdd79cb13af2ff84171c3d72852484eb971da23379f6f014cd1d1d",
+      "objectSha256": "7281aba8b8d07ed438da50ac9b8095b14c87ce07a6e5420cb110a21224003393",
+      "snapshotSha256": "6ae88046151d5bb72aa337ed2f2a683d66a44fd840216c5a491eb783fdaf151f",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "retainedFrameAliasesToGlobalArray": 2,
+      "elementAliasShared": true
+    },
+    {
+      "platform": "windows",
+      "name": "class_array_field",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "926928ed4039e5ca64b653cae3595780a6c926157bccd6d23fcba0cba2ae0984",
+      "objectSha256": "fe80ef51b1ebc318c1432ad1744f5c3391d2ccef2dc2caccd97683e5f69d4651",
+      "snapshotSha256": "0642d84e2c0763b41cc61e00519a410545770273bdc9d7581259bcf0e1431b3f",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry"
+      ],
+      "retainedFrameAliasesToGlobalArray": 0,
+      "elementAliasShared": true
+    },
+    {
+      "platform": "linux",
+      "name": "local_array",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "71ad360a87378a4570a3079b09508271219c9d3a7f56266a6a375e0959115c61",
+      "objectSha256": "49fb4412f0bde9ac10b493b3da676a6816287e911476ff1a47076654558599bd",
+      "snapshotSha256": "434ba54282372485297b81d313953cc38273fee9d98070bebd5b0112f26e0859",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry"
+      ],
+      "retainedFrameAliasesToGlobalArray": 1,
+      "elementAliasShared": true
+    },
+    {
+      "platform": "linux",
+      "name": "array_parameter",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "c2925c7671fdd79cb13af2ff84171c3d72852484eb971da23379f6f014cd1d1d",
+      "objectSha256": "7281aba8b8d07ed438da50ac9b8095b14c87ce07a6e5420cb110a21224003393",
+      "snapshotSha256": "6ae88046151d5bb72aa337ed2f2a683d66a44fd840216c5a491eb783fdaf151f",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "retainedFrameAliasesToGlobalArray": 2,
+      "elementAliasShared": true
+    },
+    {
+      "platform": "linux",
+      "name": "class_array_field",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "926928ed4039e5ca64b653cae3595780a6c926157bccd6d23fcba0cba2ae0984",
+      "objectSha256": "fe80ef51b1ebc318c1432ad1744f5c3391d2ccef2dc2caccd97683e5f69d4651",
+      "snapshotSha256": "0642d84e2c0763b41cc61e00519a410545770273bdc9d7581259bcf0e1431b3f",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "frames": [
+        "default state_entry"
+      ],
+      "retainedFrameAliasesToGlobalArray": 0,
+      "elementAliasShared": true
+    }
+  ],
+  "normalFaults": [
+    {
+      "platform": "windows",
+      "name": "default_null_method",
+      "accepted": true,
+      "fault": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "captured": false,
+      "freshImportClaimed": false,
+      "heaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "default_null_method",
+      "accepted": true,
+      "fault": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "captured": false,
+      "freshImportClaimed": false,
+      "heaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      }
+    }
+  ]
+}

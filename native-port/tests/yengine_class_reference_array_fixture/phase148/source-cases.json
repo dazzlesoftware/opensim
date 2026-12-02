@@ -1,0 +1,18 @@
+[
+  [
+    "primitive_control",
+    "YOption allowall;\ninteger[] values;\ninteger[] arrayAlias;\ninteger zero;\ninteger result;\ninteger calls;\ninteger after;\ninteger Read(integer x) { calls += 1; llSleep(0.1); return x; }\ndefault { state_entry() {\n    values = new integer[](2);\n    arrayAlias = values;\n    zero = values[1];\n    values[0] = 5;\n    result = Read(arrayAlias.Get(0));\n    after = 1;\n} }\n"
+  ],
+  [
+    "ordinary_class",
+    "YOption allowall;\nclass Item {\n    public integer n;\n    public integer Read() { calls += 1; llSleep(0.1); return this.n; }\n}\nItem[] values;\nItem[] arrayAlias;\nItem held;\nItem alias;\nItem missing;\ninteger result;\ninteger calls;\ninteger after;\ndefault { state_entry() {\n    values = new Item[](2);\n    arrayAlias = values;\n    missing = values[1];\n    held = new Item();\n    held.n = 5;\n    values[0] = held;\n    alias = arrayAlias.Get(0);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "source_interface",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader {\n    public integer Read() : Reader { calls += 1; llSleep(0.1); return 5; }\n}\nReader[] values;\nReader[] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger result;\ninteger calls;\ninteger after;\ndefault { state_entry() {\n    values = new Reader[](2);\n    arrayAlias = values;\n    missing = values[1];\n    held = new Item();\n    view = held;\n    values[0] = view;\n    alias = arrayAlias.Get(0);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "named_delegate",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[] values;\nCallback[] arrayAlias;\nCallback held;\nCallback alias;\nCallback missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger Work(integer x) { calls += 1; llSleep(0.1); return x + 2; }\ndefault { state_entry() {\n    values = new Callback[](2);\n    arrayAlias = values;\n    missing = values[1];\n    held = Work;\n    values[0] = held;\n    alias = arrayAlias.Get(0);\n    result = alias(3);\n    after = 1;\n} }\n"
+  ]
+]

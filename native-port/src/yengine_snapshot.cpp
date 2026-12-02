@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <bit>
 #include <mutex>
+#include <limits>
 #include <stdexcept>
 #include <unordered_map>
 
@@ -47,9 +48,16 @@ void collect_managed_graphs() {
                 edge(child);
         } else if (const auto *child = std::get_if<YEngineManagedRef>(&nodes[index]->value))
             edge(*child);
-        else if (const auto *instance = std::get_if<YEngineManagedScriptClass>(&nodes[index]->value))
+        else if (const auto *associative = std::get_if<YEngineManagedAssociativeArray>(&nodes[index]->value)) {
+            for (const auto &entry : associative->entries) {
+                edge(entry.key);
+                edge(entry.value);
+            }
+        } else if (const auto *instance = std::get_if<YEngineManagedScriptClass>(&nodes[index]->value))
             for (const auto &array : instance->instance_arrays)
                 edge(array);
+        else if (const auto *delegate = std::get_if<YEngineManagedDelegate>(&nodes[index]->value))
+            edge(delegate->target);
     }
     std::vector<bool> reachable(nodes.size());
     std::vector<std::size_t> pending;
@@ -195,6 +203,53 @@ class SnapshotReader {
             node->value = child;
             return node;
         }
+        case Kind::AssociativeArray: {
+            // Original RecvObjValue publishes XMR_Array before RecvArrayObj
+            // consumes its count/entries, enabling self and mixed graph cycles.
+            references_.emplace_back(node);
+            register_managed_node(node);
+            const auto count_node = object(depth + 1);
+            if (count_node->kind != Kind::Integer)
+                invalid();
+            const auto count = std::get<std::int32_t>(count_node->value);
+            // Original while (--count >= 0) accepts ordinary negative counts
+            // as empty. INT_MIN wraps into a huge positive loop; reject it via
+            // the same finite-input bound rather than performing signed UB.
+            if (count == std::numeric_limits<std::int32_t>::min())
+                invalid();
+            const auto length = count > 0 ? static_cast<std::size_t>(count) : 0;
+            if (length > bytes_.size() / 2 || length > entries_left_ / 2)
+                invalid();
+            node->value = YEngineManagedAssociativeArray{count, {}};
+            auto &array = std::get<YEngineManagedAssociativeArray>(node->value);
+            array.entries.reserve(length);
+            for (std::size_t index = 0; index < length; ++index) {
+                const auto key = object(depth + 1);
+                const auto value = object(depth + 1);
+                array.entries.push_back({key, value});
+            }
+            return node;
+        }
+        case Kind::Delegate: {
+            // Original RecvObjValue reserves a null placeholder, not the delegate,
+            // while reading its target. A recursive DUPREF observes that null.
+            const auto index = references_.size();
+            auto pending = std::make_shared<YEngineManagedValue>();
+            references_.emplace_back(pending);
+            register_managed_node(pending);
+            YEngineManagedDelegate delegate;
+            delegate.method = text();
+            delegate.delegate_type = text();
+            if (delegate.method.empty() || delegate.delegate_type.empty())
+                invalid();
+            delegate.target = object(depth + 1);
+            // Preserve the raw target without guessing a callable's receiver ABI.
+            // Method/type/target compatibility belongs to object-code admission.
+            node->value = std::move(delegate);
+            references_[index] = node;
+            register_managed_node(node);
+            return node;
+        }
         case Kind::ScriptClass: {
             // RecvObjValue publishes the empty class before Restore reads its
             // class index and instance arrays, allowing references back to self.
@@ -253,8 +308,7 @@ class SnapshotReader {
             return node;
         }
         }
-        // Delegates, XMR arrays and BinaryFormatter objects
-        // require separate decoders; no managed activation is performed here.
+        // BinaryFormatter objects require a separate decoder; no managed activation is performed here.
         invalid();
     }
 

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "cache_eager_conversion_stages",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer n=5;public integer Read():Reader{return n;}public integer Write():Writer{return n+1;}}Box a;Reader reader;Reader again;Writer writer;object boxed;integer h0;integer h1;integer h2;integer after;default{state_entry(){a=new Box();h0=xmrHeapUsed();llSleep(0.1);reader=a;boxed=reader;h1=xmrHeapUsed();llSleep(0.1);again=a;writer=a;h2=xmrHeapUsed();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "interface_in_list",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer Read():Reader{return 3;}}Box a;Reader alias;list values;integer after;default{state_entry(){a=new Box();alias=a;llSleep(0.1);values=[alias];after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "ancestor_implicit",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base{public override integer Read(){return 2;}}Derived a;Reader alias;default{state_entry(){a=new Derived();alias=a;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "ancestor_explicit",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base{public override integer Read(){return 2;}}Derived a;Reader alias;default{state_entry(){a=new Derived();alias=(Reader)a;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "ancestor_object_cast",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base{public override integer Read(){return 2;}}Derived a;object boxed;Reader alias;integer after;default{state_entry(){a=new Derived();boxed=a;llSleep(0.1);alias=(Reader)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "ancestor_base_alias",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base{public override integer Read(){return 2;}}Derived a;Base baseAlias;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();baseAlias=a;llSleep(0.1);alias=baseAlias;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "ancestor_redeclared_interface",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base,Reader{public override integer Read():Reader{return 2;}}Derived a;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;llSleep(0.1);result=alias.Read();after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

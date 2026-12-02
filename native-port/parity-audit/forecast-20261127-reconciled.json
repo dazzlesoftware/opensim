@@ -1,0 +1,1965 @@
+{
+  "asOf": "2026-11-27",
+  "status": "conditional_planning_estimate_not_delivery_commitment",
+  "scope": "Full observable Windows/Linux parity, including original optional modules/providers and interoperability; macOS/ARM64 excluded. Equivalent native implementation allowed; no identical internal C# machinery requirement.",
+  "confidence": "Low-to-moderate: contract-family review complete, many inner bodies and runtime matrices still open; no calibrated whole-project velocity.",
+  "units": "Productive engineer-days; midpoint of two-ended domain ranges is a planning center, not measured most-likely duration.",
+  "rawEffort": [
+    377,
+    715.5,
+    1187
+  ],
+  "reconciledEffort": [
+    344.5,
+    651.5,
+    1078
+  ],
+  "packages": {
+    "Scripting and VM": [
+      60,
+      108.0,
+      165
+    ],
+    "Physics and vehicles": [
+      45.5,
+      87.0,
+      129
+    ],
+    "Scene, terrain and viewer": [
+      66,
+      121.5,
+      187
+    ],
+    "Services and databases": [
+      47.5,
+      77.5,
+      109
+    ],
+    "Archives and rendering": [
+      39,
+      66.5,
+      101
+    ],
+    "Optional communications": [
+      48,
+      104,
+      209
+    ],
+    "Operations and framework": [
+      28.5,
+      67.0,
+      143
+    ],
+    "Final integration": [
+      10,
+      20,
+      35
+    ]
+  },
+  "scenarios": [
+    {
+      "effectiveContributors": 1,
+      "weeks": [
+        68.9,
+        130.3,
+        215.6
+      ],
+      "weekdayOnlyDates": [
+        "2028-03-24",
+        "2029-05-29",
+        "2031-01-15"
+      ],
+      "assumptions": "Five productive engineer-days/week per effective contributor; final integration runs serially after features. Effective capacity already accounts for coordination/dependency idle time. No holidays, queue gaps, external access waits or competing work. Parallel scenarios require staffed independent streams; review agents are not staffing."
+    },
+    {
+      "effectiveContributors": 2,
+      "weeks": [
+        35.5,
+        67.2,
+        111.3
+      ],
+      "weekdayOnlyDates": [
+        "2027-08-04",
+        "2028-03-13",
+        "2029-01-16"
+      ],
+      "assumptions": "Five productive engineer-days/week per effective contributor; final integration runs serially after features. Effective capacity already accounts for coordination/dependency idle time. No holidays, queue gaps, external access waits or competing work. Parallel scenarios require staffed independent streams; review agents are not staffing."
+    },
+    {
+      "effectiveContributors": 3,
+      "weeks": [
+        24.3,
+        46.1,
+        76.5
+      ],
+      "weekdayOnlyDates": [
+        "2027-05-18",
+        "2027-10-18",
+        "2028-05-17"
+      ],
+      "assumptions": "Five productive engineer-days/week per effective contributor; final integration runs serially after features. Effective capacity already accounts for coordination/dependency idle time. No holidays, queue gaps, external access waits or competing work. Parallel scenarios require staffed independent streams; review agents are not staffing."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R-OAR",
+      "domain": "root",
+      "title": "OAR archive entrypoints and interoperable region tar pipeline",
+      "original": [
+        12,
+        18.5,
+        25
+      ],
+      "retained": [
+        12,
+        18.5,
+        25
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "R-IAR",
+      "domain": "root",
+      "title": "IAR archive entrypoints and inventory tar pipeline",
+      "original": [
+        8,
+        13.0,
+        18
+      ],
+      "retained": [
+        8,
+        13.0,
+        18
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "R-LIGHTSHARE",
+      "domain": "root",
+      "title": "Four LightShare script entrypoints",
+      "original": [
+        3,
+        5.0,
+        7
+      ],
+      "retained": [
+        3,
+        5.0,
+        7
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-MOD",
+      "domain": "root",
+      "title": "Nine MOD calls and module command registration",
+      "original": [
+        5,
+        8.5,
+        12
+      ],
+      "retained": [
+        5,
+        8.5,
+        12
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-API",
+      "domain": "root",
+      "title": "LSL/OSSL observable behavior",
+      "original": [
+        10,
+        17.5,
+        25
+      ],
+      "retained": [
+        6,
+        11,
+        17
+      ],
+      "reason": "API row retains guards, conversion, call/result and side-effect matrices; vehicle state/rays/renderers/group backends are budgeted once by named owners.",
+      "budgetOwners": [
+        "R-API",
+        "scene-vehicle-state",
+        "scene-physics-ray-query",
+        "R-TEXTURE",
+        "GROUPSV2",
+        "XMLRPCGROUPS"
+      ],
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-EVENTS",
+      "domain": "root",
+      "title": "money, path_update and region_cross event acceptance",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-LANGUAGE",
+      "domain": "root",
+      "title": "YEngine classes, interfaces, delegates and exceptions",
+      "original": [
+        20,
+        32.5,
+        45
+      ],
+      "retained": [
+        20,
+        32.5,
+        45
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-ARRAYS",
+      "domain": "root",
+      "title": "Associative and general array contracts",
+      "original": [
+        10,
+        17.5,
+        25
+      ],
+      "retained": [
+        6,
+        12,
+        20
+      ],
+      "reason": "Credits phase41 element types, phase42 foreign ranks and phase43 accessor evaluation. Remaining associative arrays, ownership/identity, general layouts and persistence retain budget; unverified class draft receives no completion credit.",
+      "budgetOwners": [
+        "R-ARRAYS"
+      ],
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-VM",
+      "domain": "root",
+      "title": "VM lifecycle, heap and recovery matrices",
+      "original": [
+        7,
+        12.5,
+        18
+      ],
+      "retained": [
+        7,
+        12.5,
+        18
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-TEXTURE",
+      "domain": "root",
+      "title": "Dynamic texture producers and renderer registration",
+      "original": [
+        8,
+        13.0,
+        18
+      ],
+      "retained": [
+        8,
+        13.0,
+        18
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "R-TRANSFER",
+      "domain": "root",
+      "title": "Entity transfer and hypergrid lifecycle",
+      "original": [
+        5,
+        8.5,
+        12
+      ],
+      "retained": [
+        5,
+        8.5,
+        12
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "R-MONITOR",
+      "domain": "root",
+      "title": "Monitor XML routes, lifecycle and alerts",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        1,
+        2,
+        3
+      ],
+      "reason": "Retain monitorstats XML routes/report/deadlock integration. Shared stats lifecycle/watchdog/console owned by MONITORING.",
+      "budgetOwners": [
+        "R-MONITOR",
+        "MONITORING"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "R-THROTTLE",
+      "domain": "root",
+      "title": "Service throttle bounds and shutdown",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        1,
+        2.0,
+        3
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "R-INVENTORY",
+      "domain": "root",
+      "title": "Inventory access and library wrapper semantics",
+      "original": [
+        3,
+        5.0,
+        7
+      ],
+      "retained": [
+        3,
+        5.0,
+        7
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "R-NAMES",
+      "domain": "root",
+      "title": "User management and search cache semantics",
+      "original": [
+        2,
+        4.0,
+        6
+      ],
+      "retained": [
+        2,
+        4.0,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "R-IO",
+      "domain": "root",
+      "title": "Script asynchronous I/O and world communication",
+      "original": [
+        4,
+        7.0,
+        10
+      ],
+      "retained": [
+        4,
+        7.0,
+        10
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "R-HOOKS",
+      "domain": "root",
+      "title": "Native example and extension hooks",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        0.5,
+        1,
+        2
+      ],
+      "reason": "Loader/lifecycle owned by NATIVE-MODULES; retain example move/DynAttrs callback and alert behavior.",
+      "budgetOwners": [
+        "R-HOOKS",
+        "NATIVE-MODULES"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "R-TESTS",
+      "domain": "root",
+      "title": "Legacy tests and replacement implementation machinery",
+      "original": [
+        0,
+        0.0,
+        0
+      ],
+      "retained": [
+        0,
+        0.0,
+        0
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "S01",
+      "domain": "services",
+      "title": "Bind ten original viewer capabilities and implement their observable contracts",
+      "original": [
+        9,
+        14.5,
+        20
+      ],
+      "retained": [
+        9,
+        14.5,
+        20
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "S02",
+      "domain": "services",
+      "title": "Restore region remote-account wrapper cache/write policy",
+      "original": [
+        2,
+        3.0,
+        4
+      ],
+      "retained": [
+        2,
+        3.0,
+        4
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S03",
+      "domain": "services",
+      "title": "Expose original non-SQLite provider configurations",
+      "original": [
+        15,
+        25.0,
+        35
+      ],
+      "retained": [
+        15,
+        25.0,
+        35
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S04",
+      "domain": "services",
+      "title": "Restore legacy REST inventory inbound adapter",
+      "original": [
+        3,
+        4.5,
+        6
+      ],
+      "retained": [
+        3,
+        4.5,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S05",
+      "domain": "services",
+      "title": "Restore selectable OpenID provider HTTP service",
+      "original": [
+        5,
+        7.5,
+        10
+      ],
+      "retained": [
+        5,
+        7.5,
+        10
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S06",
+      "domain": "services",
+      "title": "Restore authorization service connector/endpoint selection",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        1,
+        2.0,
+        3
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S07",
+      "domain": "services",
+      "title": "Restore grid MapImageService multiresolution tile service",
+      "original": [
+        4,
+        6.0,
+        8
+      ],
+      "retained": [
+        4,
+        6.0,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "S08",
+      "domain": "services",
+      "title": "Implement HGSuitcaseInventoryService policy and bind login callback",
+      "original": [
+        4,
+        6.0,
+        8
+      ],
+      "retained": [
+        4,
+        6.0,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S09",
+      "domain": "services",
+      "title": "Restore legacy XAssetService selection/chained migration",
+      "original": [
+        3,
+        4.5,
+        6
+      ],
+      "retained": [
+        3,
+        4.5,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S10",
+      "domain": "services",
+      "title": "Implement actual WebSocket upgrade/frame handler in native host",
+      "original": [
+        3,
+        4.5,
+        6
+      ],
+      "retained": [
+        3,
+        4.5,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S11",
+      "domain": "services",
+      "title": "Complete LLClientView packet sender/dispatch matrix",
+      "original": [
+        7,
+        11.5,
+        16
+      ],
+      "retained": [
+        7,
+        11.5,
+        16
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "S12",
+      "domain": "services",
+      "title": "Restore region grid wrapper lookup/cache policy",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "S13",
+      "domain": "services",
+      "title": "Verify region remote inventory wrapper refusals and HG cache contracts",
+      "original": [
+        2,
+        3.0,
+        4
+      ],
+      "retained": [
+        2,
+        3.0,
+        4
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Services and databases"
+    },
+    {
+      "id": "V01",
+      "domain": "services",
+      "title": "Run complete service connector/endpoint interoperability matrix",
+      "original": [
+        6,
+        10.0,
+        14
+      ],
+      "retained": [
+        3,
+        5,
+        8
+      ],
+      "reason": "Retain existing endpoint/connector interoperability matrix; new-feature happy/error paths already included in S rows are not repeated.",
+      "budgetOwners": [
+        "V01",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S08",
+        "S09",
+        "S12",
+        "S13"
+      ],
+      "package": "Services and databases"
+    },
+    {
+      "id": "V02",
+      "domain": "services",
+      "title": "Verify SQLite migrations and represented SQL stores against managed databases",
+      "original": [
+        4,
+        6.5,
+        9
+      ],
+      "retained": [
+        2,
+        4,
+        6
+      ],
+      "reason": "Retain existing SQLite/schema/historical migration matrix; newly exposed SQL provider matrices included in S03.",
+      "budgetOwners": [
+        "V02",
+        "S03"
+      ],
+      "package": "Services and databases"
+    },
+    {
+      "id": "V03",
+      "domain": "services",
+      "title": "Verify HTTP/UDP infrastructure observable contracts",
+      "original": [
+        4,
+        6.5,
+        9
+      ],
+      "retained": [
+        2,
+        4,
+        6
+      ],
+      "reason": "Retain generic HTTP/UDP cancellation/throttle/auth/range contracts; websocket and specific packet tests owned by S10/S11.",
+      "budgetOwners": [
+        "V03",
+        "S10",
+        "S11"
+      ],
+      "package": "Services and databases"
+    },
+    {
+      "id": "scene-legacy-tests",
+      "domain": "scene-physics",
+      "title": "legacy-tests",
+      "original": [
+        0,
+        0.0,
+        0
+      ],
+      "retained": [
+        0,
+        0.0,
+        0
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "scene-bullet-backend",
+      "domain": "scene-physics",
+      "title": "bullet-backend",
+      "original": [
+        20,
+        42.5,
+        65
+      ],
+      "retained": [
+        20,
+        42.5,
+        65
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-basic-backend",
+      "domain": "scene-physics",
+      "title": "basic-backend",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        1,
+        2.0,
+        3
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-pos-backend",
+      "domain": "scene-physics",
+      "title": "pos-backend",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        1,
+        2.0,
+        3
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-vehicle-state",
+      "domain": "scene-physics",
+      "title": "vehicle-state",
+      "original": [
+        12,
+        20.0,
+        28
+      ],
+      "retained": [
+        12,
+        20.0,
+        28
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-ode-abi",
+      "domain": "scene-physics",
+      "title": "ode-abi",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "scene-ubode-controller",
+        "scene-bullet-backend",
+        "scene-basic-backend",
+        "scene-pos-backend"
+      ],
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-ubode-controller",
+      "domain": "scene-physics",
+      "title": "ubode-controller",
+      "original": [
+        5,
+        8.5,
+        12
+      ],
+      "retained": [
+        5,
+        8.5,
+        12
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-meshing",
+      "domain": "scene-physics",
+      "title": "meshing",
+      "original": [
+        3,
+        5.5,
+        8
+      ],
+      "retained": [
+        3,
+        5.5,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-physics-contracts",
+      "domain": "scene-physics",
+      "title": "physics-contracts",
+      "original": [
+        1,
+        1.5,
+        2
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "scene-vehicle-state",
+        "scene-physics-ray-query",
+        "scene-meshing",
+        "scene-ubode-controller"
+      ],
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "scene-keyframed-motion",
+      "domain": "scene-physics",
+      "title": "keyframed-motion",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-terrain-formats",
+      "domain": "scene-physics",
+      "title": "terrain-formats",
+      "original": [
+        3,
+        5.5,
+        8
+      ],
+      "retained": [
+        3,
+        5.5,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-terrain",
+      "domain": "scene-physics",
+      "title": "terrain",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-attachments",
+      "domain": "scene-physics",
+      "title": "attachments",
+      "original": [
+        2,
+        4.0,
+        6
+      ],
+      "retained": [
+        2,
+        4.0,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-appearance",
+      "domain": "scene-physics",
+      "title": "appearance",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-avatar-animation",
+      "domain": "scene-physics",
+      "title": "avatar-animation",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-land-estates",
+      "domain": "scene-physics",
+      "title": "land-estates",
+      "original": [
+        3,
+        5.5,
+        8
+      ],
+      "retained": [
+        3,
+        5.5,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-environment",
+      "domain": "scene-physics",
+      "title": "environment",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-maps",
+      "domain": "scene-physics",
+      "title": "maps",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        2,
+        3.5,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-wind",
+      "domain": "scene-physics",
+      "title": "wind",
+      "original": [
+        1,
+        2.0,
+        3
+      ],
+      "retained": [
+        1,
+        2.0,
+        3
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-vegetation",
+      "domain": "scene-physics",
+      "title": "vegetation",
+      "original": [
+        1,
+        1.5,
+        2
+      ],
+      "retained": [
+        1,
+        1.5,
+        2
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-asset-transfer-and-agent",
+      "domain": "scene-physics",
+      "title": "asset-transfer-and-agent",
+      "original": [
+        2,
+        3.5,
+        5
+      ],
+      "retained": [
+        1,
+        2,
+        3
+      ],
+      "reason": "Retain scene subscription/cleanup boundary; transfer state and live packet contracts owned by R-TRANSFER and S11.",
+      "budgetOwners": [
+        "scene-asset-transfer-and-agent",
+        "R-TRANSFER",
+        "S11"
+      ],
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-avatar-modules",
+      "domain": "scene-physics",
+      "title": "avatar-modules",
+      "original": [
+        3,
+        6.5,
+        10
+      ],
+      "retained": [
+        1,
+        3,
+        5
+      ],
+      "reason": "Retain chat/combat/dialog/gesture/god scene hooks; NPC, groups and name/search internals owned by named feature rows.",
+      "budgetOwners": [
+        "scene-avatar-modules",
+        "NPC",
+        "GROUPSV2",
+        "R-NAMES"
+      ],
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-scene-objects",
+      "domain": "scene-physics",
+      "title": "scene-objects",
+      "original": [
+        6,
+        10.5,
+        15
+      ],
+      "retained": [
+        6,
+        10.5,
+        15
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "scene-physics-ray-query",
+      "domain": "scene-physics",
+      "title": null,
+      "original": [
+        3,
+        5.5,
+        8
+      ],
+      "retained": [
+        3,
+        5.5,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "IRCSTACK",
+      "domain": "modules-framework",
+      "title": "IRC listener/client stack",
+      "original": [
+        6,
+        12,
+        22
+      ],
+      "retained": [
+        6,
+        12,
+        22
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "IRCBRIDGE",
+      "domain": "modules-framework",
+      "title": "IRC chat bridge",
+      "original": [
+        4,
+        8,
+        16
+      ],
+      "retained": [
+        4,
+        8,
+        16
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "CONCIERGE",
+      "domain": "modules-framework",
+      "title": "Concierge/broker welcomes",
+      "original": [
+        2,
+        4,
+        8
+      ],
+      "retained": [
+        2,
+        4,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "ETCD",
+      "domain": "modules-framework",
+      "title": "Etcd module",
+      "original": [
+        2,
+        4,
+        7
+      ],
+      "retained": [
+        2,
+        4,
+        7
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "JSONSTORE",
+      "domain": "modules-framework",
+      "title": "JsonStore script objects",
+      "original": [
+        5,
+        12,
+        22
+      ],
+      "retained": [
+        5,
+        12,
+        22
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "UI",
+      "domain": "modules-framework",
+      "title": "Viewer feature add-ons",
+      "original": [
+        3,
+        6,
+        12
+      ],
+      "retained": [
+        3,
+        6,
+        12
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "AUTOBACKUP",
+      "domain": "modules-framework",
+      "title": "Scheduled archive backups",
+      "original": [
+        3,
+        6,
+        12
+      ],
+      "retained": [
+        1,
+        2,
+        4
+      ],
+      "reason": "Archive serialization owned by R-OAR; retain scheduler, retention, config and failure/restart integration.",
+      "budgetOwners": [
+        "AUTOBACKUP",
+        "R-OAR"
+      ],
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "TREES",
+      "domain": "modules-framework",
+      "title": "Tree population growth",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        3,
+        7,
+        14
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "WORLDVIEW",
+      "domain": "modules-framework",
+      "title": "Arbitrary viewpoint JPEG endpoint",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        3,
+        7,
+        14
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "WEBSTATS",
+      "domain": "modules-framework",
+      "title": "Session statistics web UI",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        3,
+        7,
+        14
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "WEBSOCKET",
+      "domain": "modules-framework",
+      "title": "WebSocket echo example",
+      "original": [
+        2,
+        4,
+        8
+      ],
+      "retained": [
+        0.5,
+        1,
+        2
+      ],
+      "reason": "S10 owns upgrade/framing/transport; retain optional echo module registration and cleanup.",
+      "budgetOwners": [
+        "WEBSOCKET",
+        "S10"
+      ],
+      "package": "Services and databases"
+    },
+    {
+      "id": "VIVOX",
+      "domain": "modules-framework",
+      "title": "Vivox voice provider",
+      "original": [
+        4,
+        8,
+        18
+      ],
+      "retained": [
+        4,
+        8,
+        18
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "WEBRTC",
+      "domain": "modules-framework",
+      "title": "Janus WebRTC voice",
+      "original": [
+        7,
+        16,
+        32
+      ],
+      "retained": [
+        7,
+        16,
+        32
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "FREESWITCH",
+      "domain": "modules-framework",
+      "title": "FreeSwitch voice",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        2,
+        5,
+        10
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "SNAPSHOT",
+      "domain": "modules-framework",
+      "title": "DataSnapshot",
+      "original": [
+        2,
+        4,
+        8
+      ],
+      "retained": [
+        2,
+        4,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "MATERIALS",
+      "domain": "modules-framework",
+      "title": "Materials",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        2,
+        5,
+        10
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "PRIMLIMITS",
+      "domain": "modules-framework",
+      "title": "Prim limits",
+      "original": [
+        1,
+        3,
+        6
+      ],
+      "retained": [
+        1,
+        3,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "NPC",
+      "domain": "modules-framework",
+      "title": "NPC adapters/module",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        3,
+        7,
+        14
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "MONEY",
+      "domain": "modules-framework",
+      "title": "Sample money provider",
+      "original": [
+        3,
+        7,
+        16
+      ],
+      "retained": [
+        3,
+        7,
+        16
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "GROUPSV2",
+      "domain": "modules-framework",
+      "title": "Groups V2/HG",
+      "original": [
+        8,
+        18,
+        35
+      ],
+      "retained": [
+        8,
+        18,
+        35
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "XMLRPCGROUPS",
+      "domain": "modules-framework",
+      "title": "Legacy XML-RPC groups",
+      "original": [
+        6,
+        14,
+        28
+      ],
+      "retained": [
+        6,
+        14,
+        28
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "OFFLINE",
+      "domain": "modules-framework",
+      "title": "Offline IM",
+      "original": [
+        2,
+        4,
+        9
+      ],
+      "retained": [
+        2,
+        4,
+        9
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Optional communications"
+    },
+    {
+      "id": "DIAGNOSTICS",
+      "domain": "modules-framework",
+      "title": "LLUDP/J2K diagnostic commands",
+      "original": [
+        2,
+        4,
+        8
+      ],
+      "retained": [
+        2,
+        4,
+        8
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "AVATARCOMMANDS",
+      "domain": "modules-framework",
+      "title": "Avatar diagnostic commands",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        1,
+        2,
+        4
+      ],
+      "reason": "Retain command parsing/access/output; no duplicate avatar/NPC implementation.",
+      "budgetOwners": [
+        "AVATARCOMMANDS",
+        "NPC",
+        "scene-avatar-modules"
+      ],
+      "package": "Scene, terrain and viewer"
+    },
+    {
+      "id": "SCENECOMMANDS",
+      "domain": "modules-framework",
+      "title": "Scene debug commands",
+      "original": [
+        1,
+        2,
+        5
+      ],
+      "retained": [
+        1,
+        2,
+        5
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "READY",
+      "domain": "modules-framework",
+      "title": "Region readiness notifications",
+      "original": [
+        1,
+        3,
+        6
+      ],
+      "retained": [
+        1,
+        3,
+        6
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "ROUTER",
+      "domain": "modules-framework",
+      "title": "Script XML-RPC router",
+      "original": [
+        2,
+        4,
+        9
+      ],
+      "retained": [
+        2,
+        4,
+        9
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Scripting and VM"
+    },
+    {
+      "id": "PHYSICSCOMMANDS",
+      "domain": "modules-framework",
+      "title": "Physics parameter commands",
+      "original": [
+        1,
+        3,
+        6
+      ],
+      "retained": [
+        0.5,
+        1,
+        2
+      ],
+      "reason": "Retain command parsing/selection/errors; backend implementation/testing belongs to physics rows.",
+      "budgetOwners": [
+        "PHYSICSCOMMANDS",
+        "scene-ubode-controller"
+      ],
+      "package": "Physics and vehicles"
+    },
+    {
+      "id": "NATIVE-MODULES",
+      "domain": "modules-framework",
+      "title": "Native module/plugin lifecycle",
+      "original": [
+        5,
+        12,
+        25
+      ],
+      "retained": [
+        5,
+        12,
+        25
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "MONITORING",
+      "domain": "modules-framework",
+      "title": "Stats/watchdog administration",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        3,
+        7,
+        14
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "REMOTEADMIN",
+      "domain": "modules-framework",
+      "title": "RemoteAdmin XML-RPC",
+      "original": [
+        4,
+        9,
+        20
+      ],
+      "retained": [
+        4,
+        9,
+        20
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "TOOLS",
+      "domain": "modules-framework",
+      "title": "Operator tools/standalone console client",
+      "original": [
+        3,
+        7,
+        16
+      ],
+      "retained": [
+        3,
+        7,
+        16
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "VALIDATION",
+      "domain": "modules-framework",
+      "title": "Legacy validation/build/dependency replacement",
+      "original": [
+        2,
+        6,
+        15
+      ],
+      "retained": [
+        2,
+        6,
+        15
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-MODELS",
+      "domain": "modules-framework",
+      "title": "Native state, wire and persistence models",
+      "original": [
+        3,
+        7,
+        14
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "scene-scene-objects",
+        "S11",
+        "V01",
+        "R-VM",
+        "R-ARRAYS"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-CAPS",
+      "domain": "modules-framework",
+      "title": "Capability model and fetch/upload surfaces",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "S01",
+        "R-INVENTORY",
+        "UI"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-COLLECTIONS",
+      "domain": "modules-framework",
+      "title": "Native collection/cache/queue replacement contracts",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "R-THROTTLE",
+        "S02",
+        "S12",
+        "S13",
+        "V03",
+        "R-VM"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-CONSOLE",
+      "domain": "modules-framework",
+      "title": "Console contracts and formatting/logging",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "TOOLS",
+        "DIAGNOSTICS",
+        "SCENECOMMANDS",
+        "MONITORING"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-CONFIG",
+      "domain": "modules-framework",
+      "title": "Configuration and application bootstrap",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "NATIVE-MODULES",
+        "READY",
+        "REMOTEADMIN",
+        "TOOLS"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-ARCHIVES",
+      "domain": "modules-framework",
+      "title": "Archive/serialization boundary dependency",
+      "original": [
+        2,
+        4,
+        9
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "R-OAR",
+        "R-IAR"
+      ],
+      "package": "Archives and rendering"
+    },
+    {
+      "id": "F-NETUTIL",
+      "domain": "modules-framework",
+      "title": "HTTP/network utility consumption",
+      "original": [
+        2,
+        5,
+        10
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "V03",
+        "R-IO",
+        "S04",
+        "S05",
+        "S06",
+        "S10"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-SCALARUTIL",
+      "domain": "modules-framework",
+      "title": "Scalar/codec/path/time/crypto helpers",
+      "original": [
+        2,
+        5,
+        12
+      ],
+      "retained": [
+        2,
+        5,
+        12
+      ],
+      "reason": "Distinct observable contract; retains its focused Windows/Linux tests.",
+      "package": "Operations and framework"
+    },
+    {
+      "id": "F-INTERFACES",
+      "domain": "modules-framework",
+      "title": "Feature interfaces/callback ownership contracts",
+      "original": [
+        1,
+        3,
+        7
+      ],
+      "retained": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Cross-cutting declaration/helper contract absorbed into named feature acceptance; no separate implementation clone. Exact source membership remains in domain report.",
+      "budgetOwners": [
+        "NATIVE-MODULES",
+        "R-MOD",
+        "R-HOOKS"
+      ],
+      "package": "Operations and framework"
+    },
+    {
+      "id": "FINAL",
+      "title": "Clean Windows/Linux packages, fresh-account two-viewer sessions, build/edit/save/restart, managed-grid interoperability and regression repair",
+      "domain": "integration",
+      "original": [
+        0,
+        0,
+        0
+      ],
+      "retained": [
+        10,
+        20,
+        35
+      ],
+      "package": "Final integration",
+      "reason": "Cross-feature release acceptance only; does not repeat focused unit/contract fixtures. Includes Windows/Linux packaging; excludes macOS and ARM64."
+    }
+  ],
+  "remainingWorkSha256": "0c381a97a066f239e26720833fb76b23eac1c3a49bcd089d7191be91ccae373d",
+  "completionGates": [
+    "Every retained task acceptance in original domain reports passes on Windows/Linux.",
+    "Optional/provider services tested against real available peers, not only fake transports.",
+    "Fresh accounts, clothing, simultaneous avatars, movement, build/edit, saves and restart pass in packaged builds.",
+    "No unresolved behavior gap waived to declare full parity."
+  ],
+  "limits": [
+    "Bounds are planning scenarios, not statistical confidence intervals or guarantees.",
+    "No conversion from AI wall-clock hours to human engineer-days has been validated.",
+    "Unbounded external service access/credentials waiting cannot be assigned a reliable finish date.",
+    "Discovery repairs included within task upper allowances; a newly found feature outside those contracts requires forecast revision."
+  ]
+}

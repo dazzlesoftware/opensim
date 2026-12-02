@@ -1,0 +1,57 @@
+[
+  {
+    "name": "public_interface_keyword",
+    "source": "YOption allowall;\npublic interface Reader{integer Read();}class Box:Reader{public integer n=4;public integer Read(){n+=1;llSleep(0.1);return n+10;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_implicit",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=4;public integer Read(){n+=1;llSleep(0.1);return n+10;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_explicit",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=4;public integer Read():Reader{n+=1;llSleep(0.1);return n+10;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "abstract_method_override",
+    "source": "YOption allowall;\nclass Base{public integer n=3;public abstract integer Read();}class Derived:Base{public override integer Read(){n+=1;llSleep(0.1);return n+10;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "abstract_class_keyword",
+    "source": "YOption allowall;\nabstract class Base{public abstract integer Read();}class Derived:Base{public override integer Read(){llSleep(0.1);return 12;}}Base alias;integer result;integer after;default{state_entry(){alias=new Derived();result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "abstract_instantiation",
+    "source": "YOption allowall;\nclass Base{public abstract integer Read();}Base a;default{state_entry(){a=new Base();}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "missing_interface_method",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{}Box a;default{state_entry(){a=new Box();}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "override_nonvirtual",
+    "source": "YOption allowall;\nclass Base{public integer Read(){return 1;}}class Derived:Base{public override integer Read(){return 2;}}default{state_entry(){}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "abstract_missing_override",
+    "source": "YOption allowall;\nclass Base{public abstract integer Read();}class Derived:Base{public integer Read(){return 2;}}default{state_entry(){}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_virtual_override",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base{public override integer Read(){llSleep(0.1);return 22;}}Derived a;Reader alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "interface_virtual_direct",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer n=7;public virtual integer Read():Reader{n+=1;llSleep(0.1);return n+20;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

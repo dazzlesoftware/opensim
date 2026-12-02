@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "fullParity": false,
+  "realSleepCaptures": 2,
+  "FIRSTFreshImports": 2,
+  "compileRejections": 0,
+  "scope": "Original first-body key delegate call with an unused ordinary class, beyond class-array Make.",
+  "authority": "Original metadata emits Unused, confirms CheckRunStack and first key Instance at header14:4; key producer starts call15:21. Source span header normalization remains a native hypothesis until diagnostic trace.",
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "first_key_with_unused_class",
+      "sourceSha256": "986eeead6096799d6547607f8f621ea4b51187f86023b81feb397afc74ae2bee",
+      "objectSha256": "e872dc434646cacfd0632b1a08b2cdecaba2373c623a880fbc5a884b800a0ed2",
+      "snapshotSha256": "6f822059397e7c40cad9769d8566879fcefee44c430c39dd0c5f6f6a8bfdc715",
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "unusedClassEmitted": true,
+      "firstFresh": true,
+      "headerAndKeyProducerRecords": [
+        {
+          "kind": 9,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 65036
+        },
+        {
+          "kind": 12,
+          "integers": [],
+          "strings": [
+            "CheckRunStack",
+            "xmrinst"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 40
+        },
+        {
+          "kind": 9,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 65036
+        },
+        {
+          "kind": 8,
+          "integers": [],
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 123
+        },
+        {
+          "kind": 8,
+          "integers": [],
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarStrings"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 123
+        },
+        {
+          "kind": 17,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 32
+        },
+        {
+          "kind": 10,
+          "integers": [],
+          "strings": [
+            "string"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 163
+        },
+        {
+          "kind": 9,
+          "integers": [
+            4
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 65038
+        },
+        {
+          "kind": 17,
+          "integers": [
+            1
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 32
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "first_key_with_unused_class",
+      "sourceSha256": "986eeead6096799d6547607f8f621ea4b51187f86023b81feb397afc74ae2bee",
+      "objectSha256": "e872dc434646cacfd0632b1a08b2cdecaba2373c623a880fbc5a884b800a0ed2",
+      "snapshotSha256": "6f822059397e7c40cad9769d8566879fcefee44c430c39dd0c5f6f6a8bfdc715",
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "unusedClassEmitted": true,
+      "firstFresh": true,
+      "headerAndKeyProducerRecords": [
+        {
+          "kind": 9,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 65036
+        },
+        {
+          "kind": 12,
+          "integers": [],
+          "strings": [
+            "CheckRunStack",
+            "xmrinst"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 40
+        },
+        {
+          "kind": 9,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 14,
+          "column": 4,
+          "opcode": 65036
+        },
+        {
+          "kind": 8,
+          "integers": [],
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 123
+        },
+        {
+          "kind": 8,
+          "integers": [],
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarStrings"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 123
+        },
+        {
+          "kind": 17,
+          "integers": [
+            0
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 32
+        },
+        {
+          "kind": 10,
+          "integers": [],
+          "strings": [
+            "string"
+          ],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 163
+        },
+        {
+          "kind": 9,
+          "integers": [
+            4
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 65038
+        },
+        {
+          "kind": 17,
+          "integers": [
+            1
+          ],
+          "strings": [],
+          "marker": "",
+          "file": "global-event-reference",
+          "line": 15,
+          "column": 21,
+          "opcode": 32
+        }
+      ]
+    }
+  ]
+}

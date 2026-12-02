@@ -1,0 +1,695 @@
+{
+  "scope": "Actual original named delegate signature matrix: float/string/key/vector/rotation/list,zero/two parameters,global/local receiver. Each Work realSleep; no native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 8,
+  "captures": 16,
+  "firstFreshImports": 16,
+  "compileRejects": 0,
+  "sourceGeneratorSha256": "90a3abf825d07e34fcfa2a731255966ba6f171ca2c732c17e9a3356454a4538b",
+  "portableDllSha256": "0f8f4f9a69718b07f476f05754a3269a3c7d5f71fe6f71fd83dcf640ba9749e8",
+  "nativeSourceInspection": "Parser declaration/invocation accepts arbitrary supported SourceTypes and arity; original_script_delegate_call still explicitly requires integer(integer), integer result, one int argument. Broad original import support unverified.",
+  "observed": "All sixteen compile/capture/migrate, livewake and independent FIRST fresh resume succeed; calls1/after1, expected typed result. All FIRST fresh source/globals/faults/three integer heap ledgers match primary final.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "float_global",
+      "sourceSha256": "601cbc3aed3717f499dbfb5b0510288fd1680311ef5e3d515dfb14b220b2db9b",
+      "snapshotSha256": "561d045e2a118ca954ce28df6d08840ff9837fc8aecfcefa257c30808ceaba20",
+      "objectSha256": "f16e191f06eec1547b1c56440550a1741637cc261137e5053ec2de0597380779",
+      "metadataSha256": "1bd6716b6980472be1299774f2d1bad390309dbd83e38c4b43e30eda73eed391",
+      "freshMetadataSha256": "8520071b0912abd7a7d5dd9a748048a2a66634f996f87aa17cc50bb41f621d3a",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float)"
+      ],
+      "result": {
+        "type": "float",
+        "clr": "System.Double",
+        "value": 1.75,
+        "bits": "3ffc000000000000"
+      },
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "string_local",
+      "sourceSha256": "eb38e2826ea89e532bfb79a0a7e0d60d0efbb8e3c6ce32641f523fb1aed4db75",
+      "snapshotSha256": "7176e44a1300fcf3f11dbcdef0f9d558c07e3f0a19b37c5364d5f09626947b08",
+      "objectSha256": "af7f3e0bfcb87b945562cc003eab60cf7bf963c4f49e4cbd6fe73a81a821e456",
+      "metadataSha256": "92bc2afff7a9d2bbfaade7e3f12884e7a85a4d4bc5242769095b1654c3559e9f",
+      "freshMetadataSha256": "4fb5c1b8137a5cf3da668f94ff1f660f90b8e46f3b72a2f328f3be875e93bfba",
+      "captureFrames": [
+        "default state_entry",
+        "Work(string)"
+      ],
+      "result": {
+        "type": "string",
+        "clr": "System.String",
+        "value": "hello",
+        "utf16": [
+          104,
+          101,
+          108,
+          108,
+          111
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 18,
+        "arrays_heap_used": 18,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "key_global",
+      "sourceSha256": "75af4dc266f853b032195ca8b9243e02992550605a707b14908f4a34835e51a7",
+      "snapshotSha256": "914361d431e2809bddba9fe9bf7832ab6fc7c765c05beaa339010c3c9bfc362d",
+      "objectSha256": "7de0ea763d771ea17c4fdc4cb878838d4e595a2ce645b96d213bf9c8187863db",
+      "metadataSha256": "e1aa0f4bd543b40096716c87a5b21cd578322a28d973338266dc46de32ef815a",
+      "freshMetadataSha256": "958e3fbf510c26926e8c6fddab505cb4683a8d2e555b79d45b13a1fcad85b1aa",
+      "captureFrames": [
+        "default state_entry",
+        "Work(key)"
+      ],
+      "result": {
+        "type": "string",
+        "clr": "System.String",
+        "value": "11111111-2222-3333-4444-555555555555",
+        "utf16": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          45,
+          50,
+          50,
+          50,
+          50,
+          45,
+          51,
+          51,
+          51,
+          51,
+          45,
+          52,
+          52,
+          52,
+          52,
+          45,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 160,
+        "arrays_heap_used": 160,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "vector_local",
+      "sourceSha256": "241f3de30943951af2d66629efc6070c65d696f0c89c394ad6a57cf01d8b400c",
+      "snapshotSha256": "f698629a79e0838a757880888a82374f247d93d3b39c68adb0898dcdf04891b8",
+      "objectSha256": "e5cca7aecc8e71146f23d7a7db24d2fa006f0d2a8906943ad2631ea75bc03ed6",
+      "metadataSha256": "797cd4a1ec105ce43858e69db92d37a599327c2e916eaca621b9eb7408479d9f",
+      "freshMetadataSha256": "640e0f6186495117b13e87984ee24de55cc0178adf08a2f571c327a60999bfb5",
+      "captureFrames": [
+        "default state_entry",
+        "Work(vector)"
+      ],
+      "result": {
+        "type": "vector",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+Vector3",
+        "value": [
+          {
+            "clr": "System.Double",
+            "value": 1,
+            "bits": "3ff0000000000000",
+            "text": "1"
+          },
+          {
+            "clr": "System.Double",
+            "value": 2,
+            "bits": "4000000000000000",
+            "text": "2"
+          },
+          {
+            "clr": "System.Double",
+            "value": 3,
+            "bits": "4008000000000000",
+            "text": "3"
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 32,
+        "arrays_heap_used": 32,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 32,
+        "arrays_heap_used": 32,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "rotation_global",
+      "sourceSha256": "5e8deb6a9ed9c2d092ba0fbcdf2966f3f6f0325ba7885e41cc6bec5507cbac3c",
+      "snapshotSha256": "9d9d3fb96e5dde24af4f8596a36c7da9e207a4d2ab0dbb679207932eac317a23",
+      "objectSha256": "219771e439165c54fdeb8f7945f35f6abe86e9f0e7d84d0646ef233a43eb3a60",
+      "metadataSha256": "694c6bf1008bb3e507e8181dd1cecdbdda58a4aada87ee629152645102d76281",
+      "freshMetadataSha256": "67cf7aacc52a5129911d4b6bed0a25f371fa008714bd341fc0374f010bb8216c",
+      "captureFrames": [
+        "default state_entry",
+        "Work(rotation)"
+      ],
+      "result": {
+        "type": "rotation",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+Quaternion",
+        "value": [
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 1,
+            "bits": "3ff0000000000000",
+            "text": "1"
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 48,
+        "arrays_heap_used": 48,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 48,
+        "arrays_heap_used": 48,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "list_local",
+      "sourceSha256": "930c3eac15ab6c264fffe233ccdcda55234a6c8d3830236f156e287dc809cd95",
+      "snapshotSha256": "3974ae50311a0eb687d3ad621823bba5213e7ab07b9ba81c3890094b0c2ba718",
+      "objectSha256": "a5c3057420312187688230593414eb7241f71529404c23b713071bce79a332a1",
+      "metadataSha256": "fbf5e3cb8eee32726ae657e77a09932b4546ab0c46f8c18f613afbc1e1795ec2",
+      "freshMetadataSha256": "10fb330c8c8869c5501fe96593aa466c650098111d4e0a11f3d2267261251b08",
+      "captureFrames": [
+        "default state_entry",
+        "Work(list)"
+      ],
+      "result": {
+        "type": "list",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+list",
+        "value": [
+          {
+            "type": "integer",
+            "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+LSLInteger",
+            "value": 1
+          },
+          {
+            "type": "string",
+            "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+LSLString",
+            "value": "item",
+            "utf16": [
+              105,
+              116,
+              101,
+              109
+            ]
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "zero_global",
+      "sourceSha256": "dda2c54c68c39d6e6ebdf80b97288cbfbdea69ff3d87a641353722c40dce30da",
+      "snapshotSha256": "d6a032b3db63e110420aa9d3921136c592cd1f387e2cec3789729ab26257fd06",
+      "objectSha256": "c07d2429c627a4b5fcfd09c7958d35072a2646dbe5a6c0aa2f8fc3dc9ed9ce62",
+      "metadataSha256": "23de39b3d9e7e47c19526e347025a3f1fa311234e0dd8111765f2f539d142166",
+      "freshMetadataSha256": "56c09feb48dd93e07fa2922390d411f2eb3889209845b51e5f9b94233f9f1401",
+      "captureFrames": [
+        "default state_entry",
+        "Work()"
+      ],
+      "result": {
+        "type": "integer",
+        "clr": "System.Int32",
+        "value": 7
+      },
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "two_local",
+      "sourceSha256": "99ef63284b116e9baeabd95bfced423ac9cce3f04cb2051028bc9dbd7764b227",
+      "snapshotSha256": "6467b3e5430e99c0e92248ffbb90ce5b7d5450282d6864734d44f3d6720118a7",
+      "objectSha256": "b03d8a0aa6cede2684b35e75e0152d936a7e059a83dc4bac8fcf15d948af4a6d",
+      "metadataSha256": "ffa03057c638e313dd29bafc5eb00da4eb37a6f39b68bf335df4fd096e5fb148",
+      "freshMetadataSha256": "f26204c8e74fbc9b98e2a18e54f0e7450b4ceef66496fe4c3eead3f2005dbe03",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float,integer)"
+      ],
+      "result": {
+        "type": "float",
+        "clr": "System.Double",
+        "value": 3.25,
+        "bits": "400a000000000000"
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "float_global",
+      "sourceSha256": "601cbc3aed3717f499dbfb5b0510288fd1680311ef5e3d515dfb14b220b2db9b",
+      "snapshotSha256": "561d045e2a118ca954ce28df6d08840ff9837fc8aecfcefa257c30808ceaba20",
+      "objectSha256": "f16e191f06eec1547b1c56440550a1741637cc261137e5053ec2de0597380779",
+      "metadataSha256": "bbaf2fbae0508e19045f01f8bd62f2bc2038ae0a5ba59ec6c3f5e39564d068ea",
+      "freshMetadataSha256": "555805d3a00375c07994e3a1445ba75a12b190994a163a7602216219d3a4081d",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float)"
+      ],
+      "result": {
+        "type": "float",
+        "clr": "System.Double",
+        "value": 1.75,
+        "bits": "3ffc000000000000"
+      },
+      "captureHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 24,
+        "arrays_heap_used": 24,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "string_local",
+      "sourceSha256": "eb38e2826ea89e532bfb79a0a7e0d60d0efbb8e3c6ce32641f523fb1aed4db75",
+      "snapshotSha256": "7176e44a1300fcf3f11dbcdef0f9d558c07e3f0a19b37c5364d5f09626947b08",
+      "objectSha256": "af7f3e0bfcb87b945562cc003eab60cf7bf963c4f49e4cbd6fe73a81a821e456",
+      "metadataSha256": "bcb2e05904b1d7bd6861328e4d7149e5a1683b90df5c3835b7f5afd46f50eb55",
+      "freshMetadataSha256": "bd875fa51864c908c471690d40f9e132b0d0d0343b550f2fca316de761a7e960",
+      "captureFrames": [
+        "default state_entry",
+        "Work(string)"
+      ],
+      "result": {
+        "type": "string",
+        "clr": "System.String",
+        "value": "hello",
+        "utf16": [
+          104,
+          101,
+          108,
+          108,
+          111
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 18,
+        "arrays_heap_used": 18,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "key_global",
+      "sourceSha256": "75af4dc266f853b032195ca8b9243e02992550605a707b14908f4a34835e51a7",
+      "snapshotSha256": "914361d431e2809bddba9fe9bf7832ab6fc7c765c05beaa339010c3c9bfc362d",
+      "objectSha256": "7de0ea763d771ea17c4fdc4cb878838d4e595a2ce645b96d213bf9c8187863db",
+      "metadataSha256": "7c3bee7fd4da59572cfcc3a56fb8b7fcb0e94be9f539b1942c78f9dfdad43c3c",
+      "freshMetadataSha256": "f662eedc8e5c423b7f598c114cdfce6311b264738b4eeb15675ab315b1ef0d33",
+      "captureFrames": [
+        "default state_entry",
+        "Work(key)"
+      ],
+      "result": {
+        "type": "string",
+        "clr": "System.String",
+        "value": "11111111-2222-3333-4444-555555555555",
+        "utf16": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          49,
+          45,
+          50,
+          50,
+          50,
+          50,
+          45,
+          51,
+          51,
+          51,
+          51,
+          45,
+          52,
+          52,
+          52,
+          52,
+          45,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53,
+          53
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 160,
+        "arrays_heap_used": 160,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "vector_local",
+      "sourceSha256": "241f3de30943951af2d66629efc6070c65d696f0c89c394ad6a57cf01d8b400c",
+      "snapshotSha256": "f698629a79e0838a757880888a82374f247d93d3b39c68adb0898dcdf04891b8",
+      "objectSha256": "e5cca7aecc8e71146f23d7a7db24d2fa006f0d2a8906943ad2631ea75bc03ed6",
+      "metadataSha256": "0c0bdd44d4c909709be6791a4655c8df5090803265cc12aeb66951696c719a42",
+      "freshMetadataSha256": "f39a2f75f229ab39141fa438bf5489bd0ffaa870c6a9d655000fb158f6387aa3",
+      "captureFrames": [
+        "default state_entry",
+        "Work(vector)"
+      ],
+      "result": {
+        "type": "vector",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+Vector3",
+        "value": [
+          {
+            "clr": "System.Double",
+            "value": 1,
+            "bits": "3ff0000000000000",
+            "text": "1"
+          },
+          {
+            "clr": "System.Double",
+            "value": 2,
+            "bits": "4000000000000000",
+            "text": "2"
+          },
+          {
+            "clr": "System.Double",
+            "value": 3,
+            "bits": "4008000000000000",
+            "text": "3"
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 32,
+        "arrays_heap_used": 32,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 32,
+        "arrays_heap_used": 32,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "rotation_global",
+      "sourceSha256": "5e8deb6a9ed9c2d092ba0fbcdf2966f3f6f0325ba7885e41cc6bec5507cbac3c",
+      "snapshotSha256": "9d9d3fb96e5dde24af4f8596a36c7da9e207a4d2ab0dbb679207932eac317a23",
+      "objectSha256": "219771e439165c54fdeb8f7945f35f6abe86e9f0e7d84d0646ef233a43eb3a60",
+      "metadataSha256": "befd80a0fc972a851a1f9d181e38cc977ac57baa0acedfede4128568fd5c09da",
+      "freshMetadataSha256": "3512132a777587b9a42c68ac2d0a25e5097792a090800b15aad6919e46287024",
+      "captureFrames": [
+        "default state_entry",
+        "Work(rotation)"
+      ],
+      "result": {
+        "type": "rotation",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+Quaternion",
+        "value": [
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000",
+            "text": "0"
+          },
+          {
+            "clr": "System.Double",
+            "value": 1,
+            "bits": "3ff0000000000000",
+            "text": "1"
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 48,
+        "arrays_heap_used": 48,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 48,
+        "arrays_heap_used": 48,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "list_local",
+      "sourceSha256": "930c3eac15ab6c264fffe233ccdcda55234a6c8d3830236f156e287dc809cd95",
+      "snapshotSha256": "3974ae50311a0eb687d3ad621823bba5213e7ab07b9ba81c3890094b0c2ba718",
+      "objectSha256": "a5c3057420312187688230593414eb7241f71529404c23b713071bce79a332a1",
+      "metadataSha256": "d8ffb42309af4334f01c91871acaa36e9e671b0cf9be3ce4941c3431da096667",
+      "freshMetadataSha256": "39907462bd2c9226ad0975eabb3ae579f90ba72088c32467754f28fbe7e6ab62",
+      "captureFrames": [
+        "default state_entry",
+        "Work(list)"
+      ],
+      "result": {
+        "type": "list",
+        "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+list",
+        "value": [
+          {
+            "type": "integer",
+            "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+LSLInteger",
+            "value": 1
+          },
+          {
+            "type": "string",
+            "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types+LSLString",
+            "value": "item",
+            "utf16": [
+              105,
+              116,
+              101,
+              109
+            ]
+          }
+        ]
+      },
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "zero_global",
+      "sourceSha256": "dda2c54c68c39d6e6ebdf80b97288cbfbdea69ff3d87a641353722c40dce30da",
+      "snapshotSha256": "d6a032b3db63e110420aa9d3921136c592cd1f387e2cec3789729ab26257fd06",
+      "objectSha256": "c07d2429c627a4b5fcfd09c7958d35072a2646dbe5a6c0aa2f8fc3dc9ed9ce62",
+      "metadataSha256": "146078fd49b52a7f227ebd854daf6647217fdcbf0e92bdec47283e3b56de27f9",
+      "freshMetadataSha256": "2fc84a423d1d1dbbfd4d3ba4528046128dcd534da1ff3ee17ca4fa0a6bd8f225",
+      "captureFrames": [
+        "default state_entry",
+        "Work()"
+      ],
+      "result": {
+        "type": "integer",
+        "clr": "System.Int32",
+        "value": 7
+      },
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "two_local",
+      "sourceSha256": "99ef63284b116e9baeabd95bfced423ac9cce3f04cb2051028bc9dbd7764b227",
+      "snapshotSha256": "6467b3e5430e99c0e92248ffbb90ce5b7d5450282d6864734d44f3d6720118a7",
+      "objectSha256": "b03d8a0aa6cede2684b35e75e0152d936a7e059a83dc4bac8fcf15d948af4a6d",
+      "metadataSha256": "e73f6dbcda83644e8c0fe49bcd47f7f8e9e57b25a6f1bdfd6bb097140881e180",
+      "freshMetadataSha256": "80b651265fee30c0bdbcbc533d4312895564634d003e20e04705036eede0507a",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float,integer)"
+      ],
+      "result": {
+        "type": "float",
+        "clr": "System.Double",
+        "value": 3.25,
+        "bits": "400a000000000000"
+      },
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    }
+  ]
+}

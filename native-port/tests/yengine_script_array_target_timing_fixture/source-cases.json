@@ -1,0 +1,42 @@
+[
+  [
+    "null_sugar_read",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;llSleep(0.1);return 0;} integer Right(){calls++;order=order*10+3;return 7;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;a=undef;result=a[Ix()]; after=1;}}\n",
+    true
+  ],
+  [
+    "null_sugar_assignment",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;llSleep(0.1);return 0;} integer Right(){calls++;order=order*10+3;return 7;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;a=undef;a[Ix()]=Right(); after=1;}}\n",
+    true
+  ],
+  [
+    "null_field_assignment",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\nobject Right(){calls++;order=order*10+3;llSleep(0.1);return alias.obj;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;a=undef;a.obj=Right(); after=1;}}\n",
+    true
+  ],
+  [
+    "null_receiver_sugar_read",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger[] Receiver(){calls++;order=order*10+1;return undef;} integer Ix(){calls++;order=order*10+2;llSleep(0.1);return 0;} integer Right(){calls++;order=order*10+3;return 7;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Receiver()[Ix()]; after=1;}}\n",
+    true
+  ],
+  [
+    "rank_assignment_mutates_dimension",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger Right(){calls++;order=order*10+3;a.len1=4;return 7;}\ndefault{state_entry(){a=new integer[,](2,3);a[1,1]=10;alias=a;llSleep(0.1);a[1,1]=Right();result=xmrFixedArrayGetI(a.obj,5); after=1;}}\n",
+    true
+  ],
+  [
+    "rank_assignment_mutates_dimension_sleep",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger Right(){calls++;order=order*10+3;a.len1=4;llSleep(0.1);return 7;}\ndefault{state_entry(){a=new integer[,](2,3);a[1,1]=10;alias=a;a[1,1]=Right();result=xmrFixedArrayGetI(a.obj,5); after=1;}}\n",
+    true
+  ],
+  [
+    "rank_explicit_set_mutates_dimension",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger Right(){calls++;order=order*10+3;a.len1=4;llSleep(0.1);return 7;}\ndefault{state_entry(){a=new integer[,](2,3);a[1,1]=10;alias=a;a.Set(1,1,Right());result=xmrFixedArrayGetI(a.obj,5); after=1;}}\n",
+    true
+  ],
+  [
+    "rank_compound_mutates_dimension",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger Right(){calls++;order=order*10+3;a.len1=4;llSleep(0.1);return 7;}\ndefault{state_entry(){a=new integer[,](2,3);a[1,1]=10;alias=a;a[1,1]+=Right();result=xmrFixedArrayGetI(a.obj,5); after=1;}}\n",
+    true
+  ]
+]

@@ -1,0 +1,27 @@
+{
+  "timezone": "America/Edmonton (MST UTC-07 during measured window)",
+  "method": "Union of root startedAt/completedAt intervals; includes tools and waits during active turns; no double counting parallel agents; complete local days only for means",
+  "dailyHours": {
+    "2026-11-14": 0.6044444444444445,
+    "2026-11-23": 15.337222222222223,
+    "2026-11-24": 7.938888888888888,
+    "2026-11-25": 23.998888888888892,
+    "2026-11-26": 22.2025,
+    "2026-11-27": 0.000386388897895813
+  },
+  "sevenDayMeanHours": 9.925357142857143,
+  "threeDayMeanHours": 18.04675925925926,
+  "sevenDayETADays": [
+    21.15792882587888,
+    67.50386815875643
+  ],
+  "threeDayETADays": [
+    11.636438264795668,
+    37.125779225776654
+  ],
+  "scope": "Windows/Linux; excludes macOS",
+  "remainingHoursEstimate": [
+    210,
+    670
+  ]
+}

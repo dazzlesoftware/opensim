@@ -1,0 +1,14 @@
+[
+  {
+    "name": "empty_class_parameter",
+    "source": "YOption allowall;\ninterface Empty{}class Box:Empty{}Empty Echo(Empty p){llSleep(0.1);return p;}Box a;Empty alias;Empty returned;integer after;default{state_entry(){a=new Box();alias=a;returned=Echo(alias);after=1;}}\n"
+  },
+  {
+    "name": "empty_null_parameter",
+    "source": "YOption allowall;\ninterface Empty{}Empty Echo(Empty p){llSleep(0.1);return p;}Empty alias;Empty returned;integer after;default{state_entry(){returned=Echo(alias);after=1;}}\n"
+  },
+  {
+    "name": "old_imported_parameter_live_sleep",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Box:Reader{public integer Read():Reader{return 7;}}Reader Echo(Reader p){llSleep(0.1);return p;}Box a;Reader alias;Reader returned;integer after;default{state_entry(){a=new Box();alias=a;llSleep(0.1);returned=Echo(alias);after=1;}}\n"
+  }
+]

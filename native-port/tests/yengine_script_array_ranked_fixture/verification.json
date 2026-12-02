@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Unchanged original C/F/I rank2/rank3 and nested integer array source members, production migration capture, fresh process original imports",
+  "generatorSha256": "4375cbfe569e00b07adfb71240f369d6b04d847520adf31507c594dfe810bce4",
+  "generatorAssemblySha256": "f10eac201fd0ebafbf69c82da3e1676811cee2a385b6f9b4a1a33b43a678aef9",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "3036ce87101164703c55870fd1c998d1ff05d53c2957ae3019f4eae0b641ca33",
+  "platforms": {
+    "windows": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "processId": 32908,
+      "metadataSha256": "d642a2d2f00474afdd576f975ab6b791f0bd1bc4efe799b37e5044d3910c0a71",
+      "cases": [
+        {
+          "name": "integer_rank2",
+          "sourceSha256": "6b1d1e25cb4f836b61f169584f97c759136bdff112e476bd92ee68cf7d40a9f4",
+          "metadataSha256": "220ed8c35f8c84432d2b389ca2c2f0cb6c0beccec2c73693fb027fb76f8190a3",
+          "snapshotSha256": "7eef1c8f1fc69c99bc249658c187c5a80132136558ecdaa5a7df03537e8f1c1a",
+          "originalObjectSha256": "75fc464e316ed13a14f06332e931f30f8ba8c4024357865c7f5122c01bfe9ace",
+          "afterLoadSha256": "921b2c38d5b2c4f14cfd6d0d0f607cf2cfb7636f7ad9648de670167c5070823b",
+          "finalSha256": "237e49c1c7e464b3f00ff8aae094778b5cc97f2d5338f2f750e42c197998a4f0",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "integer_rank3",
+          "sourceSha256": "eb55eb97f7b250f2311753c19af61355734d61024483f3aa97230bca44f89171",
+          "metadataSha256": "d436a4404d09ff7c8d54a52a98ab2ef988e0e326bdb81429f020913b32b12aac",
+          "snapshotSha256": "bdd599edeb6c9297c51bfbb431d07ee67d97a9c7f3f37fbafd202298129ee754",
+          "originalObjectSha256": "d2aa44475b5da6a65c2075c84bc4c0bbf03cc15304fd1aeeac1e509e68517a93",
+          "afterLoadSha256": "c1a7483d56846913e2a961289b1e90085ce6054a43d20a2ab36ccadf10cf767a",
+          "finalSha256": "0105b6ad99f268971e733bf1875efa1e3290e3863acf48ec43683b8fb0da34c3",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "float_rank2",
+          "sourceSha256": "83b37f76fe03b0f28906d9f503c35c2171380432ea957b4117eb0886fc389bb9",
+          "metadataSha256": "20f8ebe230ec2612a79e3879621f3e3b29203adc2e4e0be020033beda14b1685",
+          "snapshotSha256": "921e7178b779fbc8dfd93914d5ae319458e1097cb592757438c78eae2600e7e5",
+          "originalObjectSha256": "fcaa24c9a863bf16751f744eb8cd4f0a500442f019870d98384eabdc3df12dec",
+          "afterLoadSha256": "32173323d39b1da6a6114aa43b82c9db42da8ed6d7538a2b5e7f6314ae1ac8dd",
+          "finalSha256": "dd929dcb90b2a6a50308021c6418522e542b4f745368b9b1606da580cfe154ab",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "float_rank3",
+          "sourceSha256": "9740ca0da5b09a438b7adf8f233c6e423e6a007b9efd191de4e39849420b61d4",
+          "metadataSha256": "64df4e59b065ea6f73a1647448bcae6acd080110fbc9460efe8d79f44b79efc3",
+          "snapshotSha256": "76a533be987fdd6067d9717b588d2d15c0df808042cd5d006072cf9015baf905",
+          "originalObjectSha256": "0eb2fbb4adb0aa93aec382a8200b520724abe4613284d2e3805a455f9cc6bce5",
+          "afterLoadSha256": "b462c7b150dcfee14da1917ffe9d1682ca4a636eae0597b4c2eb459cafeeedba",
+          "finalSha256": "536124156bf4b1314ff8048471809f0ed918b0e94dd97dc289ed9b588914da78",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "char_rank2",
+          "sourceSha256": "891998596c146e09f818a30cce9fb8a82a13af55b28fb0bc60dc13d4c6442d90",
+          "metadataSha256": "407c878039da20e38f9861019b240b3c70996a92e8ee23cae53e15573e0637e2",
+          "snapshotSha256": "5cb15fc5675f8dd95baace405429e1b5c5b33dcc7ad812fc0a0d2a5454e93cc1",
+          "originalObjectSha256": "2219a639aea572904221cba21d4b0b61790f6d3c1fa60da4778648911bef8df1",
+          "afterLoadSha256": "3e45a93f7c04bf4059a5eb6eedabdc482de8ee81e4e2658b90add32d3f1d2046",
+          "finalSha256": "57bb28c100a817c80040c809cfa5daa9115d647cc0c0ae8bd60b8de9f61983fe",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "char_rank3",
+          "sourceSha256": "4e1472c70e0a633997da44932ad350e9be576b333a12f071dd6ba79dd033e168",
+          "metadataSha256": "7bed3b56467f55d6443a9ab5c45a423792b992bcbbbe8fec15ee98f8dcc63ff1",
+          "snapshotSha256": "2846220a39dc55e423437c1b5fac3d79949efa61f99488632aa361ef39455417",
+          "originalObjectSha256": "a236e149e9ecb996e080124e033f7cee16301b8a451805e8b9f5dbfba78f7461",
+          "afterLoadSha256": "d56124a20d2fb87dc41079f455c5ee7aeb147e254de51d3824b6b3a5b497227f",
+          "finalSha256": "0f203a994116e17db455efafeff0d18a562d931db5b08849b50694b922edc088",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "rank2_dimension_index_order",
+          "sourceSha256": "3329660538c67ffcff55f7111a179c8c81a14e2e0645ece35d96e7318570bced",
+          "metadataSha256": "67f71dd3a06395c5f87a25650ee7b72d05d708702549b1b6f24300a7c53800a7",
+          "snapshotSha256": "9e62631e7b409bf22ef60b1c0e8c9b868b95745b28f4816b6afff1e0ea3a6160",
+          "originalObjectSha256": "d8439101eb3a85a83fd159c2567de4692b64680e417ecadb0d204cce368c0ce3",
+          "afterLoadSha256": "21b4f8616d588eefebcd1c555822f9c2e4ac0d5447684c1b22fbf049754e357f",
+          "finalSha256": "fb380613be8f9c0324c5da8df40054b3ed0b8efb3c424cde1b5c05df821fe735",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "rank2_index_sleep_receiver",
+          "sourceSha256": "255d9a082ed5b4c45f2c3962c7a6ed42c7421b0fcad71d69a103aa5cc459a99b",
+          "metadataSha256": "d660eced0f452379e726b343e188d7b6a9ba3bd754ec0649a38a8e18f2dbc6d5",
+          "snapshotSha256": "85d658727d45bc28d438be4ed6bf4245a5459e9869c8855d6ac5e345c96d6210",
+          "originalObjectSha256": "658bcf5baae2bf4be32c560c374d5dbb189c9d7d692ebb86e7aa42e56e9b2bf6",
+          "afterLoadSha256": "c9264bbd5e15da196ad4dd169da667b3abc558843fc6ca329033796bd9b642d9",
+          "finalSha256": "871aa2262dfd52635d8f2a5f5cbb609b0effbb7ec6822563b8fa62f7fd918ae5",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "jagged_alias_members",
+          "sourceSha256": "b3746af9dead8da9d247e9f4a38a81364051a34a43cec06812187babc46c5362",
+          "metadataSha256": "8499e804548bd2b0f1c2fef4d975c7fa79071bcc09318972a221d41ba5e6c885",
+          "snapshotSha256": "3d86b0aeae8afa48eaa50afbb618f7913df16d9f602e3976dd0c4f733e26986e",
+          "originalObjectSha256": "8f28837528594337ecfc2f14bdeb16932bbefa06eed63310723b31be62da840b",
+          "afterLoadSha256": "7d362f35e3a075dfd23189905f87598d58a6d57247e53037159642121536d6e8",
+          "finalSha256": "34cff6942c9c47f0ea7e9ab6f6a1451adf08c0b0009d6461571f0066e3b6139b",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "jagged_null_child",
+          "sourceSha256": "1fd160c218d4b5899279f7073d54e4066c71588cebc9ff26396423514beba506",
+          "metadataSha256": "d0dc214d1d9f604ff86ec4b072778c71d8e89e4dc8dbf89814a4966a5e5d47ca",
+          "snapshotSha256": "a57ea375ee61cd5525babcb42619d745856673b1878e40b4c0e8439d46178226",
+          "originalObjectSha256": "5858f3375bc1f9af34655b93686798baa664087d4e035d954dee8a504e5974e1",
+          "afterLoadSha256": "e179bb6af72e96ff323833cbe56568b143d4402f2e180b7ffc10195e5416fff7",
+          "finalSha256": "e23394d5601b2f7d739677b9ea49545f9971c4bcfccd89619f3e339197ecbf71",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "heterogeneous_outer_rectangular",
+          "sourceSha256": "30d4b6122cb34b16377c707220260e4ecacde623d310dd3be8f32117f7c85086",
+          "metadataSha256": "ef717d05d0e80092137ba55a91b4e5819282734c28bc6772fbbc8191a273addd",
+          "snapshotSha256": "f18dcd230726f4d7950b1158e213bb7aa77b8547ff81bd07a947cae9eb93f451",
+          "originalObjectSha256": "9904ddcd036b66d80495714a51157002dae791256b475955c4448a930085ad84",
+          "afterLoadSha256": "2a69e16e260b8d5f314a2004e87bb03adff72c7e73798045483856145ddd80c9",
+          "finalSha256": "f280d9d9b8edd14ac7daac586972fea8fe6a3145995847d0129a8f2c8910fdc9",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "heterogeneous_outer_vector",
+          "sourceSha256": "13f78d89a420d859f2777fac7405e49c2e4289a7a52a88dac17020439bdfba3f",
+          "metadataSha256": "afccd246218f2d26049ca1f394d88278bee0035602e1d69e6da5e7264e878282",
+          "snapshotSha256": "3296844ca720cd043737da1efd6bbeeeb3ab92ce6994060a7f160d4452af3791",
+          "originalObjectSha256": "b624f647f1389595ce6bd36ad45452c17ec6c8678e36b18c3fb3bb732b61b6ef",
+          "afterLoadSha256": "ad83ffc7b2a3d12033a07bac8753cbc5df3cb1a1c564b2a0c22290d3d123fad9",
+          "finalSha256": "d74d651777c644ff34b857a75c7ca6e9ae5a172151f40036e5014cfb530676c6",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "processId": 1,
+      "metadataSha256": "46dc624753321bf5c83c38366d445e35768e9cdc3d8aea76130483153546191d",
+      "cases": [
+        {
+          "name": "integer_rank2",
+          "sourceSha256": "6b1d1e25cb4f836b61f169584f97c759136bdff112e476bd92ee68cf7d40a9f4",
+          "metadataSha256": "e41f8d4b496fbf11935c3e9b257bbb8f756cd8b285e674f7ad17a9a9ebe6c39a",
+          "snapshotSha256": "7eef1c8f1fc69c99bc249658c187c5a80132136558ecdaa5a7df03537e8f1c1a",
+          "originalObjectSha256": "75fc464e316ed13a14f06332e931f30f8ba8c4024357865c7f5122c01bfe9ace",
+          "afterLoadSha256": "eda1644e5ed736dbdb615bd4e1cd21f78bf87cf845a88b550e61286571ba9d24",
+          "finalSha256": "d903e400177db1888d5370366dfcea672549d6097dccb4a883419195359ba069",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "integer_rank3",
+          "sourceSha256": "eb55eb97f7b250f2311753c19af61355734d61024483f3aa97230bca44f89171",
+          "metadataSha256": "a08b89e73cdfc5474f289c3ef9be75a650b35d8955404ff36c865589b4e986c4",
+          "snapshotSha256": "bdd599edeb6c9297c51bfbb431d07ee67d97a9c7f3f37fbafd202298129ee754",
+          "originalObjectSha256": "d2aa44475b5da6a65c2075c84bc4c0bbf03cc15304fd1aeeac1e509e68517a93",
+          "afterLoadSha256": "58909d3e2ea7d5c55d001f36b136082ca5ce1fb3a77b665e87f67767a4a79cfe",
+          "finalSha256": "ea98d8ba9cb7a589beef8b530191e9e11f607420deac7507a467dbf0e9dca042",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "float_rank2",
+          "sourceSha256": "83b37f76fe03b0f28906d9f503c35c2171380432ea957b4117eb0886fc389bb9",
+          "metadataSha256": "330c8a5ee3b1b06fb350e5fcccad77063d88b84cc8349c6bc17fd96477999dda",
+          "snapshotSha256": "921e7178b779fbc8dfd93914d5ae319458e1097cb592757438c78eae2600e7e5",
+          "originalObjectSha256": "fcaa24c9a863bf16751f744eb8cd4f0a500442f019870d98384eabdc3df12dec",
+          "afterLoadSha256": "cdf156688a36b6639ffa637ffcd60ef46fbf0134654cfce478776a2e8e9b9b30",
+          "finalSha256": "8171d934404f0e7f29aca0445c29db1197d4be9b8be90a4db426bc1b50708c9d",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "float_rank3",
+          "sourceSha256": "9740ca0da5b09a438b7adf8f233c6e423e6a007b9efd191de4e39849420b61d4",
+          "metadataSha256": "736a739fe509717431c9921d42355259fe38bceabb6cd455b28dcc739253bbed",
+          "snapshotSha256": "76a533be987fdd6067d9717b588d2d15c0df808042cd5d006072cf9015baf905",
+          "originalObjectSha256": "0eb2fbb4adb0aa93aec382a8200b520724abe4613284d2e3805a455f9cc6bce5",
+          "afterLoadSha256": "065e60ea098f63ba1fa308de65d199e9198c3e4d199e94fd77a49ca775dd3475",
+          "finalSha256": "479ed32aad7117960fc80f18dbd00494acb72154c5136e10de4a145a0a346c09",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "char_rank2",
+          "sourceSha256": "891998596c146e09f818a30cce9fb8a82a13af55b28fb0bc60dc13d4c6442d90",
+          "metadataSha256": "1c35b0a0a4ccb7d919af0900fb87ffc5d66cda23e48b20a80aa55e137c21995c",
+          "snapshotSha256": "5cb15fc5675f8dd95baace405429e1b5c5b33dcc7ad812fc0a0d2a5454e93cc1",
+          "originalObjectSha256": "2219a639aea572904221cba21d4b0b61790f6d3c1fa60da4778648911bef8df1",
+          "afterLoadSha256": "d234179d0ae7dc782f0427b31036b45eb5f3709780807f80c6a04b30817a0e36",
+          "finalSha256": "7d495f369f8cb3a17b5bea03f50b40d3aefd5dd12486ed69039eb681c0c76a2c",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "char_rank3",
+          "sourceSha256": "4e1472c70e0a633997da44932ad350e9be576b333a12f071dd6ba79dd033e168",
+          "metadataSha256": "05b6e119111bf613acded3be11ab60df6f699f59b777c6c842e0c353671c352a",
+          "snapshotSha256": "2846220a39dc55e423437c1b5fac3d79949efa61f99488632aa361ef39455417",
+          "originalObjectSha256": "a236e149e9ecb996e080124e033f7cee16301b8a451805e8b9f5dbfba78f7461",
+          "afterLoadSha256": "c4c8e48ae74dae7bd23995057f9674a885edaf564cab54291b7f7b9cd7f366a8",
+          "finalSha256": "2d0b557114e8364106b9c3b95c9cbe6fb4fe2d7cb0c54926981015ce0df399c8",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "rank2_dimension_index_order",
+          "sourceSha256": "3329660538c67ffcff55f7111a179c8c81a14e2e0645ece35d96e7318570bced",
+          "metadataSha256": "23ff1d6fd7abef5852b37641e664f8159f16150da040d9ba9587e4c6df6cbe7a",
+          "snapshotSha256": "9e62631e7b409bf22ef60b1c0e8c9b868b95745b28f4816b6afff1e0ea3a6160",
+          "originalObjectSha256": "d8439101eb3a85a83fd159c2567de4692b64680e417ecadb0d204cce368c0ce3",
+          "afterLoadSha256": "5ce77b4a892dfc0492299e02844bc51a60d50ce76c166c9fe6a91f8043630bb0",
+          "finalSha256": "5978f213d3d50e3331f696455fc55f461075e04e09d357f07822aba245a44ef2",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "rank2_index_sleep_receiver",
+          "sourceSha256": "255d9a082ed5b4c45f2c3962c7a6ed42c7421b0fcad71d69a103aa5cc459a99b",
+          "metadataSha256": "230a50831d751d3d1fc687675a55c61221365edd0fe7ab9a851e665dff2ed63d",
+          "snapshotSha256": "85d658727d45bc28d438be4ed6bf4245a5459e9869c8855d6ac5e345c96d6210",
+          "originalObjectSha256": "658bcf5baae2bf4be32c560c374d5dbb189c9d7d692ebb86e7aa42e56e9b2bf6",
+          "afterLoadSha256": "520f3aab132b77c09b16c12f979ae6aa38151cbb7a0d7e0ede89de9556bf09c8",
+          "finalSha256": "b150448e55dd35b848dab2b4c45c9f6221020487d37bd6c349c779280d223025",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "jagged_alias_members",
+          "sourceSha256": "b3746af9dead8da9d247e9f4a38a81364051a34a43cec06812187babc46c5362",
+          "metadataSha256": "4c6c7a91957964701af15ecd5cd8a2b4259b09f5c5033a7fe960cfbeed4a6cd7",
+          "snapshotSha256": "3d86b0aeae8afa48eaa50afbb618f7913df16d9f602e3976dd0c4f733e26986e",
+          "originalObjectSha256": "8f28837528594337ecfc2f14bdeb16932bbefa06eed63310723b31be62da840b",
+          "afterLoadSha256": "682503553394f65f4fb4b5a599ae08668672a25f9dfac4ff8669dbd403564740",
+          "finalSha256": "79683d97a4975f41512c7bdf48dce9782bc1d52edbb52c08b6b13da4144830dd",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "jagged_null_child",
+          "sourceSha256": "1fd160c218d4b5899279f7073d54e4066c71588cebc9ff26396423514beba506",
+          "metadataSha256": "db2ec003c5aaea714c9724a12f3b4fa759dd74362fe22610c1321e4c5d45facb",
+          "snapshotSha256": "a57ea375ee61cd5525babcb42619d745856673b1878e40b4c0e8439d46178226",
+          "originalObjectSha256": "5858f3375bc1f9af34655b93686798baa664087d4e035d954dee8a504e5974e1",
+          "afterLoadSha256": "05454a8b7622d4b2d76f0a083211d7d56f90f6a2b1494eecd2834cddfb6fe7c1",
+          "finalSha256": "0b7f5c2d61f86fa471f844f4101691596dfc3ff9f7317399c863f691a292b21a",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "heterogeneous_outer_rectangular",
+          "sourceSha256": "30d4b6122cb34b16377c707220260e4ecacde623d310dd3be8f32117f7c85086",
+          "metadataSha256": "4e5939bee9e875bce495f93584419bc9b3eccca50c93e1abc3e84454c775f937",
+          "snapshotSha256": "f18dcd230726f4d7950b1158e213bb7aa77b8547ff81bd07a947cae9eb93f451",
+          "originalObjectSha256": "9904ddcd036b66d80495714a51157002dae791256b475955c4448a930085ad84",
+          "afterLoadSha256": "e42f710f5db254912df9f35a260df23f3502d9e31632217ca9c8744d27ba27a8",
+          "finalSha256": "0bf28d2805fda44644240d137598bf44f94011e06a764174eac43de5e3b00f3a",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "heterogeneous_outer_vector",
+          "sourceSha256": "13f78d89a420d859f2777fac7405e49c2e4289a7a52a88dac17020439bdfba3f",
+          "metadataSha256": "81a9faf465106e9ed46db7684f4e1c97cb88d7b0693f89ba76b0cd4c4f9f686a",
+          "snapshotSha256": "3296844ca720cd043737da1efd6bbeeeb3ab92ce6994060a7f160d4452af3791",
+          "originalObjectSha256": "b624f647f1389595ce6bd36ad45452c17ec6c8678e36b18c3fb3bb732b61b6ef",
+          "afterLoadSha256": "e29afe1c860158fbbd79b27e7d385d891cd315c05bae69c58e0b79471734bd97",
+          "finalSha256": "1805b7731c8a169fcdd754add0c4e411f7992c7c4d42de2febfe0b30cfa75c60",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 12,
+      "processId": 44996,
+      "metadataSha256": "2a7fbe399ed1481ca66614c594e737411998203286c6527bbfded4924ba92881"
+    },
+    "Linux": {
+      "cases": 12,
+      "processId": 1,
+      "metadataSha256": "158728ac308363fb3d6902d96d5ece1f4f070c32f3a83194172d0fb178f86cef"
+    }
+  },
+  "measuredBehavior": {
+    "rank2and3": "C/F/I constructor, Get/Set/index sugar/Index/Length and Length(dim) preserve flat rowmajor cells; last index maps3 or7; lengths4 or8.",
+    "dimensions": "Public len0/len1 mutation retained. Index(First(),Second()) observes final len1=4 after both index expressions, yielding5; order12.",
+    "sleep": "Simple target receiver and indices run before RHS: order1234, receiver once; Second rebinds a and sleeps, retained alias receives77 at flat5 while new a stays0.",
+    "jagged": "Get/Set/index sugar preserve shared child alias; null child dereference exact NullReferenceException after resume.",
+    "heterogeneous": "integer[,][] has outerrank2, element integer[], classindex1; inner integer[] index0. integer[][,] has outerrank1, element integer[,], index1; inner integer[,] index0."
+  },
+  "crossPlatformSnapshotsIdentical": true,
+  "crossPlatformOriginalObjectsIdentical": true,
+  "boundaries": [
+    "12 bounded source cases per OS and12 fresh-process imports per OS; no native acceptance or full parity claim.",
+    "Primitive bases limited C/F/I and nested integer wrappers; no arbitrary bases, full rank/member matrix, compound target ordering or forcedGC."
+  ],
+  "verifierSha256": "a53eb4cb52eac04de2448ffb7f1dcb7b5fb232bb7e2d719111588fd30079a53b"
+}

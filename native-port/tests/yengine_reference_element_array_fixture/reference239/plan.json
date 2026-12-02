@@ -1,0 +1,10 @@
+{
+  "scope": "Original rank-two Item/Reader/Callback arrays and nested Item[][] with shared child/element/default-null observations.",
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "syntaxAuthority": [
+    "Existing primitive new integer[,](2,3)",
+    "Existing primitive new integer[][](2), Set/Get/Index/Length"
+  ],
+  "nativeVerified": false,
+  "failuresWillBePreserved": true
+}

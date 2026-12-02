@@ -1,0 +1,32 @@
+[
+  {
+    "name": "duplicate_virtual",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public virtual integer Read():Reader{return 1;}}class Derived:Base,Reader{public override integer Read():Reader{return 2;}}Derived a;Base baseAlias;object boxed;Reader fromBase;Reader fromDerived;Reader fromObject;Reader againBase;Reader againDerived;Reader againObject;integer result;integer after;default{state_entry(){a=new Derived();baseAlias=a;boxed=a;fromBase=baseAlias;fromDerived=a;fromObject=(Reader)boxed;llSleep(0.1);againBase=baseAlias;againDerived=a;againObject=(Reader)boxed;result=againBase.Read()*100+againDerived.Read()*10+againObject.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "duplicate_nonvirtual",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}class Base:Reader{public  integer Read():Reader{return 1;}}class Derived:Base,Reader{public new integer Read():Reader{return 2;}}Derived a;Base baseAlias;object boxed;Reader fromBase;Reader fromDerived;Reader fromObject;Reader againBase;Reader againDerived;Reader againObject;integer result;integer after;default{state_entry(){a=new Derived();baseAlias=a;boxed=a;fromBase=baseAlias;fromDerived=a;fromObject=(Reader)boxed;llSleep(0.1);againBase=baseAlias;againDerived=a;againObject=(Reader)boxed;result=againBase.Read()*100+againDerived.Read()*10+againObject.Read();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "boxed_cross_interface",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer Read():Reader{return 3;}public integer Write():Writer{return 4;}}Box a;Reader reader;Writer writer;Writer again;object boxed;integer result;integer after;default{state_entry(){a=new Box();reader=a;writer=a;boxed=reader;llSleep(0.1);again=(Writer)boxed;result=again.Write();after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "direct_cross_interface",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer Read():Reader{return 3;}public integer Write():Writer{return 4;}}Box a;Reader reader;Writer writer;integer result;integer after;default{state_entry(){a=new Box();reader=a;llSleep(0.1);writer=(Writer)reader;result=writer.Write();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "boxed_interface_to_class",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer Read():Reader{return 3;}public integer Write():Writer{return 4;}}Box a;Box back;Reader reader;object boxed;integer after;default{state_entry(){a=new Box();reader=a;boxed=reader;llSleep(0.1);back=(Box)boxed;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "object_array_interface_values",
+    "source": "YOption allowall;\ninterface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer Read():Reader{return 3;}public integer Write():Writer{return 4;}}Box a;Reader reader;Reader converted;object boxed;object extracted;object[] cells;integer result;integer after;default{state_entry(){a=new Box();reader=a;boxed=reader;cells=new object[](2);cells[0]=reader;cells[1]=boxed;llSleep(0.1);extracted=cells[0];converted=(Reader)cells[1];result=converted.Read();after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

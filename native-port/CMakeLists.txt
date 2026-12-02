@@ -345,7 +345,10 @@ target_sources(opensim_server_core PRIVATE
     src/lsl_runtime.cpp
     src/lsl_string_value.cpp
     src/lsl_fixed_array.cpp
+    src/lsl_associative_array.cpp
     src/lsl_script_class.cpp
+    src/lsl_script_delegate.cpp
+    src/lsl_interface_table.cpp
     src/lsl_script_array_copy.cpp
     src/lsl_script_array_to_list.cpp
     src/lsl_list_to_script_array.cpp
@@ -695,6 +698,7 @@ endif()
 if(MSVC)
     target_compile_options(opensim-native PRIVATE /bigobj)
     set_property(SOURCE src/region_runtime.cpp APPEND PROPERTY COMPILE_OPTIONS /bigobj)
+    set_property(SOURCE src/lsl_runtime.cpp APPEND PROPERTY COMPILE_OPTIONS /bigobj)
 endif()
 set(REGION_MIGRATION_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../OpenSim/Data/SQLite/Resources/RegionStore.migrations")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${REGION_MIGRATION_SOURCE}")
@@ -4335,6 +4339,426 @@ if(BUILD_TESTING)
     add_test(NAME yengine_list_to_script_array_tests COMMAND yengine_list_to_script_array_tests
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_list_to_script_array_fixture")
     set_tests_properties(yengine_list_to_script_array_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_list_array_fault_priority_tests tests/yengine_list_array_fault_priority_tests.cpp)
+    target_link_libraries(yengine_list_array_fault_priority_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_list_array_fault_priority_tests COMMAND yengine_list_array_fault_priority_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_list_array_fault_priority_fixture")
+    set_tests_properties(yengine_list_array_fault_priority_tests PROPERTIES TIMEOUT 180)
+    add_executable(yengine_script_array_ranked_tests tests/yengine_script_array_ranked_tests.cpp)
+    target_link_libraries(yengine_script_array_ranked_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_ranked_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_ranked_tests COMMAND yengine_script_array_ranked_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_ranked_fixture")
+    set_tests_properties(yengine_script_array_ranked_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_text_elements_tests tests/yengine_script_array_text_elements_tests.cpp)
+    target_link_libraries(yengine_script_array_text_elements_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_text_elements_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_text_elements_tests COMMAND yengine_script_array_text_elements_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_text_elements_fixture")
+    set_tests_properties(yengine_script_array_text_elements_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_object_elements_tests tests/yengine_script_array_object_elements_tests.cpp)
+    target_link_libraries(yengine_script_array_object_elements_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_object_elements_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_object_elements_tests COMMAND yengine_script_array_object_elements_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_object_elements_fixture")
+    set_tests_properties(yengine_script_array_object_elements_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_aggregate_elements_tests tests/yengine_script_array_aggregate_elements_tests.cpp)
+    target_link_libraries(yengine_script_array_aggregate_elements_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_aggregate_elements_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_aggregate_elements_tests COMMAND yengine_script_array_aggregate_elements_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_aggregate_elements_fixture")
+    set_tests_properties(yengine_script_array_aggregate_elements_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_reference_stores_tests tests/yengine_script_array_reference_stores_tests.cpp)
+    target_link_libraries(yengine_script_array_reference_stores_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_reference_stores_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_reference_stores_tests COMMAND yengine_script_array_reference_stores_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_reference_stores_fixture")
+    set_tests_properties(yengine_script_array_reference_stores_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_foreign_rank_tests tests/yengine_script_array_foreign_rank_tests.cpp)
+    target_link_libraries(yengine_script_array_foreign_rank_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_foreign_rank_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_foreign_rank_tests COMMAND yengine_script_array_foreign_rank_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_foreign_rank_fixture")
+    set_tests_properties(yengine_script_array_foreign_rank_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_accessor_evaluation_tests tests/yengine_script_array_accessor_evaluation_tests.cpp)
+    target_link_libraries(yengine_script_array_accessor_evaluation_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_accessor_evaluation_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_accessor_evaluation_tests COMMAND yengine_script_array_accessor_evaluation_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_accessor_evaluation_fixture")
+    set_tests_properties(yengine_script_array_accessor_evaluation_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_target_timing_tests tests/yengine_script_array_target_timing_tests.cpp)
+    target_link_libraries(yengine_script_array_target_timing_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_target_timing_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_target_timing_tests COMMAND yengine_script_array_target_timing_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_target_timing_fixture")
+    set_tests_properties(yengine_script_array_target_timing_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_null_method_tests tests/yengine_script_array_null_method_tests.cpp)
+    target_link_libraries(yengine_script_array_null_method_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_null_method_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_null_method_tests COMMAND yengine_script_array_null_method_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_null_method_fixture")
+    set_tests_properties(yengine_script_array_null_method_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_read_retention_tests tests/yengine_script_array_read_retention_tests.cpp)
+    target_link_libraries(yengine_script_array_read_retention_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_read_retention_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_read_retention_tests COMMAND yengine_script_array_read_retention_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_read_retention_fixture")
+    set_tests_properties(yengine_script_array_read_retention_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_array_read_retention_locations_tests tests/yengine_script_array_read_retention_locations_tests.cpp)
+    target_link_libraries(yengine_script_array_read_retention_locations_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_array_read_retention_locations_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_array_read_retention_locations_tests COMMAND yengine_script_array_read_retention_locations_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_read_retention_locations_fixture")
+    set_tests_properties(yengine_script_array_read_retention_locations_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_call_location_coercion_tests tests/yengine_script_call_location_coercion_tests.cpp)
+    target_link_libraries(yengine_script_call_location_coercion_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_call_location_coercion_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_call_location_coercion_tests COMMAND yengine_script_call_location_coercion_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_call_location_coercion_fixture")
+    set_tests_properties(yengine_script_call_location_coercion_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_associative_target_timing_tests tests/yengine_script_associative_target_timing_tests.cpp)
+    target_link_libraries(yengine_script_associative_target_timing_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_associative_target_timing_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_associative_target_timing_tests COMMAND yengine_script_associative_target_timing_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_target_timing_fixture")
+    set_tests_properties(yengine_script_associative_target_timing_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_associative_integer_tree_tests tests/yengine_script_associative_integer_tree_tests.cpp)
+    target_link_libraries(yengine_script_associative_integer_tree_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_associative_integer_tree_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_associative_integer_tree_tests COMMAND yengine_script_associative_integer_tree_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_integer_tree_fixture")
+    set_tests_properties(yengine_script_associative_integer_tree_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_associative_delete_tree_tests tests/yengine_script_associative_delete_tree_tests.cpp)
+    target_link_libraries(yengine_script_associative_delete_tree_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_associative_delete_tree_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_associative_delete_tree_tests COMMAND yengine_script_associative_delete_tree_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_delete_tree_fixture")
+    set_tests_properties(yengine_script_associative_delete_tree_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_associative_null_casts_tests tests/yengine_script_associative_null_casts_tests.cpp)
+    target_link_libraries(yengine_script_associative_null_casts_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_associative_null_casts_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_associative_null_casts_tests COMMAND yengine_script_associative_null_casts_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_null_casts_fixture")
+    set_tests_properties(yengine_script_associative_null_casts_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_associative_quota_source_tests tests/lsl_associative_quota_source_tests.cpp)
+    target_link_libraries(lsl_associative_quota_source_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(lsl_associative_quota_source_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME lsl_associative_quota_source_tests COMMAND lsl_associative_quota_source_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/lsl_associative_quota_source_fixture")
+    set_tests_properties(lsl_associative_quota_source_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_associative_trace_staleness_tests tests/lsl_associative_trace_staleness_tests.cpp)
+    target_link_libraries(lsl_associative_trace_staleness_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(lsl_associative_trace_staleness_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME lsl_associative_trace_staleness_tests COMMAND lsl_associative_trace_staleness_tests)
+    set_tests_properties(lsl_associative_trace_staleness_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_associative_receive_trace_tests tests/lsl_associative_receive_trace_tests.cpp)
+    target_link_libraries(lsl_associative_receive_trace_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_associative_receive_trace_tests COMMAND lsl_associative_receive_trace_tests)
+    set_tests_properties(lsl_associative_receive_trace_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_associative_tree_checkpoint_tests tests/lsl_associative_tree_checkpoint_tests.cpp)
+    target_link_libraries(lsl_associative_tree_checkpoint_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_associative_tree_checkpoint_tests COMMAND lsl_associative_tree_checkpoint_tests)
+    set_tests_properties(lsl_associative_tree_checkpoint_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_associative_basics_tests tests/yengine_script_associative_basics_tests.cpp)
+    target_link_libraries(yengine_script_associative_basics_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_script_associative_basics_tests COMMAND yengine_script_associative_basics_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_basics_fixture")
+    add_executable(yengine_script_associative_key_identity_tests tests/yengine_script_associative_key_identity_tests.cpp)
+    target_link_libraries(yengine_script_associative_key_identity_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_script_associative_key_identity_tests COMMAND yengine_script_associative_key_identity_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_associative_key_identity_fixture")
+    if(MSVC)
+        target_link_options(yengine_script_associative_basics_tests PRIVATE /STACK:4194304)
+        target_link_options(yengine_script_associative_key_identity_tests PRIVATE /STACK:4194304)
+    endif()
+    set_tests_properties(yengine_script_associative_basics_tests yengine_script_associative_key_identity_tests
+        PROPERTIES TIMEOUT 300)
+    add_executable(lsl_object_box_registry_tests tests/lsl_object_box_registry_tests.cpp)
+    target_link_libraries(lsl_object_box_registry_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_object_box_registry_tests COMMAND lsl_object_box_registry_tests)
+    set_tests_properties(lsl_object_box_registry_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_associative_array_tests tests/lsl_associative_array_tests.cpp)
+    target_link_libraries(lsl_associative_array_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_associative_array_tests COMMAND lsl_associative_array_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_associative_managed_fixture")
+    add_executable(lsl_associative_cycle_tests tests/lsl_associative_cycle_tests.cpp)
+    target_link_libraries(lsl_associative_cycle_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_associative_cycle_tests COMMAND lsl_associative_cycle_tests)
+    add_executable(lsl_associative_checkpoint_tests tests/lsl_associative_checkpoint_tests.cpp)
+    target_link_libraries(lsl_associative_checkpoint_tests PRIVATE opensim_server_core)
+    add_test(NAME lsl_associative_checkpoint_tests COMMAND lsl_associative_checkpoint_tests)
+    set_tests_properties(lsl_associative_array_tests lsl_associative_cycle_tests lsl_associative_checkpoint_tests
+        PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_frame_validation_tests tests/yengine_script_user_class_frame_validation_tests.cpp)
+    target_link_libraries(yengine_script_user_class_frame_validation_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_script_user_class_frame_validation_tests COMMAND yengine_script_user_class_frame_validation_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_basics_fixture")
+    set_tests_properties(yengine_script_user_class_frame_validation_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_ordinary_class_context_tests tests/yengine_ordinary_class_context_tests.cpp)
+    target_link_libraries(yengine_ordinary_class_context_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_ordinary_class_context_tests COMMAND yengine_ordinary_class_context_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_basics_fixture")
+    set_tests_properties(yengine_ordinary_class_context_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_associative_managed_decoder_tests tests/yengine_associative_managed_decoder_tests.cpp)
+    target_link_libraries(yengine_associative_managed_decoder_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_associative_managed_decoder_tests COMMAND yengine_associative_managed_decoder_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_associative_managed_fixture")
+    set_tests_properties(yengine_associative_managed_decoder_tests PROPERTIES TIMEOUT 300)
+    add_executable(lsl_class_hierarchy_checkpoint_tests tests/lsl_class_hierarchy_checkpoint_tests.cpp)
+    target_link_libraries(lsl_class_hierarchy_checkpoint_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(lsl_class_hierarchy_checkpoint_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME lsl_class_hierarchy_checkpoint_tests COMMAND lsl_class_hierarchy_checkpoint_tests)
+    set_tests_properties(lsl_class_hierarchy_checkpoint_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_class_hierarchy_context_tests tests/yengine_class_hierarchy_context_tests.cpp)
+    target_link_libraries(yengine_class_hierarchy_context_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_class_hierarchy_context_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_class_hierarchy_context_tests COMMAND yengine_class_hierarchy_context_tests "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_class_inheritance_fixture")
+    set_tests_properties(yengine_class_hierarchy_context_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_inline_conversion_continuation_tests tests/yengine_inline_conversion_continuation_tests.cpp)
+    target_link_libraries(yengine_inline_conversion_continuation_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_inline_conversion_continuation_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_inline_conversion_continuation_tests COMMAND yengine_inline_conversion_continuation_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_inheritance_layout_overloads_fixture")
+    set_tests_properties(yengine_inline_conversion_continuation_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_inheritance_layout_overloads_tests tests/yengine_script_inheritance_layout_overloads_tests.cpp)
+    target_link_libraries(yengine_script_inheritance_layout_overloads_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_inheritance_layout_overloads_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_inheritance_layout_overloads_tests COMMAND yengine_script_inheritance_layout_overloads_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_inheritance_layout_overloads_fixture")
+    set_tests_properties(yengine_script_inheritance_layout_overloads_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_interface_deferred_parameter_tests tests/yengine_interface_deferred_parameter_tests.cpp)
+    target_link_libraries(yengine_interface_deferred_parameter_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_interface_deferred_parameter_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_interface_deferred_parameter_tests COMMAND yengine_interface_deferred_parameter_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase60"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase61")
+    set_tests_properties(yengine_interface_deferred_parameter_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(lsl_interface_table_foundation_tests tests/lsl_interface_table_foundation_tests.cpp)
+    target_link_libraries(lsl_interface_table_foundation_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(lsl_interface_table_foundation_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME lsl_interface_table_foundation_tests COMMAND lsl_interface_table_foundation_tests)
+    set_tests_properties(lsl_interface_table_foundation_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_interface_producers_tests tests/yengine_interface_producers_tests.cpp)
+    target_link_libraries(yengine_interface_producers_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_interface_producers_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_interface_producers_tests COMMAND yengine_interface_producers_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase68")
+    set_tests_properties(yengine_interface_producers_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_interfaces_tests tests/yengine_script_interfaces_tests.cpp)
+    target_link_libraries(yengine_script_interfaces_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_interfaces_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_interfaces_tests COMMAND yengine_script_interfaces_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture")
+    set_tests_properties(yengine_script_interfaces_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_interface_reference_projection_tests tests/yengine_interface_reference_projection_tests.cpp)
+    target_link_libraries(yengine_interface_reference_projection_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_interface_reference_projection_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_interface_reference_projection_tests COMMAND yengine_interface_reference_projection_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase54"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase55"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase58")
+    set_tests_properties(yengine_interface_reference_projection_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_interface_admission_tests tests/yengine_interface_admission_tests.cpp)
+    target_link_libraries(yengine_interface_admission_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_interface_admission_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_interface_admission_tests COMMAND yengine_interface_admission_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase54"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase62")
+    set_tests_properties(yengine_interface_admission_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_class_virtual_alias_tests tests/yengine_class_virtual_alias_tests.cpp)
+    target_link_libraries(yengine_class_virtual_alias_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_class_virtual_alias_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_class_virtual_alias_tests COMMAND yengine_class_virtual_alias_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_interfaces_fixture/phase65")
+    set_tests_properties(yengine_class_virtual_alias_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_raw_delegate_snapshot_tests tests/yengine_raw_delegate_snapshot_tests.cpp)
+    target_link_libraries(yengine_raw_delegate_snapshot_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_raw_delegate_snapshot_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_raw_delegate_snapshot_tests COMMAND yengine_raw_delegate_snapshot_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_raw_delegate_fixture/abstract"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_raw_delegate_fixture/values")
+    set_tests_properties(yengine_raw_delegate_snapshot_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_abstract_method_tests tests/yengine_script_abstract_method_tests.cpp)
+    target_link_libraries(yengine_script_abstract_method_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_abstract_method_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_abstract_method_tests COMMAND yengine_script_abstract_method_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_abstract_method_fixture")
+    set_tests_properties(yengine_script_abstract_method_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_abstract_class_context_tests tests/yengine_abstract_class_context_tests.cpp)
+    target_link_libraries(yengine_abstract_class_context_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_abstract_class_context_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_abstract_class_context_tests COMMAND yengine_abstract_class_context_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_abstract_method_fixture")
+    set_tests_properties(yengine_abstract_class_context_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_virtual_receivers_tests tests/yengine_script_virtual_receivers_tests.cpp)
+    target_link_libraries(yengine_script_virtual_receivers_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_virtual_receivers_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_virtual_receivers_tests COMMAND yengine_script_virtual_receivers_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_virtual_receivers_fixture")
+    set_tests_properties(yengine_script_virtual_receivers_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_virtual_receiver_admission_tests tests/yengine_virtual_receiver_admission_tests.cpp)
+    target_link_libraries(yengine_virtual_receiver_admission_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_virtual_receiver_admission_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_virtual_receiver_admission_tests COMMAND yengine_virtual_receiver_admission_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_virtual_receivers_fixture")
+    set_tests_properties(yengine_virtual_receiver_admission_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_class_inheritance_tests tests/yengine_script_class_inheritance_tests.cpp)
+    target_link_libraries(yengine_script_class_inheritance_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_class_inheritance_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_class_inheritance_tests COMMAND yengine_script_class_inheritance_tests "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_class_inheritance_fixture")
+    set_tests_properties(yengine_script_class_inheritance_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_class_frame_adapter_negative_tests tests/yengine_class_frame_adapter_negative_tests.cpp)
+    target_link_libraries(yengine_class_frame_adapter_negative_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_class_frame_adapter_negative_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_class_frame_adapter_negative_tests COMMAND yengine_class_frame_adapter_negative_tests "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_class_inheritance_fixture")
+    set_tests_properties(yengine_class_frame_adapter_negative_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_class_parameter_restore_tests tests/yengine_script_class_parameter_restore_tests.cpp)
+    target_link_libraries(yengine_script_class_parameter_restore_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_class_parameter_restore_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_class_parameter_restore_tests COMMAND yengine_script_class_parameter_restore_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_overloads_fixture")
+    set_tests_properties(yengine_script_class_parameter_restore_tests PROPERTIES TIMEOUT 300)
+
+    add_executable(yengine_script_user_class_overloads_tests tests/yengine_script_user_class_overloads_tests.cpp)
+    target_link_libraries(yengine_script_user_class_overloads_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_overloads_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_overloads_tests COMMAND yengine_script_user_class_overloads_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_overloads_fixture")
+    set_tests_properties(yengine_script_user_class_overloads_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_basics_tests tests/yengine_script_user_class_basics_tests.cpp)
+    target_link_libraries(yengine_script_user_class_basics_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_basics_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_basics_tests COMMAND yengine_script_user_class_basics_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_basics_fixture")
+    set_tests_properties(yengine_script_user_class_basics_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_receiver_tests tests/yengine_script_user_class_receiver_tests.cpp)
+    target_link_libraries(yengine_script_user_class_receiver_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_receiver_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_receiver_tests COMMAND yengine_script_user_class_receiver_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_receiver_fixture")
+    set_tests_properties(yengine_script_user_class_receiver_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_names_tests tests/yengine_script_user_class_names_tests.cpp)
+    target_link_libraries(yengine_script_user_class_names_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_names_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_names_tests COMMAND yengine_script_user_class_names_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_names_fixture")
+    set_tests_properties(yengine_script_user_class_names_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_fields_tests tests/yengine_script_user_class_fields_tests.cpp)
+    target_link_libraries(yengine_script_user_class_fields_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_fields_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_fields_tests COMMAND yengine_script_user_class_fields_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_fields_fixture")
+    set_tests_properties(yengine_script_user_class_fields_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_script_user_class_argument_push_tests tests/yengine_script_user_class_argument_push_tests.cpp)
+    target_link_libraries(yengine_script_user_class_argument_push_tests PRIVATE opensim_server_core)
+    if(MSVC)
+        target_link_options(yengine_script_user_class_argument_push_tests PRIVATE /STACK:4194304)
+    endif()
+    add_test(NAME yengine_script_user_class_argument_push_tests COMMAND yengine_script_user_class_argument_push_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_user_class_argument_push_fixture")
+    set_tests_properties(yengine_script_user_class_argument_push_tests PROPERTIES TIMEOUT 300)
     add_executable(lsl_class_typename_checkpoint_tests tests/lsl_class_typename_checkpoint_tests.cpp)
     target_link_libraries(lsl_class_typename_checkpoint_tests PRIVATE opensim_server_core)
     add_test(NAME lsl_class_typename_checkpoint_tests COMMAND lsl_class_typename_checkpoint_tests)
@@ -4466,4 +4890,347 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_script_array_fixture")
     set_tests_properties(yengine_script_class_snapshot_tests PROPERTIES TIMEOUT 180)
 
+endif()
+
+
+# Frozen original-backend fixtures are checked in; native tests do not run .NET.
+set(OPENSIM_DELEGATE_REFERENCE_ROOT
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_general_delegate_fixture"
+    CACHE PATH "Frozen original general-delegate reference fixture pack")
+
+if(BUILD_TESTING)
+    foreach(delegate_test IN ITEMS
+        lsl_script_delegate_lifetime_tests
+        owner_concurrency_tests
+        real_delegate_lifetime_tests
+        inspection_isolation_tests
+        yengine_general_delegate_tests
+        yengine_general_delegate_reference_projection_tests
+        lsl_general_delegate_codec_tests
+        yengine_general_delegate_api_tests
+        yengine_general_delegate_first_resume_tests)
+        add_executable(${delegate_test} tests/${delegate_test}.cpp)
+        target_link_libraries(${delegate_test} PRIVATE opensim_server_core)
+    endforeach()
+    add_test(NAME lsl_script_delegate_lifetime_tests COMMAND lsl_script_delegate_lifetime_tests)
+    add_test(NAME owner_concurrency_tests COMMAND owner_concurrency_tests --require-owner)
+    add_test(NAME real_delegate_lifetime_tests COMMAND real_delegate_lifetime_tests)
+    add_test(NAME inspection_isolation_tests COMMAND inspection_isolation_tests)
+    add_test(NAME yengine_general_delegate_tests COMMAND yengine_general_delegate_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase72"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase73")
+    add_test(NAME yengine_general_delegate_reference_projection_tests
+        COMMAND yengine_general_delegate_reference_projection_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase72"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase73")
+    add_test(NAME lsl_general_delegate_codec_tests COMMAND lsl_general_delegate_codec_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/codec-goldens")
+    add_test(NAME yengine_general_delegate_api_tests COMMAND yengine_general_delegate_api_tests)
+    add_test(NAME yengine_general_delegate_first_resume_tests
+        COMMAND yengine_general_delegate_first_resume_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase72"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase73"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase76"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase77")
+    set_tests_properties(
+        lsl_script_delegate_lifetime_tests owner_concurrency_tests
+        real_delegate_lifetime_tests inspection_isolation_tests
+        yengine_general_delegate_tests yengine_general_delegate_reference_projection_tests
+        lsl_general_delegate_codec_tests yengine_general_delegate_api_tests
+        yengine_general_delegate_first_resume_tests
+        PROPERTIES TIMEOUT 120)
+endif()
+
+# Source-bound producer continuation regression gates.
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_producer_tests tests/yengine_general_delegate_producer_tests.cpp)
+    target_link_libraries(yengine_general_delegate_producer_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_producer_tests COMMAND yengine_general_delegate_producer_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase93")
+    set_tests_properties(yengine_general_delegate_producer_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_field_admission_tests tests/yengine_general_delegate_field_admission_tests.cpp)
+    target_link_libraries(yengine_general_delegate_field_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_field_admission_tests COMMAND yengine_general_delegate_field_admission_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase93")
+    set_tests_properties(yengine_general_delegate_field_admission_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_producer_admission_tests tests/yengine_general_delegate_producer_admission_tests.cpp)
+    target_link_libraries(yengine_general_delegate_producer_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_producer_admission_tests COMMAND yengine_general_delegate_producer_admission_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase93")
+    set_tests_properties(yengine_general_delegate_producer_admission_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_parameter_split_tests tests/yengine_general_delegate_parameter_split_tests.cpp)
+    target_link_libraries(yengine_general_delegate_parameter_split_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_parameter_split_tests COMMAND yengine_general_delegate_parameter_split_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase97")
+    set_tests_properties(yengine_general_delegate_parameter_split_tests PROPERTIES TIMEOUT 120)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_receiver_wake_tests tests/yengine_general_delegate_receiver_wake_tests.cpp)
+    target_link_libraries(yengine_general_delegate_receiver_wake_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_receiver_wake_tests COMMAND yengine_general_delegate_receiver_wake_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase98")
+    set_tests_properties(yengine_general_delegate_receiver_wake_tests PROPERTIES TIMEOUT 120)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_field_base_wake_tests tests/yengine_general_delegate_field_base_wake_tests.cpp)
+    target_link_libraries(yengine_general_delegate_field_base_wake_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_field_base_wake_tests COMMAND yengine_general_delegate_field_base_wake_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase100")
+    set_tests_properties(yengine_general_delegate_field_base_wake_tests PROPERTIES TIMEOUT 120)
+endif()
+
+# Source-validated delegate suspension and assignment regressions.
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_producer_suspension_tests tests/yengine_general_delegate_producer_suspension_tests.cpp)
+    target_link_libraries(yengine_general_delegate_producer_suspension_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_producer_suspension_tests COMMAND yengine_general_delegate_producer_suspension_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase101")
+    set_tests_properties(yengine_general_delegate_producer_suspension_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_computed_order_tests tests/yengine_general_delegate_computed_order_tests.cpp)
+    target_link_libraries(yengine_general_delegate_computed_order_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_computed_order_tests COMMAND yengine_general_delegate_computed_order_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase103")
+    set_tests_properties(yengine_general_delegate_computed_order_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_producer_assignment_tests tests/yengine_general_delegate_producer_assignment_tests.cpp)
+    target_link_libraries(yengine_general_delegate_producer_assignment_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_producer_assignment_tests COMMAND yengine_general_delegate_producer_assignment_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase101")
+    set_tests_properties(yengine_general_delegate_producer_assignment_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_argument_suspension_tests tests/yengine_general_delegate_argument_suspension_tests.cpp)
+    target_link_libraries(yengine_general_delegate_argument_suspension_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_argument_suspension_tests COMMAND yengine_general_delegate_argument_suspension_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase103")
+    set_tests_properties(yengine_general_delegate_argument_suspension_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_prefix_assignment_tests tests/yengine_general_delegate_prefix_assignment_tests.cpp)
+    target_link_libraries(yengine_general_delegate_prefix_assignment_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_prefix_assignment_tests COMMAND yengine_general_delegate_prefix_assignment_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase112")
+    set_tests_properties(yengine_general_delegate_prefix_assignment_tests PROPERTIES TIMEOUT 120)
+endif()
+
+# Typed delegate source/operand compatibility regressions.
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_signature_tests tests/yengine_general_delegate_signature_tests.cpp)
+    target_link_libraries(yengine_general_delegate_signature_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_signature_tests COMMAND yengine_general_delegate_signature_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase107")
+    set_tests_properties(yengine_general_delegate_signature_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_typed_admission_tests tests/yengine_general_delegate_typed_admission_tests.cpp)
+    target_link_libraries(yengine_general_delegate_typed_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_typed_admission_tests COMMAND yengine_general_delegate_typed_admission_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase107")
+    set_tests_properties(yengine_general_delegate_typed_admission_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_key_prefix_tests tests/yengine_general_delegate_key_prefix_tests.cpp)
+    target_link_libraries(yengine_general_delegate_key_prefix_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_key_prefix_tests COMMAND yengine_general_delegate_key_prefix_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase120")
+    set_tests_properties(yengine_general_delegate_key_prefix_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_key_first_body_tests tests/yengine_general_delegate_key_first_body_tests.cpp)
+    target_link_libraries(yengine_general_delegate_key_first_body_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_key_first_body_tests COMMAND yengine_general_delegate_key_first_body_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase122")
+    set_tests_properties(yengine_general_delegate_key_first_body_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_operand_wire_tests tests/yengine_general_delegate_operand_wire_tests.cpp)
+    target_link_libraries(yengine_general_delegate_operand_wire_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_operand_wire_tests COMMAND yengine_general_delegate_operand_wire_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase107"
+        "${CMAKE_CURRENT_BINARY_DIR}/Testing/typed-operand-wire")
+    set_tests_properties(yengine_general_delegate_operand_wire_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_operand_boundary_tests tests/yengine_general_delegate_operand_boundary_tests.cpp)
+    target_link_libraries(yengine_general_delegate_operand_boundary_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_operand_boundary_tests COMMAND yengine_general_delegate_operand_boundary_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase107"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/typed-operands")
+    set_tests_properties(yengine_general_delegate_operand_boundary_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_short_builder_tests tests/yengine_general_delegate_short_builder_tests.cpp)
+    target_link_libraries(yengine_general_delegate_short_builder_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_short_builder_tests COMMAND yengine_general_delegate_short_builder_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase107"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/typed-short-builders")
+    set_tests_properties(yengine_general_delegate_short_builder_tests PROPERTIES TIMEOUT 120)
+endif()
+
+# Measured typed delegate producers and encoded local-layout regressions.
+if(BUILD_TESTING)
+    add_executable(yengine_general_delegate_typed_producer_tests tests/yengine_general_delegate_typed_producer_tests.cpp)
+    target_link_libraries(yengine_general_delegate_typed_producer_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_typed_producer_tests COMMAND yengine_general_delegate_typed_producer_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase126")
+    set_tests_properties(yengine_general_delegate_typed_producer_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_void_native_tests tests/yengine_general_delegate_void_native_tests.cpp)
+    target_link_libraries(yengine_general_delegate_void_native_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_void_native_tests COMMAND yengine_general_delegate_void_native_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase126"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase131")
+    set_tests_properties(yengine_general_delegate_void_native_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_typed_producer_admission_tests tests/yengine_general_delegate_typed_producer_admission_tests.cpp)
+    target_link_libraries(yengine_general_delegate_typed_producer_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_general_delegate_typed_producer_admission_tests COMMAND yengine_general_delegate_typed_producer_admission_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase126"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase131")
+    set_tests_properties(yengine_general_delegate_typed_producer_admission_tests PROPERTIES TIMEOUT 120)
+    add_executable(yengine_general_delegate_producer_local_layout_tests tests/general_delegate_local_layout_support/local_layout_tests.cpp)
+    target_link_libraries(yengine_general_delegate_producer_local_layout_tests PRIVATE opensim_server_core)
+    target_include_directories(yengine_general_delegate_producer_local_layout_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    add_test(NAME yengine_general_delegate_producer_local_layout_tests COMMAND yengine_general_delegate_producer_local_layout_tests
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/phase126"
+        "${OPENSIM_DELEGATE_REFERENCE_ROOT}/typed-producer-local-layout")
+    set_tests_properties(yengine_general_delegate_producer_local_layout_tests PROPERTIES TIMEOUT 120)
+endif()
+
+# Bounded ordinary-class reference arrays and trusted source header regressions.
+set(OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_class_reference_array_fixture"
+    CACHE PATH "Frozen original class-reference array evidence (native tests only)")
+if(BUILD_TESTING)
+    add_executable(yengine_class_reference_array_tests tests/class_reference_arrays/class_array_null_tests.cpp)
+    target_include_directories(yengine_class_reference_array_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_tests COMMAND yengine_class_reference_array_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase148"
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase150")
+    set_tests_properties(yengine_class_reference_array_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_reference_array_admission_tests tests/class_reference_arrays/class_array_admission_tests.cpp)
+    target_include_directories(yengine_class_reference_array_admission_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_admission_tests COMMAND yengine_class_reference_array_admission_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase148"
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase150")
+    set_tests_properties(yengine_class_reference_array_admission_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_assignment_diagnostic_tests tests/class_reference_arrays/assignment_diagnostics_tests.cpp)
+    target_include_directories(yengine_class_assignment_diagnostic_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_assignment_diagnostic_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_assignment_diagnostic_tests COMMAND yengine_class_assignment_diagnostic_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase167")
+    set_tests_properties(yengine_class_assignment_diagnostic_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_diagnostic_precedence_tests tests/class_reference_arrays/precedence_tests.cpp)
+    target_include_directories(yengine_class_diagnostic_precedence_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_diagnostic_precedence_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_diagnostic_precedence_tests COMMAND yengine_class_diagnostic_precedence_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase176")
+    set_tests_properties(yengine_class_diagnostic_precedence_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_reference_array_context_tests tests/class_reference_arrays/class_array_context_tests.cpp)
+    target_include_directories(yengine_class_reference_array_context_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_context_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_context_tests COMMAND yengine_class_reference_array_context_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase155")
+    set_tests_properties(yengine_class_reference_array_context_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_reference_array_retention_tests tests/class_reference_arrays/retention_tests.cpp)
+    target_include_directories(yengine_class_reference_array_retention_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_retention_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_retention_tests COMMAND yengine_class_reference_array_retention_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase175")
+    set_tests_properties(yengine_class_reference_array_retention_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_class_reference_array_caller_provenance_tests tests/class_reference_arrays/caller_provenance_tests.cpp)
+    target_include_directories(yengine_class_reference_array_caller_provenance_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_caller_provenance_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_caller_provenance_tests COMMAND yengine_class_reference_array_caller_provenance_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase155"
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase175"
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/caller-wire")
+    set_tests_properties(yengine_class_reference_array_caller_provenance_tests PROPERTIES TIMEOUT 240)
+    add_executable(yengine_key_class_header_tests tests/class_reference_arrays/key_class_header_tests.cpp)
+    target_include_directories(yengine_key_class_header_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_key_class_header_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_key_class_header_tests COMMAND yengine_key_class_header_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase196")
+    set_tests_properties(yengine_key_class_header_tests PROPERTIES TIMEOUT 240)
+endif()
+
+if(BUILD_TESTING)
+    set(OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_class_reference_array_argument_fixture" CACHE PATH "Immutable class-array argument reference fixtures")
+    add_executable(yengine_class_reference_array_argument_forms_tests tests/class_reference_array_arguments/argument_forms_tests.cpp)
+    target_include_directories(yengine_class_reference_array_argument_forms_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_argument_forms_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_argument_forms_tests COMMAND yengine_class_reference_array_argument_forms_tests
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/reference187")
+    set_tests_properties(yengine_class_reference_array_argument_forms_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_class_reference_array_argument_wire_tests tests/class_reference_array_arguments/argument_forms_wire_tests.cpp)
+    target_include_directories(yengine_class_reference_array_argument_wire_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_argument_wire_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_argument_wire_tests COMMAND yengine_class_reference_array_argument_wire_tests
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/reference187"
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/controls216")
+    set_tests_properties(yengine_class_reference_array_argument_wire_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_class_reference_array_mixed_arguments_tests tests/class_reference_array_arguments/mixed_argument_tests.cpp)
+    target_include_directories(yengine_class_reference_array_mixed_arguments_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_mixed_arguments_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_mixed_arguments_tests COMMAND yengine_class_reference_array_mixed_arguments_tests
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/reference211")
+    set_tests_properties(yengine_class_reference_array_mixed_arguments_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_class_reference_array_mixed_wire_tests tests/class_reference_array_arguments/mixed_wire_tests.cpp)
+    target_include_directories(yengine_class_reference_array_mixed_wire_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_class_reference_array_mixed_wire_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_class_reference_array_mixed_wire_tests COMMAND yengine_class_reference_array_mixed_wire_tests
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/reference211"
+        "${OPENSIM_CLASS_ARRAY_ARGUMENT_FIXTURE_ROOT}/controls219")
+    set_tests_properties(yengine_class_reference_array_mixed_wire_tests PROPERTIES TIMEOUT 300)
+endif()
+
+set(OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/yengine_reference_element_array_fixture"
+    CACHE PATH "Source reference array fixture root")
+if(BUILD_TESTING)
+    add_executable(yengine_reference_element_array_tests
+        tests/reference_element_arrays/suite1/interface_delegate_array_tests.cpp)
+    target_include_directories(yengine_reference_element_array_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_element_array_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_element_array_tests COMMAND yengine_reference_element_array_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase148"
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference227")
+    set_tests_properties(yengine_reference_element_array_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_element_array_admission_tests
+        tests/reference_element_arrays/suite2/array_admission_tests.cpp)
+    target_include_directories(yengine_reference_element_array_admission_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_element_array_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_element_array_admission_tests COMMAND yengine_reference_element_array_admission_tests
+        "${OPENSIM_CLASS_REFERENCE_ARRAY_FIXTURE_ROOT}/phase148"
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference227"
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/controls237")
+    set_tests_properties(yengine_reference_element_array_admission_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_rank_tests
+        tests/reference_element_arrays/suite3/ranked_reference_array_tests.cpp)
+    target_include_directories(yengine_reference_array_rank_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_rank_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_rank_tests COMMAND yengine_reference_array_rank_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference239")
+    set_tests_properties(yengine_reference_array_rank_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_rank_admission_tests
+        tests/reference_element_arrays/suite4/rank_admission_tests.cpp)
+    target_include_directories(yengine_reference_array_rank_admission_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_rank_admission_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_rank_admission_tests COMMAND yengine_reference_array_rank_admission_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference239"
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/controls244")
+    set_tests_properties(yengine_reference_array_rank_admission_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_registry_tests
+        tests/reference_element_arrays/suite5/registry_tests.cpp)
+    target_include_directories(yengine_reference_array_registry_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_registry_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_registry_tests COMMAND yengine_reference_array_registry_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference239")
+    set_tests_properties(yengine_reference_array_registry_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_nested_tests
+        tests/reference_element_arrays/suite6/nested_array_tests.cpp)
+    target_include_directories(yengine_reference_array_nested_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_nested_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_nested_tests COMMAND yengine_reference_array_nested_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference250")
+    set_tests_properties(yengine_reference_array_nested_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_parameter_tests
+        tests/reference_element_arrays/suite7/parameter_array_tests.cpp)
+    target_include_directories(yengine_reference_array_parameter_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_parameter_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_parameter_tests COMMAND yengine_reference_array_parameter_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference254")
+    set_tests_properties(yengine_reference_array_parameter_tests PROPERTIES TIMEOUT 300)
+    add_executable(yengine_reference_array_production_tests
+        tests/reference_element_arrays/suite8/production_array_tests.cpp)
+    target_include_directories(yengine_reference_array_production_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    target_link_libraries(yengine_reference_array_production_tests PRIVATE opensim_server_core)
+    add_test(NAME yengine_reference_array_production_tests COMMAND yengine_reference_array_production_tests
+        "${OPENSIM_REFERENCE_ELEMENT_ARRAY_FIXTURE_ROOT}/reference258")
+    set_tests_properties(yengine_reference_array_production_tests PROPERTIES TIMEOUT 300)
 endif()

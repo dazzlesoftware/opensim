@@ -23,20 +23,25 @@
     "Integration work is represented in WP-17; a 20 percent schedule reserve covers unresolved discovery and rework.",
     "Calendar excludes user waiting time and service outages; major scope discoveries require re-estimation."
   ],
-  "twoEffectiveWorkstreamScenario": {
-    "planningWeeks": [
-      24,
-      36
-    ],
-    "dates": [
-      "2027-05-13",
-      "2027-08-05"
-    ],
-    "weightedWeeksWith20PercentReserve": 28.1
-  },
-  "oneEffectiveWorkstreamScenario": {
-    "weightedWeeksWith20PercentReserve": 56.1
-  },
   "nextReestimate": "After full semantic discovery WP-16 and remaining language contract review WP-03 have bounded acceptance tasks, and after recording actual task closure capacity.",
-  "notACommitment": true
+  "notACommitment": true,
+  "status": "withdrawn_pending_method_contract_review",
+  "withdrawalReason": "The calendar scenario assumed effective parallel capacity and judgement task durations before full semantic review. It must not be quoted as a current ETA.",
+  "withdrawnCalendarScenarios": {
+    "twoEffectiveWorkstreamScenario": {
+      "planningWeeks": [
+        24,
+        36
+      ],
+      "dates": [
+        "2027-05-13",
+        "2027-08-05"
+      ],
+      "weightedWeeksWith20PercentReserve": 28.1
+    },
+    "oneEffectiveWorkstreamScenario": {
+      "weightedWeeksWith20PercentReserve": 56.1
+    }
+  },
+  "currentCalendarETA": null
 }

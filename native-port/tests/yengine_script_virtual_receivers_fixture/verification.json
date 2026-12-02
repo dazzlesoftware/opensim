@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "nativeParityVerified": false,
+  "fullParityVerified": false,
+  "sourceCases": 4,
+  "sourceCaptures": 8,
+  "freshProcessImports": 8,
+  "scope": "Suspended original virtual dispatch with explicit integer argument, local Base receiver and computed Base receiver. Real Sleep, private production migration, same-live resume and separate fresh import. Full eleven physical lanes and reference graphs independently decoded. Computed explicit argument trace38 proves argument evaluated before receiver, neither repeated by resume.",
+  "generatorSha256": "4049ac4c34afe6df261b231785467d212d40d254629b067ab67c2199716f3f1e",
+  "generatorAssemblySha256": "3ef8dcee3b67e5699aff757bf2c7aecba9b3be3285a193f4a5afa73103c6a5b8",
+  "verifierSha256": "a834c5f20a8a099552aca9c03233d784dad6313d73d3dc332420675e87f1e2df",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "wireSupportSha256": "117483e76974a87f3d1e018e5828b169269678bc5cf38257ed92de3542a91439",
+  "objectMetadataReaderSha256": "c37ac989b2952e2ce59c5f867e005f49fdee8bbb9bbd1f903865374e1f980083",
+  "originalBackendSha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+  "originalSources": {
+    "MMRScriptReduce.cs": "7830d49846c4050ec71af9b3e16c8b281a4b775b7842497f99a29787511c3c9d",
+    "MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+    "XMRSDTypeClObj.cs": "526bcaa0bac500bdce6bc0ada35eb22f1bef5d4f645f71f73ea0113ed8e9811c",
+    "XMRObjectTokens.cs": "7b34dea4132d9bc8d73d7c60c20e999a685fb1b40dbd2e17f9256f0b5d388373"
+  },
+  "cases": [
+    {
+      "platform": "windows-final2",
+      "name": "global_explicit_arg",
+      "sourceSha256": "46e5fb2ec8d8aa05f5d3cb27c854c8df8fdee39fe696497cc27b92cadaa9b7b7",
+      "metadataSha256": "388708030216e5880927493c08f61ca4361d8593aa48fecaf3613d9c426efaa3",
+      "objectSha256": "7203617287a7ed6c69aa4769398b6825ed49626c6bfea9a8f6299364e4a20ea0",
+      "snapshotSha256": "2485305f039e63dac866496e280ea37393c80101717328ce5ee2addae0811df6",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "windows-final2",
+      "name": "local_explicit_arg",
+      "sourceSha256": "584c849d1135fa1aa2fa26303ec96f1a41ec986b6be043acca81473db8545f5b",
+      "metadataSha256": "d12b056cffb6b5f29abab67fed4ba8ee0c31d2dc23f5f4b4f691ae4669a6711b",
+      "objectSha256": "098d6ed99f69662c2addfa922e09f3262e20b5c485057f4c960b6aaf0f0e9cbe",
+      "snapshotSha256": "04894d5e5db023f38f6f797c77cef8eb0d62aa92e979c42e53f54e92ce0dfe5e",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "windows-final2",
+      "name": "computed_zero_arg",
+      "sourceSha256": "5632ece79dd3ee843f2610124172f9e924e30d26d0a3ac9272c59b59759184c7",
+      "metadataSha256": "d34db8de692231f0cfd8e7b016b0f44b32e0c51f723ca3a29405a96bb7adbce7",
+      "objectSha256": "aa8843a1a59776d418437fca92280867910fd53795581e938577e46f4e70a367",
+      "snapshotSha256": "f07867aa155fd360638bd4221bd33e98944b35ae9dac37eb4c74e0b3e17b302d",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "windows-final2",
+      "name": "computed_explicit_arg",
+      "sourceSha256": "0d413f5d20bb7a5d058ac248e8e3c0cabd46446acfbda477b735d7f7dc86a58f",
+      "metadataSha256": "54be3006de0370cce5078d7c26d71e802cbd4823c41f115c6b3a28f2858db480",
+      "objectSha256": "3a7b3311a4e06df6042ebb5f8b7f2e612b22150e7fd8c473f46e572d2f4d1750",
+      "snapshotSha256": "a07fca2b4f34e77a4bcc1af833422ea19d8273265f5001a4508d2d9dd3dd6607",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "linux-final3",
+      "name": "global_explicit_arg",
+      "sourceSha256": "46e5fb2ec8d8aa05f5d3cb27c854c8df8fdee39fe696497cc27b92cadaa9b7b7",
+      "metadataSha256": "5fb8c9fef6d5e3e0293aa4fee44479b694c8e5ff7735a07388be41582d450d8a",
+      "objectSha256": "7203617287a7ed6c69aa4769398b6825ed49626c6bfea9a8f6299364e4a20ea0",
+      "snapshotSha256": "2485305f039e63dac866496e280ea37393c80101717328ce5ee2addae0811df6",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "linux-final3",
+      "name": "local_explicit_arg",
+      "sourceSha256": "584c849d1135fa1aa2fa26303ec96f1a41ec986b6be043acca81473db8545f5b",
+      "metadataSha256": "3b8b8d5ee57cff1ba4fa2c10d1122d3ea44a3ad06aba5e113f010a4ab3f658d1",
+      "objectSha256": "098d6ed99f69662c2addfa922e09f3262e20b5c485057f4c960b6aaf0f0e9cbe",
+      "snapshotSha256": "04894d5e5db023f38f6f797c77cef8eb0d62aa92e979c42e53f54e92ce0dfe5e",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "linux-final3",
+      "name": "computed_zero_arg",
+      "sourceSha256": "5632ece79dd3ee843f2610124172f9e924e30d26d0a3ac9272c59b59759184c7",
+      "metadataSha256": "90793235c08e1878e263cdbc98679f9f74de247ea05891240e04ceb6e02d57b4",
+      "objectSha256": "aa8843a1a59776d418437fca92280867910fd53795581e938577e46f4e70a367",
+      "snapshotSha256": "f07867aa155fd360638bd4221bd33e98944b35ae9dac37eb4c74e0b3e17b302d",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "linux-final3",
+      "name": "computed_explicit_arg",
+      "sourceSha256": "0d413f5d20bb7a5d058ac248e8e3c0cabd46446acfbda477b735d7f7dc86a58f",
+      "metadataSha256": "d79d9dfbf4086decc3c833f08fc2e20bf561109a20d2bfe1250c61259d47931b",
+      "objectSha256": "3a7b3311a4e06df6042ebb5f8b7f2e612b22150e7fd8c473f46e572d2f4d1750",
+      "snapshotSha256": "a07fca2b4f34e77a4bcc1af833422ea19d8273265f5001a4508d2d9dd3dd6607",
+      "wireReferencesVerified": 1,
+      "freshProcess": false
+    },
+    {
+      "platform": "windows-fresh2",
+      "name": "global_explicit_arg",
+      "metadataSha256": "e5ff15d66ac9e74eec980ac75258b638543fc3a9d0b4c6f55d03a24983422722",
+      "freshProcess": true
+    },
+    {
+      "platform": "windows-fresh2",
+      "name": "local_explicit_arg",
+      "metadataSha256": "fdc676c199e96894585cfd4f8830842130a4976daa69520d347e309be392c6f9",
+      "freshProcess": true
+    },
+    {
+      "platform": "windows-fresh2",
+      "name": "computed_zero_arg",
+      "metadataSha256": "cfe01fdba4ca1a2482aa9498d3fb99581f8419288b9c3b03a7b0655e7ea84253",
+      "freshProcess": true
+    },
+    {
+      "platform": "windows-fresh2",
+      "name": "computed_explicit_arg",
+      "metadataSha256": "b45c52f6b8aae8a7d2174e1865e75fc6e7bb8242747c733ff1d61a6ae563f377",
+      "freshProcess": true
+    },
+    {
+      "platform": "linux-fresh3",
+      "name": "global_explicit_arg",
+      "metadataSha256": "8c51e64d29606a3fae0a6e735a6b691b559da6b2188bb4e4346096debc079397",
+      "freshProcess": true
+    },
+    {
+      "platform": "linux-fresh3",
+      "name": "local_explicit_arg",
+      "metadataSha256": "c3a7b25d6b0ce3ae91e55ea0dbfe2963e3a662412497ffadb613fcb5b81dd38f",
+      "freshProcess": true
+    },
+    {
+      "platform": "linux-fresh3",
+      "name": "computed_zero_arg",
+      "metadataSha256": "7c33707c421f1e8ef2c3cf281bd42ba7c27ff6282725c092e0d2d6b90594749a",
+      "freshProcess": true
+    },
+    {
+      "platform": "linux-fresh3",
+      "name": "computed_explicit_arg",
+      "metadataSha256": "7d3df299ef2a088b589d0f85372024eda37ef6d81a4dc4e1601404dc850134b0",
+      "freshProcess": true
+    }
+  ],
+  "pending": [
+    "native adapter extension/source and checkpoints not yet verified",
+    "multiple or class/reference arguments",
+    "receiver mutation during callee",
+    "nested virtual receiver/argument Sleep",
+    "delegate18 first-class values separate"
+  ],
+  "attemptsPreserved": [
+    "attempt1 generator/binary/source-cases plus windows-final/linux-final/windows-fresh/linux-fresh before shared evaluation trace added"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source_method": "Work(integer)",
+  "replacement": "Other(integer)",
+  "changed_slots": 1,
+  "replacement_targets_current_vm": true,
+  "point": "After genuine Work llSleep unwind, before snapshot and actual wake"
+}

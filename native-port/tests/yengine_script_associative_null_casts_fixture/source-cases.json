@@ -1,0 +1,37 @@
+[
+  [
+    "null_cast_alias_parameter_return",
+    "YOption allowall;\narray a;array alias;array returned;object input;integer result;integer after;array Pass(array value){return value;}\ndefault{state_entry(){a=(array)input;alias=a;returned=Pass(alias);llSleep(0.1);result=((object)a==undef)&&((object)alias==undef)&&((object)returned==undef);after=1;}}\n",
+    true
+  ],
+  [
+    "null_count_fault",
+    "YOption allowall;\narray a;object input;integer result;integer after;\ndefault{state_entry(){a=(array)input;llSleep(0.1);result=a.count;after=1;}}\n",
+    true
+  ],
+  [
+    "null_clear_fault",
+    "YOption allowall;\narray a;object input;integer result;integer after;\ndefault{state_entry(){a=(array)input;llSleep(0.1);a.clear();result=1;after=1;}}\n",
+    true
+  ],
+  [
+    "scalar_cast_fault",
+    "YOption allowall;\narray a;object input;integer result;integer after;\ndefault{state_entry(){input=(object)7;llSleep(0.1);a=(array)input;result=1;after=1;}}\n",
+    true
+  ],
+  [
+    "nonnull_cast_identity",
+    "YOption allowall;\narray a;array alias;object input;integer result;integer after;\ndefault{state_entry(){a[\"x\"]=7;input=(object)a;alias=(array)input;llSleep(0.1);result=((object)a==(object)alias);after=1;}}\n",
+    true
+  ],
+  [
+    "null_parameter_sleep_return",
+    "YOption allowall;\narray a;array returned;integer result;integer after;array Pass(array value){llSleep(0.1);return value;}\ndefault{state_entry(){a=(array)undef;returned=Pass(a);result=((object)returned==undef);after=1;}}\n",
+    true
+  ],
+  [
+    "null_object_parameter_sleep_return",
+    "YOption allowall;\narray a;array returned;object input;integer result;integer after;array Pass(array value){llSleep(0.1);return value;}\ndefault{state_entry(){a=(array)input;returned=Pass(a);result=((object)returned==undef);after=1;}}\n",
+    true
+  ]
+]

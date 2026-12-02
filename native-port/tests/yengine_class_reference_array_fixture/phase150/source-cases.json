@@ -1,0 +1,10 @@
+[
+  [
+    "second_class_name",
+    "YOption allowall;\nclass Gadget {\n    public integer n;\n    public integer Read() { calls += 1; llSleep(0.1); return this.n; }\n}\nGadget[] values;\nGadget[] arrayAlias;\nGadget held;\nGadget alias;\nGadget missing;\ninteger result;\ninteger calls;\ninteger after;\ndefault { state_entry() {\n    values = new Gadget[](2);\n    arrayAlias = values;\n    missing = values[1];\n    held = new Gadget();\n    held.n = 5;\n    values[0] = held;\n    alias = arrayAlias.Get(0);\n    result = alias.Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "incompatible_element",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nGadget[] values;\nOther wrong;\ndefault { state_entry() {\n    values = new Gadget[](1);\n    wrong = new Other();\n    values[0] = wrong;\n} }\n"
+  ]
+]

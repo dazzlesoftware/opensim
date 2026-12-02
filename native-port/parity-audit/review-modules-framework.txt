@@ -1,0 +1,349 @@
+MODULES / FRAMEWORK PRACTICAL METHOD REVIEW
+
+{
+  "owner": "modules_framework_review",
+  "indexedMembers": 7895,
+  "supplementalMembers": 1020,
+  "sourceFiles": 662,
+  "dispositions": {
+    "reviewed_family_exact_method_verification_obligation": 2267,
+    "reviewed_feature_boundary_dependencies_open": 103,
+    "property_behavior_contract_in_owning_feature": 1049,
+    "original_no_op_body": 702,
+    "source_forwarder_target_contract_open": 577,
+    "declaration_or_data_contract": 1595,
+    "existing_native_scope_method_boundary_open": 645,
+    "legacy_validation_scenario": 653,
+    "reviewed_source_contract_native_task_open": 47,
+    "build_mechanics_replacement": 257,
+    "event_subscription_contract": 998,
+    "supplemental_special_member_contract_open": 22
+  },
+  "originalContractsRead": 4022,
+  "originalContractsUnread": 4893,
+  "innerDependencyContractsUnread": 5573,
+  "allMembersDispositioned": true,
+  "fullSemanticComparisonComplete": false,
+  "fullNativeParityVerified": false,
+  "methodReviewRule": "No-op and declaration/forwarder structure checked against original AST. Small modules explicitly listed were manually read; feature boundaries reviewed separately. SourceCalls/guards are an index, not semantic proof.",
+  "etaRule": "Do not sum ranges into full ETA: some overlap other cohorts; unread contract budgets and external services remain. No calendar forecast.",
+  "sourceSnapshotSha256": "cb009d23f64f268a0a38ac60af81470f39de4cfd55292d46c4e5b923f35bf4d3",
+  "nativeSnapshotSha256": {
+    "native-port/src/freeswitch_config.cpp": "ec87b3d67198d2943941099bcd8718915ed8ba24c864fd8e2e85b9a9d2d1a59f",
+    "native-port/src/main.cpp": "3b6d794ff4373bdc3cd5af3237c30c3e42370c81845fa81785915f17c7287cef",
+    "native-port/src/region_runtime.cpp": "99cedab2458c08add9e328d9f2e590420ba043c11ccfdb8c7ead550dc566d948"
+  },
+  "practicalFamilyContractReviewComplete": true,
+  "practicalFamilyMeaning": "All exact members assigned to an understood observable feature/replacement/validation contract, with confirmed entrypoint gaps or explicit test/implementation tasks. This is not a formal equivalence proof or a claim every helper body was manually compared.",
+  "sourceBodyReadScope": "Counters retain unread helper/property bodies honestly. They are not automatically unknown features: source bodies remain exact test or replacement obligations under reviewed feature contracts.",
+  "propertyBodyMisclassificationCorrected": 1049,
+  "unknownFamilyOrUnassignedMembers": 0,
+  "originalNoOpCaveat": "Empty constructor bodies are not counted as no-op methods; base/field initialization is a model contract. Original empty ordinary methods retain caller argument evaluation."
+}
+
+REVIEW COMPLETION MEANING
+Every exact cohort member and supplemental event/operator/destructor belongs to a reviewed observable feature or native replacement contract. Confirmed missing entrypoints become implementation tasks. Existing native paths become concrete boundary test matrices. Source no-ops and managed build mechanics are not inflated into new gameplay features.
+Full behavioral equivalence and all private helper-body reading are NOT claimed. Detailed source-body read counters remain explicit. The parent should not present these counts as 8,915 fully tested methods.
+
+BOUNDED REMAINING TASKS
+
+IRCSTACK IRC listener/client stack [gap]
+IRCStackModule.Initialise/AddRegion; IRCServer.ListenLoop/AcceptClient; IRCClientView NICK/USER/PING/PRIVMSG, names/MOTD. No native IRC stack/listener binding. Hundreds of original send methods are no-op adapters, not separate missing features.
+Exact assigned members: 476; original contracts read 410; inner source/dependency bodies unread 83
+Native evidence: []
+Effort O/M/P days: {"optimistic": 6, "mostLikely": 12, "pessimistic": 22, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+IRCBRIDGE IRC chat bridge [gap]
+ChannelState, IRCConnector and RegionState handle configurable channels, nick/reporting, reconnect/watchdog, root/child/chat subscriptions and admin update. Native chat alone does not expose these IRC paths.
+Exact assigned members: 68; original contracts read 5; inner source/dependency bodies unread 66
+Native evidence: []
+Effort O/M/P days: {"optimistic": 4, "mostLikely": 8, "pessimistic": 16, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+CONCIERGE Concierge/broker welcomes [gap]
+Original config/lifecycle/chat/root callbacks announce and welcome avatars, update broker and expose XmlRpcUpdateWelcomeMethod. No native Concierge host binding.
+Exact assigned members: 24; original contracts read 4; inner source/dependency bodies unread 24
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 8, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+ETCD Etcd module [gap]
+Full original body read. EtcdUrls endpoints trim/split, BasePath slash and optional region UUID, base-directory create. Store default TTL0 and false on null/error; Get empty on null/error; Delete prefixed key; Watch callback receives Node.Value. Original RemoveRegion/RegionLoaded empty. Native EtcdUrls/IEtcdModule absent.
+Exact assigned members: 17; original contracts read 15; inner source/dependency bodies unread 2
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 7, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+JSONSTORE JsonStore script objects [gap]
+AddRegion registers IJsonStoreModule, creates UUID.Zero shared store and object-removal subscription. Path expressions, callback read/take, object binding, size accounting and script/notecard/rez dispatch require native implementation. Native JSON/linkset-data APIs are different contracts.
+Exact assigned members: 127; original contracts read 40; inner source/dependency bodies unread 102
+Native evidence: []
+Effort O/M/P days: {"optimistic": 5, "mostLikely": 12, "pessimistic": 22, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+UI Viewer feature add-ons [gap]
+CameraOnlyMode config and UserLevel gate sends camera-only-mode. Its DetachAttachments is not subscribed in original and is not an active feature requirement. GodNames sends configured names; SpecialUI reads toolbar/floaters files. DynamicMenu/Floater need per-agent features/commands/cap callbacks. Native SimulatorFeatures exists, but these keys/normal module paths are absent.
+Exact assigned members: 67; original contracts read 47; inner source/dependency bodies unread 30
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 6, "pessimistic": 12, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+AUTOBACKUP Scheduled archive backups [gap]
+Original defaults/per-region state, busy timer exclusion, naming Time/Sequential/Overwrite, skip-assets, retention deletion and script process callback. Native SQLite restart is not AutoBackup. Depends on root reviewer OAR archive task.
+Exact assigned members: 28; original contracts read 10; inner source/dependency bodies unread 23
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 6, "pessimistic": 12, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+TREES Tree population growth [gap]
+Trees config active_trees/allowGrow and copse load/reload/plant/freeze/rate/statistics drive timer grow/seed/kill. Native viewer vegetation rez is present; population manager absent.
+Exact assigned members: 35; original contracts read 4; inner source/dependency bodies unread 33
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+WORLDVIEW Arbitrary viewpoint JPEG endpoint [gap]
+Full WorldViewModule body read. Modules.WorldViewModule selects module; RegionLoaded needs IMapImageGenerator and registers handler; GenerateWorldView calls CreateViewImage(pos,rot,fov,width,height,usetex), returns JPEG or empty when disabled. Native map raster is reusable, but endpoint missing.
+Exact assigned members: 11; original contracts read 6; inner source/dependency bodies unread 5
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+WEBSTATS Session statistics web UI [gap]
+WebStats.enabled binds /SStats and /VS, ViewerStats CAP, root/logout sessions and reports/AJAX/assets. Native SimStats and basic /stats are different interfaces.
+Exact assigned members: 124; original contracts read 20; inner source/dependency bodies unread 118
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+WEBSOCKET WebSocket echo example [gap]
+Original WebSocketEcho section registers /echo. chunksize8192/Nagle off, upgrade callbacks; text/binary echo and ping; active collection, unsubscribe/dispose and route removal on Close. Native WebSocket server transport is services dependency; echo not bound.
+Exact assigned members: 16; original contracts read 14; inner source/dependency bodies unread 2
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 8, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+VIVOX Vivox voice provider [gap]
+Original VivoxLogin/Call creates service accounts/channels/directories with admin retry checks. Native vivox-shaped FreeSwitch response and XML namespace do not implement the Vivox backend. External service verification needs fixture/credentials.
+Exact assigned members: 32; original contracts read 5; inner source/dependency bodies unread 31
+Native evidence: []
+Effort O/M/P days: {"optimistic": 4, "mostLikely": 8, "pessimistic": 18, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+WEBRTC Janus WebRTC voice [gap]
+Original loads SpatialVoiceService/NonSpatialVoiceService and registers voice signaling. Janus sessions/plugins/rooms/trickle/event cleanup are required. Native VoiceAccountRoute returns undef for non-vivox request type; no Janus/VoiceSignalingRequest host path.
+Exact assigned members: 329; original contracts read 106; inner source/dependency bodies unread 243
+Native evidence: []
+Effort O/M/P days: {"optimistic": 7, "mostLikely": 16, "pessimistic": 32, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+FREESWITCH FreeSwitch voice [partial]
+main.cpp config/connector/prelogin/signin/buddy/watcher/config and runtime VoiceAccountRoute/ParcelVoiceInfo bound. Compare remaining ChatSessionRequest/proxy/certificate/lifecycle bodies and verify live voice. This module is not wholly absent.
+Exact assigned members: 31; original contracts read 12; inner source/dependency bodies unread 23
+Native evidence: [{"file": "native-port/src/main.cpp", "line": 2313, "needle": "FreeSwitchVoice"}, {"file": "native-port/src/main.cpp", "line": 2295, "needle": "FreeswitchService"}, {"file": "native-port/src/region_runtime.cpp", "line": 30145, "needle": "FreeSwitchVoice"}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+SNAPSHOT DataSnapshot [partial]
+main config/collector/exposure and runtime provider/disk cache/invalidation implemented. Scoped refresh/restart tests exist. Finish complete provider failures, module timing, exposure, collector and validation contracts.
+Exact assigned members: 72; original contracts read 20; inner source/dependency bodies unread 61
+Native evidence: [{"file": "native-port/src/main.cpp", "line": 9997, "needle": "DataSnapshot"}, {"file": "native-port/src/main.cpp", "line": 9997, "needle": "index_sims"}, {"file": "native-port/src/region_runtime.cpp", "line": 31687, "needle": "DataSnapshot"}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 8, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+MATERIALS Materials [partial]
+RenderMaterials compressed LLSD handler, shape/override persistence and gather paths implemented. Finish identity/reference, remove/backup/event and all error/cleanup behavior.
+Exact assigned members: 41; original contracts read 10; inner source/dependency bodies unread 35
+Native evidence: [{"file": "native-port/src/region_runtime.cpp", "line": 30174, "needle": "RenderMaterials"}, {"file": "native-port/src/region_runtime.cpp", "line": 4820, "needle": "LegacyMaterialsRoute"}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+PRIMLIMITS Prim limits [partial]
+DoCommonChecks native source comparator and main enablement exist. CanRez/CanDuplicate/CanObjectEnter/script wrappers and original sample/order at production callers need verification.
+Exact assigned members: 12; original contracts read 4; inner source/dependency bodies unread 11
+Native evidence: [{"file": "native-port/src/main.cpp", "line": 2801, "needle": "PrimLimitsModule"}, {"file": "native-port/src/main.cpp", "line": 2801, "needle": "prim_limits_enabled"}, {"file": "native-port/src/region_runtime.cpp", "line": 7874, "needle": "prim_limits_enabled"}, {"file": "native-port/include/opensim/scene/parcel_prim_limits.hpp", "line": 10, "needle": "PrimLimitsModule"}, {"file": "native-port/include/opensim/scene/region_runtime.hpp", "line": 445, "needle": "prim_limits_enabled"}]
+Effort O/M/P days: {"optimistic": 1, "mostLikely": 3, "pessimistic": 6, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+NPC NPC adapters/module [partial]
+Native LSL/runtime NPC create, ownership, move/sit/chat/touch/appearance/attachments/viewer paths exist. Many original NPCAvatar client methods are intentionally empty. Complete remaining permission/event/profile/lifecycle/animation behavior.
+Exact assigned members: 525; original contracts read 450; inner source/dependency bodies unread 96
+Native evidence: [{"file": "native-port/src/lsl_runtime.cpp", "line": 6256, "needle": "osNpcCreate"}, {"file": "native-port/src/main.cpp", "line": 5589, "needle": "osNpcCreate"}, {"file": "native-port/src/region_runtime.cpp", "line": 2552, "needle": "osNpcCreate"}, {"file": "native-port/src/region_runtime.cpp", "line": 2069, "needle": "rez_npc_attachments"}]
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+MONEY Sample money provider [partial]
+Native sample transfer notifications and MoneyBalanceRequest exist. Original provider PHP/XML-RPC quote/buy/preflight land/charge callbacks and service lifecycle are not proven. Scope remaining transaction and permission matrices.
+Exact assigned members: 63; original contracts read 32; inner source/dependency bodies unread 37
+Native evidence: [{"file": "native-port/src/region_runtime.cpp", "line": 27040, "needle": "MoneyBalanceRequest"}, {"file": "native-port/src/region_runtime.cpp", "line": 14139, "needle": "queue_sample_money_transfer"}]
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 16, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+GROUPSV2 Groups V2/HG [partial]
+Native membership/title/list adapters exist; original create/join/invite/eject/roles/notices/cache/HG proxy and group chat service normal entrypoints are not established. Source groups methods must be mapped beyond estate membership.
+Exact assigned members: 458; original contracts read 152; inner source/dependency bodies unread 382
+Native evidence: []
+Effort O/M/P days: {"optimistic": 8, "mostLikely": 18, "pessimistic": 35, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+XMLRPCGROUPS Legacy XML-RPC groups [partial]
+Native membership/title support and ChatterBoxSessionStartReply serializer exist, but not full original XML-RPC groups provider, chat session, roles/notices/invites module. Native packet schema entries are not handlers.
+Exact assigned members: 167; original contracts read 58; inner source/dependency bodies unread 126
+Native evidence: []
+Effort O/M/P days: {"optimistic": 6, "mostLikely": 14, "pessimistic": 28, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+OFFLINE Offline IM [partial]
+Canonical evidence records queue limits/restart/exactly-once/live delivery on Windows/Linux SQL providers. Retain factory, provider/transport options and real viewer offer acceptance/decline gaps separately.
+Exact assigned members: 36; original contracts read 10; inner source/dependency bodies unread 35
+Native evidence: [{"file": "native-port/src/main.cpp", "line": 1666, "needle": "OfflineIM"}, {"file": "native-port/src/mysql_offline_im_store.cpp", "line": 12, "needle": "OfflineIM"}, {"file": "native-port/src/pgsql_offline_im_store.cpp", "line": 21, "needle": "OfflineIM"}, {"file": "native-port/src/sqlite_offline_im_store.cpp", "line": 52, "needle": "OfflineIM"}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 9, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+DIAGNOSTICS LLUDP/J2K diagnostic commands [gap]
+Native codec/transport exists, but optional decode and show queues/throttles/image diagnostic commands need source selection/output/error coverage.
+Exact assigned members: 34; original contracts read 17; inner source/dependency bodies unread 20
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 8, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+AVATARCOMMANDS Avatar diagnostic commands [gap]
+Original show animations/appearance/wearables, rebake/send/check appearance, friends show, sit/stand user console commands are distinct from native gameplay. Named command suite lacks normal registration.
+Exact assigned members: 45; original contracts read 22; inner source/dependency bodies unread 27
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+SCENECOMMANDS Scene debug commands [partial]
+Native debug scene set scripting exists. Original debug scene get and collision/physics settings/reporting remain additional command contracts.
+Exact assigned members: 13; original contracts read 7; inner source/dependency bodies unread 8
+Native evidence: [{"file": "native-port/src/main.cpp", "line": 11276, "needle": "debug scene set scripting"}]
+Effort O/M/P days: {"optimistic": 1, "mostLikely": 2, "pessimistic": 5, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+READY Region readiness notifications [gap]
+Original empty script compile queue and OAR completion hooks trigger configured ready notification/alerts; native startup success is not this module.
+Exact assigned members: 14; original contracts read 7; inner source/dependency bodies unread 9
+Native evidence: []
+Effort O/M/P days: {"optimistic": 1, "mostLikely": 3, "pessimistic": 6, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+ROUTER Script XML-RPC router [partial]
+Native remote-data API/HTTP exists. Compare configured local/grid registrations and receiver cleanup on script/object removal.
+Exact assigned members: 23; original contracts read 12; inner source/dependency bodies unread 15
+Native evidence: [{"file": "native-port/src/lsl_runtime.cpp", "line": 1250, "needle": "llOpenRemoteDataChannel"}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 9, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+PHYSICSCOMMANDS Physics parameter commands [gap]
+Original ProcessPhysicsGet/Set/List installs command/API parameter surfaces; ubODE integration alone does not expose those names/error/parameter behaviors.
+Exact assigned members: 14; original contracts read 7; inner source/dependency bodies unread 11
+Native evidence: []
+Effort O/M/P days: {"optimistic": 1, "mostLikely": 3, "pessimistic": 6, "basis": "Judgement budget incl remaining contracts and both-platform tests; not measured elapsed delivery"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+NATIVE-MODULES Native module/plugin lifecycle [bounded_review_or_replacement]
+PluginLoader/PluginManager/RegionModulesController use Mono.Addins filters/constraints/order and shared/nonshared lifecycle. Native concrete factories must cover every bundled feature; arbitrary managed DLL binary loading is not invented as a prerequisite.
+Exact assigned members: 277; original contracts read 94; inner source/dependency bodies unread 219
+Native evidence: []
+Effort O/M/P days: {"optimistic": 5, "mostLikely": 12, "pessimistic": 25, "basis": "Budget for still-unread bounded method set; not a completed implementation estimate"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+MONITORING Stats/watchdog administration [bounded_review_or_replacement]
+Original StatsLogger registers stats record start|stop and stats save append/timer. Native /stats is separate. Compare sliding MetricsCollector, named stat/check/histogram registry and watchdog ownership/lifetime.
+Exact assigned members: 217; original contracts read 69; inner source/dependency bodies unread 171
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Budget for still-unread bounded method set; not a completed implementation estimate"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+REMOTEADMIN RemoteAdmin XML-RPC [bounded_review_or_replacement]
+Original explicitly registers admin_create_region and admin_* password/IP-protected operations. No native admin_create_region handler exists. Native REST console is separate; map each actual admin operation.
+Exact assigned members: 61; original contracts read 2; inner source/dependency bodies unread 60
+Native evidence: []
+Effort O/M/P days: {"optimistic": 4, "mostLikely": 9, "pessimistic": 20, "basis": "Budget for still-unread bounded method set; not a completed implementation estimate"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+TOOLS Operator tools/standalone console client [bounded_review_or_replacement]
+Original ConsoleClient StartSession/ReadResponses client, Configger mysql/xml output, pCampBot and LaunchSLClient workflow equivalents remain. Managed form/designer/OSX-only code is not simulator runtime.
+Exact assigned members: 156; original contracts read 43; inner source/dependency bodies unread 121
+Native evidence: []
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 16, "basis": "Budget for still-unread bounded method set; not a completed implementation estimate"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+VALIDATION Legacy validation/build/dependency replacement [bounded_review_or_replacement]
+CMake native build replaces Prebuild .NET generation. Map legacy tests to equivalent scenarios. Bundled SmartThreadPool/Updater internals need consumed ownership/cancel/API behavior, not managed implementation cloning.
+Exact assigned members: 2068; original contracts read 761; inner source/dependency bodies unread 1467
+Native evidence: []
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 6, "pessimistic": 15, "basis": "Budget for still-unread bounded method set; not a completed implementation estimate"}
+Closure: Compare exact assigned source method sets and their normal configuration/provider/client paths; implement confirmed absent behavior, then successful/rejected/error/cleanup/restart matrices on both Windows/Linux. Existing components and source no-ops receive credit. Inner unread contracts remain explicit work.
+
+F-MODELS Native state, wire and persistence models [native_replacement_or_bounded_verification]
+Original agent/avatar/animation/asset/inventory/region/estate/land/terrain/environment DTO constructors, setters, pack/unpack, clone and mutation behavior are represented by native typed models and adapters. Verify all consumed fields, default/null/alias values, copy independence, width/sign/endian/date and XML/LLSD/persistence round trips. This is a bounded model verification matrix, not one C++ class per C# accessor.
+Exact assigned members: 928; original contracts read 118; inner source/dependency bodies unread 873
+Native evidence: [{"file": "native-port/src/agent_circuit.cpp", "exists": true}, {"file": "native-port/src/agent_data.cpp", "exists": true}, {"file": "native-port/src/avatar_appearance.cpp", "exists": true}, {"file": "native-port/src/avatar_attachment.cpp", "exists": true}, {"file": "native-port/src/avatar_wearable.cpp", "exists": true}, {"file": "native-port/src/primitive_base_shape.cpp", "exists": true}, {"file": "native-port/src/object_asset_xml.cpp", "exists": true}, {"file": "native-port/src/inventory_store.cpp", "exists": true}, {"file": "native-port/src/region_runtime.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 3, "mostLikely": 7, "pessimistic": 14, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-CAPS Capability model and fetch/upload surfaces [native_replacement_or_bounded_verification]
+Caps/handlers and LLSD DTOs are consumed by native Caps/registry/seed, asset routes and inventory/library routes. Test registration/removal/activation, per-agent ownership, path/method/content/error behavior and all wire DTO encodings. Service reviewer owns transport implementation; these declarations/classes add consumed boundary cases rather than a second HTTP server.
+Exact assigned members: 105; original contracts read 7; inner source/dependency bodies unread 104
+Native evidence: [{"file": "native-port/src/caps.cpp", "exists": true}, {"file": "native-port/src/caps_handlers.cpp", "exists": true}, {"file": "native-port/src/seed_caps.cpp", "exists": true}, {"file": "native-port/src/region_inventory_runtime.cpp", "exists": true}, {"file": "native-port/src/region_asset_runtime.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-COLLECTIONS Native collection/cache/queue replacement contracts [native_replacement_or_bounded_verification]
+Reviewed replacement contract: ordered snapshots, dictionary mutation, two-key consistency, strict timer expiry, buffer overflow/capacity, callback-under-lock factory behavior and shutdown/cancel ownership must match at native consumers. Source MapAndArray.AddOrReplace returns existed despite contrary comment; Pool factory executes under lock with bounded LIFO returns; DOMap.ContainsKey may throw once initialized on absent key. Do not impose CLR container ABI or rewrite CAS algorithms when native ownership gives same observable consumed behavior. Cache.cs also feeds the missing DynamicTexture manager and belongs to that dependency.
+Exact assigned members: 218; original contracts read 24; inner source/dependency bodies unread 215
+Native evidence: [{"file": "native-port/src/expiring_cache.cpp", "exists": true}, {"file": "native-port/src/flotsam_expiring_entries.cpp", "exists": true}, {"file": "native-port/src/background_task_queue.cpp", "exists": true}, {"file": "native-port/include/opensim/framework/circular_buffer.hpp", "exists": true}, {"file": "native-port/include/opensim/framework/ordered_dictionary.hpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-CONSOLE Console contracts and formatting/logging [native_replacement_or_bounded_verification]
+Native command resolver, prompt/parser, REST console and appender implement consumed console paths. Original LocalConsole display/completion/history, display table/list/wrap, log4net render/filter/threshold/exception/culture behavior and standalone-client boundaries remain concrete verification tasks. Existing remote server is credited.
+Exact assigned members: 179; original contracts read 68; inner source/dependency bodies unread 124
+Native evidence: [{"file": "native-port/src/console_command_resolver.cpp", "exists": true}, {"file": "native-port/src/console_parser.cpp", "exists": true}, {"file": "native-port/src/console_prompts.cpp", "exists": true}, {"file": "native-port/src/console_appender.cpp", "exists": true}, {"file": "native-port/src/remote_console.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-CONFIG Configuration and application bootstrap [native_replacement_or_bounded_verification]
+Native configuration_loader/main/local_region_settings provide executable startup, includes, ordered aliases/expansion, service selection and local region startup. Verify original program-specific fallback/root lifecycle, estate/region file/web loaders, runtime region-create/delete/restart, command registration and shutdown. Managed assembly metadata/version helpers are replaced by native build/version data.
+Exact assigned members: 123; original contracts read 23; inner source/dependency bodies unread 106
+Native evidence: [{"file": "native-port/src/configuration_loader.cpp", "exists": true}, {"file": "native-port/src/local_region_settings.cpp", "exists": true}, {"file": "native-port/src/main.cpp", "exists": true}, {"file": "native-port/src/config.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-ARCHIVES Archive/serialization boundary dependency [native_replacement_or_bounded_verification]
+Framework TarArchiveReader/Writer and archive XML/schema/name mapping support original OAR/IAR normal entrypoints, currently an implementation gap owned by root. Native object XML is existing groundwork. Compare tar header/path/size/padding, compression, UUID/asset naming and old/new land/settings/inventory profile schema through import/export; do not mark archive complete from SQLite restart.
+Exact assigned members: 65; original contracts read 7; inner source/dependency bodies unread 65
+Native evidence: [{"file": "native-port/src/object_asset_xml.cpp", "exists": true}, {"file": "native-port/src/asset_nrbf.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 4, "pessimistic": 9, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-NETUTIL HTTP/network utility consumption [native_replacement_or_bounded_verification]
+Native WebUtil/config_http/HTTP pool/RPC/header/URL filter helpers consolidate original RestClient, MultipartForm, NetworkUtil/XFF and WebUtil. Test consumed request methods/defaults/header/body ownership, retries/compression/redirect/policy/errors and caller-IP/proxy chain parsing. Services reviewer owns full networking; these exact wrapper contracts add boundary tests.
+Exact assigned members: 92; original contracts read 21; inner source/dependency bodies unread 89
+Native evidence: [{"file": "native-port/src/web_http_clients.cpp", "exists": true}, {"file": "native-port/src/http_uri.cpp", "exists": true}, {"file": "native-port/src/http_range.cpp", "exists": true}, {"file": "native-port/src/config_xml_transport_http.cpp, native-port/src/web_http_clients.cpp", "exists": false}, {"file": "native-port/src/outbound_url_filter.cpp", "exists": true}, {"file": "native-port/src/rest_forms.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 10, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-SCALARUTIL Scalar/codec/path/time/crypto helpers [native_replacement_or_bounded_verification]
+Original Util/SLUtil/Culture/CRC/Prime helpers are consolidated across native text, conversion, date/time, hashing, UUID, filesystem, URI, LLSD and image helpers. Remaining contract set is exact named methods below, with source guards/calls. Verify per-consumer outputs, exceptional values, culture/UTF16, overflow/timezones and source file effects; credit current source comparators. Unused internal helper APIs need no separate gameplay surface but their consumed effects remain.
+Exact assigned members: 310; original contracts read 69; inner source/dependency bodies unread 297
+Native evidence: [{"file": "native-port/src/text.cpp", "exists": true}, {"file": "native-port/src/uuid.cpp", "exists": true}, {"file": "native-port/include/opensim/framework/identity.hpp", "exists": false}, {"file": "native-port/src/sha256.cpp", "exists": true}, {"file": "native-port/src/invariant_datetime_parse.cpp", "exists": false}, {"file": "native-port/src/main.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 2, "mostLikely": 5, "pessimistic": 12, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+F-INTERFACES Feature interfaces/callback ownership contracts [native_replacement_or_bounded_verification]
+These original interface methods/properties/events are declaration contracts, not absent code. Bind each to its concrete native feature (scene, inventory, appearance, group, sound, terrain, HTTP, scripts). Test callback payload, subscription/unsubscription and lifetime through that feature; parent aggregates with implementation owner to avoid double counting.
+Exact assigned members: 1214; original contracts read 1210; inner source/dependency bodies unread 4
+Native evidence: [{"file": "native-port/include/opensim/scene/region_runtime.hpp", "exists": true}, {"file": "native-port/include/opensim/script/lsl_runtime.hpp", "exists": true}, {"file": "native-port/src/region_runtime.cpp", "exists": true}, {"file": "native-port/src/main.cpp", "exists": true}]
+Effort O/M/P days: {"optimistic": 1, "mostLikely": 3, "pessimistic": 7, "basis": "Judgement verification/replacement budget. Overlaps feature owner tasks; do not independently sum all rows."}
+Closure: Compare exact assigned method contract through the reviewed replacement/consumer paths; add source differential or integration tests for each listed boundary and execute Windows/Linux.
+
+PER-MEMBER EVIDENCE
+JSON preserves reviewId, exact source signature/line/body hash, original guard/call extraction, native candidates and task ownership. Source snapshots and native main/runtime hashes are retained.
+Method-level unknown-equivalent implementations are now bounded feature verification/replacement obligations rather than an unestimated CORE bucket. Estimates remain judgement ranges, depend on external service availability and overlap other cohorts. No calendar ETA is asserted.
+
+MANIFEST VALIDATION
+Exact original and supplemental reviewId sets match; all 8,915 unique declarations are assigned once. Unknown family count: 0. Task effort ranges are engineering-day judgments, not measured execution or a calendar promise.

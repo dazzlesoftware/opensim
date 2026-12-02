@@ -1,0 +1,4779 @@
+{
+  "originalGroups": 8,
+  "positive": 36,
+  "negative": 164,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/canonical_original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/numeric_physical_argument_loads.yobj",
+      "sha256": "0ee98d54997c547ee01279ebf52338befe13654ff80125f34d25a3fc7fa69596",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            8
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/renumbered_logical_numeric_physical.yobj",
+      "sha256": "b31fa220d7186ed809a146f27f5a811f9814c46dabacc6777b61d1dc0826d180",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            8
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/short_builder_argument_loads.yobj",
+      "sha256": "87a40ff5a2bacbb715fc7b40e15d406902b46a28c2fe6c1fc968833ee241aed5",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/numeric_logical_id_not_physical.yobj",
+      "sha256": "fef4f0fedd3747c56dac77e1a79c44c5e44d208ddc88cb26d3d5e21c66fab355",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/wrong_known_callee.yobj",
+      "sha256": "6044a3a66758a0139f924b42b5def5dc57a594994dd57a034f0c24a465140f6b",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/wrong_instance_role.yobj",
+      "sha256": "b4ce982709ea7b6c088e6d4fb93e0af91851f1d1279ad6068e1733ad299d3b00",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/actual_call_coordinate.yobj",
+      "sha256": "b0ae5976bb844c9fe4e7bf843843518105a08eca60c46f3725abe5d2ac8ac12e",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/callee_return_abi.yobj",
+      "sha256": "84992a8620cb2b0fa519e4bfe330ccafb0d58cfb8fae466c6d4f3804c2d9bda4",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/callee_parameter_abi.yobj",
+      "sha256": "0cab4b2da7d638ebed623293363f8c74112b2a9cc133c37070657db5e799c5f4",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_string_load_overload.yobj",
+      "sha256": "eafae9485753e0edeae4d4441ebb7a1c213ccca74be1fef249c9b0f103201c45",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_instance_as_temp.yobj",
+      "sha256": "a5b3a3cddff539cde07327b3327d9eedc7d5aa21f7c54a16a444b8a48ff057ad",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_load_coordinate.yobj",
+      "sha256": "0e50e04ac3cec7cbf00f65c9bb3c5bdc8315de20a783d0118ac7e048d5a505f8",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_store_coordinate.yobj",
+      "sha256": "b3f80d31bef452782a4e6e1048c3ac49478864cb69412cfaab546b2656207a56",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_string_store_overload.yobj",
+      "sha256": "bb45900018316749662142a210649401ae62a0c429b5d143dbb7a8a1cb11d9a5",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "ba71af046b5db84ca6e153847c3f5ae80aa817c01e9a46c16db8e691d6c12bb2",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/arg0_producer_first_coordinate.yobj",
+      "sha256": "ba71af046b5db84ca6e153847c3f5ae80aa817c01e9a46c16db8e691d6c12bb2",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/source_local_numeric_physical.yobj",
+      "sha256": "6cc97c82c9b67f69a345f8dacf45d9d249c48e86ca4df782a4215d3fe95ee3c6",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_renumbered_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/caller_local_argument/source_local_renumbered_numeric_physical.yobj",
+      "sha256": "73643747a9822dec49a12ca2e5bdc804b52072daac0b5cd52d723d757d3ace10",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_wrong_role",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/source_local_wrong_role.yobj",
+      "sha256": "350642fb4947f637a8c81718aa87b7442b6f6b1772a60bf5fd63f94cb748a19f",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_string_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/source_local_string_overload.yobj",
+      "sha256": "c87920c649a450bebdf5334c3db941e4ce296b8294e8f03dd4ab520f7331f8f1",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_declaration_name",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/source_local_declaration_name.yobj",
+      "sha256": "75b1b6d7158246e3a6985826b3706b9b8ef589b06dd8cfc2f0235c374231e7d9",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_declaration_type",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/source_local_declaration_type.yobj",
+      "sha256": "28b1755dedc82acb0056534645daac55cb6fa2f2a0764739c2941553d7645141",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "label": "source_local_numeric_logical_not_physical",
+      "accepted": false,
+      "path": "wire-v2/windows/caller_local_argument/source_local_numeric_logical_not_physical.yobj",
+      "sha256": "aa4497f21cfe11ea249d315e804ffeb805d6c3514054e494ee442f1e6a75971f",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/windows/holder_field_argument/canonical_original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/holder_field_argument/numeric_physical_argument_loads.yobj",
+      "sha256": "cd7dbdf71a7ecb73148cd434f482309e83e7df9b53eb38abf9734dd18b5203d8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/holder_field_argument/renumbered_logical_numeric_physical.yobj",
+      "sha256": "33ee58a5bb297218a0931f10a7060bdc83513558fb9a87edbf21f18523e3d799",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/holder_field_argument/short_builder_argument_loads.yobj",
+      "sha256": "257f7c8b885c2a2c2448cbbb15dc37a6540d9699284bddd0f793e1fd2ba28e4d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/numeric_logical_id_not_physical.yobj",
+      "sha256": "925e38de14e398f6445955dd96427de94eea853e1bc15176966ae039386c6cae",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1063
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/wrong_known_callee.yobj",
+      "sha256": "63363915bed615dc6a893c4c7c8b10da5eaaeea6fce9d0b101f38099d4ddc9f5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/wrong_instance_role.yobj",
+      "sha256": "cf6c680d03c48c7e90083228dbc7c1f3ff11d062fa4fd0adf1e1e874cce6b0a2",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/actual_call_coordinate.yobj",
+      "sha256": "364e46430b8b9f7a017d174e5b6b17cdddf54236768644a8c49e6924097906db",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/callee_return_abi.yobj",
+      "sha256": "eda7f38c0c0f38a7aa9368a6085f76ddf3c973d34265e8a140784d55f0af5de8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/callee_parameter_abi.yobj",
+      "sha256": "55ee8c616f870ec2569030935e5163a6d181859a581335b84013bd6e185453ca",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_string_load_overload.yobj",
+      "sha256": "78ed925509b00dc72fe2b042b5710030f2ef04f87b8379032e99c8f630bc190d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_instance_as_temp.yobj",
+      "sha256": "9f15b561ebcd7aa22bebea27a492c540cbc939832946ee5da01fd3054822cf15",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_load_coordinate.yobj",
+      "sha256": "a591244df199b359a2a38c48994faf7119a0330cc609cc93422a8c67a5ecaf0a",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_store_coordinate.yobj",
+      "sha256": "f6b1f89574fe8b074e7b29929e0885eaff0c8419a2587d3695434149e247b191",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_string_store_overload.yobj",
+      "sha256": "e6a0ac952bcbd715f111f5c37948c970259bc0004b1122a5ba3f1fec7ae1d45d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "5c0a0408a96acdbd174fd2a10e0bdc60df05b5e9ea2949e405cbf8b4f45382c4",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/arg0_producer_first_coordinate.yobj",
+      "sha256": "a3126ca43539b40759d3a1f6b360814aa3576eb442ccea1b4c0104eb1cb0b1e4",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "holder_global_bank",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/holder_global_bank.yobj",
+      "sha256": "a0b5bc8f3082207160d366b1bf380a04ba8983758f33f921710b6c72a09c96d5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "holder_field_lane",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/holder_field_lane.yobj",
+      "sha256": "da2d67d622ca0dc2bc96f205a4a3555f04ed732cc584514157fe9daeb062e1fe",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "holder_field_index",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/holder_field_index.yobj",
+      "sha256": "a03856a0e8f1385889d44046bc2e7e1e5bdb0263597c282d5841b76c05a013a8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "holder_owner_type",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/holder_owner_type.yobj",
+      "sha256": "1c5407d67fe5c2cf9dee5295bbc4610c712452145b47135732e6d44b3ea9b0b7",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "label": "holder_field_element_type",
+      "accepted": false,
+      "path": "wire-v2/windows/holder_field_argument/holder_field_element_type.yobj",
+      "sha256": "b3967300d96a8a485d8f087f8e6d33cb6dcf36f6b7beca159629ab9ffdd84e02",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/windows/two_distinct_arguments/canonical_original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/two_distinct_arguments/numeric_physical_argument_loads.yobj",
+      "sha256": "dadd6a7660db978280690a6bd07dbc8793866e51b83f306f211088bc81d0cb73",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/two_distinct_arguments/renumbered_logical_numeric_physical.yobj",
+      "sha256": "b8074b180009e37d9c8887ae57ac880ed840a9be725efae83e42a0e1446f79c6",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/two_distinct_arguments/short_builder_argument_loads.yobj",
+      "sha256": "f723504eab587e576bbd41d080598b1b51f6b4c3229c59f3e80dceb5ec7c7faf",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/numeric_logical_id_not_physical.yobj",
+      "sha256": "cf222859018da1f37f17f12af57197cb8f4275a5f36b21e20200356b5857aa6f",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1070
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1077
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/wrong_known_callee.yobj",
+      "sha256": "1bf0f2d261bb1df82d6df577897fd47dcb70fd650e45a8229f47b2162961cbbc",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/wrong_instance_role.yobj",
+      "sha256": "c6e0d66d73be0ad8968102ec1c2cf94dc6662dc6fbc9096e23e3680cd2c827ce",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/actual_call_coordinate.yobj",
+      "sha256": "a50b3e0af7b43d7872ef2e1c8088f93c80c5097d6a91357ae788e14a89edfc0e",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/callee_return_abi.yobj",
+      "sha256": "882fba89f19a76b1f9c07c32e15b5c39f0e716071c70a4e8fcb4c0757590cdaf",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/callee_parameter_abi.yobj",
+      "sha256": "e04f6f7a133c570e0f6fb1476ab9806108a3f27218a2e39196fa71f79e591e56",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_string_load_overload.yobj",
+      "sha256": "50b25222b0eac9a056570a5dca03198d92ddcb3b8344b1565f4d79cee0cc38d1",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_instance_as_temp.yobj",
+      "sha256": "03449ccd20079c0236d662eeba3d99db3e032d4627107fa24c0c3f27564d6828",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_load_coordinate.yobj",
+      "sha256": "8c59ecf3ebb3aa107ec8d81ac5f6740a6f620292a345aa493b1952c908f38251",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_store_coordinate.yobj",
+      "sha256": "96e9b408e3f85804f77994d7866d60120a2393337dee5e3f53d42ba72be65dba",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_string_store_overload.yobj",
+      "sha256": "937d19f54c17ced4454c1514c4e5442cd73b4c5e6e5563797f685f9c448e8cc0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "4a04b14b7c4645fd45377d616f1d05d98689bab3f251a13c0d587403616a8f98",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg0_producer_first_coordinate.yobj",
+      "sha256": "612a0223062686b890df94b424f8538e301aa6354b475b9fbe0ad27921b3a1f0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_string_load_overload.yobj",
+      "sha256": "319da32881f63d668c87ea0ac0ba682a8a88e968800489e0b5c78bad0b3b89c3",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_instance_as_temp.yobj",
+      "sha256": "0da355b81ff6a3519917246a071e3fc191611dba3a7e95930e8ed58811d4906d",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_load_coordinate.yobj",
+      "sha256": "a5b12306aece379ce756fcc041d83a6a24885258d85c40eee64f7b09e80077a5",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_store_coordinate.yobj",
+      "sha256": "3e95d7e46528dd07a291a9ab9d27758417b7432a991523e3fb025a31a1fb919e",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_string_store_overload.yobj",
+      "sha256": "66db357565534b54db54cc8da0a09bafba08c08fb96b3d89a84281d5a84173a0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_producer_leaf_coordinate.yobj",
+      "sha256": "249f2a2cbd4875e334da05f28aaa8f90d876455be26faf274700fc1253de9c7a",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "arg1_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/arg1_producer_first_coordinate.yobj",
+      "sha256": "1cd78994296f9913897d8fcdd34f3ec08044d427f11c159cf79bfdb475492126",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "duplicate_argument_temporary",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/duplicate_argument_temporary.yobj",
+      "sha256": "8aed36cfb9ea53b24b40e4587839b33c7513e58134a6f8a53598acfac916527d",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "swapped_argument_temporary_order",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/swapped_argument_temporary_order.yobj",
+      "sha256": "0eb0c13a649ad0172f2e3c7f44f0c9ced6ea3fe6afdfe519a16b5c47ea89d8d2",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "label": "aliased_value_wrong_second_source_bank",
+      "accepted": false,
+      "path": "wire-v2/windows/two_distinct_arguments/aliased_value_wrong_second_source_bank.yobj",
+      "sha256": "99d08281f42cf6a21f6260e4024643b17b742dd305a6881487ef27ae55e0f82f",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/windows/two_aliased_arguments/canonical_original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/two_aliased_arguments/numeric_physical_argument_loads.yobj",
+      "sha256": "58de984e2d12f9047deead70a53790c44eb6a6504bcdb5566f21032d8a97dc5b",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/windows/two_aliased_arguments/renumbered_logical_numeric_physical.yobj",
+      "sha256": "3730d8b34c0e3cd094191a68fa89e961b6199657afc255d05dc1a6c4cc5d80e7",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/windows/two_aliased_arguments/short_builder_argument_loads.yobj",
+      "sha256": "9e919d0d593eddf251d5154836358ca0f2036114b617129a3307f1a0e08f1392",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/numeric_logical_id_not_physical.yobj",
+      "sha256": "085f84fa0eb721a61736c610e86c86a89e18d8c5df8fd36f28822254082b1a26",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1063
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1070
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/wrong_known_callee.yobj",
+      "sha256": "83b52667089329dfeb43ea67ae95b414782c3bb7466ebd5f081aa6f6ad1135a5",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/wrong_instance_role.yobj",
+      "sha256": "23e0efb6e89eace75871e5457de0dbc4c6f18ef599c48cfc6599aa5cf7c385e2",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/actual_call_coordinate.yobj",
+      "sha256": "40e1b1e49d7190bfbbea3cf5fec829efe93b091f747b858453da64b0bd0f7eaf",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/callee_return_abi.yobj",
+      "sha256": "989f06c840d55a0c84017faea4e2c46b51a820f57d160898a3ed7a90989d55ad",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/callee_parameter_abi.yobj",
+      "sha256": "b85e738efef3cb9ddd9aff5384a2c1f6d1ce251031179819055e48fa34f01129",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_string_load_overload.yobj",
+      "sha256": "9153268a578feedd1f1b1a28665be815c3c526403ca8ef5b7f21a34ae6e1cd3a",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_instance_as_temp.yobj",
+      "sha256": "cfc4826327d04c736aa60d5a21a7cf4b7e0eb8b06ca167879dea7a214543ed84",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_load_coordinate.yobj",
+      "sha256": "86bed2b96a97eed38b342b620d3484172c7bf52b1a14c464ae43f8979c977aec",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_store_coordinate.yobj",
+      "sha256": "740ddbafa018135e93210a2fad1580f15b5b317e083e390271ebef7e3816cb84",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_string_store_overload.yobj",
+      "sha256": "3f9faa4148975168f6195015ed1eef5cd40384dba590933283536791c82761c5",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "cd78e30e645eab2cd5fbd69e88f6b22229bed68721f4d230a8f714265c34478b",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg0_producer_first_coordinate.yobj",
+      "sha256": "251e415729420c63afb221635db3da3d71ca0caa28220e0fd1af9336899ef6ec",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_string_load_overload.yobj",
+      "sha256": "e6d575175f8b5398c478d8cc5d64c91c1ac874a7bfba7b75d3071a628e31e66c",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_instance_as_temp.yobj",
+      "sha256": "12ea568a6b595a44df16805a7bb678e5bc7976627ecd0b89b39a08c4ea7c608d",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_load_coordinate.yobj",
+      "sha256": "620d92fe54d4e75b146abbf9585eda16619275f47b897160cb5eef1bddc13813",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_store_coordinate.yobj",
+      "sha256": "14f02a9e792ee53c2bbfb5fdfce0278e3731a6ba06b23f30c0b2b3613f2d77ff",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_string_store_overload.yobj",
+      "sha256": "c12a6ab7769765de125f918a808bc059352c597b80e4908d32811821b283d4de",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_producer_leaf_coordinate.yobj",
+      "sha256": "e09bfee063e740e99d5ca9602a2b02c3e8dd9d6da98d832fd254e117532f9fd6",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "arg1_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/arg1_producer_first_coordinate.yobj",
+      "sha256": "82d562db57c3cb42a896fb76dea43797b9061b86655dda07e6ca140084565f8f",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "duplicate_argument_temporary",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/duplicate_argument_temporary.yobj",
+      "sha256": "ec92047da64ddabc54e9e2e6f78a8a95816a1ff1e63716d41453ec7a6b20c277",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "swapped_argument_temporary_order",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/swapped_argument_temporary_order.yobj",
+      "sha256": "84d37bbccdaeeed4eb7e26c6f606581e7d2e5559dc8bd00ed74abd17704d5737",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "label": "aliased_value_wrong_second_source_bank",
+      "accepted": false,
+      "path": "wire-v2/windows/two_aliased_arguments/aliased_value_wrong_second_source_bank.yobj",
+      "sha256": "05e5a1e686d72fe3df985c6168e339a0fb7226e00640665dc2105659c1c4d79a",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/canonical_original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/numeric_physical_argument_loads.yobj",
+      "sha256": "0ee98d54997c547ee01279ebf52338befe13654ff80125f34d25a3fc7fa69596",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            8
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/renumbered_logical_numeric_physical.yobj",
+      "sha256": "b31fa220d7186ed809a146f27f5a811f9814c46dabacc6777b61d1dc0826d180",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            8
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/short_builder_argument_loads.yobj",
+      "sha256": "87a40ff5a2bacbb715fc7b40e15d406902b46a28c2fe6c1fc968833ee241aed5",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/numeric_logical_id_not_physical.yobj",
+      "sha256": "fef4f0fedd3747c56dac77e1a79c44c5e44d208ddc88cb26d3d5e21c66fab355",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/wrong_known_callee.yobj",
+      "sha256": "6044a3a66758a0139f924b42b5def5dc57a594994dd57a034f0c24a465140f6b",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/wrong_instance_role.yobj",
+      "sha256": "b4ce982709ea7b6c088e6d4fb93e0af91851f1d1279ad6068e1733ad299d3b00",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/actual_call_coordinate.yobj",
+      "sha256": "b0ae5976bb844c9fe4e7bf843843518105a08eca60c46f3725abe5d2ac8ac12e",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/callee_return_abi.yobj",
+      "sha256": "84992a8620cb2b0fa519e4bfe330ccafb0d58cfb8fae466c6d4f3804c2d9bda4",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/callee_parameter_abi.yobj",
+      "sha256": "0cab4b2da7d638ebed623293363f8c74112b2a9cc133c37070657db5e799c5f4",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_string_load_overload.yobj",
+      "sha256": "eafae9485753e0edeae4d4441ebb7a1c213ccca74be1fef249c9b0f103201c45",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_instance_as_temp.yobj",
+      "sha256": "a5b3a3cddff539cde07327b3327d9eedc7d5aa21f7c54a16a444b8a48ff057ad",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_load_coordinate.yobj",
+      "sha256": "0e50e04ac3cec7cbf00f65c9bb3c5bdc8315de20a783d0118ac7e048d5a505f8",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_store_coordinate.yobj",
+      "sha256": "b3f80d31bef452782a4e6e1048c3ac49478864cb69412cfaab546b2656207a56",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_string_store_overload.yobj",
+      "sha256": "bb45900018316749662142a210649401ae62a0c429b5d143dbb7a8a1cb11d9a5",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "ba71af046b5db84ca6e153847c3f5ae80aa817c01e9a46c16db8e691d6c12bb2",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/arg0_producer_first_coordinate.yobj",
+      "sha256": "ba71af046b5db84ca6e153847c3f5ae80aa817c01e9a46c16db8e691d6c12bb2",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/source_local_numeric_physical.yobj",
+      "sha256": "6cc97c82c9b67f69a345f8dacf45d9d249c48e86ca4df782a4215d3fe95ee3c6",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_renumbered_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/caller_local_argument/source_local_renumbered_numeric_physical.yobj",
+      "sha256": "73643747a9822dec49a12ca2e5bdc804b52072daac0b5cd52d723d757d3ace10",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_wrong_role",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/source_local_wrong_role.yobj",
+      "sha256": "350642fb4947f637a8c81718aa87b7442b6f6b1772a60bf5fd63f94cb748a19f",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_string_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/source_local_string_overload.yobj",
+      "sha256": "c87920c649a450bebdf5334c3db941e4ce296b8294e8f03dd4ab520f7331f8f1",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_declaration_name",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/source_local_declaration_name.yobj",
+      "sha256": "75b1b6d7158246e3a6985826b3706b9b8ef589b06dd8cfc2f0235c374231e7d9",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_declaration_type",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/source_local_declaration_type.yobj",
+      "sha256": "28b1755dedc82acb0056534645daac55cb6fa2f2a0764739c2941553d7645141",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "label": "source_local_numeric_logical_not_physical",
+      "accepted": false,
+      "path": "wire-v2/linux/caller_local_argument/source_local_numeric_logical_not_physical.yobj",
+      "sha256": "aa4497f21cfe11ea249d315e804ffeb805d6c3514054e494ee442f1e6a75971f",
+      "loads": [
+        {
+          "record": 90,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            1056
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/linux/holder_field_argument/canonical_original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/holder_field_argument/numeric_physical_argument_loads.yobj",
+      "sha256": "cd7dbdf71a7ecb73148cd434f482309e83e7df9b53eb38abf9734dd18b5203d8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/holder_field_argument/renumbered_logical_numeric_physical.yobj",
+      "sha256": "33ee58a5bb297218a0931f10a7060bdc83513558fb9a87edbf21f18523e3d799",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/holder_field_argument/short_builder_argument_loads.yobj",
+      "sha256": "257f7c8b885c2a2c2448cbbb15dc37a6540d9699284bddd0f793e1fd2ba28e4d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/numeric_logical_id_not_physical.yobj",
+      "sha256": "925e38de14e398f6445955dd96427de94eea853e1bc15176966ae039386c6cae",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1063
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/wrong_known_callee.yobj",
+      "sha256": "63363915bed615dc6a893c4c7c8b10da5eaaeea6fce9d0b101f38099d4ddc9f5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/wrong_instance_role.yobj",
+      "sha256": "cf6c680d03c48c7e90083228dbc7c1f3ff11d062fa4fd0adf1e1e874cce6b0a2",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/actual_call_coordinate.yobj",
+      "sha256": "364e46430b8b9f7a017d174e5b6b17cdddf54236768644a8c49e6924097906db",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/callee_return_abi.yobj",
+      "sha256": "eda7f38c0c0f38a7aa9368a6085f76ddf3c973d34265e8a140784d55f0af5de8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/callee_parameter_abi.yobj",
+      "sha256": "55ee8c616f870ec2569030935e5163a6d181859a581335b84013bd6e185453ca",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_string_load_overload.yobj",
+      "sha256": "78ed925509b00dc72fe2b042b5710030f2ef04f87b8379032e99c8f630bc190d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_instance_as_temp.yobj",
+      "sha256": "9f15b561ebcd7aa22bebea27a492c540cbc939832946ee5da01fd3054822cf15",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_load_coordinate.yobj",
+      "sha256": "a591244df199b359a2a38c48994faf7119a0330cc609cc93422a8c67a5ecaf0a",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_store_coordinate.yobj",
+      "sha256": "f6b1f89574fe8b074e7b29929e0885eaff0c8419a2587d3695434149e247b191",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_string_store_overload.yobj",
+      "sha256": "e6a0ac952bcbd715f111f5c37948c970259bc0004b1122a5ba3f1fec7ae1d45d",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "5c0a0408a96acdbd174fd2a10e0bdc60df05b5e9ea2949e405cbf8b4f45382c4",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/arg0_producer_first_coordinate.yobj",
+      "sha256": "a3126ca43539b40759d3a1f6b360814aa3576eb442ccea1b4c0104eb1cb0b1e4",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "holder_global_bank",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/holder_global_bank.yobj",
+      "sha256": "a0b5bc8f3082207160d366b1bf380a04ba8983758f33f921710b6c72a09c96d5",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "holder_field_lane",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/holder_field_lane.yobj",
+      "sha256": "da2d67d622ca0dc2bc96f205a4a3555f04ed732cc584514157fe9daeb062e1fe",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "holder_field_index",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/holder_field_index.yobj",
+      "sha256": "a03856a0e8f1385889d44046bc2e7e1e5bdb0263597c282d5841b76c05a013a8",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "holder_owner_type",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/holder_owner_type.yobj",
+      "sha256": "1c5407d67fe5c2cf9dee5295bbc4610c712452145b47135732e6d44b3ea9b0b7",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "label": "holder_field_element_type",
+      "accepted": false,
+      "path": "wire-v2/linux/holder_field_argument/holder_field_element_type.yobj",
+      "sha256": "b3967300d96a8a485d8f087f8e6d33cb6dcf36f6b7beca159629ab9ffdd84e02",
+      "loads": [
+        {
+          "record": 150,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/linux/two_distinct_arguments/canonical_original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/two_distinct_arguments/numeric_physical_argument_loads.yobj",
+      "sha256": "dadd6a7660db978280690a6bd07dbc8793866e51b83f306f211088bc81d0cb73",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/two_distinct_arguments/renumbered_logical_numeric_physical.yobj",
+      "sha256": "b8074b180009e37d9c8887ae57ac880ed840a9be725efae83e42a0e1446f79c6",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/two_distinct_arguments/short_builder_argument_loads.yobj",
+      "sha256": "f723504eab587e576bbd41d080598b1b51f6b4c3229c59f3e80dceb5ec7c7faf",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/numeric_logical_id_not_physical.yobj",
+      "sha256": "cf222859018da1f37f17f12af57197cb8f4275a5f36b21e20200356b5857aa6f",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1070
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1077
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/wrong_known_callee.yobj",
+      "sha256": "1bf0f2d261bb1df82d6df577897fd47dcb70fd650e45a8229f47b2162961cbbc",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/wrong_instance_role.yobj",
+      "sha256": "c6e0d66d73be0ad8968102ec1c2cf94dc6662dc6fbc9096e23e3680cd2c827ce",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/actual_call_coordinate.yobj",
+      "sha256": "a50b3e0af7b43d7872ef2e1c8088f93c80c5097d6a91357ae788e14a89edfc0e",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/callee_return_abi.yobj",
+      "sha256": "882fba89f19a76b1f9c07c32e15b5c39f0e716071c70a4e8fcb4c0757590cdaf",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/callee_parameter_abi.yobj",
+      "sha256": "e04f6f7a133c570e0f6fb1476ab9806108a3f27218a2e39196fa71f79e591e56",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_string_load_overload.yobj",
+      "sha256": "50b25222b0eac9a056570a5dca03198d92ddcb3b8344b1565f4d79cee0cc38d1",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_instance_as_temp.yobj",
+      "sha256": "03449ccd20079c0236d662eeba3d99db3e032d4627107fa24c0c3f27564d6828",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_load_coordinate.yobj",
+      "sha256": "8c59ecf3ebb3aa107ec8d81ac5f6740a6f620292a345aa493b1952c908f38251",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_store_coordinate.yobj",
+      "sha256": "96e9b408e3f85804f77994d7866d60120a2393337dee5e3f53d42ba72be65dba",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_string_store_overload.yobj",
+      "sha256": "937d19f54c17ced4454c1514c4e5442cd73b4c5e6e5563797f685f9c448e8cc0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "4a04b14b7c4645fd45377d616f1d05d98689bab3f251a13c0d587403616a8f98",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg0_producer_first_coordinate.yobj",
+      "sha256": "612a0223062686b890df94b424f8538e301aa6354b475b9fbe0ad27921b3a1f0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_string_load_overload.yobj",
+      "sha256": "319da32881f63d668c87ea0ac0ba682a8a88e968800489e0b5c78bad0b3b89c3",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_instance_as_temp.yobj",
+      "sha256": "0da355b81ff6a3519917246a071e3fc191611dba3a7e95930e8ed58811d4906d",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_load_coordinate.yobj",
+      "sha256": "a5b12306aece379ce756fcc041d83a6a24885258d85c40eee64f7b09e80077a5",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_store_coordinate.yobj",
+      "sha256": "3e95d7e46528dd07a291a9ab9d27758417b7432a991523e3fb025a31a1fb919e",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_string_store_overload.yobj",
+      "sha256": "66db357565534b54db54cc8da0a09bafba08c08fb96b3d89a84281d5a84173a0",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_producer_leaf_coordinate.yobj",
+      "sha256": "249f2a2cbd4875e334da05f28aaa8f90d876455be26faf274700fc1253de9c7a",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "arg1_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/arg1_producer_first_coordinate.yobj",
+      "sha256": "1cd78994296f9913897d8fcdd34f3ec08044d427f11c159cf79bfdb475492126",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "duplicate_argument_temporary",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/duplicate_argument_temporary.yobj",
+      "sha256": "8aed36cfb9ea53b24b40e4587839b33c7513e58134a6f8a53598acfac916527d",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "swapped_argument_temporary_order",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/swapped_argument_temporary_order.yobj",
+      "sha256": "0eb0c13a649ad0172f2e3c7f44f0c9ced6ea3fe6afdfe519a16b5c47ea89d8d2",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "label": "aliased_value_wrong_second_source_bank",
+      "accepted": false,
+      "path": "wire-v2/linux/two_distinct_arguments/aliased_value_wrong_second_source_bank.yobj",
+      "sha256": "99d08281f42cf6a21f6260e4024643b17b742dd305a6881487ef27ae55e0f82f",
+      "loads": [
+        {
+          "record": 160,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 161,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            11
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "canonical_original",
+      "accepted": true,
+      "path": "wire-v2/linux/two_aliased_arguments/canonical_original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "numeric_physical_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/two_aliased_arguments/numeric_physical_argument_loads.yobj",
+      "sha256": "58de984e2d12f9047deead70a53790c44eb6a6504bcdb5566f21032d8a97dc5b",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "renumbered_logical_numeric_physical",
+      "accepted": true,
+      "path": "wire-v2/linux/two_aliased_arguments/renumbered_logical_numeric_physical.yobj",
+      "sha256": "3730d8b34c0e3cd094191a68fa89e961b6199657afc255d05dc1a6c4cc5d80e7",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "short_builder_argument_loads",
+      "accepted": true,
+      "path": "wire-v2/linux/two_aliased_arguments/short_builder_argument_loads.yobj",
+      "sha256": "9e919d0d593eddf251d5154836358ca0f2036114b617129a3307f1a0e08f1392",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 17,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "numeric_logical_id_not_physical",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/numeric_logical_id_not_physical.yobj",
+      "sha256": "085f84fa0eb721a61736c610e86c86a89e18d8c5df8fd36f28822254082b1a26",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1063
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 17,
+          "opcode": 65036,
+          "integers": [
+            1070
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "wrong_known_callee",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/wrong_known_callee.yobj",
+      "sha256": "83b52667089329dfeb43ea67ae95b414782c3bb7466ebd5f081aa6f6ad1135a5",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "wrong_instance_role",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/wrong_instance_role.yobj",
+      "sha256": "23e0efb6e89eace75871e5457de0dbc4c6f18ef599c48cfc6599aa5cf7c385e2",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "actual_call_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/actual_call_coordinate.yobj",
+      "sha256": "40e1b1e49d7190bfbbea3cf5fec829efe93b091f747b858453da64b0bd0f7eaf",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "callee_return_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/callee_return_abi.yobj",
+      "sha256": "989f06c840d55a0c84017faea4e2c46b51a820f57d160898a3ed7a90989d55ad",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "callee_parameter_abi",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/callee_parameter_abi.yobj",
+      "sha256": "b85e738efef3cb9ddd9aff5384a2c1f6d1ce251031179819055e48fa34f01129",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_string_load_overload.yobj",
+      "sha256": "9153268a578feedd1f1b1a28665be815c3c526403ca8ef5b7f21a34ae6e1cd3a",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_instance_as_temp.yobj",
+      "sha256": "cfc4826327d04c736aa60d5a21a7cf4b7e0eb8b06ca167879dea7a214543ed84",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_load_coordinate.yobj",
+      "sha256": "86bed2b96a97eed38b342b620d3484172c7bf52b1a14c464ae43f8979c977aec",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_store_coordinate.yobj",
+      "sha256": "740ddbafa018135e93210a2fad1580f15b5b317e083e390271ebef7e3816cb84",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_string_store_overload.yobj",
+      "sha256": "3f9faa4148975168f6195015ed1eef5cd40384dba590933283536791c82761c5",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_producer_leaf_coordinate.yobj",
+      "sha256": "cd78e30e645eab2cd5fbd69e88f6b22229bed68721f4d230a8f714265c34478b",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg0_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg0_producer_first_coordinate.yobj",
+      "sha256": "251e415729420c63afb221635db3da3d71ca0caa28220e0fd1af9336899ef6ec",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_string_load_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_string_load_overload.yobj",
+      "sha256": "e6d575175f8b5398c478d8cc5d64c91c1ac874a7bfba7b75d3071a628e31e66c",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 18,
+          "opcode": 65036,
+          "integers": [],
+          "strings": [
+            "junk"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_instance_as_temp",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_instance_as_temp.yobj",
+      "sha256": "12ea568a6b595a44df16805a7bb678e5bc7976627ecd0b89b39a08c4ea7c608d",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            0
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_load_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_load_coordinate.yobj",
+      "sha256": "620d92fe54d4e75b146abbf9585eda16619275f47b897160cb5eef1bddc13813",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_store_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_store_coordinate.yobj",
+      "sha256": "14f02a9e792ee53c2bbfb5fdfce0278e3731a6ba06b23f30c0b2b3613f2d77ff",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_string_store_overload",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_string_store_overload.yobj",
+      "sha256": "c12a6ab7769765de125f918a808bc059352c597b80e4908d32811821b283d4de",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_producer_leaf_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_producer_leaf_coordinate.yobj",
+      "sha256": "e09bfee063e740e99d5ca9602a2b02c3e8dd9d6da98d832fd254e117532f9fd6",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "arg1_producer_first_coordinate",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/arg1_producer_first_coordinate.yobj",
+      "sha256": "82d562db57c3cb42a896fb76dea43797b9061b86655dda07e6ca140084565f8f",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "duplicate_argument_temporary",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/duplicate_argument_temporary.yobj",
+      "sha256": "ec92047da64ddabc54e9e2e6f78a8a95816a1ff1e63716d41453ec7a6b20c277",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "swapped_argument_temporary_order",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/swapped_argument_temporary_order.yobj",
+      "sha256": "84d37bbccdaeeed4eb7e26c6f606581e7d2e5559dc8bd00ed74abd17704d5737",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "label": "aliased_value_wrong_second_source_bank",
+      "accepted": false,
+      "path": "wire-v2/linux/two_aliased_arguments/aliased_value_wrong_second_source_bank.yobj",
+      "sha256": "05e5a1e686d72fe3df985c6168e339a0fb7226e00640665dc2105659c1c4d79a",
+      "loads": [
+        {
+          "record": 138,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            9
+          ],
+          "strings": []
+        },
+        {
+          "record": 139,
+          "kind": 9,
+          "opcode": 65036,
+          "integers": [
+            10
+          ],
+          "strings": []
+        }
+      ]
+    }
+  ]
+}

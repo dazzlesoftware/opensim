@@ -1,0 +1,13 @@
+{
+  "scope": "Original mixed/local/global/field/three-argument/forwarded ordinary-class array source forms.",
+  "cases": [
+    "mixed_local_global",
+    "global_holder_field",
+    "three_distinct_globals",
+    "forwarded_parameter"
+  ],
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "change": "Source-case list only; unchanged original compiler/runtime DLLs and observer helpers.",
+  "nativeParityVerified": false,
+  "fullParity": false
+}

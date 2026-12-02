@@ -1,6 +1,9 @@
 // Copyright (c) Contributors, http://opensimulator.org/
 // BSD license: native-port/LICENSE.txt.
 #include "opensim/script/lsl_script_class.hpp"
+#include "opensim/script/lsl_interface_table.hpp"
+#include "opensim/script/lsl_script_delegate.hpp"
+#include "opensim/script/lsl_associative_array.hpp"
 #include "lsl_array_conversion_support.hpp"
 #include "opensim/script/lsl_reference_string.hpp"
 #include "opensim/framework/text.hpp"
@@ -23,6 +26,13 @@ std::int32_t multiply(std::int32_t a, std::int32_t b) {
 }
 
 std::int32_t object_size(const LslValue &value, bool list_entry) {
+    if (std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value)) {
+        if (list_entry)
+            throw std::runtime_error(
+                "Exception: Unknown type in List.Size: OpenSim.Region.ScriptEngine.Yengine.XMR_Array");
+        return 0;
+    }
+
     if (auto box = std::get_if<std::shared_ptr<const LslObjectBox>>(&value)) {
         if (!*box || !valid_lsl_object_box(**box))
             throw std::invalid_argument("Invalid CLR Object box");
@@ -90,6 +100,16 @@ std::int32_t object_size(const LslValue &value, bool list_entry) {
         for (const auto &item : (*list)->items)
             bytes = add(bytes, object_size(item, true));
         return bytes;
+    }
+    if (auto delegate = std::get_if<std::shared_ptr<const LslScriptDelegate>>(&value)) {
+        if (list_entry)
+            lsl_script_delegate_list_size(*delegate);
+        return lsl_script_delegate_object_size(*delegate);
+    }
+    if (auto table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value)) {
+        if (list_entry)
+            lsl_interface_table_list_size(*table);
+        return lsl_interface_table_object_size(*table);
     }
     if (auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value)) {
         if (list_entry && *instance)
@@ -264,12 +284,13 @@ std::string array_conversion_detail::object_type_name(const LslValue &value) {
     return object_clr_name(value);
 }
 
-bool supported_lsl_primitive_array_descriptor(std::string_view name, std::string_view element, std::uint32_t rank) {
+bool supported_lsl_generated_array_descriptor(std::string_view name, std::string_view element, std::uint32_t rank) {
     if (!rank || rank > name.size())
         return false;
     const auto first = element.find('[');
     const auto base = element.substr(0, first);
-    if (base != "integer" && base != "float" && base != "char")
+    if (base != "integer" && base != "float" && base != "char" && base != "string" && base != "key" &&
+        base != "object" && base != "vector" && base != "rotation" && base != "list")
         return false;
     auto position = first == std::string_view::npos ? element.size() : first;
     while (position < element.size()) {
@@ -283,6 +304,55 @@ bool supported_lsl_primitive_array_descriptor(std::string_view name, std::string
     std::string expected(element);
     expected.insert(first == std::string_view::npos ? element.size() : first, "[" + std::string(rank - 1, ',') + "]");
     return expected == name;
+}
+
+namespace {
+bool source_reference_array_layout(const LslScriptClassDescriptor &array, std::string_view source_hash,
+                                   std::string_view element_name) {
+    if (!array.array_rank || array.array_rank > array.canonical_name.size() || array.is_interface ||
+        array.class_index < 0 || array.source_hash.empty() || array.source_hash != source_hash ||
+        element_name.empty() || array.element_type != element_name || !array.base_types.empty() ||
+        !array.virtual_slots.empty() || !array.interface_methods.empty() || !array.interface_implementations.empty())
+        return false;
+    std::string expected(element_name);
+    const auto first = expected.find('[');
+    expected.insert(first == std::string::npos ? expected.size() : first,
+                    "[" + std::string(array.array_rank - 1, ',') + "]");
+    if (array.canonical_name != expected)
+        return false;
+    for (std::size_t lane = 0; lane < array.instance_sizes.size(); ++lane)
+        if (array.instance_sizes[lane] != (lane == 3 ? array.array_rank : lane == 5 ? 1u : 0u))
+            return false;
+    return true;
+}
+} // namespace
+
+bool supported_lsl_generated_class_array_descriptor(const LslScriptClassDescriptor &array,
+                                                    const LslScriptClassDescriptor &element) {
+    return element.class_index >= 0 && !element.is_interface && !element.array_rank && element.element_type.empty() &&
+           !element.canonical_name.empty() && element.canonical_name.find_first_of("[]") == std::string::npos &&
+           valid_lsl_script_class_hierarchy(element) &&
+           source_reference_array_layout(array, element.source_hash, element.canonical_name);
+}
+
+bool supported_lsl_generated_interface_array_descriptor(const LslScriptClassDescriptor &array,
+                                                        const LslScriptClassDescriptor &element) {
+    return element.is_interface && element.class_index >= 0 && !element.array_rank && element.element_type.empty() &&
+           element.canonical_name.find_first_of("[]") == std::string::npos &&
+           valid_lsl_script_class_interfaces(element) &&
+           source_reference_array_layout(array, element.source_hash, element.canonical_name);
+}
+
+bool supported_lsl_generated_delegate_array_descriptor(const LslScriptClassDescriptor &array,
+                                                       const LslDelegateTypeDescriptor &element) {
+    return !element.delegate_signature.empty() && element.canonical_name.find_first_of("[]") == std::string::npos &&
+           source_reference_array_layout(array, element.source_hash, element.canonical_name);
+}
+
+bool supported_lsl_generated_array_child_descriptor(const LslScriptClassDescriptor &array,
+                                                    const LslScriptClassDescriptor &child) {
+    return child.array_rank && source_reference_array_layout(child, child.source_hash, child.element_type) &&
+           source_reference_array_layout(array, child.source_hash, child.canonical_name);
 }
 
 std::shared_ptr<const LslScriptClassDescriptor>
@@ -317,20 +387,121 @@ lsl_script_class_type_name(const std::shared_ptr<const LslScriptClassDescriptor>
     return descriptor->type_name_reference;
 }
 
-bool same_lsl_script_class_type(const LslScriptClassDescriptor &a, const LslScriptClassDescriptor &b) {
-    return a.source_hash == b.source_hash && a.canonical_name == b.canonical_name && a.element_type == b.element_type &&
-           a.array_rank == b.array_rank && a.instance_sizes == b.instance_sizes;
+bool same_lsl_script_class_hierarchy(const LslScriptClassDescriptor &a, const LslScriptClassDescriptor &b) {
+    if (a.base_types != b.base_types || a.virtual_slots.size() != b.virtual_slots.size())
+        return false;
+    for (std::size_t i = 0; i < a.virtual_slots.size(); ++i) {
+        const auto &left = a.virtual_slots[i], &right = b.virtual_slots[i];
+        // Native helper identities belong to a loaded program, not portable
+        // semantic authority. Persistent descriptors rebind from trusted source.
+        if (left.declaring_type != right.declaring_type || left.source_method != right.source_method ||
+            left.delegate_signature != right.delegate_signature)
+            return false;
+    }
+    return true;
 }
 
-LslValue make_lsl_script_class(std::shared_ptr<const LslScriptClassDescriptor> descriptor) {
+bool valid_lsl_script_class_hierarchy(const LslScriptClassDescriptor &descriptor) {
+    if (!valid_lsl_script_class_interfaces(descriptor))
+        return false;
+    if (descriptor.is_interface)
+        return true;
+    if (descriptor.base_types.empty() && descriptor.virtual_slots.empty())
+        return true;
+    if (descriptor.array_rank || !descriptor.element_type.empty() || descriptor.canonical_name.empty() ||
+        descriptor.class_index < 0)
+        return false;
+    std::set<std::string> names{descriptor.canonical_name};
+    std::set<std::int32_t> indices{descriptor.class_index};
+    for (const auto &base : descriptor.base_types)
+        if (base.canonical_name.empty() || base.class_index < 0 || !names.insert(base.canonical_name).second ||
+            !indices.insert(base.class_index).second)
+            return false;
+    for (const auto &binding : descriptor.virtual_slots) {
+        if (binding.declaring_type.empty() && binding.source_method.empty() && binding.native_function.empty() &&
+            binding.delegate_signature.empty())
+            continue; // Unimplemented abstract slot; no fabricated target.
+        const auto bracket = binding.source_method.find('(');
+        if (!names.contains(binding.declaring_type) ||
+            !binding.source_method.starts_with(binding.declaring_type + ".") || bracket == std::string::npos ||
+            bracket <= binding.declaring_type.size() + 1 || !binding.source_method.ends_with(')') ||
+            binding.delegate_signature.find('(') == std::string::npos || !binding.delegate_signature.ends_with(')'))
+            return false;
+    }
+    return true;
+}
+
+bool lsl_script_class_is_a(const LslScriptClassDescriptor &actual, const LslScriptClassDescriptor &expected) {
+    if (!valid_lsl_script_class_hierarchy(actual) || !valid_lsl_script_class_hierarchy(expected))
+        return false;
+    if (actual.class_index >= 0 && expected.class_index >= 0) {
+        if (actual.class_index == expected.class_index)
+            return true;
+        return std::ranges::any_of(actual.base_types,
+                                   [&](const auto &base) { return base.class_index == expected.class_index; });
+    }
+    if (actual.source_hash != expected.source_hash)
+        return false;
+    return actual.canonical_name == expected.canonical_name ||
+           std::ranges::any_of(actual.base_types,
+                               [&](const auto &base) { return base.canonical_name == expected.canonical_name; });
+}
+
+bool same_lsl_script_class_type(const LslScriptClassDescriptor &a, const LslScriptClassDescriptor &b) {
+    return a.source_hash == b.source_hash && a.canonical_name == b.canonical_name && a.element_type == b.element_type &&
+           a.array_rank == b.array_rank && a.instance_sizes == b.instance_sizes &&
+           same_lsl_script_class_hierarchy(a, b) && same_lsl_script_class_interfaces(a, b);
+}
+
+bool valid_lsl_script_class_storage(const LslScriptClass &instance) {
+    if (!instance.descriptor)
+        return false;
+    const auto &descriptor = *instance.descriptor;
+    if (descriptor.is_interface || !valid_lsl_script_class_hierarchy(descriptor))
+        return false;
+    const bool generated = descriptor.class_index >= 0 &&
+                           supported_lsl_generated_array_descriptor(descriptor.canonical_name, descriptor.element_type,
+                                                                    descriptor.array_rank);
+    if (generated)
+        for (std::size_t lane = 0; lane < 11; ++lane)
+            if (descriptor.instance_sizes[lane] != (lane == 3 ? descriptor.array_rank : lane == 5 ? 1u : 0u))
+                return false;
+    for (std::size_t lane = 0; lane < 11; ++lane) {
+        const auto count = instance.instance_arrays[lane].size();
+        // Original indexed array migration retains the actual received Int32[]
+        // dimensions independently from the caller's logical class descriptor.
+        if (generated && lane == 3) {
+            if (!count)
+                return false;
+        } else if (count != descriptor.instance_sizes[lane])
+            return false;
+        if (descriptor.array_rank && lane == 3)
+            for (const auto &value : instance.instance_arrays[lane])
+                if (!std::holds_alternative<std::int32_t>(value))
+                    return false;
+        if (lane == 10)
+            for (const auto &value : instance.instance_arrays[lane]) {
+                const auto *table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+                if (!std::holds_alternative<LslNullObject>(value) && (!table || !*table))
+                    return false;
+            }
+    }
+    return true;
+}
+
+LslValue make_lsl_script_class(std::shared_ptr<const LslScriptClassDescriptor> descriptor, bool build_interface_cache) {
     if (!descriptor)
         throw std::invalid_argument("Missing script class descriptor");
+    if (descriptor->is_interface || !valid_lsl_script_class_hierarchy(*descriptor))
+        throw std::invalid_argument("Invalid script class hierarchy");
     auto value = std::make_shared<LslScriptClass>();
     value->descriptor = std::move(descriptor);
     for (std::size_t lane = 0; lane < value->instance_arrays.size(); ++lane)
         value->instance_arrays[lane].assign(value->descriptor->instance_sizes[lane], default_field(lane));
     value->arrays_heap_usage = base_size(*value->descriptor);
     register_lsl_script_class(value);
+    if (build_interface_cache)
+        initialize_lsl_script_class_interfaces(value);
     return std::shared_ptr<const LslScriptClass>(value);
 }
 
@@ -364,7 +535,11 @@ std::int32_t lsl_script_class_object_size(const LslValue &value) {
 LslValue lsl_script_class_field(const std::shared_ptr<const LslScriptClass> &value, std::size_t lane,
                                 std::size_t index) {
     std::lock_guard lock(lsl_reference_graph_mutex());
-    return require_class(value).instance_arrays.at(lane).at(index);
+    try {
+        return require_class(value).instance_arrays.at(lane).at(index);
+    } catch (const std::out_of_range &) {
+        throw std::runtime_error("IndexOutOfRangeException: Index was outside the bounds of the array.");
+    }
 }
 
 void lsl_script_class_store_field(const std::shared_ptr<const LslScriptClass> &value, std::size_t lane,
@@ -372,6 +547,7 @@ void lsl_script_class_store_field(const std::shared_ptr<const LslScriptClass> &v
     std::lock_guard lock(lsl_reference_graph_mutex());
     const auto &instance = require_class(value);
     auto &field = instance.instance_arrays.at(lane).at(index);
+    register_lsl_associative_graph(replacement);
     if (lane == 4 || lane == 5 || lane == 7) {
         auto size = [&](const LslValue &entry) {
             // String fields use HeapTrackerString, unlike Object's string sizing.

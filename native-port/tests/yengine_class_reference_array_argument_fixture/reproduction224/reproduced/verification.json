@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "mixed_local_global",
+      "label": "wrong_second_source_bank",
+      "record": 140,
+      "before": {
+        "integers": [
+          0
+        ]
+      },
+      "after": {
+        "integers": [
+          1
+        ]
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "cb894d3a6ebf3424c1f69e72bbdada4946be88a6326461d9948b61cafc34fd29"
+    },
+    {
+      "platform": "windows",
+      "name": "global_holder_field",
+      "label": "holder_global_bank",
+      "record": 196,
+      "before": {
+        "integers": [
+          1
+        ]
+      },
+      "after": {
+        "integers": [
+          0
+        ]
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "f59b2b8570893012b9ccd744cd888c372bcf385c087905134c8c5519be3b17b6"
+    },
+    {
+      "platform": "windows",
+      "name": "forwarded_parameter",
+      "label": "wrong_instance_role",
+      "record": 34,
+      "before": {
+        "kind": 7,
+        "opcode": 2
+      },
+      "after": {
+        "kind": 7,
+        "opcode": 3
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "075de75e1a60d59a00493b0a2bc4b179ad870fefdf8c9b36f02642f125a384dc"
+    },
+    {
+      "platform": "linux",
+      "name": "mixed_local_global",
+      "label": "wrong_second_source_bank",
+      "record": 140,
+      "before": {
+        "integers": [
+          0
+        ]
+      },
+      "after": {
+        "integers": [
+          1
+        ]
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "cb894d3a6ebf3424c1f69e72bbdada4946be88a6326461d9948b61cafc34fd29"
+    },
+    {
+      "platform": "linux",
+      "name": "global_holder_field",
+      "label": "holder_global_bank",
+      "record": 196,
+      "before": {
+        "integers": [
+          1
+        ]
+      },
+      "after": {
+        "integers": [
+          0
+        ]
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "f59b2b8570893012b9ccd744cd888c372bcf385c087905134c8c5519be3b17b6"
+    },
+    {
+      "platform": "linux",
+      "name": "forwarded_parameter",
+      "label": "wrong_instance_role",
+      "record": 34,
+      "before": {
+        "kind": 7,
+        "opcode": 2
+      },
+      "after": {
+        "kind": 7,
+        "opcode": 3
+      },
+      "byteExactPublishedMatch": true,
+      "sha256": "075de75e1a60d59a00493b0a2bc4b179ad870fefdf8c9b36f02642f125a384dc"
+    }
+  ],
+  "count": 6,
+  "nativeExecuted": false,
+  "frozenInputsChanged": false
+}

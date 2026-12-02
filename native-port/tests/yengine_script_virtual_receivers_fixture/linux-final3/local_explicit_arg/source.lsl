@@ -1,0 +1,2 @@
+YOption allowall;
+integer trace;integer receivers;integer Arg(integer x){trace=trace*10+x;return x;}class Base{public integer n=10;public virtual integer Step(integer x){return n+x;}}class Derived:Base{public override integer Step(integer x){n+=x;llSleep(0.1);n+=2;return n+10;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;Base held=alias;result=held.Step(Arg(3));after=1;}}

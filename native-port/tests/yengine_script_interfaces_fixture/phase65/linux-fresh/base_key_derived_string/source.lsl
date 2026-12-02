@@ -1,0 +1,2 @@
+YOption allowall;
+integer baseCalls;integer derivedCalls;class Base{public virtual integer Read(key x){baseCalls+=1;return 1;}}class Derived:Base{public override integer Read(string x){derivedCalls+=1;return 23;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived();alias=a;llSleep(0.1);result=alias.Read("11111111-2222-3333-4444-555555555555");after=1;}}

@@ -1,0 +1,42 @@
+[
+  [
+    "implicit_float_element",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(float first,integer later){return (integer)first*100+later;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix(a[0],Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "explicit_float_element",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(float first,integer later){return (integer)first*100+later;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix((float)a[0],Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "implicit_object_element",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(object first,integer later){return (integer)first*100+later;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix(a[0],Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "explicit_object_element",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(object first,integer later){return (integer)first*100+later;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix((object)a[0],Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "global_dimension_location",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer later){return first*100+later;} integer Later(){calls++;order=order*10+2;a.len0=5;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix(a.len0,Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "computed_dimension_location",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer later){return first*100+later;} integer[] Receiver(){calls++;order=order*10+1;return a;} integer Later(){calls++;order=order*10+2;a=new integer[](5);llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix(Receiver().len0,Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "typed_array_parameter",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Mix(integer[] first,integer later){return first[0]*100+later;} integer Later(){calls++;order=order*10+2;a=new integer[](1);a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Mix(a,Later()); after=1;}}\n",
+    true
+  ],
+  [
+    "copy_object_upcast_globals",
+    "YOption allowall;\ninteger[] a;integer[] b;integer[] olda;integer[] oldb;integer result;integer after;integer calls;integer order;integer Count(){calls++;order=order*10+2;a=new integer[](1);a[0]=20;b=new integer[](1);b[0]=30;llSleep(0.1);return 1;}default{state_entry(){a=new integer[](1);a[0]=10;b=new integer[](1);b[0]=0;olda=a;oldb=b;xmrArrayCopy(a,0,b,0,Count());result=b[0];after=1;}}\n",
+    true
+  ]
+]

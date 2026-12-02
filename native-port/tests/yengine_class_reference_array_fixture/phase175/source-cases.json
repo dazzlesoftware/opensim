@@ -1,0 +1,18 @@
+[
+  [
+    "ephemeral_retained",
+    "YOption allowall;\nclass Item { public integer n; }\ninteger made;\ninteger seen;\ninteger result;\ninteger after;\nItem[] Make() {\n    made += 1;\n    Item[] created = new Item[](1);\n    created[0] = new Item();\n    created[0].n = 5;\n    return created;\n}\ninteger Echo(Item[] items) { seen = items[0].n; llSleep(0.1); return items[0].n; }\ndefault { state_entry() { result = Echo(Make()); after = 1; } }\n"
+  ],
+  [
+    "ephemeral_cleared",
+    "YOption allowall;\nclass Item { public integer n; }\ninteger made;\ninteger seen;\ninteger result;\ninteger after;\nItem[] Make() {\n    made += 1;\n    Item[] created = new Item[](1);\n    created[0] = new Item();\n    created[0].n = 5;\n    return created;\n}\ninteger Echo(Item[] items) { seen = items[0].n; Item[] empty; items = empty; llSleep(0.1); return seen; }\ndefault { state_entry() { result = Echo(Make()); after = 1; } }\n"
+  ],
+  [
+    "all_roots_cleared",
+    "YOption allowall;\nclass Item { public integer n; }\ninteger made;\ninteger seen;\ninteger result;\ninteger after;\nItem[] Make() {\n    made += 1;\n    Item[] created = new Item[](1);\n    created[0] = new Item();\n    created[0].n = 5;\n    return created;\n}\nItem[] values;\nItem[] arrayAlias;\ninteger Echo(Item[] items) { seen = items[0].n; Item[] empty; items = empty; values = empty; arrayAlias = empty; llSleep(0.1); return seen; }\ndefault { state_entry() { values = Make(); arrayAlias = values; result = Echo(values); after = 1; } }\n"
+  ],
+  [
+    "all_roots_rebound",
+    "YOption allowall;\nclass Item { public integer n; }\ninteger made;\ninteger seen;\ninteger result;\ninteger after;\nItem[] Make() {\n    made += 1;\n    Item[] created = new Item[](1);\n    created[0] = new Item();\n    created[0].n = 5;\n    return created;\n}\nItem[] values;\nItem[] arrayAlias;\ninteger Echo(Item[] items) { seen = items[0].n; items = new Item[](2); values = items; arrayAlias = items; llSleep(0.1); return seen; }\ndefault { state_entry() { values = Make(); arrayAlias = values; result = Echo(values); after = 1; } }\n"
+  ]
+]

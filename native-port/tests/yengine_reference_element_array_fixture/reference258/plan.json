@@ -1,0 +1,6 @@
+{
+  "scope": "Field-backed ranked interface array and nested named-delegate array returned by a suspended helper.",
+  "notCoveredBy254": "254 only passes existing global arrays into Echo; it has no Holder field or suspended array-return producer.",
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "nativeVerified": false
+}

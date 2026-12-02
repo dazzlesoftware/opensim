@@ -1,0 +1,11 @@
+Windows/Linux contract review — 26 November 2026
+
+All 27,177 legacy inventory IDs and 1,687 supplemental records have exactly one owner. All 1,556 source files accounted for. Roslyn extracts 28,859 declarations; see extraction-crosswalk.json for parser reconciliation.
+
+The family-level disposition review is complete. This is not individual line-by-line semantic proof or a full parity pass. Every family now points to an implementation, partial-contract, verification or reference task.
+
+Confirmed gaps include archive entrypoints, LightShare/MOD script APIs, three script events, general YEngine language/array contracts, texture production, vehicle state, selectable physics backends, physics ray queries, terrain format details, ten capability bindings, selected service wrappers/providers, and optional module hosts.
+
+Existing VM, phase40 array conversions, KFM, HG inventory caches, selected SQL providers, transfer stages and many viewer paths are credited rather than rebudgeted as missing.
+
+Estimate: per-task engineer-day allowances are in the four reports. They overlap and must not be summed. There is no defensible calendar completion date yet: measured task throughput and a deduplicated implementation schedule are still needed. Prior calendar forecasts are withdrawn.

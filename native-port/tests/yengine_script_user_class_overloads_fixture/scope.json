@@ -1,0 +1,7 @@
+{
+  "scope": "Actual unchanged original method overloads: numeric, classparameter, key/string differentarity; capturedSleepframes, samearity key-string duplicate and ambiguousnumeric rejection",
+  "nativeParityVerified": false,
+  "acceptedExpected": 6,
+  "rejectedExpected": 2,
+  "historicalReturnOnlyDuplicate": "Preserved attempt1 source/output and originalDLL; duplicate Pick(integer) observed"
+}

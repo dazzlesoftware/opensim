@@ -1,0 +1,684 @@
+{
+  "scope": "Actual original ordinary keyCallback compatibility across unrelated global/local assignment andglobaldelegateinitializer beforecall; originalcompiler metadata coordinates only, no nativeparity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "sources": 3,
+  "captures": 6,
+  "firstFreshImports": 6,
+  "sourceGeneratorSha256": "e9929b1492f3d82ec645a33d0027819b9ccde4069328d6b4bbfc1a8b9fc502cb",
+  "portableDllSha256": "2990c4b7dd3427e1af58df22f5274e21bf31eebedcdde33a0392a3d2655c57af",
+  "metadataProbeLogSha256": "d47755aa153951ad7dff947052a9d72a06c2cbbeab196993b1659f3e9268828c",
+  "observed": "First INSTANCE load inherits previousstatement LHS coordinate. Globalintegerassignment stelem.i4, localassignment stloc, andinputstringassignment PopString allobserved. Following keyglobalfield/bank/index/load andfinaltempstore use keycallopening coordinate. Requiring previousDelegateBind/PopObject wouldreject thesevalidordinaryforms. All LOAD/live/migrated/FIRSTfresh outcomes successful; calls1after1/resultUUID andexactsource/globals/threeledgers match.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "global_assignment",
+      "sourceSha256": "2806a7492162369ac83e60886ed856a27150ad007f2a8613531684ebde054729",
+      "snapshotSha256": "38ac1159ab26e3af8999373e596114c76dfd863946e71b5f835d72ed68749291",
+      "objectSha256": "37050ff374dc94477bef36631814984ebb97bd5752913018fc0cef42e8b74e76",
+      "metadataSha256": "f501de1608b2ffe472c4e87396ad094a1e84811f6dffd14432127c55cec9ec15",
+      "freshMetadataSha256": "945d79962f277e0de0e310eeec4b89a70bc1cd65f52819b821c9c996212d1f5b",
+      "sourceStatements": [
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "held = Work;"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "before = 1;"
+        },
+        {
+          "line": 18,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 19,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 64,
+          "kind": 9,
+          "opcode": -500,
+          "line": 17,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 65,
+          "kind": 8,
+          "opcode": 123,
+          "line": 18,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 66,
+          "kind": 8,
+          "opcode": 123,
+          "line": 18,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 67,
+          "kind": 17,
+          "opcode": 32,
+          "line": 18,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 68,
+          "kind": 10,
+          "opcode": 163,
+          "line": 18,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 69,
+          "kind": 9,
+          "opcode": -498,
+          "line": 18,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 63,
+        "kind": 7,
+        "opcode": 158,
+        "line": 17,
+        "column": 8,
+        "operands": ""
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "local_assignment",
+      "sourceSha256": "ba35f3e2f52c3fc67e4f8bb94e91c1a0af6bebf92809c3543de2a7869c59ee1c",
+      "snapshotSha256": "e53036fd8a2649c27ac54a2a195bcc844b1972eb8d16a1db0c8b7cbb19636d72",
+      "objectSha256": "f4f02dc8ec544b6b88ef2990ef62f08a7a353360e702cc58dbbf5daec37f4fa3",
+      "metadataSha256": "ff8df9a8e6490084cb79ed582855c677687264ad18b1f21967854223a72d731d",
+      "freshMetadataSha256": "5963361293dc701e7dd4be07d7d28f5890a9f55b8c88ef95e77321438436f932",
+      "sourceStatements": [
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "integer scratch = 0;"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "held = Work;"
+        },
+        {
+          "line": 18,
+          "column": 8,
+          "text": "scratch = 2;"
+        },
+        {
+          "line": 19,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 20,
+          "column": 8,
+          "text": "before = scratch;"
+        },
+        {
+          "line": 21,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 64,
+          "kind": 9,
+          "opcode": -500,
+          "line": 18,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 65,
+          "kind": 8,
+          "opcode": 123,
+          "line": 19,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 66,
+          "kind": 8,
+          "opcode": 123,
+          "line": 19,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 67,
+          "kind": 17,
+          "opcode": 32,
+          "line": 19,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 68,
+          "kind": 10,
+          "opcode": 163,
+          "line": 19,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 69,
+          "kind": 9,
+          "opcode": -498,
+          "line": 19,
+          "column": 21,
+          "operands": "int=5"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 63,
+        "kind": 9,
+        "opcode": -498,
+        "line": 18,
+        "column": 8,
+        "operands": "int=2"
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "global_initializer",
+      "sourceSha256": "6cbec254832c9fda224b4f5805b45f38eda20394d56da00aca625dee5e173466",
+      "snapshotSha256": "f4bdc199e8065af99a14b6880578110527791832adb782a4480d5020c5f798bd",
+      "objectSha256": "86aaca7f5e90744cd5d1833d3cb48f93ddbd102c15d20edd0fece54f617604f3",
+      "metadataSha256": "e9e3ef12e2ac66d6ef4925bd5e989ee3f5b6425c5316d775f61c9e1c61995192",
+      "freshMetadataSha256": "077d433e07ccb1d2cad656efec417e48abf2627dfd65c9cd93c2260384851443",
+      "sourceStatements": [
+        {
+          "line": 2,
+          "column": 0,
+          "text": "Callback held = Work;"
+        },
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 48,
+          "kind": 9,
+          "opcode": -500,
+          "line": 15,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 49,
+          "kind": 8,
+          "opcode": 123,
+          "line": 16,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 50,
+          "kind": 8,
+          "opcode": 123,
+          "line": 16,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 51,
+          "kind": 17,
+          "opcode": 32,
+          "line": 16,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 52,
+          "kind": 10,
+          "opcode": 163,
+          "line": 16,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 53,
+          "kind": 9,
+          "opcode": -498,
+          "line": 16,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 47,
+        "kind": 12,
+        "opcode": 40,
+        "line": 15,
+        "column": 8,
+        "operands": "str=PopString str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=int str=string"
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "global_assignment",
+      "sourceSha256": "2806a7492162369ac83e60886ed856a27150ad007f2a8613531684ebde054729",
+      "snapshotSha256": "38ac1159ab26e3af8999373e596114c76dfd863946e71b5f835d72ed68749291",
+      "objectSha256": "37050ff374dc94477bef36631814984ebb97bd5752913018fc0cef42e8b74e76",
+      "metadataSha256": "6dd13151a32b58459f55384cc764ae7704dc9bc47e4f7f1b0a826050ab2718dc",
+      "freshMetadataSha256": "17936a49b5b4a1fe2a6dfd8379584987a7a9a0a27ae6b841fa773ad1457a07cd",
+      "sourceStatements": [
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "held = Work;"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "before = 1;"
+        },
+        {
+          "line": 18,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 19,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 64,
+          "kind": 9,
+          "opcode": -500,
+          "line": 17,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 65,
+          "kind": 8,
+          "opcode": 123,
+          "line": 18,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 66,
+          "kind": 8,
+          "opcode": 123,
+          "line": 18,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 67,
+          "kind": 17,
+          "opcode": 32,
+          "line": 18,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 68,
+          "kind": 10,
+          "opcode": 163,
+          "line": 18,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 69,
+          "kind": 9,
+          "opcode": -498,
+          "line": 18,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 63,
+        "kind": 7,
+        "opcode": 158,
+        "line": 17,
+        "column": 8,
+        "operands": ""
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "local_assignment",
+      "sourceSha256": "ba35f3e2f52c3fc67e4f8bb94e91c1a0af6bebf92809c3543de2a7869c59ee1c",
+      "snapshotSha256": "e53036fd8a2649c27ac54a2a195bcc844b1972eb8d16a1db0c8b7cbb19636d72",
+      "objectSha256": "f4f02dc8ec544b6b88ef2990ef62f08a7a353360e702cc58dbbf5daec37f4fa3",
+      "metadataSha256": "07e8374676bac7bd24e864336ca62ce173e16fd2af82106028ec22a9d199ba9b",
+      "freshMetadataSha256": "cc08a3172de2e856393481b8222238e109ebe46ee0862464c9e3dd711a7f9e86",
+      "sourceStatements": [
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "integer scratch = 0;"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "held = Work;"
+        },
+        {
+          "line": 18,
+          "column": 8,
+          "text": "scratch = 2;"
+        },
+        {
+          "line": 19,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 20,
+          "column": 8,
+          "text": "before = scratch;"
+        },
+        {
+          "line": 21,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 64,
+          "kind": 9,
+          "opcode": -500,
+          "line": 18,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 65,
+          "kind": 8,
+          "opcode": 123,
+          "line": 19,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 66,
+          "kind": 8,
+          "opcode": 123,
+          "line": 19,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 67,
+          "kind": 17,
+          "opcode": 32,
+          "line": 19,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 68,
+          "kind": 10,
+          "opcode": 163,
+          "line": 19,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 69,
+          "kind": 9,
+          "opcode": -498,
+          "line": 19,
+          "column": 21,
+          "operands": "int=5"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 63,
+        "kind": 9,
+        "opcode": -498,
+        "line": 18,
+        "column": 8,
+        "operands": "int=2"
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "global_initializer",
+      "sourceSha256": "6cbec254832c9fda224b4f5805b45f38eda20394d56da00aca625dee5e173466",
+      "snapshotSha256": "f4bdc199e8065af99a14b6880578110527791832adb782a4480d5020c5f798bd",
+      "objectSha256": "86aaca7f5e90744cd5d1833d3cb48f93ddbd102c15d20edd0fece54f617604f3",
+      "metadataSha256": "be83aa5b3a0e388d69e5cf2c09709ccf74245ad0eac37225dba093ce6865f38b",
+      "freshMetadataSha256": "669d59eaa610c6a8dec77dab212c40d90927ca1653f93e84dac4ace16784278a",
+      "sourceStatements": [
+        {
+          "line": 2,
+          "column": 0,
+          "text": "Callback held = Work;"
+        },
+        {
+          "line": 9,
+          "column": 4,
+          "text": "calls += 1;"
+        },
+        {
+          "line": 15,
+          "column": 8,
+          "text": "input = \"11111111-2222-3333-4444-555555555555\";"
+        },
+        {
+          "line": 16,
+          "column": 8,
+          "text": "result = held(input);"
+        },
+        {
+          "line": 17,
+          "column": 8,
+          "text": "after = 1;"
+        }
+      ],
+      "keyProducerOperations": [
+        {
+          "record": 48,
+          "kind": 9,
+          "opcode": -500,
+          "line": 15,
+          "column": 8,
+          "operands": "int=0"
+        },
+        {
+          "record": 49,
+          "kind": 8,
+          "opcode": 123,
+          "line": 16,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 50,
+          "kind": 8,
+          "opcode": 123,
+          "line": 16,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 51,
+          "kind": 17,
+          "opcode": 32,
+          "line": 16,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 52,
+          "kind": 10,
+          "opcode": 163,
+          "line": 16,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 53,
+          "kind": 9,
+          "opcode": -498,
+          "line": 16,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "precedingOpcode": {
+        "record": 47,
+        "kind": 12,
+        "opcode": 40,
+        "line": 15,
+        "column": 8,
+        "operands": "str=PopString str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=int str=string"
+      },
+      "captureHeaps": {
+        "heap_used": 92,
+        "arrays_heap_used": 92,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 164,
+        "arrays_heap_used": 164,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  [
+    "global_assignment",
+    "YOption allowall;\ndelegate key Callback(key x);\nCallback held;\nkey input;\nkey result;\ninteger calls;\ninteger after;\ninteger before;\nkey Work(key x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        input = \"11111111-2222-3333-4444-555555555555\";\n        held = Work;\n        before = 1;\n        result = held(input);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "local_assignment",
+    "YOption allowall;\ndelegate key Callback(key x);\nCallback held;\nkey input;\nkey result;\ninteger calls;\ninteger after;\ninteger before;\nkey Work(key x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        input = \"11111111-2222-3333-4444-555555555555\";\n        integer scratch = 0;\n        held = Work;\n        scratch = 2;\n        result = held(input);\n        before = scratch;\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "global_initializer",
+    "YOption allowall;\ndelegate key Callback(key x);\nCallback held = Work;\nkey input;\nkey result;\ninteger calls;\ninteger after;\ninteger before;\nkey Work(key x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        input = \"11111111-2222-3333-4444-555555555555\";\n        result = held(input);\n        after = 1;\n    }\n}\n"
+  ]
+]

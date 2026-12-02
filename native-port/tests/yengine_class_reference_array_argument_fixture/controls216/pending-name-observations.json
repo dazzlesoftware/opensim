@@ -1,0 +1,74 @@
+[
+  {
+    "platform": "windows",
+    "name": "caller_local_argument",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/windows/caller_local_argument/callee_parameter_name.yobj",
+    "sha256": "696245edc095b6dc76a643145a3bd9e39f7e5ae87ec9bfe9b559c8ef580b68a1",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "windows",
+    "name": "holder_field_argument",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/windows/holder_field_argument/callee_parameter_name.yobj",
+    "sha256": "e1e2f55dc9808ad312b3462e81971ba0973005554e9e9d78fea2944d84e1d231",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "windows",
+    "name": "two_distinct_arguments",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/windows/two_distinct_arguments/callee_parameter_name.yobj",
+    "sha256": "66abf8237b0c9f4572c123901048f8143c122d07c4a86238913b9c89a3f43c73",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "windows",
+    "name": "two_aliased_arguments",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/windows/two_aliased_arguments/callee_parameter_name.yobj",
+    "sha256": "62a919fc897421324cc9cfe071343060bbf8775960c7fff2909e38430ba9fee0",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "linux",
+    "name": "caller_local_argument",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/linux/caller_local_argument/callee_parameter_name.yobj",
+    "sha256": "696245edc095b6dc76a643145a3bd9e39f7e5ae87ec9bfe9b559c8ef580b68a1",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "linux",
+    "name": "holder_field_argument",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/linux/holder_field_argument/callee_parameter_name.yobj",
+    "sha256": "e1e2f55dc9808ad312b3462e81971ba0973005554e9e9d78fea2944d84e1d231",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "linux",
+    "name": "two_distinct_arguments",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/linux/two_distinct_arguments/callee_parameter_name.yobj",
+    "sha256": "66abf8237b0c9f4572c123901048f8143c122d07c4a86238913b9c89a3f43c73",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  },
+  {
+    "platform": "linux",
+    "name": "two_aliased_arguments",
+    "label": "callee_parameter_name",
+    "path": "pending-name-observations/linux/two_aliased_arguments/callee_parameter_name.yobj",
+    "sha256": "62a919fc897421324cc9cfe071343060bbf8775960c7fff2909e38430ba9fee0",
+    "expectedAdmission": null,
+    "status": "Not executed; source binder uses positional argument type, not parameter name. No rejection claim."
+  }
+]

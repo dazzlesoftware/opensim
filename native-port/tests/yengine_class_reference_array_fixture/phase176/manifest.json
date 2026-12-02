@@ -1,0 +1,386 @@
+{
+  "files": [
+    {
+      "path": "bin/Release/net8.0/BouncyCastle.Cryptography.dll",
+      "sha256": "511ff3c850a81142f1e3e9e412b978f864e2520f6bcc4c570eadaeb30c4ae989"
+    },
+    {
+      "path": "bin/Release/net8.0/CSJ2K.dll",
+      "sha256": "0853b7757c65ea7be8030572c910686eb492eedd11f8a927f730fca97911d577"
+    },
+    {
+      "path": "bin/Release/net8.0/DotNetOpenId.dll",
+      "sha256": "7d39ed827269f788d43577aeb922a38895a8643ec94660bbab4f5e9796efa49a"
+    },
+    {
+      "path": "bin/Release/net8.0/ICSharpCode.SharpZipLib.dll",
+      "sha256": "2b8ba0da97b61d572f234539b3357f79abc50aa925966e3435fca9ab4c9ff36f"
+    },
+    {
+      "path": "bin/Release/net8.0/Ionic.Zip.dll",
+      "sha256": "e41b248a7213ab026c5768f3f23b35ef20e50495274ceb3492de3f010f23bf49"
+    },
+    {
+      "path": "bin/Release/net8.0/log4net.dll",
+      "sha256": "826bc88829ccb83b9e00ffc6a1abeefe72c3db607e069a8bf1ce4a114d86d5bc"
+    },
+    {
+      "path": "bin/Release/net8.0/LukeSkywalker.IPNetwork.dll",
+      "sha256": "0e1495f71ccdd97bfa3eaaddf37412a7e9eb723d498b3facbf245c83c9bcd725"
+    },
+    {
+      "path": "bin/Release/net8.0/MailKit.dll",
+      "sha256": "b65fad8a173fdfd982a7ab9085b05b7bda0fff89b8a0b8764e9f168072fd9ae5"
+    },
+    {
+      "path": "bin/Release/net8.0/MailKit.pdb",
+      "sha256": "f814885309deabe4c734bd9f1e0d0c98977f7a20772fc969a5c3a7bcad6476e4"
+    },
+    {
+      "path": "bin/Release/net8.0/MimeKit.dll",
+      "sha256": "f8bd8e522bc763e0c81e6b04d6e0eed5c884b529bc9c527388520a26e953a681"
+    },
+    {
+      "path": "bin/Release/net8.0/MimeKit.pdb",
+      "sha256": "ea4417351d8b3b1d6a5747df8fe9ededb26f37ca3e28d318324013b6811ec67d"
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.dll",
+      "sha256": "eb5c2d5970b15d81d72b94cb0ab92d6a2a23a6ae25287f45eca68ec86e56a577"
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.dll.config",
+      "sha256": "05f49535c1c64b7671bebd9b75800359233c354a12444e8af8645147275dda30"
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.Setup.dll",
+      "sha256": "1f28182e37ff0def2b4866021650f2c3328c8e25eb96fcd40ede50765265f266"
+    },
+    {
+      "path": "bin/Release/net8.0/NDesk.Options.dll",
+      "sha256": "b08882619f5ea3b0f949c5455c2e4dbd52c9c603aa076311d1f2e2e49c3b37b4"
+    },
+    {
+      "path": "bin/Release/net8.0/Nini.dll",
+      "sha256": "1c491199a5258861b71037fbad6e5a61bc5257735576fbd98b6469c9651336d5"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.dll",
+      "sha256": "63d013b9de64c7586992ac5c1e98de3e65b7a812776b52af475f3e754d0c0496"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.dll.config",
+      "sha256": "7501065bed7b1cb8def6a5f1c387cfe0f4858372e407f2428923c67375a62058"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.StructuredData.dll",
+      "sha256": "29234197fab1fd903ec589c2130ceff712cce5adb583e3f1f03b5032b0a03119"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverseTypes.dll",
+      "sha256": "548cb3e1fc26c26ca6aab52b8509755e69f59047f63f26e7afbe1c1985f99825"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Capabilities.dll",
+      "sha256": "a09bb5ed7910d1e450f2d54d04786bd1265315f45ba0bf352e2ca49867dc08aa"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Capabilities.pdb",
+      "sha256": "5c512cf9e54d293ad004c36d0ec833f170e25c8e5ab28aa77eda40144763641a"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Data.dll",
+      "sha256": "0812abbb372c7d8a5316f7a706a6ce6b480d2e3072bdc7b2d9eee242f12bb455"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Data.pdb",
+      "sha256": "f4ff297496029bc0ae176d6e5f741e8362c28df75208cb7d2237b00d62101bca"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Console.dll",
+      "sha256": "a31fafa57766a6d0281bc37934d4245ef2b3a5f3f9f4eedd258cb011dfbe34b0"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Console.pdb",
+      "sha256": "f222a03731751ed5ce3efd5e7a9cb91aaf812f596a262decc6313c787fc2b94f"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.dll",
+      "sha256": "3571fc690463e195b0a412b83730a0f14803cfa8176fbaef360b4de5eefb2c33"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Monitoring.dll",
+      "sha256": "9eadecc088054ccd052d02a979304b1e3b175f29e55f1fd1813d27d1712d7708"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Monitoring.pdb",
+      "sha256": "32159ecfe729bf3e1961ab4909cd3722a2b3ecc7a8d5cf63eea3b4ed0f8c9a20"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.pdb",
+      "sha256": "fcd53e495e19dfaa88996e55b71b88804f5b096936573de08b45eda7b001c8f1"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Serialization.dll",
+      "sha256": "baa91af84259adfa4e2be0419234684074788ce852d69aa2b1dc8ef42b8f778d"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Serialization.pdb",
+      "sha256": "2175657c777a5717a1203de4ea61a035b08ac208569c05b681e2ffcd67dae3f9"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.dll",
+      "sha256": "c5b60b8d5edc7efdab84559b2c9f7e2b394a8fce2ccf7d4c34897f473a124d69"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.HttpServer.dll",
+      "sha256": "ccc96d48a228567d01db9796ffc3d8a52e78c0eae9f97b80336fbc1004b60afd"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.HttpServer.pdb",
+      "sha256": "5da6af3ed2472f289020b5f51b9b0d42f0be0db6198925caa7d0f6ae9a7140ae"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.pdb",
+      "sha256": "90e5013ddf894841a446f9ba3e8a8213939a30891d391e6bb47eed1480d4c81c"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.CoreModules.dll",
+      "sha256": "46efd6f597ffc50a2eb4fe4f6475ec5db353934ddf9004def57d8a67b55066da"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.CoreModules.pdb",
+      "sha256": "1b1afd2537ebb29084a3b3dae1dc9d52d0d92228b78ab4adab8b433a91cd95ec"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.Framework.dll",
+      "sha256": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.Framework.pdb",
+      "sha256": "6b48d54ea04072a93e00c36bbc47d8dc5d89dc25975eef5551641c14e0afd872"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.PhysicsModules.SharedBase.dll",
+      "sha256": "cca3c04eefe3218c4ced7cf9d380536931d680c68758360cdc4e695c5ad97eed"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.PhysicsModules.SharedBase.pdb",
+      "sha256": "8bcda93db13c44f8ca1c074148ef9dd66c0a1be4810b62c70e9c734993b5947f"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.dll",
+      "sha256": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.pdb",
+      "sha256": "22f4e4d73ca4c0ce64246da7d23816b87fb719df0f335383db4da692ac9eea61"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.dll",
+      "sha256": "44bb36eb282fe91496aa13369b5c8369fdd1e29bb974b5d41dacceda09d94e7a"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.pdb",
+      "sha256": "37b4166ce4b289833c735bf6a3d9ebefaf6e3439435c18ffe074aaee598c58c1"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.dll",
+      "sha256": "5e8b75269a1c76c15f979166a6ae121da03e5d118532c2ef9616de0b348bba77"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.pdb",
+      "sha256": "827cf5a34fccc46c3b5e62cb0215922afb68a9a4d5fd7569ca19dcc15287e167"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.YEngine.dll",
+      "sha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.YEngine.pdb",
+      "sha256": "8a58257324456b57f90af3a14c1dba6f6bfade3c24fecd23ea89aef7edecfe4d"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Base.dll",
+      "sha256": "8e2661ace5d44a3cd62f41c6b47488c3927839e57f51fe3ece0626d7d938e722"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Base.pdb",
+      "sha256": "b08d756b25c2be086eaeca5080d236034e0eb047c39a413a99a6869c1f172184"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Handlers.dll",
+      "sha256": "ec70750da89649b8ae3e496c80ac0059b4d2a8a7feabc2322d74a3782cf9952c"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Handlers.pdb",
+      "sha256": "12abc7049564dde89355e2b8ee604e9c5f7a33e6ea68a0e8f15fcb7272d3a761"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Base.dll",
+      "sha256": "5c4baed152c9e237d6e0d05ffe4c7fc5262e3953880cfb5c1181cd7c8dc62fc0"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Base.pdb",
+      "sha256": "7b5bac4cdc0cc9c91b32370abc2a331e58a55858cde3dfdff06a580d173945f4"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Connectors.dll",
+      "sha256": "ff69d3c45658ed96d0a5e5b2dc9e6d69cd8b69e99977b6225a8fa56f22e2aa22"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Connectors.pdb",
+      "sha256": "9ed01736be7b5a5468efbcd4004549a23c5572a48e2f5fca33da21a25c4e2620"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Interfaces.dll",
+      "sha256": "6a68be73ebcc17b6fd24128e0ea40b8e2760b4eb366ce190cd27cfca4274533f"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Interfaces.pdb",
+      "sha256": "8724a70adfcaed7b9cc904e7c97ccc606d958cf906d403ddaced57ef1dfd926a"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.UserAccountService.dll",
+      "sha256": "b3d30b970b631d7155f2fe0006feb098c13a206c020821780fd406ecfc0cd44c"
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.UserAccountService.pdb",
+      "sha256": "5770f05faaf490ceabe0a3a55de2e999bc040d54a6857a7e1c6e23f9fe49ec8d"
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.deps.json",
+      "sha256": "8c505456792373a3bf40554029fc211b8ce834fcdba1888165502887b4d1a36f"
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.dll",
+      "sha256": "3f10065134d1deb559600cf80b2e0ae26d008628cf0bc2a9f855323e9ef37282"
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.exe",
+      "sha256": "f572b938469872a8abee87b035da36d818d31da04acb43b78f97e43c23c4ecfb"
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.pdb",
+      "sha256": "d1b25440ff91e7998be775d24cf06202fb0fd772b2199c4dce14c4d0ca3ff645"
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.runtimeconfig.json",
+      "sha256": "28329cf08f6505e73806b17558b187c02f0c1c516fe47ebfb7a013d082aaa306"
+    },
+    {
+      "path": "bin/Release/net8.0/SmartThreadPool.dll",
+      "sha256": "c5a5fb14737abad15a2fb1179e7749acbc7745a90b064100f68fb76638afe926"
+    },
+    {
+      "path": "bin/Release/net8.0/SmartThreadPool.pdb",
+      "sha256": "385de4f2404bb6c9ddfaf9805aa5ac586e55ebf8e9738779437cb7a1da7199f0"
+    },
+    {
+      "path": "bin/Release/net8.0/System.Configuration.ConfigurationManager.dll",
+      "sha256": "60623b2abfe8531b797f781e468ef042ecedec89328cf3809de6a4444ec322f2"
+    },
+    {
+      "path": "bin/Release/net8.0/System.Drawing.Common.dll",
+      "sha256": "4d3001697df50cca54f32ed2dbbd1f3f415b48d5d756b1bf9500a43ae9b68da0"
+    },
+    {
+      "path": "bin/Release/net8.0/Warp3D.dll",
+      "sha256": "bc8cf624b813fa029a67d80420010bb2a90dfa492f646a4f765e4dafcd7d7ea7"
+    },
+    {
+      "path": "bin/Release/net8.0/xmlrpc.dll",
+      "sha256": "39abb8a85525887c496d306938222dcfc818cab6c02d6dee8199e9ad560617ca"
+    },
+    {
+      "path": "bin/Release/net8.0/zlib.net.dll",
+      "sha256": "166212b6e4022227e085a37296a427d144c908f31a5114513214e0b33308de02"
+    },
+    {
+      "path": "linux/array_reference_first/source.lsl",
+      "sha256": "f1dcee8c9667123e80da79097dadf9a44840a36c264973f926b76b09b56c0a94"
+    },
+    {
+      "path": "linux/array_reference_last/source.lsl",
+      "sha256": "d094bfb45f63e3e51463c35638f1b081b1489bdea1577233eff65381037c8314"
+    },
+    {
+      "path": "linux/metadata.json",
+      "sha256": "eb1445ecc8889cd734e1824616f1d08a8b41e4c16521b8913ce0ae1fedc3bd28"
+    },
+    {
+      "path": "linux/primitive_first/source.lsl",
+      "sha256": "b27ef4e29f11d5c564603e19fe2eaea3f0125c878a298b59529456d42a11ab55"
+    },
+    {
+      "path": "linux/primitive_last/source.lsl",
+      "sha256": "d5ed3a3cd0b6f289735355abf8c183ad8b7655fe2000bfdfb835a3969a99ec45"
+    },
+    {
+      "path": "linux/two_classes/source.lsl",
+      "sha256": "4c45bc864bbc6ff9da1c144f8a98a1b97506e4c4132f53b0e455f903d05d6a61"
+    },
+    {
+      "path": "linux/two_classes_reversed/source.lsl",
+      "sha256": "1d92d0933e923b22c05c95e6576eaab3fa13ffd886b00a01c0825407bdf4847b"
+    },
+    {
+      "path": "linux-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Reference.cs",
+      "sha256": "3c2738eaa8e724603eed0ccce487194f1b6a1d4b7d4457b2917567f7347c627c"
+    },
+    {
+      "path": "Reference.csproj",
+      "sha256": "ef4df4040191938193e8a700fb0c677ec55915331b7c466cbaca021939eb5c3b"
+    },
+    {
+      "path": "source-cases.json",
+      "sha256": "fd731d46deaaf56417015a64ccb427fa19e6408e74fbb0bf830ee1a5b39f0853"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "716bca0d7a822a4838a5b50326d597378dca5ba8072437a8f5b739182485edaa"
+    },
+    {
+      "path": "windows/array_reference_first/source.lsl",
+      "sha256": "f1dcee8c9667123e80da79097dadf9a44840a36c264973f926b76b09b56c0a94"
+    },
+    {
+      "path": "windows/array_reference_last/source.lsl",
+      "sha256": "d094bfb45f63e3e51463c35638f1b081b1489bdea1577233eff65381037c8314"
+    },
+    {
+      "path": "windows/metadata.json",
+      "sha256": "72eb5755f37896849ab2612e0ef928130760c0ba9bacf5f3dee6da010d3972a7"
+    },
+    {
+      "path": "windows/primitive_first/source.lsl",
+      "sha256": "b27ef4e29f11d5c564603e19fe2eaea3f0125c878a298b59529456d42a11ab55"
+    },
+    {
+      "path": "windows/primitive_last/source.lsl",
+      "sha256": "d5ed3a3cd0b6f289735355abf8c183ad8b7655fe2000bfdfb835a3969a99ec45"
+    },
+    {
+      "path": "windows/two_classes/source.lsl",
+      "sha256": "4c45bc864bbc6ff9da1c144f8a98a1b97506e4c4132f53b0e455f903d05d6a61"
+    },
+    {
+      "path": "windows/two_classes_reversed/source.lsl",
+      "sha256": "1d92d0933e923b22c05c95e6576eaab3fa13ffd886b00a01c0825407bdf4847b"
+    },
+    {
+      "path": "windows-build.log",
+      "sha256": "4fc0d0ac12311467ab98493ea0b1d2e9a22f4d72d8771f4d0f478536bc12300a"
+    },
+    {
+      "path": "windows-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "immutable": true,
+  "nativeParityVerified": false
+}

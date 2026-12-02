@@ -1,0 +1,1858 @@
+[
+  {
+    "name": "CloseWithoutChecks",
+    "line": 604,
+    "packets": [
+      "DisableSimulator"
+    ],
+    "nativePacketMentions": {
+      "DisableSimulator": [
+        {
+          "file": "native-port/src/circuit_transport.cpp",
+          "line": 287
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "Kick",
+    "line": 658,
+    "packets": [
+      "KickUser"
+    ],
+    "nativePacketMentions": {
+      "KickUser": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 3485
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendGroupAccountingSummary",
+    "line": 1491,
+    "packets": [
+      "GroupAccountSummaryReply"
+    ],
+    "nativePacketMentions": {
+      "GroupAccountSummaryReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendGroupTransactionsSummaryDetails",
+    "line": 1524,
+    "packets": [
+      "GroupAccountTransactionsReply"
+    ],
+    "nativePacketMentions": {
+      "GroupAccountTransactionsReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendWindData",
+    "line": 1755,
+    "packets": [
+      "Wind"
+    ],
+    "nativePacketMentions": {
+      "Wind": [
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 3849
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 3849
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 3851
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 3852
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 11234
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 11234
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendLocalTeleport",
+    "line": 2090,
+    "packets": [
+      "TeleportLocal"
+    ],
+    "nativePacketMentions": {
+      "TeleportLocal": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 4198
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 1103
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTeleportFailed",
+    "line": 2130,
+    "packets": [
+      "TeleportFailed"
+    ],
+    "nativePacketMentions": {
+      "TeleportFailed": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 20531
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 30853
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 834
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 1087
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTeleportStart",
+    "line": 2144,
+    "packets": [
+      "TeleportStart"
+    ],
+    "nativePacketMentions": {
+      "TeleportStart": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 20786
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21002
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 1100
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTeleportProgress",
+    "line": 2154,
+    "packets": [
+      "TeleportProgress"
+    ],
+    "nativePacketMentions": {
+      "TeleportProgress": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendMoneyBalance",
+    "line": 2165,
+    "packets": [
+      "MoneyBalanceReply"
+    ],
+    "nativePacketMentions": {
+      "MoneyBalanceReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 14126
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27050
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendKillObject",
+    "line": 2219,
+    "packets": [
+      "KillObject"
+    ],
+    "nativePacketMentions": {
+      "KillObject": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 4475
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 4482
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7553
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 8297
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 8305
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 9248
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 10751
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23849
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27654
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 29538
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 29746
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "CreateInventoryDescendentsPacket",
+    "line": 2445,
+    "packets": [
+      "InventoryDescendents"
+    ],
+    "nativePacketMentions": {
+      "InventoryDescendents": [
+        {
+          "file": "native-port/src/inventory_packets.cpp",
+          "line": 192
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendInventoryItemDetails",
+    "line": 2468,
+    "packets": [
+      "FetchInventoryReply"
+    ],
+    "nativePacketMentions": {
+      "FetchInventoryReply": [
+        {
+          "file": "native-port/src/inventory_packets.cpp",
+          "line": 157
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendBulkUpdateInventoryFolder",
+    "line": 2538,
+    "packets": [
+      "BulkUpdateInventory"
+    ],
+    "nativePacketMentions": {
+      "BulkUpdateInventory": [
+        {
+          "file": "native-port/src/event_queue_messages.cpp",
+          "line": 494
+        },
+        {
+          "file": "native-port/src/inventory_packets.cpp",
+          "line": 98
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendBulkUpdateInventoryFolderRecursive",
+    "line": 2571,
+    "packets": [
+      "BulkUpdateInventory"
+    ],
+    "nativePacketMentions": {
+      "BulkUpdateInventory": [
+        {
+          "file": "native-port/src/event_queue_messages.cpp",
+          "line": 494
+        },
+        {
+          "file": "native-port/src/inventory_packets.cpp",
+          "line": 98
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendInventoryItemCreateUpdate",
+    "line": 2712,
+    "packets": [
+      "UpdateCreateInventoryItem"
+    ],
+    "nativePacketMentions": {
+      "UpdateCreateInventoryItem": [
+        {
+          "file": "native-port/src/inventory_item_create.cpp",
+          "line": 40
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendRemoveInventoryItem",
+    "line": 2765,
+    "packets": [
+      "RemoveInventoryItem"
+    ],
+    "nativePacketMentions": {
+      "RemoveInventoryItem": [
+        {
+          "file": "native-port/src/inventory_notifications.cpp",
+          "line": 20
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 11988
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 13045
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 20151
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26673
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTakeControls",
+    "line": 2793,
+    "packets": [
+      "ScriptControlChange"
+    ],
+    "nativePacketMentions": {
+      "ScriptControlChange": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12323
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendEconomyData",
+    "line": 2907,
+    "packets": [
+      "EconomyData"
+    ],
+    "nativePacketMentions": {
+      "EconomyData": [
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 6469
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAgentDataUpdate",
+    "line": 3007,
+    "packets": [
+      "AgentDataUpdate"
+    ],
+    "nativePacketMentions": {
+      "AgentDataUpdate": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7372
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAlertMessage",
+    "line": 3031,
+    "packets": [
+      "AlertMessage"
+    ],
+    "nativePacketMentions": {
+      "AlertMessage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 3879
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7417
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 14397
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18589
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23350
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAlertMessage",
+    "line": 3039,
+    "packets": [
+      "AlertMessage"
+    ],
+    "nativePacketMentions": {
+      "AlertMessage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 3879
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7417
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 14397
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18589
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23350
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAgentAlertMessage",
+    "line": 3062,
+    "packets": [
+      "AgentAlertMessage"
+    ],
+    "nativePacketMentions": {
+      "AgentAlertMessage": [
+        {
+          "file": "native-port/src/inventory_notifications.cpp",
+          "line": 100
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 11473
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendLoadURL",
+    "line": 3076,
+    "packets": [
+      "LoadURL"
+    ],
+    "nativePacketMentions": {
+      "LoadURL": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 17004
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendDialog",
+    "line": 3089,
+    "packets": [
+      "ScriptDialog"
+    ],
+    "nativePacketMentions": {
+      "ScriptDialog": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 16834
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendPreLoadSound",
+    "line": 3121,
+    "packets": [
+      "PreloadSound"
+    ],
+    "nativePacketMentions": {
+      "PreloadSound": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18506
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendPlayAttachedSound",
+    "line": 3136,
+    "packets": [
+      "AttachedSound"
+    ],
+    "nativePacketMentions": {
+      "AttachedSound": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18444
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTransferAbort",
+    "line": 3148,
+    "packets": [
+      "TransferAbort"
+    ],
+    "nativePacketMentions": {
+      "TransferAbort": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendTriggeredSound",
+    "line": 3157,
+    "packets": [
+      "SoundTrigger"
+    ],
+    "nativePacketMentions": {
+      "SoundTrigger": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18444
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27085
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27088
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 28722
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAttachedSoundGainChange",
+    "line": 3171,
+    "packets": [
+      "AttachedSoundGainChange"
+    ],
+    "nativePacketMentions": {
+      "AttachedSoundGainChange": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 18390
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendViewerTime",
+    "line": 3180,
+    "packets": [
+      "SimulatorViewerTimeMessage"
+    ],
+    "nativePacketMentions": {
+      "SimulatorViewerTimeMessage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7119
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendViewerEffect",
+    "line": 3197,
+    "packets": [
+      "ViewerEffect"
+    ],
+    "nativePacketMentions": {
+      "ViewerEffect": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 10596
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26268
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26297
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAvatarProperties",
+    "line": 3210,
+    "packets": [
+      "AvatarPropertiesReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarPropertiesReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 181
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 16
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendLogoutPacket",
+    "line": 3244,
+    "packets": [
+      "LogoutReply"
+    ],
+    "nativePacketMentions": {
+      "LogoutReply": [
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 1115
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendHealth",
+    "line": 3267,
+    "packets": [
+      "HealthMessage"
+    ],
+    "nativePacketMentions": {
+      "HealthMessage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 28994
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendRegionHandle",
+    "line": 3637,
+    "packets": [
+      "RegionIDAndHandleReply"
+    ],
+    "nativePacketMentions": {
+      "RegionIDAndHandleReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 24303
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendParcelInfo",
+    "line": 3645,
+    "packets": [
+      "ParcelInfoReply"
+    ],
+    "nativePacketMentions": {
+      "ParcelInfoReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 24262
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendScriptTeleportRequest",
+    "line": 3680,
+    "packets": [
+      "ScriptTeleportRequest"
+    ],
+    "nativePacketMentions": {
+      "ScriptTeleportRequest": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 17024
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendDirPlacesReply",
+    "line": 3693,
+    "packets": [
+      "DirPlacesReply"
+    ],
+    "nativePacketMentions": {
+      "DirPlacesReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendDirPeopleReply",
+    "line": 3754,
+    "packets": [
+      "DirPeopleReply"
+    ],
+    "nativePacketMentions": {
+      "DirPeopleReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26129
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendDirEventsReply",
+    "line": 3788,
+    "packets": [
+      "DirEventsReply"
+    ],
+    "nativePacketMentions": {
+      "DirEventsReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendDirGroupsReply",
+    "line": 3817,
+    "packets": [
+      "DirGroupsReply"
+    ],
+    "nativePacketMentions": {
+      "DirGroupsReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26129
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendDirClassifiedReply",
+    "line": 3840,
+    "packets": [
+      "DirClassifiedReply"
+    ],
+    "nativePacketMentions": {
+      "DirClassifiedReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendDirLandReply",
+    "line": 3868,
+    "packets": [
+      "DirLandReply"
+    ],
+    "nativePacketMentions": {
+      "DirLandReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendDirPopularReply",
+    "line": 3893,
+    "packets": [
+      "DirPopularReply"
+    ],
+    "nativePacketMentions": {
+      "DirPopularReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendEventInfoReply",
+    "line": 3916,
+    "packets": [
+      "EventInfoReply"
+    ],
+    "nativePacketMentions": {
+      "EventInfoReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendOfferCallingCard",
+    "line": 3942,
+    "packets": [
+      "OfferCallingCard"
+    ],
+    "nativePacketMentions": {
+      "OfferCallingCard": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 19161
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26301
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAcceptCallingCard",
+    "line": 3954,
+    "packets": [
+      "AcceptCallingCard"
+    ],
+    "nativePacketMentions": {
+      "AcceptCallingCard": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendDeclineCallingCard",
+    "line": 3967,
+    "packets": [
+      "DeclineCallingCard"
+    ],
+    "nativePacketMentions": {
+      "DeclineCallingCard": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26305
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTerminateFriend",
+    "line": 3976,
+    "packets": [
+      "TerminateFriendship"
+    ],
+    "nativePacketMentions": {
+      "TerminateFriendship": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 19266
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26920
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendJoinGroupReply",
+    "line": 4059,
+    "packets": [
+      "JoinGroupReply"
+    ],
+    "nativePacketMentions": {
+      "JoinGroupReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendEjectGroupMemberReply",
+    "line": 4073,
+    "packets": [
+      "EjectGroupMemberReply"
+    ],
+    "nativePacketMentions": {
+      "EjectGroupMemberReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendLeaveGroupReply",
+    "line": 4084,
+    "packets": [
+      "LeaveGroupReply"
+    ],
+    "nativePacketMentions": {
+      "LeaveGroupReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendAvatarClassifiedReply",
+    "line": 4098,
+    "packets": [
+      "AvatarClassifiedReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarClassifiedReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 184
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 149
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendClassifiedInfoReply",
+    "line": 4123,
+    "packets": [
+      "ClassifiedInfoReply"
+    ],
+    "nativePacketMentions": {
+      "ClassifiedInfoReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 185
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 72
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAgentDropGroup",
+    "line": 4156,
+    "packets": [
+      "AgentDropGroup"
+    ],
+    "nativePacketMentions": {
+      "AgentDropGroup": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendAvatarNotesReply",
+    "line": 4169,
+    "packets": [
+      "AvatarNotesReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarNotesReply": [
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 52
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAvatarPicksReply",
+    "line": 4183,
+    "packets": [
+      "AvatarPicksReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarPicksReply": [
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 115
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAvatarClassifiedReply",
+    "line": 4220,
+    "packets": [
+      "AvatarClassifiedReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarClassifiedReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 184
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 149
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendParcelDwellReply",
+    "line": 4246,
+    "packets": [
+      "ParcelDwellReply"
+    ],
+    "nativePacketMentions": {
+      "ParcelDwellReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23516
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendUserInfoReply",
+    "line": 4262,
+    "packets": [
+      "UserInfoReply"
+    ],
+    "nativePacketMentions": {
+      "UserInfoReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 183
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 62
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendCreateGroupReply",
+    "line": 4278,
+    "packets": [
+      "CreateGroupReply"
+    ],
+    "nativePacketMentions": {
+      "CreateGroupReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendUseCachedMuteList",
+    "line": 4292,
+    "packets": [
+      "UseCachedMuteList"
+    ],
+    "nativePacketMentions": {
+      "UseCachedMuteList": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21846
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendMuteListUpdate",
+    "line": 4316,
+    "packets": [
+      "MuteListUpdate"
+    ],
+    "nativePacketMentions": {
+      "MuteListUpdate": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21858
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendPickInfoReply",
+    "line": 4329,
+    "packets": [
+      "PickInfoReply"
+    ],
+    "nativePacketMentions": {
+      "PickInfoReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 186
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 94
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendWearables",
+    "line": 4361,
+    "packets": [
+      "AgentWearablesUpdate"
+    ],
+    "nativePacketMentions": {
+      "AgentWearablesUpdate": [
+        {
+          "file": "native-port/src/avatar_packets.cpp",
+          "line": 9
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendObjectAnimations",
+    "line": 4525,
+    "packets": [
+      "ObjectAnimation"
+    ],
+    "nativePacketMentions": {
+      "ObjectAnimation": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7765
+        },
+        {
+          "file": "native-port/src/seed_caps.cpp",
+          "line": 64
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendImageFirstPart",
+    "line": 5869,
+    "packets": [
+      "Texture"
+    ],
+    "nativePacketMentions": {
+      "Texture": [
+        {
+          "file": "native-port/src/asset_types.cpp",
+          "line": 15
+        },
+        {
+          "file": "native-port/src/lsl_runtime.cpp",
+          "line": 6087
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 6840
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 7183
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendImageNextPart",
+    "line": 5885,
+    "packets": [
+      "Texture"
+    ],
+    "nativePacketMentions": {
+      "Texture": [
+        {
+          "file": "native-port/src/asset_types.cpp",
+          "line": 15
+        },
+        {
+          "file": "native-port/src/lsl_runtime.cpp",
+          "line": 6087
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 6840
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 7183
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendImageNotFound",
+    "line": 5895,
+    "packets": [
+      "ImageNotInDatabase",
+      "Texture"
+    ],
+    "nativePacketMentions": {
+      "ImageNotInDatabase": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21792
+        }
+      ],
+      "Texture": [
+        {
+          "file": "native-port/src/asset_types.cpp",
+          "line": 15
+        },
+        {
+          "file": "native-port/src/lsl_runtime.cpp",
+          "line": 6087
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 6840
+        },
+        {
+          "file": "native-port/src/main.cpp",
+          "line": 7183
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendShutdownConnectionNotice",
+    "line": 5905,
+    "packets": [
+      "DisableSimulator"
+    ],
+    "nativePacketMentions": {
+      "DisableSimulator": [
+        {
+          "file": "native-port/src/circuit_transport.cpp",
+          "line": 287
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTelehubInfo",
+    "line": 6465,
+    "packets": [
+      "TelehubInfo"
+    ],
+    "nativePacketMentions": {
+      "TelehubInfo": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 22299
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendLandParcelOverlay",
+    "line": 6486,
+    "packets": [
+      "ParcelOverlay"
+    ],
+    "nativePacketMentions": {
+      "ParcelOverlay": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 6085
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendLandAccessListData",
+    "line": 6625,
+    "packets": [
+      "ParcelAccessListReply"
+    ],
+    "nativePacketMentions": {
+      "ParcelAccessListReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 22343
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendForceClientSelectObjects",
+    "line": 6650,
+    "packets": [
+      "ForceObjectSelect"
+    ],
+    "nativePacketMentions": {
+      "ForceObjectSelect": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23606
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendCameraConstraint",
+    "line": 6694,
+    "packets": [
+      "CameraConstraint"
+    ],
+    "nativePacketMentions": {
+      "CameraConstraint": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendLandObjectOwners",
+    "line": 6705,
+    "packets": [
+      "ParcelObjectOwnersReply"
+    ],
+    "nativePacketMentions": {
+      "ParcelObjectOwnersReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 23560
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendNameReply",
+    "line": 8138,
+    "packets": [
+      "UUIDNameReply"
+    ],
+    "nativePacketMentions": {
+      "UUIDNameReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27452
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "HandleGroupTitlesRequest",
+    "line": 11521,
+    "packets": [
+      "GroupTitlesReply"
+    ],
+    "nativePacketMentions": {
+      "GroupTitlesReply": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26592
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "HandleGroupProfileRequest",
+    "line": 11556,
+    "packets": [
+      "GroupProfileReply"
+    ],
+    "nativePacketMentions": {
+      "GroupProfileReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "HandleGroupMembersRequest",
+    "line": 11616,
+    "packets": [
+      "GroupMembersReply"
+    ],
+    "nativePacketMentions": {
+      "GroupMembersReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "HandleGroupRoleDataRequest",
+    "line": 11662,
+    "packets": [
+      "GroupRoleDataReply"
+    ],
+    "nativePacketMentions": {
+      "GroupRoleDataReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "HandleGroupRoleMembersRequest",
+    "line": 11699,
+    "packets": [
+      "GroupRoleMembersReply"
+    ],
+    "nativePacketMentions": {
+      "GroupRoleMembersReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "HandleGroupNoticesListRequest",
+    "line": 11810,
+    "packets": [
+      "GroupNoticesListReply"
+    ],
+    "nativePacketMentions": {
+      "GroupNoticesListReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendScriptQuestion",
+    "line": 12156,
+    "packets": [
+      "ScriptQuestion"
+    ],
+    "nativePacketMentions": {
+      "ScriptQuestion": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12542
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "HandleAgentTextureCached",
+    "line": 12202,
+    "packets": [
+      "AgentCachedTextureResponse"
+    ],
+    "nativePacketMentions": {
+      "AgentCachedTextureResponse": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12768
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendCachedTextureResponse",
+    "line": 12271,
+    "packets": [
+      "AgentCachedTextureResponse"
+    ],
+    "nativePacketMentions": {
+      "AgentCachedTextureResponse": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12768
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "RequestMapLayer",
+    "line": 12467,
+    "packets": [
+      "MapLayerReply"
+    ],
+    "nativePacketMentions": {
+      "MapLayerReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "OutPacket",
+    "line": 12604,
+    "packets": [
+      "AvatarAnimation",
+      "CoarseLocationUpdate",
+      "ImageData",
+      "ImagePacket",
+      "ImprovedTerseObjectUpdate",
+      "LayerData",
+      "ObjectPropertiesFamily",
+      "ObjectUpdate",
+      "SimStats",
+      "SimulatorViewerTimeMessage",
+      "ViewerEffect"
+    ],
+    "nativePacketMentions": {
+      "AvatarAnimation": [
+        {
+          "file": "native-port/src/avatar_packets.cpp",
+          "line": 60
+        }
+      ],
+      "CoarseLocationUpdate": [
+        {
+          "file": "native-port/src/circuit_transport.cpp",
+          "line": 757
+        },
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 509
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12867
+        }
+      ],
+      "ImageData": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21806
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21822
+        }
+      ],
+      "ImagePacket": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21806
+        }
+      ],
+      "ImprovedTerseObjectUpdate": [
+        {
+          "file": "native-port/src/object_update.cpp",
+          "line": 123
+        }
+      ],
+      "LayerData": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 5546
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 28930
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 28933
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 649
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 651
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 671
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 673
+        }
+      ],
+      "ObjectPropertiesFamily": [
+        {
+          "file": "native-port/src/object_properties.cpp",
+          "line": 28
+        }
+      ],
+      "ObjectUpdate": [
+        {
+          "file": "native-port/src/avatar_update.cpp",
+          "line": 29
+        },
+        {
+          "file": "native-port/src/object_update.cpp",
+          "line": 234
+        }
+      ],
+      "SimStats": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 508
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 13494
+        }
+      ],
+      "SimulatorViewerTimeMessage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 7119
+        }
+      ],
+      "ViewerEffect": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 10596
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26268
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26297
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "ProcessInPacket",
+    "line": 12666,
+    "packets": [
+      "AgentAnimation",
+      "AgentUpdate",
+      "RequestImage",
+      "RequestObjectPropertiesFamily",
+      "ViewerEffect"
+    ],
+    "nativePacketMentions": {
+      "AgentAnimation": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 13062
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26661
+        }
+      ],
+      "AgentUpdate": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 27187
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 845
+        },
+        {
+          "file": "native-port/src/viewer_region.cpp",
+          "line": 1025
+        }
+      ],
+      "RequestImage": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 21637
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26544
+        }
+      ],
+      "RequestObjectPropertiesFamily": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26750
+        }
+      ],
+      "ViewerEffect": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 10596
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26268
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26297
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendSetFollowCamProperties",
+    "line": 12779,
+    "packets": [
+      "SetFollowCamProperties"
+    ],
+    "nativePacketMentions": {
+      "SetFollowCamProperties": []
+    },
+    "status": "missing_packet_binding_candidate"
+  },
+  {
+    "name": "SendClearFollowCamProperties",
+    "line": 12799,
+    "packets": [
+      "ClearFollowCamProperties"
+    ],
+    "nativePacketMentions": {
+      "ClearFollowCamProperties": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 8625
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendRebakeAvatarTextures",
+    "line": 13077,
+    "packets": [
+      "RebakeAvatarTextures"
+    ],
+    "nativePacketMentions": {
+      "RebakeAvatarTextures": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 12723
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendAvatarInterestsReply",
+    "line": 13098,
+    "packets": [
+      "AvatarInterestsReply"
+    ],
+    "nativePacketMentions": {
+      "AvatarInterestsReply": [
+        {
+          "file": "native-port/src/lludp.cpp",
+          "line": 182
+        },
+        {
+          "file": "native-port/src/profile_packets.cpp",
+          "line": 37
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendChangeUserRights",
+    "line": 13114,
+    "packets": [
+      "ChangeUserRights"
+    ],
+    "nativePacketMentions": {
+      "ChangeUserRights": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 19250
+        },
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 26909
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendTextBoxRequest",
+    "line": 13131,
+    "packets": [
+      "ScriptDialog"
+    ],
+    "nativePacketMentions": {
+      "ScriptDialog": [
+        {
+          "file": "native-port/src/region_runtime.cpp",
+          "line": 16834
+        }
+      ]
+    },
+    "status": "normal_packet_path_candidate"
+  },
+  {
+    "name": "SendPlacesReply",
+    "line": 13186,
+    "packets": [
+      "PlacesReply"
+    ],
+    "nativePacketMentions": {
+      "PlacesReply": []
+    },
+    "status": "missing_packet_binding_candidate"
+  }
+]

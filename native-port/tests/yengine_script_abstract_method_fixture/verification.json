@@ -1,0 +1,359 @@
+{
+  "scope": "Actual unchanged ORIGINAL .NET only, no native parity claim",
+  "acceptedSourceCases": 3,
+  "captures": 6,
+  "freshImports": 6,
+  "compileRejections": 32,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "interface_explicit",
+      "sourceSha256": "73634745520da825867e9f393a238ae128b67f65ebf6e17e34c22a2c887c4beb",
+      "metadataSha256": "43d6dd345bf3322fbc90dc5d20be9d21cee515d567001c8e1868f84c727dbf85",
+      "snapshotSha256": "c9ff6a8d3d5895e19aa56df54428e8d35265e707840753167cf408cf6275eb19",
+      "objectSha256": "1f00983a07575ae0a9c618b172058f2175d5c5702ce1ab41dff728304d0200ba",
+      "freshMetadataSha256": "eaf389e74542d956a2d31a999698ca6004430ec5343c66a92b1cf450aff377cb"
+    },
+    {
+      "platform": "windows",
+      "name": "abstract_method_override",
+      "sourceSha256": "ae7cb7c7e9bcf28847c936f29f6d6df646bf11e6d930f95febd3a64ed0e724e2",
+      "metadataSha256": "e0f67c1567da6f22ab4bdbe0d8820b6d195201151d2ee4b5221dd80fe485e46b",
+      "snapshotSha256": "bb099b75b3ba0305c3544a7e2903747b6ab92e37b7937448dac0f03ffc2df2f1",
+      "objectSha256": "4028ff4e5a9e49a1b7652b44e77fa1dd21c7853e7221bccbc97bacf6bf3d83c0",
+      "freshMetadataSha256": "6a2551f147515db74137fb88bbff39900aace13c579fded2e5f3d7f30d402eed"
+    },
+    {
+      "platform": "windows",
+      "name": "interface_virtual_direct",
+      "sourceSha256": "d9058bd04e6f2809fdaef518f40032907e3b348820352ea2f914d7b4ba83f3fe",
+      "metadataSha256": "2ae1c360d885d152aed49f00b7d59df52ace03a42da8a7197cb0fe8312c43257",
+      "snapshotSha256": "8168a2c907efc60913931c2c85d912be0e32f4a93c60d0f13c52db3a2fec40fb",
+      "objectSha256": "b510bd7ef990a46350d35c8f214264aeb97ae11258766e9f279cc7dee9cf701c",
+      "freshMetadataSha256": "332770b28fdf845ace0a54c26fef135a5e3d60a70df66ea80947317e8fa25edb"
+    },
+    {
+      "platform": "linux",
+      "name": "interface_explicit",
+      "sourceSha256": "73634745520da825867e9f393a238ae128b67f65ebf6e17e34c22a2c887c4beb",
+      "metadataSha256": "849afe3c351c50e3c612e2d8983fb47ef9f441b849c77d6e6e09ee149a280b72",
+      "snapshotSha256": "c9ff6a8d3d5895e19aa56df54428e8d35265e707840753167cf408cf6275eb19",
+      "objectSha256": "1f00983a07575ae0a9c618b172058f2175d5c5702ce1ab41dff728304d0200ba",
+      "freshMetadataSha256": "785252867148d447027a8d27df449205e5e8beccef66cbc1069f841f37ec3fe3"
+    },
+    {
+      "platform": "linux",
+      "name": "abstract_method_override",
+      "sourceSha256": "ae7cb7c7e9bcf28847c936f29f6d6df646bf11e6d930f95febd3a64ed0e724e2",
+      "metadataSha256": "5652d0d267d684ec936a3cb6ba0338deb1966d3af6496b860e77f8e936ee1a5c",
+      "snapshotSha256": "bb099b75b3ba0305c3544a7e2903747b6ab92e37b7937448dac0f03ffc2df2f1",
+      "objectSha256": "4028ff4e5a9e49a1b7652b44e77fa1dd21c7853e7221bccbc97bacf6bf3d83c0",
+      "freshMetadataSha256": "c6dcbd77feef3f0affb27d9e15083e742639e028a019e20c70fe19469876451d"
+    },
+    {
+      "platform": "linux",
+      "name": "interface_virtual_direct",
+      "sourceSha256": "d9058bd04e6f2809fdaef518f40032907e3b348820352ea2f914d7b4ba83f3fe",
+      "metadataSha256": "cd5b4dd591246544ede2e775ee4a6b3bfa7a8438fa3349e5356bb2074700de84",
+      "snapshotSha256": "8168a2c907efc60913931c2c85d912be0e32f4a93c60d0f13c52db3a2fec40fb",
+      "objectSha256": "b510bd7ef990a46350d35c8f214264aeb97ae11258766e9f279cc7dee9cf701c",
+      "freshMetadataSha256": "a9254ddf64e2ee6d8bae59b481b2a7de68e4bb651f96c7dffeb2255a6c9defcd"
+    }
+  ],
+  "compileFailures": [
+    {
+      "platform": "windows",
+      "name": "public_interface_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "b916dfe31535b761b24208fe755e6daa4230b013329836e794a2de0f5e20b4a2",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "interface_implicit",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "90a2cb7a2d9a6ef271bb4cd806a8003279ae84ae45608c53a2ba638fb003008e",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "abstract_class_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "fa006a754cb642b292e89568d278d475dd7048966b16d8a35087553070be571f",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "abstract_instantiation",
+      "diagnostics": [
+        "no member $new() in Base"
+      ],
+      "sourceSha256": "54c443de790b9c4505f5709d403bc3a29b16c1917c55ac633eee28de2702c698",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "missing_interface_method",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "433db001ddf4e820e2cf684db154be27144a9a1077e6d24bf22e44885ade1d54",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "override_nonvirtual",
+      "diagnostics": [
+        "Derived.Read() overshadows non-virtual Base but is not marked new"
+      ],
+      "sourceSha256": "a58d9c7f45c626fb91a22df4e7a4ebb1c0d61a8346e34928ff9917b0d1b4bcba",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "abstract_missing_override",
+      "diagnostics": [
+        "Derived.Read() overshadows abstract Base but is not marked abstract, new or override"
+      ],
+      "sourceSha256": "13691bdd71d12888c10301590ade130b3370f33b6fd04fc10546b33571316b52",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows",
+      "name": "interface_virtual_override",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "d414c1483979dd4a59b9fe71cac85b0e3b0d18f4fb4f6b376b4f87807af5998f",
+      "aggregateMetadataSha256": "a062a7feb5cb8b17be3109a2f547e4396691cc5fe6f9de14f63278099acc2416"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "public_interface_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "b916dfe31535b761b24208fe755e6daa4230b013329836e794a2de0f5e20b4a2",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "interface_implicit",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "90a2cb7a2d9a6ef271bb4cd806a8003279ae84ae45608c53a2ba638fb003008e",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "abstract_class_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "fa006a754cb642b292e89568d278d475dd7048966b16d8a35087553070be571f",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "abstract_instantiation",
+      "diagnostics": [
+        "no member $new() in Base"
+      ],
+      "sourceSha256": "54c443de790b9c4505f5709d403bc3a29b16c1917c55ac633eee28de2702c698",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "missing_interface_method",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "433db001ddf4e820e2cf684db154be27144a9a1077e6d24bf22e44885ade1d54",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "override_nonvirtual",
+      "diagnostics": [
+        "Derived.Read() overshadows non-virtual Base but is not marked new"
+      ],
+      "sourceSha256": "a58d9c7f45c626fb91a22df4e7a4ebb1c0d61a8346e34928ff9917b0d1b4bcba",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "abstract_missing_override",
+      "diagnostics": [
+        "Derived.Read() overshadows abstract Base but is not marked abstract, new or override"
+      ],
+      "sourceSha256": "13691bdd71d12888c10301590ade130b3370f33b6fd04fc10546b33571316b52",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "interface_virtual_override",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "d414c1483979dd4a59b9fe71cac85b0e3b0d18f4fb4f6b376b4f87807af5998f",
+      "aggregateMetadataSha256": "be25bfd0bf23930a92bf26c8d8025a988e00698e0b709b1ea6a4ab128643e10d"
+    },
+    {
+      "platform": "linux",
+      "name": "public_interface_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "b916dfe31535b761b24208fe755e6daa4230b013329836e794a2de0f5e20b4a2",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "interface_implicit",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "90a2cb7a2d9a6ef271bb4cd806a8003279ae84ae45608c53a2ba638fb003008e",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "abstract_class_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "fa006a754cb642b292e89568d278d475dd7048966b16d8a35087553070be571f",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "abstract_instantiation",
+      "diagnostics": [
+        "no member $new() in Base"
+      ],
+      "sourceSha256": "54c443de790b9c4505f5709d403bc3a29b16c1917c55ac633eee28de2702c698",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "missing_interface_method",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "433db001ddf4e820e2cf684db154be27144a9a1077e6d24bf22e44885ade1d54",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "override_nonvirtual",
+      "diagnostics": [
+        "Derived.Read() overshadows non-virtual Base but is not marked new"
+      ],
+      "sourceSha256": "a58d9c7f45c626fb91a22df4e7a4ebb1c0d61a8346e34928ff9917b0d1b4bcba",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "abstract_missing_override",
+      "diagnostics": [
+        "Derived.Read() overshadows abstract Base but is not marked abstract, new or override"
+      ],
+      "sourceSha256": "13691bdd71d12888c10301590ade130b3370f33b6fd04fc10546b33571316b52",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux",
+      "name": "interface_virtual_override",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "d414c1483979dd4a59b9fe71cac85b0e3b0d18f4fb4f6b376b4f87807af5998f",
+      "aggregateMetadataSha256": "6105eca74431117906b463de194c25896b3c61d1060587fee84b3c169752ac96"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "public_interface_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "b916dfe31535b761b24208fe755e6daa4230b013329836e794a2de0f5e20b4a2",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "interface_implicit",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "90a2cb7a2d9a6ef271bb4cd806a8003279ae84ae45608c53a2ba638fb003008e",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "abstract_class_keyword",
+      "diagnostics": [
+        "looking for var name, type, state or default, script-defined type declaration"
+      ],
+      "sourceSha256": "fa006a754cb642b292e89568d278d475dd7048966b16d8a35087553070be571f",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "abstract_instantiation",
+      "diagnostics": [
+        "no member $new() in Base"
+      ],
+      "sourceSha256": "54c443de790b9c4505f5709d403bc3a29b16c1917c55ac633eee28de2702c698",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "missing_interface_method",
+      "diagnostics": [
+        "does not implement Reader.Read()"
+      ],
+      "sourceSha256": "433db001ddf4e820e2cf684db154be27144a9a1077e6d24bf22e44885ade1d54",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "override_nonvirtual",
+      "diagnostics": [
+        "Derived.Read() overshadows non-virtual Base but is not marked new"
+      ],
+      "sourceSha256": "a58d9c7f45c626fb91a22df4e7a4ebb1c0d61a8346e34928ff9917b0d1b4bcba",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "abstract_missing_override",
+      "diagnostics": [
+        "Derived.Read() overshadows abstract Base but is not marked abstract, new or override"
+      ],
+      "sourceSha256": "13691bdd71d12888c10301590ade130b3370f33b6fd04fc10546b33571316b52",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "interface_virtual_override",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "d414c1483979dd4a59b9fe71cac85b0e3b0d18f4fb4f6b376b4f87807af5998f",
+      "aggregateMetadataSha256": "1c025e2cc8192962c88cc741f2dc0f504c3a935b2c25ac5a71c5dee64bc7c448"
+    }
+  ],
+  "generatorSha256": "34469da62c1b532e651008e3b94d26e3b490bc6b136052bd5d2f54e21ee907d2",
+  "assemblySha256": "fec58692bbfe77c6daf7e8481c9d5d6873614e342c77b05a02b9487107969dac",
+  "decoderSha256": "6296f7a2668ead12673bbcb1425056b70e34803216a517618a074d464b7213b9",
+  "objectMetadataReaderSha256": "c37ac989b2952e2ce59c5f867e005f49fdee8bbb9bbd1f903865374e1f980083",
+  "verifierSha256": "b73edd6fcc50ddc0c545866f11b2d8a9123546d4f4c81abf2c59fc2c02485451",
+  "typeWireObservationsSha256": "5bc60c27712b008d1e15e175c488535ce38d91d3218990d1f2a7d988b3ccf471"
+}

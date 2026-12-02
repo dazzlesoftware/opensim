@@ -1,0 +1,10 @@
+[
+  [
+    "global_assignment",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger before;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Echo(Callback cb) {\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        before = 1;\n        Callback bound = Work;\n        result = Echo(bound);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "local_assignment",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger before;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Echo(Callback cb) {\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        integer scratch = 0;\n        scratch = 1;\n        Callback bound = Work;\n        result = Echo(bound);\n        before = scratch;\n        after = 1;\n    }\n}\n"
+  ]
+]

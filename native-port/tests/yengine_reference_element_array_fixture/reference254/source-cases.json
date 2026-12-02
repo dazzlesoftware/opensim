@@ -1,0 +1,10 @@
+[
+  [
+    "interface_rank2_parameter",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[,] values;\nReader[,] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Echo(Reader[,] items) {\n    sleeps += 1;\n    llSleep(0.1);\n    return items[1,2].Read();\n}\ndefault { state_entry() {\n    values = new Reader[,](2,3);\n    arrayAlias = values;\n    held = new Item();\n    view = held;\n    values[1,2] = view;\n    missing = values[0,0];\n    alias = arrayAlias.Get(1,2);\n    flat = values.Index(1,2);\n    total = values.Length;\n    result = Echo(values);\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_nested_parameter",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[][] values;\nCallback[][] arrayAlias;\nCallback[] child;\nCallback[] childAlias;\nCallback[] missingChild;\nCallback held;\nCallback alias;\nCallback missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ninteger Echo(Callback[][] items) {\n    sleeps += 1;\n    llSleep(0.1);\n    return items[1][1](3);\n}\ndefault { state_entry() {\n    values = new Callback[][](3);\n    arrayAlias = values;\n    child = new Callback[](2);\n    values[0] = child;\n    values.Set(1,child);\n    childAlias = arrayAlias.Get(0);\n    missingChild = values[2];\n    held = Work;\n    child[1] = held;\n    alias = childAlias.Get(1);\n    missing = child[0];\n    flat = values.Index(1);\n    total = values.Length;\n    result = Echo(values);\n    after = 1;\n} }\n"
+  ]
+]

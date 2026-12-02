@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Four bounded direct unchanged helper groups perOS: constructor threshold, insert/replace/remove, clear+aliases, explicitly invoked finalizer ownership; real baseMigrateOut payload and fresh-process MigrateIn",
+  "helperObservationRows": 32,
+  "freshImportBoundaryRows": 6,
+  "originalRuntime": ".NET 8.0.34",
+  "generatorSha256": "fd432ee7f4ab3bc7b108350070b317010380583be304d74d9f3840bc2bc119bc",
+  "generatorAssemblySha256": "3be86f0ac60b418fc6a0b42a89343dacd3793d94998ee6593aa21feeb0f14cfb",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "originalBackendSha256": {
+    "bin/OpenSim.Region.ScriptEngine.YEngine.dll": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "bin/OpenSim.Region.ScriptEngine.Shared.dll": "5e8b75269a1c76c15f979166a6ae121da03e5d118532c2ef9616de0b348bba77",
+    "bin/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.dll": "44bb36eb282fe91496aa13369b5c8369fdd1e29bb974b5d41dacceda09d94e7a",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRArray.cs": "356e3094b582efebfcc5503f6242153f0d3ea3c6ce804ff7fe6e84a5c27d390a",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRHeapTracker.cs": "c04982ce71c32699438ad3e9aa5821a7262fe8ba65e6684db02171dec0489ef3"
+  },
+  "platforms": {
+    "windows": {
+      "processId": 63248,
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "observationsSha256": "eb73424391a53ebdc6567a423b213f65b2d1af7c0bd065bddabe2e097e1603c7"
+    },
+    "linux": {
+      "processId": 1,
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "observationsSha256": "23a55abe7ae90134270021c9cbdcf39aa918643fc0f890ebaa18c09eda976d83"
+    },
+    "windows-fresh": {
+      "processId": 15792,
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "observationsSha256": "7b3da558feab307979a1b30d155c71b83799c5a635418a7763501d3a71d652c8"
+    },
+    "linux-fresh": {
+      "processId": 1,
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "observationsSha256": "59258ea6e2dba9754b44219694529a65f287e92ec88e0b1090acf75ad155ae1b"
+    }
+  },
+  "capturePayloadSha256": "44c1044109c203d03b153117b9c6c80f526b6984995271c77041f41c38fc182f",
+  "captureBytes": 142,
+  "crossPlatformRowsIdentical": true,
+  "crossPlatformPayloadIdentical": true,
+  "measuredBehavior": {
+    "admission": "New own total plus CURRENTglobalbase8 only; locals17 notincluded. Constructor64 rejects71/accepts72. Own neveraggregated into reported heap/global ledger.",
+    "preflight": "Insert70 rejects77/accepts78, replace74 rejects81/accepts82; rejected state/ledger unchanged and callback sees oldcount.",
+    "shrink": "Remove/clear toown64 rejectlimit71, accept72; emptyclear64to64 stillreject71. Delta-only admission isincorrect.",
+    "aliases": "Two typedglobals andObjectalias do notdoublecharge; .clear sharedstate.",
+    "freshRestore": "ClearOldGlobals8to0 precedes associativector64/Recvclear64/entry70. Limit69rejectsentry withglobal0;70/78admit, then scalarbase8restored; referencesalias afterdecode.",
+    "explicitFinalizer": "OriginalFinalize explicitlyinvoked once afterSuppressFinalize: ownerlocals33to-37, own70to0, global8 unchanged; secondVMaliaslocals11unchanged. No naturalGCtiming claim."
+  },
+  "boundaries": [
+    "No source scripts/objectcode/native parity or production eventwrapper capture claimed; direct originalbase/helper methods with observer subclass forwardingbase.",
+    "Natural finalizer timing/GC reachability remainsunproven; only explicitlycontrolled originalmethod invocation and ownercallback measured.",
+    "No broad quota/failurematrix, arbitrarymalformed snapshots, receivingVMpartialfailureparity or originalproductioncaller recovery claim.",
+    "Independent decoder prefixes12,0 solely toadapt real rawbasepayload; prefix is notclaimed tohavebeen emitted bybaseMigrateOut."
+  ],
+  "verifierSha256": "0f48d28a67c6649dad5d0890ad5fed7e792609a2571893c9919aa4961de5190b"
+}

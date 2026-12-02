@@ -1224,7 +1224,8 @@
         "Queued admission jobs continue after their original pending queue expires instead of being cancelled by cache-object identity. Completion takes the endpoint current queue: expired data is discarded and newer queued data is replayed. Authentication/ordinary admission rejection removes the current endpoint queue as in the original handler. Native tests cover expiry and superseding queues. The expanded comparison now executes the unchanged original AddClient, HandleUseCircuitCode, PacketReceived mapping and complete ExpiringCacheOS, with controlled scene/client lifecycle and timer boundaries; virtual null-return admission denial is modeled through a legitimate AddClient override. 40 flows and 435 state observations match, including cached endpoint reuse, captured endpoint identity before/after queued jobs, changed secure session and missing scene presence. Raw states, exact source hashes and native image SHA256 are saved in pending-admission-reference/results.json. Full scene cleanup, actual background production execution and all-platform behavior remain separate requirements.",
         "Added native UdpEndpointCache and mutable socket-address model matching original Util.GetEndPoint and ExpiringCacheOS. It retains key reference mutation and frozen insertion hashes, independently models expiry/value dictionaries with CLR slot/free-list/resize order, slides the 300-second lease, purges on strict timer comparison and preserves returned endpoint reference identity. SDK HashCode byte hashing uses the process seed supplied by the actual SDK comparison (production uses a native random seed). 276 flows and 8508 observations match unchanged original GetEndPoint plus its original field initializers, complete cache and actual SocketAddress/Dictionary/HashCode on .NET 8.0.34. Includes IPv4, global/link-local IPv6, forced collisions, mutable aliases, resizing/free slots, sub-millisecond expiry and active-size hash tails. Results record native/source hashes and actual SDK assembly hashes. A native concurrent-mutation test ensures the same address object remains equal while its bytes change. The hash algorithm notices are retained and installed with the native package.",
         "UDP receive now uses one mutable socket-address object per receiver and a process-wide native endpoint cache, attaching reference identity independently of IP/port/scope routing equality. Real IPv4/IPv6 socket tests verify repeated peer identity and suppression of empty datagrams. SDK socket-address conversion behavior is preserved: non-link-local IPv6 scopes are cleared and fe80::/10 scopes remain. CircuitTransport snapshots the authenticated secure session and reuses an existing admitted client only when circuit/session/secure-session, cached endpoint reference and owning scene presence match. Reuse retains connection generation and unacked reliable traffic, replays pending data before notification, never disables the client and repeats the handshake only for zero teleport flags. ViewerRegion wires the presence gate and generation-checked handshake. Different identity or secure session, or missing presence, follows existing teardown/replacement behavior.",
-        "Final endpoint/reuse Release build passes nine of ten selected CTests, including transport, UDP state, viewer-region, pending admission, endpoint-cache units/comparisons, original client-replacement comparison and full region runtime (173.84 seconds). The known connected-region handshake timeout still fails in 46.44 seconds; failure-server-39444-threads.txt and its preserved executable/map remain available. The separately rerun endpoint/admission source comparisons also pass after verification-artifact improvements. All 1353 first-party C++ files pass clang-format and git diff --check. These are scoped Windows results; Linux/macOS execution and full application parity remain unverified."
+        "Final endpoint/reuse Release build passes nine of ten selected CTests, including transport, UDP state, viewer-region, pending admission, endpoint-cache units/comparisons, original client-replacement comparison and full region runtime (173.84 seconds). The known connected-region handshake timeout still fails in 46.44 seconds; failure-server-39444-threads.txt and its preserved executable/map remain available. The separately rerun endpoint/admission source comparisons also pass after verification-artifact improvements. All 1353 first-party C++ files pass clang-format and git diff --check. These are scoped Windows results; Linux/macOS execution and full application parity remain unverified.",
+        "Measured native interface values, caches/casts/dispatch and checkpoint27 receive/restore behavior: 256 interface source paths, 36 deferred parameter terminals and 32 class virtual alias paths per native host, with selected Windows169/Linux168 regressions passing; full scripting/application parity remains incomplete (scriptInterfacesPhase67)."
       ],
       "required": [
         "Resolve the intermittent Windows connected-region startup failure where login and UseCircuitCode receipt acknowledgment succeed but the first RegionHandshake is missing. Earlier circuit traces show a handshake sent without a send error to one viewer endpoint, followed by the same agent from a second endpoint. Windows UDP ownership identified two viewer_session_probe.exe processes with the same fixture parent; the extra launch remains unexplained. The first regression after implementing source-compatible replacement still fails in 47.08 seconds (failure-server-32276-threads.txt), so the replacement change is not a demonstrated fix. Verify the complete original scene/circuit/capability/presence lifecycle, including failed replacement and protected child agents, rather than accepting a second endpoint by bypassing teardown. Continue using preserved image/map and thread captures. Process tracing can be controlled independently: OPENSIM_TRACE_PROCESS_LAUNCHES=1 enables it without circuit tracing, and =0 disables it even when OPENSIM_TRACE_CIRCUITS=1. Windows repetition passes do not establish resolution; Linux/macOS runtime and actual viewer verification remain required.",
@@ -13396,5 +13397,1906 @@
       "Implement foreign class heap-owner VM routing; verify production code-cache lifetime/dedup and remaining referenceidentity/capacity behavior",
       "Complete grid/optional modules, historical handshake cause, fresh Firestorm acceptance, macOS/ARM64 and final packaging/promotion"
     ]
+  },
+  "scriptArrayConversionsPhase40": {
+    "status": "Verified bounded milestone; full parity remains incomplete",
+    "report": "build-https/script-array-conversions-phase40-verification.json",
+    "reportSha256": "e7313e3ab8f5af1b827bcba03ef57e306b39a81152c9c5547a15fbf9e396193f",
+    "WindowsTests": 117,
+    "LinuxTests": 116,
+    "sourceSnapshotSha256": "3581aa334358f876719c49e76856ab4c33df955f749b6ce5bd656c92ecd24b14",
+    "originalImportChecksPerNativePlatform": 466,
+    "phase40VMPathsPerHost": 416,
+    "phase40DirectChecksPerHost": 6666,
+    "remaining": [
+      "Implement text/object/vector/rotation/List generated arrays using the new unchanged-original phase41 captures; broaden generated classes, associative arrays, interfaces, delegates and exceptions",
+      "Verify foreign differing-rank/layout/class-index collisions and static rank binding",
+      "Match original failed-restore partial state and startup reset/caller policy; cover idle three-argument/nonclass and fresh-unallocated targets",
+      "Implement foreign class heap-owner VM routing and verify code-cache lifetime, remaining reference identity and capacity behavior",
+      "Complete grid and optional modules, historical handshake cause, fresh Firestorm checks, macOS/ARM64 and final packaging"
+    ],
+    "fullParityVerified": false
+  },
+  "scriptArrayElementsPhase41": {
+    "status": "Verified bounded milestone; full parity remains incomplete",
+    "report": "build-https/script-array-elements-phase41-verification.json",
+    "reportSha256": "1c9abb94993d5f1c27011047494a4bfe6e96e9f8b228724745bfac141709f900",
+    "WindowsTests": 121,
+    "LinuxTests": 120,
+    "sourceSnapshotSha256": "6baab7eaf20b14475e87b67fc7a7bb2abd4847c9256d90cc86e80b78f34d9333",
+    "originalImportChecksPerNativeHost": 536,
+    "newVMPathsPerNativeHost": 280,
+    "fullParityVerified": false,
+    "remaining": [
+      "Implement measured foreign differing-rank casts and static caller dimension access while preserving mismatched physical lane shapes across original/native persistence",
+      "Implement ordinary class declarations, fields, constructors, methods and suspended constructor/method imports from the frozen phase42 oracle",
+      "Implement associative array source/runtime, sizing, ordering and migration from the frozen phase42 oracle, then broaden interfaces, inheritance, delegates, exceptions and remaining runtime behavior",
+      "Match original failed-restore partial global-lane state and startup reset/caller policy; cover idle three-argument/nonclass and fresh-unallocated targets",
+      "Implement foreign class heap-owner VM routing; complete remaining capacity, code-cache and reference identity behavior",
+      "Complete grid/optional modules, historical handshake cause, fresh Firestorm checks, macOS/ARM64 and final packaging/promotion"
+    ],
+    "nextOriginalOracles": {
+      "foreignRank": {
+        "path": "build-https/script-array-foreign-rank-phase42-reference/verification.json",
+        "sha256": "765d3f406189bf3ee092cc9e0978c0e58998b874062484a3818fe503addae525",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "userClasses": {
+        "path": "build-https/script-user-class-basics-phase42-reference/verification.json",
+        "sha256": "56841b21384541f6f165c24f012c3220ec924fab4fe1befc9b6242c90b6e9ae0",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "associativeArrays": {
+        "path": "build-https/script-associative-array-basics-phase42-reference/verification.json",
+        "sha256": "bd7b77207fe01845b060fe70415e7d8088db75ea18f8bf9e15c84b8792d1d1a9",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      }
+    }
+  },
+  "scriptArrayForeignRankPhase42": {
+    "status": "Verified bounded milestone; full parity remains incomplete",
+    "report": "build-https/script-array-foreign-rank-phase42-verification.json",
+    "reportSha256": "43c5b0856c78fcd86a0fe3bc4288209bd513cff5fe7fa45ded7b1ba5b320b80a",
+    "WindowsTests": 122,
+    "LinuxTests": 121,
+    "sourceSnapshotSha256": "744c47b6f585192e313104483a7cfbdd313eb2cea65899b2b7b73e8232efcbe8",
+    "originalImportChecksPerNativeHost": 560,
+    "newVMPathsPerNativeHost": 144,
+    "fullParityVerified": false,
+    "remaining": [
+      "Fix measured explicit generated-array Get/Set/Length/Index argument-before-receiver order while retaining receiver-first index syntax; verify live/internal/persistent/original paths",
+      "Implement ordinary class declarations, fields, constructors and methods, including measured direct versus computed receiver behavior across Sleep and original frame import",
+      "Implement associative arrays, then broaden interfaces, inheritance, delegates, exceptions and remaining runtime features",
+      "Verify broader cross-code class-index/table collisions, source member semantics and backend array helpers outside this measured rank corpus",
+      "Match original failed-restore partial lane state and startup reset/caller policy; cover idle three-argument/nonclass and fresh-unallocated targets",
+      "Implement foreign class heap-owner VM routing and remaining capacity/code-cache/reference identity behavior",
+      "Complete grid/optional modules, historical handshake cause, fresh Firestorm checks, macOS/ARM64 and final packaging/promotion"
+    ],
+    "nextOriginalOracles": {
+      "userClasses": {
+        "path": "build-https/script-user-class-basics-phase42-reference/verification.json",
+        "sha256": "56841b21384541f6f165c24f012c3220ec924fab4fe1befc9b6242c90b6e9ae0",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "classReceivers": {
+        "path": "build-https/script-user-class-receiver-phase43-reference/verification.json",
+        "sha256": "d8e808937c564c9fc4ea00c118b9fb7d025900675d43e6ad2dd71de57b389542",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "associativeArrays": {
+        "path": "build-https/script-associative-array-basics-phase42-reference/verification.json",
+        "sha256": "bd7b77207fe01845b060fe70415e7d8088db75ea18f8bf9e15c84b8792d1d1a9",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      }
+    }
+  },
+  "scriptArrayAccessorEvaluationPhase43": {
+    "status": "Verified bounded milestone; full parity remains incomplete",
+    "report": "build-https/script-array-accessor-evaluation-phase43-verification.json",
+    "reportSha256": "b6f36b91bf26d6874cb504889a1cc25be0b02a5655b3582e0cb4a663f906516c",
+    "WindowsTests": 125,
+    "LinuxTests": 124,
+    "sourceSnapshotSha256": "5f698ed546551d2960c9712bdc05746bc90e3b129a9126aa527607d1afcacccf",
+    "originalImportChecksPerNativeHost": 608,
+    "newVMPathsPerNativeHost": 192,
+    "fullParityVerified": false,
+    "remaining": [
+      "Merge and verify ordinary class source/runtime draft, constructors/fields/methods/initializers/this/naming and direct-versus-computed receiver behavior across Sleep; implement original class snapshot/frame import",
+      "Implement associative arrays, interfaces, inheritance, delegates, exceptions and remaining source/runtime behavior",
+      "Verify broader class-index collisions, foreign heap-owner VM routing, lowlevel backend array helper semantics and remaining capacity/code-cache/reference behavior",
+      "Match original failed-restore partial global-lane state and startup reset/caller policy; cover idle three-argument/nonclass and fresh-unallocated targets",
+      "Complete grid/optional modules, historical handshake cause, fresh Firestorm checks, macOS/ARM64 and final packaging/promotion"
+    ],
+    "nextOriginalOracles": {
+      "userClasses": {
+        "path": "build-https/script-user-class-basics-phase42-reference/verification.json",
+        "sha256": "56841b21384541f6f165c24f012c3220ec924fab4fe1befc9b6242c90b6e9ae0",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "classReceivers": {
+        "path": "build-https/script-user-class-receiver-phase43-reference/verification.json",
+        "sha256": "d8e808937c564c9fc4ea00c118b9fb7d025900675d43e6ad2dd71de57b389542",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "classNames": {
+        "path": "build-https/script-user-class-names-phase44-reference/verification.json",
+        "sha256": "e504b2a02e95eebcf205495674bdbee7fa0a7b59058054e633da4298e047358e",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "classFields": {
+        "path": "build-https/script-user-class-fields-phase44-reference/verification.json",
+        "sha256": "22ac9dca7c088374017571207d06568dd56e7160f8bc0beb20f7d2ca6f6af27f",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      },
+      "associativeArrays": {
+        "path": "build-https/script-associative-array-basics-phase42-reference/verification.json",
+        "sha256": "bd7b77207fe01845b060fe70415e7d8088db75ea18f8bf9e15c84b8792d1d1a9",
+        "nativeParityVerified": false,
+        "includedInSourceSnapshot": false
+      }
+    }
+  },
+  "scriptArrayReadRetentionPhase44": {
+    "status": "Verified bounded milestone; full parity remains incomplete",
+    "report": "build-https/script-array-read-retention-phase44-verification.json",
+    "reportSha256": "36d534bc46b18fcce4d1a0e6598b0267c5db682fb845bde3bdd57dfb65b43d49",
+    "WindowsTests": 128,
+    "LinuxTests": 127,
+    "sourceSnapshotSha256": "2f3ce2abc18c9f95f101e66e131390fa1c7d010703d8d5e82f789ea69c922a2c",
+    "originalImportChecksPerNativeHost": 644,
+    "newVMPathsPerNativeHost": 144,
+    "fullParityVerified": false,
+    "remaining": [
+      "Merge and validate ordinary class source/runtime support, then integrate validated class metadata/continuations and original factory/ctor/member receiver bindings",
+      "Implement associative arrays and associative class fields, interfaces, inheritance, delegates, exceptions and remaining source/runtime behavior",
+      "Broaden argument/reference/conversion and foreign class-index semantics, implement foreign heap-owner VM routing, and verify remaining capacity/code-cache/reference behavior",
+      "Match original failed-restore partial lane state and startup reset/caller policy; cover idle three-argument/nonclass and fresh-unallocated targets",
+      "Complete grid/optional modules, historical handshake cause, fresh Firestorm checks, macOS/ARM64 and final packaging/promotion"
+    ],
+    "nextOrdinaryArgumentProof": {
+      "path": "build-https/script-user-class-argument-push-phase45-reference/verification.json",
+      "sha256": "75988feef4f1345584c294a67d9d580c6ccad62095ed6955d00e4010d6d2e0c0",
+      "nativeParityVerified": false,
+      "includedInSourceSnapshot": false
+    }
+  },
+  "scriptOrdinaryClassesPhase46": {
+    "status": "in-progress",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-user-class-phase46-progress-verification.json",
+    "reportSha256": "8efe839b99cf699f1a7405af467731f7587a72b0ddc8dd4294d8639238668a3f",
+    "classPathsPassedPerHost": 264,
+    "classPathsRequiredPerHost": 272,
+    "remaining": [
+      "8 associative-field class paths per host",
+      "Source/runtime associative arrays, native persistence and native mixed cycle collection",
+      "Linux derived malformed-frame tests",
+      "Wider ordinary class language and full platform/application parity"
+    ],
+    "verificationBoundary": "Existing broad regression passed 128 Windows/127 Linux before this adapter. Post-adapter Linux broad regression is still running; Windows post-adapter broad suite pending.",
+    "supersededBy": "scriptAssociativeArraysPhase47"
+  },
+  "scriptAssociativeArraysPhase47": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-associative-phase47-verification.json",
+    "reportSha256": "bb49fe2d31af5d988064462fd4e6b8bc7e7d36d0136c55c2bd8e96c702c93e7b",
+    "sourceSnapshotSha256": "2c25db529a24d99502c6af3f0206ba279e6884aca29e2e0916ee82f3d34a4f50",
+    "windowsSelectedTests": 142,
+    "linuxSelectedTests": 141,
+    "classPathsPerHost": 272,
+    "associativePathsPerHost": 80,
+    "totalVmPathsPerHost": 352,
+    "legacyCodecControls": 102,
+    "resolved": [
+      "Historical phase46 eight associative-field paths now pass; no skips",
+      "Source associative defaults, indexing, removal, enumeration and aliases for measured fixtures",
+      "CP24/native-original persistence and mixed reference collection for measured controls"
+    ],
+    "remaining": [
+      "Measured associative receiver/key/RHS timing differences: isolated phase48 fix/48-path tests pending native verification",
+      "Measured Int32 comparator nontransitivity and deletion/reinsertion lookup topology: isolated actual .NET tree/schema25 draft pending native verification",
+      "Measured null-cast source differences: isolated phase49 fix/48-path+compile-control tests pending native verification",
+      "Known native persistent receive quota gap: own70 wrongly accepted at receiving limit69; correction pending",
+      "Strong VM ownership/finalizer routing and natural GC timing remain unproven",
+      "Wider class language including method overloads, inheritance, interfaces, delegates and exception language remain incomplete",
+      "Broader simulator, grid, optional-module and compatibility parity remains unproven",
+      "macOS/ARM64 and new full viewer/application validation pending"
+    ],
+    "supersededBy": "scriptAssociativeArraysPhase51"
+  },
+  "scriptAssociativeArraysPhase51": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-associative-phase51-verification.json",
+    "reportSha256": "9c5e168dee5890ca38e02d6fb1a65afecfd4bf8156c5dae12a91503dfb0bb196",
+    "windowsSelectedTests": 150,
+    "linuxSelectedTests": 149,
+    "totalVmPathsPerHost": 512,
+    "remaining": [
+      "Ordinary method overload candidate has four original suspended class-parameter imports still failing; isolated fix pending integration and verification",
+      "Inheritance, virtual dispatch and base-constructor continuation support pending integration and verification",
+      "Interfaces, delegates, exception language and wider scripting parity incomplete",
+      "Strong VM ownership/finalizer routing and natural GC timing unproven",
+      "Remaining simulator, networking/login handshake, grid and optional-module parity requires acceptance evidence",
+      "macOS/ARM64 and updated full viewer/application verification pending"
+    ]
+  },
+  "scriptClassOverloadsPhase52": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-class-overloads-phase52-verification.json",
+    "reportSha256": "f8f2e117515bea8f79abd8329df3a9a72d290564fd790a32c58be32a47b05ef6",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "sourceVmPathsPerHost": 560,
+    "overloadPathsPerHost": 48,
+    "validClassParameterImportsPerHost": 4,
+    "malformedRejectionsPerHost": 20,
+    "remaining": [
+      "Inheritance and virtual/synthetic constructor continuations not yet integrated",
+      "Wider inherited overload and layout original evidence pending",
+      "Interfaces, delegates, exception language and full scripting behavior incomplete",
+      "Simulator, grid, optional modules and application parity not fully demonstrated",
+      "macOS and ARM64 verification pending"
+    ],
+    "inheritanceBaselineVerifiedBy": "scriptClassInheritancePhase53"
+  },
+  "scriptClassInheritancePhase53": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-class-inheritance-phase53-verification.json",
+    "reportSha256": "08964d5c2c0dc445c8f497bb455367f5e9766b5043e22e590732470d83faf874",
+    "windowsSelectedTests": 158,
+    "linuxSelectedTests": 157,
+    "focusedTestsPerHost": 39,
+    "vmPathsPerHost": 632,
+    "sourceSnapshotSha256": "5f0091ecfee9efd1d455a4e37a7321eab475abc2c85748b3126bad9e8373eae7",
+    "remaining": [
+      "Original virtual calls with explicit arguments/local/computed receivers: isolated extension26/32 Linux paths; six original explicit argument imports pending source-vs-CLR signature correction",
+      "Abstract method execution/source context support prepared but unverified",
+      "Interface native values, caches, casts, method tables and execution not implemented; original phase54/55 evidence frozen",
+      "Raw delegate tag18 decoder prepared but unbuilt; native callable delegates not implemented",
+      "Wider inheritance/access/constructor/overload matrices and original receiver-rebind timing remain unproven",
+      "Foreign VM ownership/finalizer routing, natural GC timing, wider exception/generic/static language parity incomplete",
+      "Simulator, login handshake, grid and optional-module full parity and current full viewer acceptance not demonstrated",
+      "macOS and ARM64 verification pending"
+    ],
+    "virtualReceiverFollowupVerifiedBy": "scriptVirtualReceiversPhase54"
+  },
+  "scriptVirtualReceiversPhase54": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-class-virtual-phase54-verification.json",
+    "reportSha256": "c142a897191cab693104eee272a90a6ae68b3d8010d9f163ddbaf84886e316a9",
+    "focusedTestsPerHost": 41,
+    "vmPathsPerHost": 664,
+    "sourceSnapshotSha256": "4cf7e1b0a21d4f892e35cf44da1ab9fac97c70314456f8ceac0ea732a5b5161d",
+    "remaining": [
+      "Original virtual producer shapes beyond measured globals/locals and retained global helper calls: direct/multiple/reference arguments, member producers and nested suspension remain unproven",
+      "Abstract methods/public context combined draft ready but unbuilt",
+      "Native interfaces, eager caches, casts and delegate execution incomplete; original evidence available",
+      "Raw delegate snapshot DTO/decoder draft ready but unbuilt",
+      "Wider class/access/generic/exception language, foreign VM ownership/finalizer behavior and natural GC timing incomplete",
+      "Full simulator/grid/optional-module parity and current full application acceptance incomplete",
+      "macOS and ARM64 verification pending"
+    ],
+    "abstractAndRawDelegateFollowupVerifiedBy": "scriptAbstractRawDelegatesPhase56"
+  },
+  "scriptAbstractRawDelegatesPhase56": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port\\build-https\\script-abstract-delegates-phase56-verification.json",
+    "reportSha256": "deb18820ec8e5662471d715e69563201e8120797bf85f35e354e25119dc45c04",
+    "windowsSelectedTests": 163,
+    "linuxSelectedTests": 162,
+    "sourceVmPathsPerHost": 672,
+    "rawCapturedGraphsPerHost": 24,
+    "sourceSnapshotSha256": "f7426e19f54f796a702dcaa637945af9146c66e5661ca03fa1e0f209c859cb7f",
+    "remaining": [
+      "Native interface value/cache/GC/codec27 and source syntax/cast/dispatch implementation remain isolated unbuilt drafts",
+      "Original interface table/delegate projection and interface Invoke frame adapter require combined verification",
+      "Deferred parameter interface recaching must run on actual restored entry, not migration admission; scheduler wiring pending with phase60 original oracle",
+      "Native callable delegates beyond measured interface-target use incomplete; raw delegate DTO decoding does not execute code",
+      "Wider class/inheritance/access/generic/exception language and source producer matrices incomplete",
+      "Foreign VM ownership/finalizer routing and natural GC timing not demonstrated",
+      "Full simulator/grid/optional-module parity and current viewer/application acceptance incomplete",
+      "macOS and ARM64 verification pending"
+    ],
+    "interfacesFollowupVerifiedBy": "scriptInterfacesPhase67"
+  },
+  "scriptInterfacesPhase67": {
+    "status": "verified-bounded-milestone",
+    "applicationParityVerified": false,
+    "report": "native-port/build-https/script-interfaces-phase67-verification.json",
+    "reportSha256": "44bb8f549e7daf4e1b3ecaeae706dd60230f8f33aa4946dcdbe18efb3fb58128",
+    "windowsSelectedTests": 169,
+    "linuxSelectedTests": 168,
+    "focusedTargetsIncludedPerHost": 50,
+    "deduplicatedSourceVmPathInventoryPerHost": 988,
+    "inventoryQualification": "Inherits the prior reported 672 paths, adds 316 unique measured paths, excludes 8 repeated abstract paths and excludes admission/projection/raw/fresh-import checks; native hosts are not summed.",
+    "interfaceSourceVmPathsPerHost": 256,
+    "deferredParameterVmTerminalsPerHost": 36,
+    "expectedMarkerPersistenceFailuresPerHost": 4,
+    "classVirtualAliasVmPathsPerHost": 32,
+    "nativeCheckpointMaximumVersion": 27,
+    "nativeValueVariants": 28,
+    "sourceSnapshotSha256": "0af816c2187074b732f4b21b6baa119033f7bec3b6ab4c185d9203577b4f4e67",
+    "resolved": [
+      "Measured native interface source syntax, erased delegate-table values, eager class caches, casts and dispatch are integrated and verified.",
+      "Internal and persistent checkpoint27 graphs, source-bound original projection, deferred parameter recaching and exact source resume faults are verified for the measured cases.",
+      "Typed interface local declarations, interface call-edge admission, load-versus-wake receiver timing and interface values in lists were corrected.",
+      "Failed checkpoint cleanup is retained; stable linear weak-registry compaction removes the observed quadratic large-queue slowdown."
+    ],
+    "remaining": [
+      "macOS build/runtime verification",
+      "General delegate execution and complete delegate parity",
+      "Wider interface Invoke producer shapes beyond the integrated measured subset; isolated phase68 drafts are unintegrated and native-unverified",
+      "Remaining script language and runtime 1:1 parity",
+      "Strong VM/code-owner lifetime, cross-VM routing and complete graph ownership/GC parity",
+      "Complete simulator/region/grid feature parity and application acceptance",
+      "Current packaged preview and real viewer end-to-end checks, including correct grid selection"
+    ]
+  },
+  "cliHomeProvisioningPhase69": {
+    "status": "Verified bounded CLI home initialization on Windows and Linux",
+    "verification": "build-https/cli-home-phase69-verification.json",
+    "verificationSha256": "eb631049bebcd4866ddd57e330280259826640913f6b0cf192eaa3ff37147be7",
+    "originalProvisioningObservationsPerHost": 8064,
+    "connectedLoginPersistenceObservationsPerHost": 272,
+    "scope": "Fresh official CLI account creation through configured persistent default-region services; original ordering and existing account homes preserved. Null-provider separate CLI has no shared default region. No repair of preserved preview accounts.",
+    "fullParityVerified": false
+  },
+  "futurePreviewGridMetadataPhase70": {
+    "status": "Integrated shared template; actual discovery passed on disposable Windows and Linux native instances",
+    "template": "tools/preview/preview.ini.template",
+    "templateSha256": "4f98d18b3ed9951a1eea704ba1aaaac8b08b74ec4553791787ed43ff7001f871",
+    "scope": "Fresh future-package configurations only; existing preview packages and data unchanged; Firestorm label verification pending.",
+    "evidence": [
+      "build-https/preview-grid-metadata-phase70-draft/discovery-results.json",
+      "build-https/preview-grid-metadata-phase70-draft/linux-discovery-results.json"
+    ]
+  },
+  "scriptInterfaceProducersPhase71": {
+    "status": "Verified on Windows and Linux after correcting interface postfix parsing",
+    "runtimeSha256": "078e40bf1ab22d2f6472e17f7f2e0973b23e4f9ce84fe42da2e166fcd1ca2d3f",
+    "kit": "build-https/script-interface-producers-integration-phase71-kit",
+    "healthyAdmissionsPerHost": 8,
+    "sourceGuardRejectionsPerHost": 22,
+    "originalFreshImportsPerHost": 8,
+    "includedInVerifiedPathInventory": true,
+    "fullParityVerified": false,
+    "verification": "build-https/script-interface-producers-phase71-verification.json",
+    "verificationSha256": "48166729fd07e07746ea5cbf8b2fe67916007cd95f8094e99b57e40fdef0e86e",
+    "focusedSuitesPassedPerHost": 51,
+    "newVmPathsPerHost": 32,
+    "verifiedUniqueVmPathsPerHost": 1020
+  },
+  "generalDelegatesPhase75": {
+    "status": "Promoted measured implementation passes active Windows/Linux sixty-test and application build/help gates; broader delegate parity remains incomplete",
+    "originalProof": "build-https/script-general-delegate-phase72-draft/verification.json",
+    "aliasProof": "build-https/script-general-delegate-alias-phase73-reference/verification.json",
+    "remaining": [
+      "Strong stable script-instance ownership and cycle collection",
+      "Separate nominal delegate declaration metadata and actual CLR signature identity",
+      "Selective schema28/tag29 codec and trusted receiving-instance binding",
+      "Global-function delegate assignment, invocation and sleep continuation",
+      "Measured alias/rejection/foreign-instance behavior and both-host verification",
+      "Run actual VM exported-delegate retention and cycle reclamation on both hosts; MSVC compile-only is not execution proof",
+      "Compare candidate legacy checkpoint output byte-for-byte against ten frozen predelegate goldens",
+      "Pass required argument side-effect, suspended argument, null, and wake receiver replacement cases",
+      "Implement foreign-owner invocation against target VM state; direct no-Sleep original calls succeed, native dispatch currently rejects",
+      "Establish foreign suspension, scheduling, concurrency, and lifecycle behavior separately from direct idle calls",
+      "Match caller-program xmrTypeName alias lookup and exact delegate List.Size rejection while retaining ObjectSize semantics"
+    ],
+    "fullParityVerified": false,
+    "additionalEvidence": {
+      "legacyCodecGoldens": {
+        "path": "build-https/script-general-delegate-codec-baseline-phase80/verification.json",
+        "sha256": "cea10698cfa4583763e359b0ef8382cad7f775d4a463c815d0bb67690537d1dc"
+      },
+      "directForeignOriginal": {
+        "path": "build-https/script-general-delegate-direct-foreign-phase81-reference/verification.json",
+        "sha256": "f206342bf5f0ffcfa264dad202c9bdc0512bbec8039ac91658f22124948b239f"
+      }
+    },
+    "phase90Evidence": {
+      "windowsSixGates": {
+        "path": "build-https/script-general-delegate-phase75-draft/windows-phase90-status.json",
+        "sha256": "fdf3d86dcde3f4de5e857ad7d0ae3fef9693154db818f143556efe80a55c3f87"
+      },
+      "diagnosticIsolation": {
+        "path": "build-https/script-state-inspection-isolation-phase90-draft/verification.json",
+        "sha256": "b48880dea62ea7f45aa9f7fae97897458460999f2cb77385d729cee179caf8f4"
+      },
+      "freshOutcomeAudit": {
+        "path": "build-https/script-state-inspection-isolation-phase90-draft/fresh-outcome-audit.json",
+        "sha256": "5fd20c74002d8ffad4dd500c92b60f6a026b3888ce5492b01392892d1fed34a6"
+      }
+    },
+    "integratedIntoActiveSources": true,
+    "promotionVerification": {
+      "path": "build-https/script-general-delegate-promotion-phase93-draft/promotion-verification.json",
+      "sha256": "5abdd456fe7a3f47e2dfcc0ec287a127d7ba4dd4f3ef4af8b8396da9ccfaa6ab"
+    },
+    "firstResumeAuditResolved": {
+      "path": "build-https/script-general-delegate-first-resume-independent-phase92-audit/audit.json",
+      "sha256": "8734cccc03d258ed1a1271d14774ba16aef05efeaee4e763586e046c4d5b4939",
+      "scope": "First imported resume only; later diagnostic retries are separate observations"
+    },
+    "activeVerification": {
+      "path": "build-https/script-general-delegate-promotion-phase93-draft/active-verification.json",
+      "sha256": "675467d07e9da64de08bb38d445acc535a86a41631ac023b90c712a77c0bf998"
+    }
+  },
+  "preview4PackagingPhase74": {
+    "status": "Packaged and independently validated Windows/Linux candidate; fresh Firestorm acceptance pending",
+    "release": "build-preview-release/20261127-preview4",
+    "verificationSha256": "a7e7147894c530f55c9e2990caa9b3bfb59c47f75bea9bb07ff8d3a2750a12c7",
+    "validationSha256": "b26457de952570f167a195b9d241759aa78097650b21078378d736916097a08b",
+    "installedChecksPerPlatform": 16,
+    "loginCyclesPerAccountPerPlatform": 25,
+    "endpointRecoveryCyclesPerAccountPerPlatform": 3,
+    "launcherCleanRestartVerified": [
+      "Windows",
+      "LinuxDocker"
+    ],
+    "previewAccepted": false,
+    "fullParityVerified": false,
+    "testBuildModified": false,
+    "preservedPreview3StillLive": true,
+    "launcherTestPortFix": "Reserve/check both TCP and UDP loopback availability, with Windows exclusive socket checks; no shipped launcher behavior changed."
+  },
+  "preview5PackagingPhase96": {
+    "status": "Packaged and protocol/launcher/archive verified; fresh Firestorm pending",
+    "release": "build-preview-release/20261127-preview5",
+    "verificationSha256": "7425608ec4c83c473ece9b87c2dec0fb9dc484e46a076c791a98156e60e0468b",
+    "previewAccepted": false,
+    "fullParityVerified": false,
+    "testBuildModified": false
+  },
+  "isolatedDelegateProducerPhase98": {
+    "status": "Prior bf2 active66 baseline retained as historical verification; current46ba host source promoted, active71 rebuilds pending",
+    "activeRuntimeSha256": "46ba2ade98da5dad6ea4a97309b9a6e8d9ea165167953994e5bc70758e191e25",
+    "combined97RuntimeSha256": "c4f49dd083eabc0e00466b32e39df76d17f200d5b081f5993e5b3ffc9877711c",
+    "next98RuntimeSha256": "bf2f5efdb2abf4a0f1a8013fae44d0363dd75e9ba29785e7211060f9840c78fe",
+    "independentLinuxReview": {
+      "path": "build-https/script-general-delegate-combined-phase97-draft/independent-linux-review.json",
+      "sha256": "1bb5e7ea650f370c5a7544933b653acb70942c554244c870b20891799031b1c0"
+    },
+    "linuxCombined97": {
+      "existingTargetsPassed": 9,
+      "producerRoutesPassed": 32,
+      "malformedImportRejectionsPassed": 56,
+      "splitParameterWakeFaultRoutesPassed": 4,
+      "executionHost": "Linux; original Windows and Linux fixture sets"
+    },
+    "nativePhase98Verified": true,
+    "windowsCombinedProducerVerified": false,
+    "activePromoted": true,
+    "uniqueParityCountIncrement": null,
+    "preview5Changed": false,
+    "fullParityVerified": false,
+    "remaining": [
+      "Combine and verify branch-assignment handling with corrected named-delegate prefix traversal; preserve previously admitted unrelated assignments",
+      "Implement16 measured broader-signature original imports with typed source/YOBJ/heap/owner proofs",
+      "Retain all80 malformed-import and atomic-owner controls plus new regression controls",
+      "Continue dynamic branches, foreign-owner scheduling, fresh viewer/macOS acceptance and all remaining language/simulator/grid/module parity"
+    ],
+    "linuxFinal98": {
+      "passed": true,
+      "broaderRegressionTargets": 60,
+      "applicationHelpPassed": true,
+      "receiverWakeRoutes": 32,
+      "receiverFirstFreshProofs": 8,
+      "evidence": "build-linux-preview/evidence/script-general-delegate-receivers-phase98/results.json",
+      "evidenceSha256": "405b681585452781f31bad2f7f9bf0cdfc6dc9f41fb0d81dca65aa5632e5b5e5"
+    },
+    "windowsFinal98Focused": {
+      "passed": true,
+      "evidence": "build-https/script-general-delegate-windows-candidate-phase98-plan/focused-verification.json",
+      "evidenceSha256": "cf76e3d6dae2327370be2fc4c505a3596d29a7b36ebf7c0a8b84c395e60285e5",
+      "broaderRegressionPending": false
+    },
+    "promotionCandidate": {
+      "manifest": "build-https/script-general-delegate-combined-phase97-draft/promotion-v2-manifest.json",
+      "sha256": "98ede306af28bee091b0bd5901dadc9d43c7f0c76af4ce836757a13f5aba3c71",
+      "files": 614,
+      "existingReplacements": 6,
+      "newFiles": 608,
+      "applied": true
+    },
+    "focusedPhase98VerifiedBothHosts": true,
+    "activeBuildsPending": false,
+    "promotionAppliedEvidence": {
+      "path": "build-https/script-general-delegate-combined-phase97-draft/promotion-v2-applied.json",
+      "sha256": "898b6a9c4510e017b7a5c9a7ba9cfc0b895cdfd4ac4adc4a70151426363c6136",
+      "all614ActiveBytesVerified": true,
+      "all6BackupPreimagesVerified": true
+    },
+    "windowsFinal98Broader": {
+      "priorTargetsPassed": 51,
+      "applicationHelpPassed": true,
+      "evidence": "build-https/script-general-delegate-windows-candidate-phase98-plan/windows-candidate-verification.json",
+      "sha256": "b4ab984f92b65cd70793d0114571ae0b35012b054f5d4f9a86d87b2eab3d9722"
+    },
+    "fieldBaseVerifiedBothHosts": {
+      "routesPerHost": 24,
+      "firstFreshProofsPerHost": 6
+    },
+    "activeWindowsVerification": {
+      "path": "build-https/script-general-delegate-producers-active-phase102-windows/verification.json",
+      "sha256": "d579ea40e79cb6c2f82dbd79cb6f0bd5a6e104385a458b4634840aa34e112030",
+      "selectedTestsPassed": 66,
+      "applicationSha256": "8e3d5ed1de7aa25435a87df5269d079e4d80b7624441d786bf9276d43fef44d1",
+      "coreSha256": "560103656150604d17f318da39f6374c0219cc67a1fbcdfef3372247af37c89e",
+      "defaultCheckedInFixtures": true
+    },
+    "activeBuildHandles": {},
+    "completedActiveBuildHandles": {
+      "Windows": 5490,
+      "Linux": 76521
+    },
+    "activeVerifiedBothHosts": true,
+    "activeVerification": {
+      "path": "build-https/script-general-delegate-combined-phase97-draft/active-dual-verification.json",
+      "sha256": "730e39a25e4b7cd562656a78128e350fea15c09bf7fe795dc943debb420e4cd5"
+    },
+    "nextIsolatedCandidate": {
+      "runtime": "build-https/script-general-delegate-branch-declaration-phase106-draft/lsl_runtime.cpp",
+      "sha256": "c386c93d9dc5b3e61c7ddb6b7455a73b86470c0dfe684a5a55ce403c968e6b6a",
+      "status": "c386 terminal red on Windows/Linux: existing66/app pass; four branch and two argument-suspension original imports reject",
+      "requiredExecutions": "66 CTests + four additional drivers + app help =71",
+      "requiredMalformedRejects": 80,
+      "promotionReady": false,
+      "completedHandles": {
+        "Windows": 74009,
+        "Linux": 24151
+      },
+      "evidence": {
+        "build-https/script-general-delegate-combined-phase107-windows/verification.json": "536a0f224cde632bd7a5240554bd8026c5531020504ddc65c19e3ca1d2a1474a",
+        "build-linux-preview/evidence/script-general-delegate-suspension-phase106/verification.json": "392cdfc73eb69de2f0a00d6cbb3af67be77bec0e606bd52dba135b1e122a0356"
+      }
+    },
+    "signatureGap": {
+      "referenceCases": 8,
+      "originalCaptures": 16,
+      "nativePathsPassedLinux": 48,
+      "nativePathsRequiredLinux": 48,
+      "originalImportsPassed": 0,
+      "originalImportsRequired": 16,
+      "firstFreshProofsPassed": 16,
+      "referenceIdentityClaims": false,
+      "evidence": "build-https/script-general-delegate-signature-comparison-phase108-audit/verification.json",
+      "sha256": "564b02f7364bd82cdeb12863cdb68ccce06769fd2e44f41afae9bf395fc4d2ef",
+      "comparisonErrorsCorrectedInSeparateRevision": true,
+      "runtimeEditsFromComparisonAudit": false
+    }
+  },
+  "nativeCppReadabilityAudit": {
+    "path": "build-https/native-cpp-readability-phase108-audit/audit.json",
+    "sha256": "13e82fb5dd76f776ad3022b46fa5ac23da63361d8e7033a6d9093966eeea8a41",
+    "rootVerificationSha256": "140397b3f9b6b04130a2a3e88c35b4b45febe8c73dbcdc197ca9a2f2cf4ae4e8",
+    "files": 1660,
+    "allCppAndHeadersCanonical": true,
+    "dataIncludesWithStyleDeviations": [
+      "src/config_http_linux_x500_oids.inc",
+      "src/dotnet_regex_case_data.inc",
+      "src/dotnet_regex_category_data.inc",
+      "src/dotnet_regex_parser_resources.inc",
+      "src/dotnet_regex_property_data.inc",
+      "src/lludp_schema.inc",
+      "src/uuid_gatherer_skip.inc"
+    ],
+    "activeFilesReformatted": false,
+    "incrementalPromotionCheck": {
+      "path": "build-https/script-general-delegate-branch-prefix-phase115-promotion/readability-verification.json",
+      "sha256": "b53d16bc303edc555a2bb520cd64c77711fcb27dd2d26c763a9b69bd5b1c5bb9",
+      "all8ChangedOrAddedCppIncludesCanonical": true,
+      "sourceFilesModifiedByAudit": false
+    },
+    "typedPromotionIncrementalCheck": {
+      "path": "build-https/script-general-delegate-typed-promotion-phase130-draft/readable-format-verification.json",
+      "sha256": "b0f1118d9cb9e5d7c1a71c44da91ce39fa9ab47ed52259ce6de42a707945cf54",
+      "authoredCppIncludesChecked": 10,
+      "allCanonical": true,
+      "originalReferenceBytesPreserved": true
+    }
+  },
+  "delegateBranchPrefixPhase115": {
+    "status": "Historical verified46ba/71 baseline; current5164 typed source promotion awaiting normal78 verification",
+    "runtimeSha256": "46ba2ade98da5dad6ea4a97309b9a6e8d9ea165167953994e5bc70758e191e25",
+    "headerSha256": "ed898a851c3b02177c9a6ef3a508c582042c76ec66be2431045e6ce7654d765a",
+    "cmakeSha256": "3914e81bc3c6a79a73357057a1d557d22e1f33ff55c901b358ffbeb05dfc6bf1",
+    "manifestSha256": "ff5f0bd927125456bfa6a10afc80352b067ad4ec144fc00b75fc70742eeaeec0",
+    "appliedEvidence": {
+      "path": "build-https/script-general-delegate-branch-prefix-phase115-promotion/applied.json",
+      "sha256": "02b36c3ba476ec7caf929de05d69c96ec8d2f076e4a640a44cf282035f8beb69"
+    },
+    "all513ActiveBytesAnd2BackupsVerified": true,
+    "candidateExecutionsPassedPerHost": 72,
+    "newMalformedRejectionsPerHost": 96,
+    "prefixCompatibilityRoutesPerHost": 16,
+    "canonicalLinuxSyncPending": false,
+    "typedWorkUsesImmutableSourceSnapshot": true,
+    "preview5Modified": false,
+    "testBuildModified": false,
+    "freshFirestormVerified": false,
+    "macOSVerified": false,
+    "fullParityVerified": false,
+    "activeVerifiedBothHosts": true,
+    "activeBuildsPending": true,
+    "completedActiveBuildHandles": {
+      "Windows": 44670,
+      "Linux": 62706
+    },
+    "activeVerification": {
+      "path": "build-https/script-general-delegate-branch-prefix-phase115-promotion/active-verification.json",
+      "sha256": "b231d3572f0825387f2771c535effb9651a4df11da1f689e3be6e7c01cddc6d0"
+    },
+    "currentRuntimeSha256": "5164bbfabe8b36d1d99de14df76f8253d56bc80458782f8bd414ed8389192f12"
+  },
+  "delegateTypedImportCurrentWork": {
+    "status": "Promoted callback/void source verified by normal Windows/Linux82 tests and actual app build/help",
+    "runtimeSha256": "eb62aeb3d7a99d52c5afdcf346ca8e8e91aea5ec8bc13d758fc2e40e70b8a57f",
+    "referenceSignatures": 8,
+    "requiredTypedOriginalImports": 16,
+    "requiredMalformedRejects": 200,
+    "additionalKeyPrefixRoutes": 24,
+    "additionalFirstBodyRoutes": 8,
+    "additionalHeaderRejects": 10,
+    "fullParityVerified": false,
+    "integratedSourceDraft": {
+      "path": "build-https/script-general-delegate-typed-producers-phase138-draft/lsl_runtime.cpp",
+      "sha256": "eb62aeb3d7a99d52c5afdcf346ca8e8e91aea5ec8bc13d758fc2e40e70b8a57f",
+      "runtimeExecuted": true,
+      "promotionReady": true,
+      "alreadyPromoted": true
+    },
+    "completedFullRegressionHandle": 5175,
+    "encodedWireDefect": {
+      "evidence": "build-https/script-general-delegate-typed-phase125-independent-review/wire-reproduction-verification.json",
+      "sha256": "339e09254cabbf6bebd96d56d67503e001633a0f0a5507db0321909ed24567f5",
+      "healthyOriginalImports": 2,
+      "wireMutantsDecoded": 2,
+      "malformedImportsAdmitted": 2,
+      "originalDotnetBoundary": "Emit/CreateDelegate succeeds; invocation raises InvalidProgramException on Windows/Linux; full original ScriptObjCode constructor untested",
+      "correctionScope": "New typed helper canonical integer/load operand grammar; preserve existing integer fallback and valid physical-local mappings"
+    },
+    "promotionReady": true,
+    "mandatoryGateSelection": "Normal active 78 CTests and actual application build/help per host; checked-in fixtures, no remaps",
+    "activeSourcePromoted": true,
+    "activeVerifiedBothHosts": true,
+    "activeWindowsBuildHandle": 31625,
+    "canonicalLinuxSyncPending": false,
+    "candidateVerifiedBothHosts": {
+      "mandatoryExecutionsPerHost": 83,
+      "windows": {
+        "path": "build-https/script-general-delegate-producer-admission-phase146-windows/combined-verification.json",
+        "sha256": "a5b88c0dfd9504e0ae07675ccfe0cff77e94941f752d313e3947bd29dd529109"
+      },
+      "linux": {
+        "path": "build-linux-preview/evidence/script-general-delegate-producers-phase147-combined/verification.json",
+        "sha256": "2c8edf742648a3b38441fdd06a412d778b956747cff8b9c09c2d90c1e9be1df0"
+      },
+      "fullParityVerified": false
+    },
+    "sourcePromotion": {
+      "manifest": "build-https/script-general-delegate-producer-integration-phase147-v2-staging/payload-manifest.json",
+      "manifestSha256": "1c36284a31cd10a9404319922ae6537b26f899bc28056f5e0c959bb3e4bfcc7e",
+      "appliedEvidence": "build-https/script-general-delegate-producer-integration-phase147-v2-staging/applied.json",
+      "appliedSha256": "a9dab61dc5ecd56772db56f9dd17d0af6e7468705b84ba0da57f9ea97d8523dc",
+      "filesApplied": 458,
+      "guardedExistingReplacements": 2,
+      "absentAdditions": 456,
+      "all458ActiveBytesAnd2BackupsVerified": true
+    },
+    "normalActiveVerificationSelection": {
+      "path": "build-https/script-general-delegate-producer-integration-phase147-v2-staging/active-selection.json",
+      "testCount": 82,
+      "applicationHelpAlsoRequired": true,
+      "fixtureRemapsPermitted": false
+    },
+    "nextProducerCandidate": {
+      "path": "build-https/script-general-delegate-typed-producers-phase138-draft/",
+      "runtimeSha256": "eb62aeb3d7a99d52c5afdcf346ca8e8e91aea5ec8bc13d758fc2e40e70b8a57f",
+      "manifestSha256": "344168a14753a0797be7bc6cf6ecbf2c6ad34113b8175e58f653bc945821d40b",
+      "status": "Promoted and verified in normal active Windows/Linux82+app builds",
+      "scope": "Implicit void declarations and original float-field, computed-vector and global-void callback imports; list-parameter behavior retained",
+      "priorPhase136LocalIndexingBlocker": "Legacy proof helpers interpreted numeric physical local indices as logical IDs. Corrected typed paths validate mapping and Instance role before private logical-load normalization. Prior candidate preserved, not promoted.",
+      "clangFormatPassed": true,
+      "promoted": true,
+      "runtimeValidationPassed": true,
+      "validationProgress": {
+        "proofs": {
+          "windowsMain": {
+            "path": "build-https/script-general-delegate-typed-producers-phase142-windows/verification.json",
+            "sha256": "2d0512654a029edd9debba1c06005d7973d6b680500e5413714abf32830a4164"
+          },
+          "windowsLayout": {
+            "path": "build-https/script-general-delegate-local-layout-phase143-windows/verification.json",
+            "sha256": "cdec8df5d4c5ded78cdb8186f1c632603caa64ed9d7afe833a800593a995fe6c"
+          },
+          "linuxMain": {
+            "path": "build-linux-preview/evidence/script-general-delegate-producers-phase140/results.json",
+            "sha256": "b40a81b9c8ea1f9ad65cf605186301272cba0773d35ff5ab91fd145a3cb0b5a0"
+          },
+          "integrationPlan": {
+            "path": "build-https/script-general-delegate-producer-integration-phase145-plan/plan-v4.json",
+            "sha256": "3273798d0b7c413e2d4bf585b095d47b8e53d29ef35072535f16c3c862a237ce"
+          }
+        },
+        "specifiedFunctionalSuitesPassedBothHosts": true,
+        "candidateAcceptancePassed": true,
+        "remainingGate": "Bounded integration checks complete; full feature parity remains separately incomplete",
+        "runtimeChangeRequiredByObserverFailure": false,
+        "noActivePromotionApplied": false,
+        "encodedLayoutChecksPerHost": {
+          "healthy": 4,
+          "validReordered": 10,
+          "rejected": 14
+        },
+        "countsAreSuiteExecutionsNotDeduplicatedUniquePaths": true
+      }
+    },
+    "currentCMakeSha256": "63d7d1953b3400fdfa22b8218e65cdfe847bcb7ac1aeedcfc8aa91b0f72d80af",
+    "activeLinuxBuildHandle": 10533,
+    "activeBuildsRunning": false,
+    "normalActiveVerification": {
+      "windows": {
+        "path": "build-https/script-general-delegate-producer-active-phase148-windows/verification.json",
+        "sha256": "b4f865a902961586e63bb98f4d2ed2044cf5602b0ac9bc55f4d9d31f338dddc5",
+        "applicationSha256": "224c48ed450966b8c250c740522db93fa3bcbdb558b1a5989320fc4160646340",
+        "coreSha256": "df6fbe1c10c9e2e20dee28ea76b01f578c6482ab4723fb56c8d3d321f4164f4f"
+      },
+      "linux": {
+        "path": "build-linux-preview/evidence/script-general-delegate-active-phase148/verification.json",
+        "sha256": "032fabd77caada4e97d87dedb4a9a7f366a1f496ebeac3b6b60b1cd2f088d390",
+        "applicationSha256": "310e8d52c47424d1a9fa4ce9da8ea9bee45fca2f1ca405151b989cc2b4ca1339",
+        "coreSha256": "e3f6ca74fff5807af685d8e244351b2facba79a5976c2adc19d276f69dcf6c63"
+      }
+    },
+    "independentActiveVerification": {
+      "path": "build-https/script-general-delegate-producer-integration-phase147-v2-staging/active-verification.json",
+      "sha256": "652ec7820b00c015c6f906bcfc7a331ff5161ae6a17b4abec18b148aeb035b9a"
+    }
+  },
+  "preview6PackagingCurrentWork": {
+    "status": "Packaged and independently verified on Windows/Linux; fresh Firestorm acceptance pending",
+    "release": "20261127-preview6",
+    "sourceRuntimeSha256": "5164bbfabe8b36d1d99de14df76f8253d56bc80458782f8bd414ed8389192f12",
+    "windowsExecutableSha256": "30d1cc74e8b02e5769992024769e62c097dd813a57c7164990dea721d897ca80",
+    "linuxExecutableSha256": "fe33e034a3d1b668b4ec9c8825873ab1531d46e65a72f6c7c0b2510c257c7c5f",
+    "independentProofs": {
+      "install-verification.json": {
+        "path": "build-https/preview6-independent-review-phase142/install-verification.json",
+        "sha256": "944198dcf46f011e8a1791d35df98721c7ed1c363b5dda98d1bf3d20adc1aaf1"
+      },
+      "docker-verification.json": {
+        "path": "build-https/preview6-independent-review-phase142/docker-verification.json",
+        "sha256": "9e215f9836b218fc5452a68a4e12de43a7a3342fcaec147cb34866c6a2e0c897"
+      },
+      "installed-protocol-verification.json": {
+        "path": "build-https/preview6-independent-review-phase142/installed-protocol-verification.json",
+        "sha256": "f045ee75b9458a6c0ad9a92c13297ae1700c057e6e6030ba76fe436d2337cee7"
+      }
+    },
+    "freshFirestormVerified": false,
+    "previewAccepted": false,
+    "fullParityVerified": false,
+    "macOSVerified": false,
+    "historicalHandshakeCauseConfirmed": false,
+    "protectedInstallation": "G:/GitHub/SecondLife/TestBuild",
+    "verificationSha256": "b4c7c78c28404fd0fac3f3e5aac9fd371fe36656d355dfe82430df422615cbe3",
+    "archivesFrozen": true,
+    "shippedLauncherBootstrapAndCleanRestartVerified": true,
+    "independentArchiveVerification": {
+      "path": "build-https/preview6-independent-review-phase142/archive-verification.json",
+      "sha256": "fe2326b1e84ecfa3bd90ddaf25d53caa0762ad3613dff3e6730f583bdec6dbb2"
+    }
+  },
+  "delegateTypedImportHistory": [
+    {
+      "status": "Promoted source verified by normal active Windows/Linux builds, 78 tests and application help per host",
+      "runtimeSha256": "5164bbfabe8b36d1d99de14df76f8253d56bc80458782f8bd414ed8389192f12",
+      "referenceSignatures": 8,
+      "requiredTypedOriginalImports": 16,
+      "requiredMalformedRejects": 200,
+      "additionalKeyPrefixRoutes": 24,
+      "additionalFirstBodyRoutes": 8,
+      "additionalHeaderRejects": 10,
+      "fullParityVerified": false,
+      "integratedSourceDraft": {
+        "path": "build-https/script-general-delegate-typed-integrated-phase129-formatted-draft/lsl_runtime.cpp",
+        "sha256": "5164bbfabe8b36d1d99de14df76f8253d56bc80458782f8bd414ed8389192f12",
+        "runtimeExecuted": true,
+        "promotionReady": true,
+        "alreadyPromoted": true
+      },
+      "completedFullRegressionHandle": 5175,
+      "encodedWireDefect": {
+        "evidence": "build-https/script-general-delegate-typed-phase125-independent-review/wire-reproduction-verification.json",
+        "sha256": "339e09254cabbf6bebd96d56d67503e001633a0f0a5507db0321909ed24567f5",
+        "healthyOriginalImports": 2,
+        "wireMutantsDecoded": 2,
+        "malformedImportsAdmitted": 2,
+        "originalDotnetBoundary": "Emit/CreateDelegate succeeds; invocation raises InvalidProgramException on Windows/Linux; full original ScriptObjCode constructor untested",
+        "correctionScope": "New typed helper canonical integer/load operand grammar; preserve existing integer fallback and valid physical-local mappings"
+      },
+      "promotionReady": true,
+      "mandatoryGateSelection": "Normal active 78 CTests and actual application build/help per host; checked-in fixtures, no remaps",
+      "activeSourcePromoted": true,
+      "activeVerifiedBothHosts": true,
+      "activeWindowsBuildHandle": 4435,
+      "canonicalLinuxSyncPending": false,
+      "candidateVerifiedBothHosts": {
+        "mandatoryExecutionsPerHost": 79,
+        "typedSignaturePathsPerHost": 64,
+        "originalFirstFreshProofs": 16,
+        "exactMalformedWireNowRejected": true,
+        "validCanonicalWires": 30,
+        "validShortBuilderWires": 6,
+        "malformedRejectionControls": 280,
+        "realWireRejectionControls": 70
+      },
+      "sourcePromotion": {
+        "manifest": "build-https/script-general-delegate-typed-promotion-phase130-draft/readable-payload-manifest.json",
+        "manifestSha256": "3832b1bac4650063d19055c38a2fb0632359891d5723dd18c41461dca651a007",
+        "appliedEvidence": "build-https/script-general-delegate-typed-promotion-phase130-draft/applied.json",
+        "appliedSha256": "96b40b9d206852d679d18a95290aa201fca63b92624063f7003c241561ddc1cd",
+        "filesApplied": 775,
+        "guardedExistingReplacements": 2,
+        "absentAdditions": 773,
+        "all775ActiveBytesAnd2BackupsVerified": true
+      },
+      "normalActiveVerificationSelection": {
+        "path": "build-https/script-general-delegate-typed-promotion-phase130-draft/active-selection.json",
+        "testCount": 78,
+        "applicationHelpAlsoRequired": true,
+        "fixtureRemapsPermitted": false
+      },
+      "normalActiveVerification": {
+        "windows": {
+          "path": "build-https/script-general-delegate-typed-active-phase131-windows/verification.json",
+          "sha256": "0932518ae196ec3781072efc4fa1b8e95c6f6be637ff3ce1080b434813ab778f",
+          "testsPassed": 78,
+          "applicationBuildAndHelpPassed": true
+        },
+        "linux": {
+          "path": "build-linux-preview/evidence/script-general-delegate-active-phase136/verification.json",
+          "sha256": "f9a4355fa2dde260d2af4c4a3e9d383056878ac65d378e2900c32c5070cda8df",
+          "testsPassed": 78,
+          "applicationBuildAndHelpPassed": true
+        }
+      },
+      "independentActiveVerification": {
+        "path": "build-https/script-general-delegate-typed-promotion-phase130-draft/active-verification.json",
+        "sha256": "023d8d972efb47be2ba424f29f26ffe8026b807c14cf45393aac1bf1e9519ab4"
+      },
+      "activeWindowsHandshakeTiming": {
+        "path": "build-https/handshake-active-typed-phase137/session-timing-17c587ac2c7b492690f37c55306e8dd7/results.json",
+        "sha256": "85e3709f9d15a0a7edb915a9b962a76a1572aa2bc2494d150cddc84e054d8605",
+        "freshSessionCases": 12,
+        "endpointReplacementRecoveryPassed": true,
+        "historicalRootCauseConfirmed": false,
+        "realFirestormVerified": false
+      },
+      "activeWindowsPacketOrderVerification": {
+        "path": "build-https/handshake-overlap-order-phase141/packet-order-verification.json",
+        "sha256": "b40f50d94348253d7214046ecb0f9b9e70783bff4c1071f547c0e542a36c3e4e",
+        "circuitFirstFreshSessions": 3,
+        "movementFirstWithSameSequenceRetryFreshSessions": 3,
+        "withoutRetryTimeoutPreserved": true,
+        "historicalRootCauseConfirmed": false,
+        "nativeRuntimeChanged": false,
+        "correctedPriorHarnessLabel": "Older overlap reports hardcoded movementFirst=true while sending circuit first; actual packet order now tested and traced."
+      },
+      "nextProducerCandidate": {
+        "path": "build-https/script-general-delegate-typed-producers-phase138-draft/",
+        "runtimeSha256": "eb62aeb3d7a99d52c5afdcf346ca8e8e91aea5ec8bc13d758fc2e40e70b8a57f",
+        "manifestSha256": "344168a14753a0797be7bc6cf6ecbf2c6ad34113b8175e58f653bc945821d40b",
+        "status": "Both hosts passed active78, app help, producer32, native void12 and encoded layout controls. Admission observer failed before controls because it omitted ordinary-class analyzer context; corrected test-only supplement required.",
+        "scope": "Implicit void declarations and original float-field, computed-vector and global-void callback imports; list-parameter behavior retained",
+        "priorPhase136LocalIndexingBlocker": "Legacy proof helpers interpreted numeric physical local indices as logical IDs. Corrected typed paths validate mapping and Instance role before private logical-load normalization. Prior candidate preserved, not promoted.",
+        "clangFormatPassed": true,
+        "promoted": false,
+        "runtimeValidationPassed": false,
+        "validationProgress": {
+          "proofs": {
+            "windowsMain": {
+              "path": "build-https/script-general-delegate-typed-producers-phase142-windows/verification.json",
+              "sha256": "2d0512654a029edd9debba1c06005d7973d6b680500e5413714abf32830a4164"
+            },
+            "windowsLayout": {
+              "path": "build-https/script-general-delegate-local-layout-phase143-windows/verification.json",
+              "sha256": "cdec8df5d4c5ded78cdb8186f1c632603caa64ed9d7afe833a800593a995fe6c"
+            },
+            "linuxMain": {
+              "path": "build-linux-preview/evidence/script-general-delegate-producers-phase140/results.json",
+              "sha256": "b40a81b9c8ea1f9ad65cf605186301272cba0773d35ff5ab91fd145a3cb0b5a0"
+            },
+            "integrationPlan": {
+              "path": "build-https/script-general-delegate-producer-integration-phase145-plan/plan-v4.json",
+              "sha256": "3273798d0b7c413e2d4bf585b095d47b8e53d29ef35072535f16c3c862a237ce"
+            }
+          },
+          "specifiedFunctionalSuitesPassedBothHosts": true,
+          "candidateAcceptancePassed": false,
+          "remainingGate": "Corrected frozen admission test: eight healthy original imports and 130 atomicity/ownership rejection controls, against the same eb62 core on each host",
+          "runtimeChangeRequiredByObserverFailure": false,
+          "noActivePromotionApplied": true,
+          "encodedLayoutChecksPerHost": {
+            "healthy": 4,
+            "validReordered": 10,
+            "rejected": 14
+          },
+          "countsAreSuiteExecutionsNotDeduplicatedUniquePaths": true
+        }
+      }
+    }
+  ],
+  "current": "Combined ordinary-class array arguments7566 passed normal active Windows/Linux124 tests and server build/help; all1086 payloads/default roots/backups verified. Interface/delegate arrays remain absent from active source: coherent private shared234/runtime232 builds are preparing against strict48routes/12FIRSTfresh/4fault observations. Full other scripting/grid/modules/macOS parity and fresh viewer acceptance remain required.",
+  "sourceReferenceArrayCurrentWork": {
+    "status": "Full eight-suite reference-array payload is applied after Windows132 and Linux private gates passed; normal canonical-source132 builds remain pending",
+    "baseRuntimeSha256": "7566ecbb9a0348b67546e418b01dcbb17c1d57c950c6f4fa7fab433c4d8c35c8",
+    "candidateRuntimeSha256": "100894203aa6aa07375f9937d245c3b493b91f534a9e7cd0f80dcb7661c05277",
+    "candidateManifest": "build-https/script-reference-array-combined-phase273-staging/payload-manifest.json",
+    "candidateManifestSha256": "8e0a4bf66bbe1750fc3ba58630203b572f25a88a8683abf1a83806b22f9bd4aa",
+    "proofs": {
+      "originalFourForms": {
+        "path": "build-https/script-reference-arrays-phase148-reference/verification.json",
+        "sha256": "7b48187586676b4f8d55864630966000a065e773327a5081f1d0340b35d262c7"
+      },
+      "originalSecondClassAndRejection": {
+        "path": "build-https/script-class-array-names-phase150-reference/verification.json",
+        "sha256": "8a75788a9f93b1a6f925c3cf915b3d64240aaffe23a6e6ded1e22f8ef79d822f"
+      },
+      "nativeWindowsCompileBaseline": {
+        "path": "build-https/script-reference-arrays-native-gap-phase150/verification.json",
+        "sha256": "3e37562a939664ac0c8b35fabdde22c97800287b993a4ed29a5c49b4c1a603f0"
+      },
+      "nativeLinuxCompileBaseline": {
+        "path": "build-linux-preview/evidence/script-reference-arrays-native-gap-phase152/verification.json",
+        "sha256": "e587c8887bf5838eaf2e35a8420d1dd08f9ddcc8220ddcded622cd0b4faa7b40"
+      }
+    },
+    "nativeBaseline": "Primitive control accepted; ordinary-class, source-interface and named-delegate array declarations rejected on Windows/Linux",
+    "implementationScope": "Source ordinary/interface/named-delegate arrays including ranked/nested graphs, typed access, actual caller retention and checkpoint/metadata admission",
+    "publicHeaderChanged": true,
+    "coherentRebuildRequired": true,
+    "priorRegressionSelection": 124,
+    "linuxExistingRegressionsPassed": 124,
+    "semanticAndAdmissionValidationPassed": true,
+    "observerCorrectionsPending": "None in promoted eight-suite scope. Prior failed observers and corrections remain frozen in historical evidence.",
+    "requiredSemanticGates": [
+      "24 live/internal/persistent/original paths with exact NullObject carriers",
+      "6 original FIRST fresh proofs",
+      "2 unrelated element assignment rejections plus exact native diagnostic comparison",
+      "4 healthy original imports followed by56 atomic-owner rejection controls"
+    ],
+    "additionalOriginalContextsUnderMeasurement": [
+      "local arrays across Sleep",
+      "array parameters across Sleep",
+      "class fields holding arrays",
+      "default-null element method-call fault"
+    ],
+    "remainingFamilies": [
+      "interface arrays",
+      "named-delegate arrays",
+      "ranked/nested reference arrays",
+      "subtype/covariance and conversion contracts"
+    ],
+    "promoted": true,
+    "fullParityVerified": false,
+    "linuxValidation": {
+      "path": "build-linux-preview/evidence/script-class-arrays-phase167-linux-summary/verification.json",
+      "sha256": "0d9f1b6d1ce141e18a23af64b38cbc2a3d3dccc89691619bcda77b8d9bff2b46",
+      "existingRegressions": 112,
+      "semanticRoutes": 24,
+      "firstFreshProofs": 6,
+      "incompatibleAssignmentsRejected": 2,
+      "healthyAdmissionImports": 4,
+      "atomicOwnerRejections": 56,
+      "applicationHelpPassed": true,
+      "overallPassed": false,
+      "remainingMeasuredGap": "Exact incompatible-class message: native script class assignment type mismatch; original illegal to cast from Other to Gadget"
+    },
+    "additionalOriginalContextProof": {
+      "path": "build-https/script-class-array-contexts-phase155-reference/verification.json",
+      "sha256": "84e9f2ca5bbd028e14a1ae8031885c71d154da2f406ef820cc837eac77c2e782",
+      "acceptedContextCaptures": 6,
+      "firstFreshImports": 6,
+      "nullMethodFaultsBeforeSleep": 2,
+      "nativeContextValidationPending": true
+    },
+    "extendedContextValidation": {
+      "pathsPassed": 16,
+      "pathsRequired": 24,
+      "firstFreshPassed": 6,
+      "normalNullFaultsPassed": 2,
+      "remaining": "All eight array-parameter routes lack a caller argument graph edge; current callee/global aliases agree. Keep assertion unchanged."
+    },
+    "callerRetentionAndDiagnosticProofs": {
+      "callerAliasReview": {
+        "path": "build-https/script-class-array-alias-diagnostics-phase172-review/review.json",
+        "sha256": "8d9c2864926f72889f9ca7fd773407618d0a4130df0e205d65a6e187dfa6eccd"
+      },
+      "originalSoleRootRetention": {
+        "path": "build-https/script-class-array-retention-phase175-reference/verification.json",
+        "sha256": "fe601d99ce012b08957c481c110470fa3561e502f798aaffeeb122e8ce0fc143"
+      },
+      "originalArgumentDiagnosticOrder": {
+        "path": "build-https/script-class-diagnostic-precedence-phase176-reference/verification.json",
+        "sha256": "716bca0d7a822a4838a5b50326d597378dca5ba8072437a8f5b739182485edaa"
+      }
+    },
+    "originalSoleRootRetention": {
+      "captures": 8,
+      "firstFreshImports": 8,
+      "bothOriginalPlatforms": true,
+      "calleeAndGlobalsClearedOrRebound": true,
+      "callerTemporaryRetainsOldArray": true,
+      "forcedGarbageCollectionMeasured": false,
+      "nativeValidationPending": true
+    },
+    "originalDiagnosticOrder": {
+      "compileRejections": 12,
+      "captures": 0,
+      "firstInvalidArgumentWins": true,
+      "candidateV2CanSkipEarlierPrimitiveOrArrayMismatch": true,
+      "correctedGeneralOrderingRequiredBeforePromotion": true
+    },
+    "implementationDirection": "Trusted parsed-source descriptors and owner-local canonical-name translation; coherent projection/continuation contexts; retain actual typed caller temporaries without source replay",
+    "nextRetentionCandidate": {
+      "runtime": {
+        "path": "build-https/script-trusted-handler-header-phase195-fix/lsl_runtime.cpp",
+        "sha256": "97bc3d214dc72181858971f494b1b37c1183f3ec86034c748366eaf2a4bc987d"
+      },
+      "manifest": {
+        "path": "build-https/script-trusted-handler-header-phase195-fix/manifest.json",
+        "sha256": "537eb924514b0f2e30483c4f7aed45859d4fe3b9ee83d0e963615367cca51b8c"
+      },
+      "unchangedCompanions": {
+        "path": "build-https/script-class-reference-arrays-phase149-draft/manifest.json",
+        "sha256": "3929492480b9dd9c4a6db0916385164f549f8d4f0532d98492ce08a0d651630c"
+      },
+      "linuxMain": {
+        "path": "build-linux-preview/evidence/script-class-arrays-header-phase197/verification.json",
+        "sha256": "cd652eca45c18f3b959602d7bc28da25d47886f5ef9723b6ff3b6108bf5a54fd"
+      },
+      "linuxSharedHeader": {
+        "path": "build-linux-preview/evidence/script-key-class-header-phase201/results.json",
+        "sha256": "38e97e76da1667a37bf1c4efa706c22f72f27c584af2f0bee3cdeab2be6dbe89"
+      },
+      "rootEvidenceReview": {
+        "path": "build-https/script-class-arrays-integration-phase201-review/linux-main-integrity.json",
+        "sha256": "43d324a3dfa25f9ea1ffa3a73480e667e144620c938a854f09001584e9822050"
+      },
+      "rootSourceReview": {
+        "path": "build-https/script-class-arrays-integration-phase201-review/root-source-review.json",
+        "sha256": "dde3086c75c227b54b41bf03f486b87cc41c33570c60cb472a6490ec54095bfc"
+      },
+      "linuxMainPassed": true,
+      "linuxSharedHeaderPassed": true,
+      "windowsMainPending": false,
+      "windowsHandle": 31149,
+      "promoted": true,
+      "fullParity": false,
+      "windowsMain": {
+        "path": "build-https/script-class-array-retention-phase195-windows/verification.json",
+        "sha256": "9abd206a6b4481b35a92537f7662a80a324605e0131d64002fe6ef803b749e1e"
+      },
+      "windowsSharedHeader": {
+        "path": "build-https/script-class-array-retention-phase195-windows/key-header200/verification.json",
+        "sha256": "3805dca5dbb979bee4ff30bbcdcc49502b98e95edfb9b36cd41fe334ba13008c"
+      }
+    },
+    "requiredRetentionGates": {
+      "basicRoutes": 24,
+      "storageContextRoutes": 24,
+      "soleRootRoutes": 32,
+      "soleRootFirstFreshProofs": 8,
+      "sourceMetadataAtomicRejections": 56,
+      "callerProvenanceHealthyGroups": 10,
+      "callerProvenanceRealWirePositiveControls": 30,
+      "callerProvenanceRealWireAtomicRejections": 116,
+      "assignmentDiagnosticRows": 12,
+      "firstInvalidDiagnosticRows": 12,
+      "existingRegressionTests": 112,
+      "applicationHelpRequired": true,
+      "countsAreSuiteChecksNotDeduplicatedPathInventory": true
+    },
+    "baselineFirstInvalidDiagnosticProof": {
+      "path": "build-linux-preview/evidence/script-class-diagnostic-precedence-phase178-linux/results.json",
+      "sha256": "4a108adcc9f3d6e4cc85b90e674bf9ac1b053b2541e9266fe3b1d40a1f4ba3f3",
+      "exactMatches": 0,
+      "required": 12,
+      "runtime": "older149 coherent baseline"
+    },
+    "windowsBaselineValidation": {
+      "runtime": "older149 candidate7293742f",
+      "existingRegressions": 112,
+      "applicationHelpPassed": true,
+      "basicRoutes": 24,
+      "firstFreshProofs": 6,
+      "sourceMetadataHealthy": 4,
+      "sourceMetadataAtomicRejects": 56,
+      "exactDiagnosticMatches": 0,
+      "exactDiagnosticsRequired": 2,
+      "main": {
+        "path": "build-https/script-class-reference-arrays-phase151-windows-plan/evidence-v3/verification.json",
+        "sha256": "736dda78d1d8bf14e9e2b293eb89b164e1878b3323cd890b2024ef91580536aa"
+      },
+      "supplement": {
+        "path": "build-https/script-class-reference-arrays-phase151-windows-plan/supplemental-v4/verification.json",
+        "sha256": "576f215b1f06b1474c3881db33a70c21eaf890758bc42693d0af27a37f48654e"
+      },
+      "activeSourceModified": false
+    },
+    "retentionCandidateHistory": [
+      {
+        "runtime": "build-https/script-class-array-argument-retention-phase178-v2-draft/lsl_runtime.cpp",
+        "runtimeSha256": "15782e5457d4448b400f50e7743a842570fa17059a843223f307f841e5c43b86",
+        "manifest": "build-https/script-class-array-argument-retention-phase178-v2-draft/manifest.json",
+        "manifestSha256": "f7c94d32e9f40c799d1d37c7031b64da0b12d3fb9f190cb46444a71453850b1b",
+        "unchangedCompanionFilesManifest": "build-https/script-class-reference-arrays-phase149-draft/manifest.json",
+        "unchangedCompanionFilesManifestSha256": "3929492480b9dd9c4a6db0916385164f549f8d4f0532d98492ce08a0d651630c",
+        "rootStaticReview": {
+          "path": "build-https/script-class-array-argument-retention-phase178-v2-draft/root-review.json",
+          "sha256": "650ede9ec41ca5cf811d2269f5eb8c3e0d427beb0812fa0f05c57b10a64f3ce1"
+        },
+        "independentStaticReview": {
+          "path": "build-https/script-class-array-retention-phase180-review/review.json",
+          "sha256": "28b862330e3e0b7c1a88cfd7ed9f89a1e1f3e26162aadaef1019e74182546e37"
+        },
+        "sourceArgumentJournalsAddedWithoutNewPublicFieldsOrSchema": true,
+        "firstInvalidArgumentOrderingCorrectionIncluded": true,
+        "runtimeExecuted": false,
+        "promoted": false,
+        "compileAttempt": {
+          "passed": false,
+          "stage": "runtime compilation before any test",
+          "proof": {
+            "path": "build-linux-preview/evidence/script-class-arrays-retention-phase183/preserved-failure.json",
+            "sha256": "1986584c962992a24d652c8a928bdd547b250c2e272c6d24917dcb85e02cedf1"
+          },
+          "testsExecuted": 0,
+          "cause": "New source helper referenced Handler.code instead of existing Handler.instructions",
+          "separateCorrectionPending": true
+        }
+      },
+      {
+        "runtime": "build-https/script-class-array-argument-retention-phase185-byte-fix/lsl_runtime.cpp",
+        "runtimeSha256": "6353cd6141cb11700009a4efb0001d748e48691741bc37cc42bd7e7fb8927cc5",
+        "manifest": "build-https/script-class-array-argument-retention-phase185-byte-fix/manifest.json",
+        "manifestSha256": "36d83662715382767b0dd4e8ef0380585ac9702fd548d0d76e05a408ac2dc03a",
+        "unchangedCompanionFilesManifest": "build-https/script-class-reference-arrays-phase149-draft/manifest.json",
+        "unchangedCompanionFilesManifestSha256": "3929492480b9dd9c4a6db0916385164f549f8d4f0532d98492ce08a0d651630c",
+        "rootStaticReview": {
+          "path": "build-https/script-class-array-argument-retention-phase185-byte-fix/root-review.json",
+          "sha256": "91d4e6f5733dd97a3dacef34886392d71c449ef1fc5f4e4fd968b8e410c3c526"
+        },
+        "independentStaticReview": {
+          "path": "build-https/script-class-array-retention-phase186-byte-review/review.json",
+          "sha256": "ad4285ac46080a20560bec94fbdb2d2c689ba65eae926f5fe0906ddb72303413"
+        },
+        "sourceArgumentJournalsAddedWithoutNewPublicFieldsOrSchema": true,
+        "firstInvalidArgumentOrderingCorrectionIncluded": true,
+        "runtimeExecuted": false,
+        "promoted": false,
+        "linuxBuildHandle": 78355,
+        "windowsRunAuthorized": true
+      }
+    ],
+    "initial149Candidate": {
+      "candidateRuntimeSha256": "7293742f27f1af54effdc792961ce96fd37e21abd81016a3ee541026a0f70b32",
+      "candidateManifest": "build-https/script-class-reference-arrays-phase149-draft/manifest.json",
+      "candidateManifestSha256": "3929492480b9dd9c4a6db0916385164f549f8d4f0532d98492ce08a0d651630c",
+      "linuxValidation": {
+        "path": "build-linux-preview/evidence/script-class-arrays-phase167-linux-summary/verification.json",
+        "sha256": "0d9f1b6d1ce141e18a23af64b38cbc2a3d3dccc89691619bcda77b8d9bff2b46",
+        "existingRegressions": 112,
+        "semanticRoutes": 24,
+        "firstFreshProofs": 6,
+        "incompatibleAssignmentsRejected": 2,
+        "healthyAdmissionImports": 4,
+        "atomicOwnerRejections": 56,
+        "applicationHelpPassed": true,
+        "overallPassed": false,
+        "remainingMeasuredGap": "Exact incompatible-class message: native script class assignment type mismatch; original illegal to cast from Other to Gadget"
+      },
+      "extendedContextValidation": {
+        "pathsPassed": 16,
+        "pathsRequired": 24,
+        "firstFreshPassed": 6,
+        "normalNullFaultsPassed": 2,
+        "remaining": "All eight array-parameter routes lack a caller argument graph edge; current callee/global aliases agree. Keep assertion unchanged."
+      },
+      "windowsBaselineValidation": {
+        "runtime": "older149 candidate7293742f",
+        "existingRegressions": 112,
+        "applicationHelpPassed": true,
+        "basicRoutes": 24,
+        "firstFreshProofs": 6,
+        "sourceMetadataHealthy": 4,
+        "sourceMetadataAtomicRejects": 56,
+        "exactDiagnosticMatches": 0,
+        "exactDiagnosticsRequired": 2,
+        "main": {
+          "path": "build-https/script-class-reference-arrays-phase151-windows-plan/evidence-v3/verification.json",
+          "sha256": "736dda78d1d8bf14e9e2b293eb89b164e1878b3323cd890b2024ef91580536aa"
+        },
+        "supplement": {
+          "path": "build-https/script-class-reference-arrays-phase151-windows-plan/supplemental-v4/verification.json",
+          "sha256": "576f215b1f06b1474c3881db33a70c21eaf890758bc42693d0af27a37f48654e"
+        },
+        "activeSourceModified": false
+      }
+    },
+    "integration": {
+      "applied": true,
+      "appliedReport": "build-https/script-reference-array-combined-phase284-integration/applied.json",
+      "appliedReportSha256": "ea0173cbbebddcf6126311fa18135c5baad92cc708fad610579f9090ebbae370",
+      "postApplyRootReview": "build-https/script-reference-array-combined-phase310-postapply-review/verification.json",
+      "postApplyRootReviewSha256": "f3da8c283ab17e2398215ecdcf1d74c46c388bd255598ae70fe967e1475360a1",
+      "activeCMakeSha256": "9630f43ab06e348dd50227d837e3f29d5da4616b39284fccd859d2b971b9dfe3",
+      "normalPlan": "build-https/script-reference-array-normal-active-phase282-plans/PLAN.json",
+      "normalActiveTestsPerHost": 132,
+      "windowsRegistrationCount": 971,
+      "linuxRegistrationCount": 560,
+      "windowsNormalActivePassed": false,
+      "linuxNormalActivePassed": false,
+      "normalActiveVerificationPending": true,
+      "originalSourceBackupsVerified": 8,
+      "appliedFilesVerified": 1199,
+      "previewDataAndSettingsPreserved": true,
+      "fullParity": false
+    },
+    "nextArgumentForms": {
+      "baselineGap": {
+        "path": "build-linux-preview/evidence/script-class-array-argument-forms-phase203-linux/results.json",
+        "sha256": "566cc44bc56d3b5128b9dafa70380324c554dd28711746d560dace00a1bbb2df"
+      },
+      "nativeRoutesPassed": 24,
+      "originalImportsFailed": 8,
+      "privateDraft": {
+        "path": "build-https/script-class-array-argument-forms-phase209-v3-draft/lsl_runtime.cpp",
+        "sha256": "60cc185b743b12e9f9fc85ee0722764da16330bc7fab500913e4a775b75f8f88"
+      },
+      "privateDraftValidated": true,
+      "promoted": true,
+      "previousUnbuiltDraft": {
+        "path": "build-https/script-class-array-argument-forms-phase204-draft/lsl_runtime.cpp",
+        "sha256": "b958d648dce5bb9f01639e1e1338e70ef900b58727681c41899dd111ff7c79a5"
+      },
+      "privateManifest": {
+        "path": "build-https/script-class-array-argument-forms-phase209-v3-draft/manifest.json",
+        "sha256": "46a45cb9dfef2f9f2a28e3e8ec6f8c427b23c92dca6ca118dc50bb630767d733"
+      },
+      "independentReview": {
+        "path": "build-https/script-class-array-argument-forms-phase206-controls/source-review.json",
+        "sha256": "35f0e3eb8f45f38797f11a8bb2d276ac71faf7e2d8aad298058fea8d5a90eae0"
+      },
+      "rootSourceAuthority": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/source-authority.json",
+        "sha256": "bf1075c4f59f0b12e5089e48efe115059f408e7563cde402c7a76e495fd3b2f8"
+      },
+      "controlsManifest": {
+        "path": "build-https/script-class-array-argument-forms-phase216-controls-v3/manifest.json",
+        "sha256": "decaa789adf0d47fb81ce8679b85175b879e65f821f02edd16179391636feb13"
+      },
+      "rootControlsReview": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/final-controls-review.json",
+        "sha256": "50371de12a980b6056adcee59194bc20fe77632a9e8f3e64e961a6175b735fbb"
+      },
+      "runtimeTestsAuthorizedAfterActiveTerminal": true,
+      "wireGate": {
+        "genuineGroups": 8,
+        "canonicalPositives": 36,
+        "atomicRejections": 164,
+        "executed": false,
+        "actualParameterTypeMutants": 8,
+        "parameterNamesAssertedUnchangedByPublicDecoder": true,
+        "linuxExecutedAndPassed": true,
+        "bothHostsExecutedAndPassed": true
+      },
+      "knownInitialDraftDefect": "Dead source local was incorrectly required to be a saved Local; corrected209 proves its declaration and reads retained value only from saved argument temporary.",
+      "sourceCompilationReviewCleared": true,
+      "privateWireRuntimeHeldForControlRevision": false,
+      "controlsReviewCorrection": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/controls-review-correction.json",
+        "sha256": "c45fc42c89b829a4ba4c6d0e48c07295be83697574764980abee703bb4c41fef"
+      },
+      "controlsHistory": [
+        {
+          "manifest": {
+            "path": "build-https/script-class-array-argument-forms-phase206-controls/manifest.json",
+            "sha256": "cd69038830a9e4e3b3653de6dead69f0cdd8564c0a116b26badbc06f7b79f89b"
+          },
+          "rootReview": {
+            "path": "build-https/script-class-array-argument-forms-phase210-root-review/controls-review.json",
+            "sha256": "dfb7d153baf9a53040f2f9053b9282869334568c9c881f1ec3043a7cc3e1baf0"
+          },
+          "correction": {
+            "path": "build-https/script-class-array-argument-forms-phase210-root-review/controls-review-correction.json",
+            "sha256": "c45fc42c89b829a4ba4c6d0e48c07295be83697574764980abee703bb4c41fef"
+          }
+        }
+      ],
+      "linuxPrivateValidated": true,
+      "linuxPrivateVerification": {
+        "path": "build-linux-preview/evidence/script-class-array-forms-phase217/verification.json",
+        "sha256": "870f3181b82cfa690c6a0d083bd18debae49ad1910adb84830c2bfafef3c0f58"
+      },
+      "linuxPrivateRootReview": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/linux-private-review.json",
+        "sha256": "fff344b6ed2ebe2cac696481833ae20a985cec5a4ba81000d649637c6bae0694"
+      },
+      "windowsPrivatePending": false,
+      "windowsPrivateHandle": 42189,
+      "windowsPrivateValidated": true,
+      "windowsPrivateVerification": {
+        "path": "build-https/script-class-array-argument-forms-phase212-windows/evidence/verification.json",
+        "sha256": "e3ed29f2da3de5a10691c9df93ff4d5e7d06f76b352d5865c05291e68fbe4d05"
+      },
+      "windowsPrivateRootReview": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/windows-private-review.json",
+        "sha256": "3eab6fb6420e693afcde78b1920cdccd3e46c919f8262393a77e6ae0da6e8f2a"
+      }
+    },
+    "futureMixedArgumentWork": {
+      "referenceManifest": {
+        "path": "build-https/script-class-array-mixed-arguments-phase211-reference/manifest.json",
+        "sha256": "e1001ecf9788403650f27ec8ec43c84241c70e8eedea133f374c7c7857fcd7cf"
+      },
+      "referenceRootReview": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/next-reference-review.json",
+        "sha256": "09776f7bb9316941e6e37e220b6acaa8b874a1f01f783680f6751fd8e0545676"
+      },
+      "nativeSemanticDriver": {
+        "path": "build-https/script-class-array-mixed-arguments-phase217-tests/manifest.json",
+        "sha256": "52b2806d35034698da509211b77c08f2e1d4a003e90484bdffb04ca65d732a52"
+      },
+      "privateSource": {
+        "path": "build-https/script-class-array-mixed-arguments-phase219-v2-draft/lsl_runtime.cpp",
+        "sha256": "7566ecbb9a0348b67546e418b01dcbb17c1d57c950c6f4fa7fab433c4d8c35c8"
+      },
+      "privateManifest": {
+        "path": "build-https/script-class-array-mixed-arguments-phase219-v2-draft/manifest.json",
+        "sha256": "938a43c33492bf1a5e97d4fb00bd1e6d77969ccf8eb3bc04de0c78eb0ab34bba"
+      },
+      "scope": [
+        "Mixed local/global and global/field arguments",
+        "Three distinct global array arguments",
+        "Forwarded parameter and uncaptured source-bound global instance"
+      ],
+      "runtimeValidated": true,
+      "promoted": true,
+      "sourceAndWireReviewPending": false,
+      "sourceReview": {
+        "path": "build-https/script-class-array-mixed-arguments-phase219-controls/source-review.json",
+        "sha256": "8df7fcec0fd3ef274445287bda8dc1e70f872ca073e8f50ddaa38139f9cbca2a"
+      },
+      "controlsManifest": {
+        "path": "build-https/script-class-array-mixed-arguments-phase219-controls/manifest.json",
+        "sha256": "e437213b632f133cec1b6f1d5fe557a7a37a7b506207eb01caa6c063373945c0"
+      },
+      "controlsRootReview": {
+        "path": "build-https/script-class-array-argument-forms-phase210-root-review/mixed-controls-review.json",
+        "sha256": "3bec4ebae84289c7913d5770fd1ae875d3132cc6bc649d8f616192711ac8a4da"
+      },
+      "baselineGap": {
+        "path": "build-linux-preview/evidence/script-class-array-mixed-gap-phase220/verification.json",
+        "sha256": "6faf68c300ae7971bbf82f6b69e251bd3fb164adead81f46d18a75d695f17747"
+      },
+      "linuxPrivateValidated": true,
+      "linuxPrivateVerification": {
+        "path": "build-linux-preview/evidence/script-class-array-mixed-phase223/verification.json",
+        "sha256": "b3bcd7dbf773b0bd46a603a9de29dd310170899f0a33ffec15461027e21538f5"
+      },
+      "linuxPrivateRootReview": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/linux-private-review.json",
+        "sha256": "cfe39c2a771b9532abbff6c58b92a717849d1099e5facadaf4d373020fe26c85"
+      },
+      "windowsPrivatePending": false,
+      "stagedPayload": {
+        "path": "build-https/script-class-array-combined-promotion-phase222-staging/payload-manifest.json",
+        "sha256": "0395cacb6c9d1a108e7a6b6657a7f18742ab052e09d632fb7bca92e42ba9b22e"
+      },
+      "stagedRootReview": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/payload-review.json",
+        "sha256": "8b878b1562091886c05348c19562ac4b73d15136c95245ac0cf107decc9456f0"
+      },
+      "stagedIndependentReview": {
+        "path": "build-https/script-class-array-combined-phase226-review/review.json",
+        "sha256": "c0c82a65156847ce99c18d4ed783420a136f51d0c29804b76ba906ae3630df96"
+      },
+      "applied": true,
+      "windowsPrivateVerification": {
+        "path": "build-https/script-class-array-mixed-arguments-phase226-windows/evidence/verification.json",
+        "sha256": "81560192c88efa59c00bd70a680cdd4959b5af74fbbe9d2cc4acf7a51dc1dc79"
+      }
+    },
+    "integrationHistory": [
+      {
+        "applied": {
+          "path": "build-https/script-class-arrays-promotion-phase204-staging/applied.json",
+          "sha256": "b279948935e53f26387bb8944e47a8b0ea89fd259618cb7648cf7557b9a2e1ee"
+        },
+        "independentReview": {
+          "path": "build-https/script-class-arrays-integration-phase204-review/independent-review.json",
+          "sha256": "e671c639593d2ac741e28a5f6dc89888aed0d1f8b5b1cb0a2a5eec22fe428a04"
+        },
+        "privateDualHostAcceptance": {
+          "path": "build-https/script-class-arrays-integration-phase201-review/dual-platform-acceptance.json",
+          "sha256": "d3eb94d47c9430f552231ad83585530abd4044f7ddecf049451662a8c57d0a38"
+        },
+        "activeCMakeSha256": "4568ec53d98216e2122a6577ceff6fb3a5332e607ee9154acb8213aac1aa00d5",
+        "normalActiveTestsPerHost": 120,
+        "normalActiveVerificationPending": false,
+        "fullParity": false,
+        "activeWindowsHandle": 71777,
+        "activeLinuxHandle": 97753,
+        "activeWindowsEvidence": "build-https/script-class-arrays-active-phase205-v2-windows",
+        "activeLinuxEvidence": "build-linux-preview/evidence/script-class-arrays-active-phase207",
+        "linuxNormalActivePassed": true,
+        "linuxNormalActiveVerification": {
+          "path": "build-linux-preview/evidence/script-class-arrays-active-phase207/verification.json",
+          "sha256": "8c28203bec6057c876c4acc3de0fd272eb60722346510513bc73960723cfffb6"
+        },
+        "linuxNormalActiveRootReview": {
+          "path": "build-https/script-class-arrays-integration-phase201-review/linux-active-review.json",
+          "sha256": "dc5d8dbb05e1df0cf9f919bfcbb17548bb4eda0ec28632d7c81c8a6d664e2e6a"
+        },
+        "windowsNormalActivePassed": true,
+        "windowsNormalActivePending": false,
+        "windowsNormalActiveVerification": {
+          "path": "build-https/script-class-arrays-active-phase205-v2-windows/verification.json",
+          "sha256": "7af4954d4a943573d60c585c7d1dfbef04e56483008cd545b42b76f816e4cb98"
+        },
+        "normalActiveDualHostRootReview": {
+          "path": "build-https/script-class-arrays-integration-phase201-review/normal-active-dual-host-review.json",
+          "sha256": "39ab9c69623004344195f459feb6532cd65626723172a55e737e98ee0c14018c"
+        }
+      }
+    ],
+    "nextInterfaceDelegateArrays": {
+      "status": "Combined ranked reference-array implementation100894 is now active; earlier private232/234 evidence remains historical; normal132 pending",
+      "originalReference": {
+        "path": "build-https/script-interface-delegate-array-contexts-phase227-reference/manifest.json",
+        "sha256": "5409103c032beb71d8d5d2e72371ef3702cc1871488770a736aeeb9f462d1616"
+      },
+      "sharedDraft": {
+        "path": "build-https/script-interface-delegate-arrays-shared-phase234-v3-draft/manifest.json",
+        "sha256": "13650948b6873ab87860b204cf225806209ab7d329f5d3890c6bdaaee7d3bad3"
+      },
+      "runtimeDraft": {
+        "path": "build-https/script-interface-delegate-arrays-runtime-phase232-draft/manifest.json",
+        "sha256": "c81ef969e5993c11d2af95fc1044adac6a7c1920d65e77154d04a6245bdfd09e"
+      },
+      "runtimeSha256": "8aa82907ba523fdaee79fba746bbeaf99f2c4e31184e5477b5d5b77abd405cc4",
+      "trustedSourceDeclarationMapRequired": true,
+      "erasedInterfaceIdentityPreserved": true,
+      "liveVersusReceivedOwnLedgerPreserved": true,
+      "runtimeValidated": true,
+      "promoted": true,
+      "previousSharedDraft": {
+        "path": "build-https/script-interface-delegate-arrays-shared-phase230-draft/manifest.json",
+        "sha256": "376c3c7a728097875bb3b08c6d0bf22379c1bba874237e001318bf7df6e298d1"
+      },
+      "sharedRootReview": {
+        "path": "build-https/script-interface-delegate-arrays-coherent-phase235-root-review/shared-review.json",
+        "sha256": "25c5d0c3416e4affd7d7651e428058fba40c27a722431e5cd10c5ccb7ed154df"
+      },
+      "strictSemanticGate": {
+        "path": "build-https/script-interface-delegate-array-contexts-phase231-tests/manifest.json",
+        "sha256": "736957c6a97679fbea57eca587a4644ae658041c2df8efb8bd343e5f93d5acd7"
+      },
+      "semanticGateScope": {
+        "routes": 48,
+        "FIRSTFresh": 12,
+        "honestNullFaults": 4,
+        "executed": false
+      },
+      "coherentConsumerRebuildRequired": true,
+      "coherentCompileAndSemanticTestsAuthorized": true,
+      "malformedWireGatePending": false,
+      "phase245Progress": {
+        "linuxVerified": true,
+        "linuxBaselineCTests": 124,
+        "linuxStrictRoutes": 48,
+        "linuxFreshImports": 12,
+        "linuxNullFaults": 4,
+        "linuxHealthyAdmissionGroups": 12,
+        "linuxAtomicWireRejections": 116,
+        "linuxRootReview": "build-https/script-interface-delegate-arrays-coherent-phase235-root-review/linux-candidate-review.json",
+        "windowsJob": 58629,
+        "windowsStatus": "Coherent cold build live; semantic and admission gates pending",
+        "stagedPayloadManifest": "build-https/script-reference-element-arrays-phase242-staging/payload-manifest.json",
+        "stagedPayloadSha256": "69e3203114d40478ed0affbfbf0ebfec129c4f7c8176a07b86e89bf0ed8b7304",
+        "activePromotion": false,
+        "rankedNestedBaseline": "build-linux-preview/evidence/script-reference-array-ranks-phase241/verification.json",
+        "rankedNestedNativeRoutesPassed": 0,
+        "rankedNestedNativeRoutesTotal": 32,
+        "rankedNestedOriginalFreshChecksPassed": 8,
+        "rankedNestedRuntimeDraft": "build-https/script-reference-array-rank-runtime-phase244-draft/manifest.json",
+        "rankedNestedRuntimeValidated": false,
+        "fullParity": false
+      },
+      "rankedNestedPhase251": {
+        "linuxCandidatePlan": "build-https/script-reference-array-ranks-linux-phase249-runner/PLAN.json",
+        "linuxCandidatePlanSha256": "ed4718db8e70e798fcc109591d60f4c7d70fbd102ceb127e624c166c84195cd3",
+        "linuxJob": 8154,
+        "linuxStatus": "Terminal0; all main gates and two same-core supplements passed",
+        "runtimeSha256": "100894203aa6aa07375f9937d245c3b493b91f534a9e7cd0f80dcb7661c05277",
+        "sharedManifestSha256": "e72a47ce3a6ffcaea91533adadabdd20b1066dc71c7a39236de577dd79d69750",
+        "sharedTranslationUnitsCompileOnlyPassed": 3,
+        "baselineCTestsRequired": 124,
+        "additionalConsumerSuitesRequired": 5,
+        "runtimeValidated": false,
+        "activeSourceModified": false,
+        "nestedInterfaceDelegateOriginalManifest": "build-https/script-interface-delegate-nested-arrays-phase250-reference/manifest.json",
+        "nestedInterfaceDelegateOriginalManifestSha256": "417302661040a1ad82b157244801dee4a95fca7ef5e6c290e57624cea0b124df",
+        "nestedInterfaceDelegateOriginalFreshChecksPassed": 4,
+        "nestedInterfaceDelegateNativeSupplementPending": true,
+        "fullParity": false
+      },
+      "rankedNestedPhase260": {
+        "linuxVerified": true,
+        "linuxMainVerification": "build-linux-preview/evidence/script-reference-array-ranks-phase249/verification.json",
+        "linuxMainVerificationSha256": "88e05ad29aaeec4bc1608baad51beb9c75cd44e716809701a59901b8dbaaff2e",
+        "linuxRootReview": "build-https/script-reference-array-ranks-phase258-root-review/verification.json",
+        "coreSha256": "2cc836461d2190ad4cc65a909d2115d2b12b540abf9aa3d8dd11d8951e73a78a",
+        "supplementProofs": {
+          "script-interface-delegate-nested-arrays-phase253": {
+            "path": "build-linux-preview/evidence/script-interface-delegate-nested-arrays-phase253/verification.json",
+            "sha256": "44f3c41e8dcd1b283cb2fd00e73c317fc49ff187d5e1427cef30bc67a2bb2bb6"
+          },
+          "script-reference-array-parameters-phase256": {
+            "path": "build-linux-preview/evidence/script-reference-array-parameters-phase256/verification.json",
+            "sha256": "f1c5ea16185ec126484b9eebce255e020c9373980966250a8bab8f5f121d0064"
+          }
+        },
+        "baselineCTests": 124,
+        "rankedNestedRoutes": 32,
+        "nestedInterfaceDelegateRoutes": 16,
+        "suspendedParameterRoutes": 16,
+        "rankedWireAtomicRejections": 80,
+        "registryCases": 20,
+        "windowsRankedVerificationPending": true,
+        "activeSourceModified": false,
+        "fullParity": false
+      },
+      "validationScope": "Private232+234 rank-one interface/delegate scope verified both hosts; ranked246+247 Windows and normal active integration remain pending",
+      "phase281Progress": {
+        "rankOneInterfaceDelegateWindowsAndLinuxVerified": true,
+        "windowsProofs": [
+          {
+            "path": "build-https/script-interface-delegate-arrays-phase235-windows/evidence/verification.json",
+            "sha256": "f729825c5ca6a8cf339e022a8ad70d959267bde97240f0f03fe15ca9f4741746"
+          },
+          {
+            "path": "build-https/script-interface-delegate-array-admission-phase238-windows/evidence/verification.json",
+            "sha256": "02853c3be597ebbfe7044a59fe0328858fc7369da67737d16acf366ab93966ae"
+          }
+        ],
+        "windowsRankedJob": 76016,
+        "windowsRankedStatus": "Launched fresh coherent cold source/build; runtime gates pending",
+        "windowsRankedPlan": "build-https/script-reference-array-ranks-windows-phase266-plan/PLAN.json",
+        "linuxRankedAndNestedAndParameterAndProductionVerified": true,
+        "linuxProductionProof": "build-linux-preview/evidence/script-reference-array-production-phase261/verification.json",
+        "linuxProductionProofSha256": "33d6f962ad018a760b26b3c9fb082bfd7569fc84a0260276007cf7d8a14aa7b4",
+        "finalPayloadManifest": "build-https/script-reference-array-combined-phase273-staging/payload-manifest.json",
+        "finalPayloadManifestSha256": "8e0a4bf66bbe1750fc3ba58630203b572f25a88a8683abf1a83806b22f9bd4aa",
+        "permanentNewSuites": 8,
+        "selectedCTestsAfterApply": 132,
+        "windowsRegistrationCountAfterApply": 971,
+        "linuxRegistrationCountAfterApply": 560,
+        "registrationCountsUseEachHostActualFlags": true,
+        "payloadIndependentReview": "build-https/script-reference-array-combined-phase276-independent-review/review.json",
+        "matchingWindowsConfigure": "build-https/script-reference-array-combined-configure-phase275/verification.json",
+        "activeApplyCleared": false,
+        "normalActiveVerificationPending": true,
+        "aliasExploration": "Existing native constructor and source diagnostics match measured original failures; no product change",
+        "aliasNativeEvidence": "build-linux-preview/evidence/script-delegate-array-aliases-native-phase267/verification.json",
+        "fullParity": false
+      },
+      "nextAssociativeElements": {
+        "feature": "Generated arrays containing builtin associative array references",
+        "originalRichReferenceManifest": "build-https/script-associative-element-arrays-phase271-reference/manifest.json",
+        "originalRichReferenceManifestSha256": "a28f60efdb686e0663a2ef33dd414a9e604eb4ea2edcb5e5bec2627c88e86b82",
+        "originalCaptures": 4,
+        "originalFirstFreshImports": 4,
+        "oldNativeBaselineProof": "build-linux-preview/evidence/script-associative-element-arrays-phase274-baseline/verification.json",
+        "oldNativeBaselineProofSha256": "4cd7df5e3fbf8d7705fa165b7a590c7e1e554e9795eda1f997d28d933402fef8",
+        "oldNativeRoutesPassed": 0,
+        "oldNativeRoutesTotal": 16,
+        "oldNativeGap": "Explicit source compile rejection before capture/import",
+        "strictConsumerManifest": "build-https/script-associative-element-arrays-phase273-tests/manifest.json",
+        "strictConsumerManifestSha256": "48b17ed5754556fcab07c71ab3489bb8ae167565ee96e78992d8b7e10726f400",
+        "runtime290Sha256": "6646b3452d16c85981e9ee1724b617f955ec4588d880bc3a560c26c0ce9ccdb1",
+        "privateDraft290": "build-https/script-associative-element-arrays-phase290-draft/manifest.json",
+        "privateRetention292": "build-https/script-associative-element-array-retention-phase292-draft/manifest.json",
+        "runtime292Sha256": "10b475f3410ccdc81f8fa57493821655a3831efb50a1082ba3d1c8a5bcbe9c51",
+        "foundationJob": 23205,
+        "foundationJobOwner": "/root/timing_null_review",
+        "foundationInputs": "Frozen290 only; retention292 and new strict consumer are not injected",
+        "foundationStatus": "Terminal0;124 baseline/eight prior suites/app passed, new strict scope separate",
+        "runtimeValidated": false,
+        "rankedNestedOriginalMeasurementsPending": true,
+        "heapContract": "Physical dictionary own70 and wrapper own4 remain separate from wholeVM12 global/16 parameter; never normalize or sum them",
+        "activeSourceModified": false,
+        "fullParity": false,
+        "phase301Results": {
+          "foundation290Terminal": true,
+          "foundationPrior124AndEightSuitesAndApplicationPassed": true,
+          "foundationCoreSha256": "3a4aebd59170b2efd187ca6a326aecea06362457c1022d55ef09a40a7f64caea",
+          "foundationProofSha256": "ff7c2313003e836f64c9202a7bc9d01947529e43b6132ed4db71dd12c3ec54ae",
+          "strictGlobalRoutesPassed": 8,
+          "strictParameterRoutesFailed": 8,
+          "strictParameterFailure": "Caller lost its actual retained array argument; original imports reached the observer",
+          "strict294ProofSha256": "ddbe808f9775578b72f7c271e29cb0478215abd5bfad65cd48996661d9209678",
+          "rankedNestedRoutesPassed": 16,
+          "rankedNestedOriginalFreshPassed": 4,
+          "rankedNested276ProofSha256": "dee7e57fd15467e81cf745345601ad0b10bedcf77f622b5e921d9c5115d1d0a2",
+          "retentionCandidateJob": 99692,
+          "retentionCandidateOwner": "/root/timing_null_review",
+          "retentionCandidateRuntimeSha256": "10b475f3410ccdc81f8fa57493821655a3831efb50a1082ba3d1c8a5bcbe9c51",
+          "retentionCandidateStatus": "Fresh runtime-only successor built; full prior and new semantic gates pending",
+          "associativeObjectHashOriginalFreshPassed": 2,
+          "associativeObjectHashBaselineRoutesPassed": 0,
+          "associativeObjectHashBaselineRoutesTotal": 8,
+          "associativeObjectHashBaselineFailure": "Object backing identity hash is not implemented",
+          "associativeObjectHashOriginalManifestSha256": "494f73531cb10cb401a80c5cd02ba5eb1b678bd4a1433bae3d9571810a170b8f",
+          "associativeObjectHashBaselineProofSha256": "f7eae73be1f9324786a5459427464b6a0885ade4002adcdf4bbad9d0bd0fab80",
+          "associativeObjectHashPrivateDraft": "build-https/script-associative-object-hash-phase300-draft/manifest.json",
+          "associativeObjectHashRuntimeSha256": "ab244e0d42c83b145f85c98a9079fa6478a479bdc0d8987e1107dbad36c416fe",
+          "associativeObjectHashHeaderSha256": "bdb62e55b97fe5398ac6d71fdf169159fbc579895e2ba1921d3b10ab0cdfb890",
+          "hashPublicNativeLayoutChanged": true,
+          "hashCoherentRebuildRequired": true,
+          "hashRuntimeValidated": false,
+          "protectedRegionOriginalCapturesAndFresh": 4,
+          "protectedRegionOriginalManifestSha256": "23395e5fba0bbf4d911465a29972fc959da64555fc65e2fe093ce7941167c524",
+          "protectedRegionNativeSupportPending": true,
+          "activeSourceModified": false,
+          "fullParity": false
+        },
+        "linuxRetentionRuntimeValidated": true,
+        "linuxRetentionProofSha256": "2b6ef78fb714a01d95a565abf865f4ee1a1a5b186d84d16ddb7da3fc539427ba",
+        "linuxHash302Validated": true,
+        "linuxHash302ProofSha256": "3abcd06b5d283eb0f74adcf7df798c4ccf36412763ef0141bfd01cf000799ee5",
+        "windowsValidationAndSeparatePromotionPending": true
+      },
+      "activeIntegratedRuntimeSha256": "100894203aa6aa07375f9937d245c3b493b91f534a9e7cd0f80dcb7661c05277"
+    },
+    "priorOrdinaryPromotion222Metadata": {
+      "status": "Combined ordinary-class array arguments7566 are integrated and verified by normal coherent Windows/Linux124 tests and application build/help. Interface/delegate array seven-file draft remains private and unbuilt.",
+      "baseRuntimeSha256": "eb62aeb3d7a99d52c5afdcf346ca8e8e91aea5ec8bc13d758fc2e40e70b8a57f",
+      "candidateRuntimeSha256": "7566ecbb9a0348b67546e418b01dcbb17c1d57c950c6f4fa7fab433c4d8c35c8",
+      "candidateManifest": "build-https/script-class-array-combined-promotion-phase222-staging/payload-manifest.json",
+      "candidateManifestSha256": "0395cacb6c9d1a108e7a6b6657a7f18742ab052e09d632fb7bca92e42ba9b22e",
+      "nativeBaseline": "Primitive control accepted; ordinary-class, source-interface and named-delegate array declarations rejected on Windows/Linux",
+      "implementationScope": "Rank-one arrays of source-declared ordinary classes, preserving exact source identity and existing graph/wire representation",
+      "publicHeaderChanged": true,
+      "coherentRebuildRequired": false,
+      "priorRegressionSelection": 112,
+      "linuxExistingRegressionsPassed": 112,
+      "semanticAndAdmissionValidationPassed": true,
+      "observerCorrectionsPending": "None in promoted eight-suite scope. Prior failed observers and corrections remain frozen in historical evidence.",
+      "promoted": true,
+      "fullParityVerified": false,
+      "implementationDirection": "Source-proven completed class-array arguments retained in existing caller evaluation journals; original imports must map actual typed caller temporaries under source expression IDs, never substitute current globals or rebound callee parameters. No public field/schema changes planned."
+    },
+    "priorOrdinaryPromotion222Integration": {
+      "applied": {
+        "path": "build-https/script-class-array-combined-promotion-phase222-staging/applied.json",
+        "sha256": "00e85cddaab2d236f4a0c322b5ec461dd1f5f24d95dd8d318d5ce1473effa2f4"
+      },
+      "postApplyRootReview": {
+        "path": "build-https/script-class-array-combined-promotion-phase222-staging/root-post-apply-review.json",
+        "sha256": "07a8d67b617357ec7fe6a157260efcf666bdd6266d4c64bd0ab5941cbd0438b1"
+      },
+      "privateDualHostClearance": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/dual-host-apply-clearance.json",
+        "sha256": "5d9d370703ec41ae4dcd1bcb42245822946493bf565887735b2404e4f25a4f73"
+      },
+      "matchingConfigureRootReview": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/configure-active-flags-review.json",
+        "sha256": "0c17c6ebea0864ff4b04792890024ba8a833f2b364c66251e95f82dcaa8269ba"
+      },
+      "activeCMakeSha256": "826e9e32162b631b04e43517eb9f3d8a7e56e6de42afd043913b2f0d7aa5f767",
+      "normalActiveTestsPerHost": 124,
+      "linuxNormalActivePassed": true,
+      "linuxNormalActiveVerification": {
+        "path": "build-linux-preview/evidence/script-class-array-combined-active-phase231/verification.json",
+        "sha256": "512236669237859430a471e81517d25f0c005db7048450befb4c341615b9eb6f"
+      },
+      "windowsNormalActivePending": false,
+      "windowsActiveHandle": 34260,
+      "normalActiveVerificationPending": false,
+      "fullParity": false,
+      "normalActiveBothHostsVerified": true,
+      "windowsNormalActivePassed": true,
+      "windowsNormalActiveVerification": {
+        "path": "build-https/script-class-array-combined-active-phase230-windows/evidence/verification.json",
+        "sha256": "e4ceb49c09bb868ccd193fc5c53e67c904eacbc8e682cc737c540eb35566321a"
+      },
+      "normalActiveDualHostRootReview": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/normal-active-dual-host-review.json",
+        "sha256": "ca66b692b2797399469c87ff75e941fa452b0f246f12ccc9679dbc2ce4a4d836"
+      },
+      "linuxNormalActiveRootReview": {
+        "path": "build-https/script-class-array-combined-integration-phase225-root-review/linux-active-review.json",
+        "sha256": "13eaba2ce33dceeb2980ec84735021589a80a08b2841ce77102192d0d044c295"
+      }
+    },
+    "standardClrExceptionReference311": {
+      "verificationPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-standard-clr-exception-state-phase311-reference\\verification.json",
+      "verificationSha256": "6bb23d37bc8a8513bbd1ede8885d528ed185c6c2c71f1c40027ccccbea8bd88f",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "productionFormatterEnabled": true,
+      "exceptionTypes": [
+        "System.IndexOutOfRangeException",
+        "System.NullReferenceException"
+      ],
+      "capturesWritesLoadsFreshImportsEach": 4,
+      "nativeImplementationVerified": false,
+      "requiredNativeScope": "Typed exception state, catch/finally dispatch and persistence; successful original standard CLR state must remain supported."
+    },
+    "normalActiveVerificationJobs": {
+      "windowsSession": 86151,
+      "windowsPassed": false,
+      "windowsPending": true,
+      "linuxSession": 72787,
+      "linuxTerminalExit": 0,
+      "linuxPassed": true,
+      "linuxSelectedCTests": 132,
+      "linuxRegistrations": 560,
+      "linuxRootReviewPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-linux-active-phase317-root-review\\verification.json",
+      "linuxRootReviewSha256": "155eb3ceb6e47e59117ed826b44973d5848552dd8d3fc98897051b6e2c293a27",
+      "bothHostsPassed": false
+    },
+    "nextAssociativeStagedPayload315": {
+      "manifestPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-associative-arrays-phase315-staging\\payload-manifest.json",
+      "manifestSha256": "3b1c60e945e70b0103113135cf993aeef9eb174c496740dc3358ff1d0f29cedd",
+      "files": 441,
+      "replacements": 5,
+      "additions": 436,
+      "newPermanentSuites": 4,
+      "applied": false,
+      "windowsValidationPending": true,
+      "linuxPrivateIntegrationSession": 65980,
+      "linuxPrivateIntegrationPassed": true,
+      "linuxPrivateIntegrationPending": false,
+      "linuxPrivateIntegrationTerminalExit": 0,
+      "linuxSelectedCTests": 136,
+      "linuxRegistrations": 564,
+      "linuxRootReviewPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-associative-linux-phase331-root-review\\verification.json",
+      "linuxRootReviewSha256": "fe8d2d16403e01502c4e96f36ecc26e12c0e22d292dd784493682d8d32f959fc"
+    },
+    "nativeExceptionSerializationWork322": {
+      "prefixEvidence": {
+        "windowsPrefix": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-nrbf-prefix-windows-phase319\\verification.json",
+          "sha256": "75bd1db6802925325265de1b3632293ce19eeda165da9ddc070014e9ba449390",
+          "passed": true
+        },
+        "windowsAssetRegression": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-nrbf-asset-regression-windows-phase320\\verification.json",
+          "sha256": "fd252a19e53fde54d726a61f4ed9234206a36f16a0bcb2c6dc5917488604a1a3",
+          "passed": true
+        },
+        "linuxPrefix": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-linux-preview\\evidence\\script-nrbf-prefix-phase317\\verification.json",
+          "sha256": "e65cf8d36d61bd8cc43b3bf4ac468682426bcdf5943238ecdbab20b41588bd85",
+          "passed": true
+        }
+      },
+      "rawCarrierDraftPath": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-yengine-serialized-carrier-phase321-draft\\manifest.json",
+      "rawCarrierDraftSha256": "f245448ee84b1be509429f188f4a5fdc074c132933e7048c441fc7360f1e092a",
+      "rawCarrierRuntimeValidationPending": false,
+      "originalAcceptsTrailingBytesInsideRawLength": true,
+      "originalReceiveReference": "script-exception-nrbf-receive-phase321-reference",
+      "canonicalSourceModified": false,
+      "tryCatchFinallyExecutionImplemented": false,
+      "exceptionContinuationRestoreImplemented": false,
+      "fullParity": false,
+      "rawCarrierStandaloneValidation": {
+        "windows": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-yengine-serialized-carrier-windows-phase326\\verification.json",
+          "sha256": "777f83675eba975cf5728dcaa86ffb4d7df6b3932389220e350eecbee1a542c1",
+          "passed": true
+        },
+        "linux": {
+          "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-linux-preview\\evidence\\script-yengine-serialized-carrier-phase324\\verification.json",
+          "sha256": "3ca91509c6e74663556674ddf27773ead4f40f0ddb4e0d49b0176960f76717a5",
+          "passed": true
+        },
+        "perHost": {
+          "standardFullSnapshots": 4,
+          "customRawClassifications": 2,
+          "exactTrailingBuffers": 4,
+          "truncationRejections": 4,
+          "aliasCycleControls": 2
+        },
+        "rawOnly": true,
+        "coherentApplicationValidationPending": true,
+        "VMAdmissionClaimed": false,
+        "failedWindows325Retained": "Duplicate test-owner compilation; corrected project326 only, source unchanged"
+      },
+      "structuralEH328": {
+        "evidence": {
+          "windows": {
+            "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-exception-regions-windows-phase329\\verification.json",
+            "sha256": "6889c44477ca83f3d25c73faca77814e05608be253d2f77ea2b7b330eff9d76b",
+            "passed": true
+          },
+          "linux": {
+            "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-linux-preview\\evidence\\script-exception-regions-phase330\\verification.json",
+            "sha256": "c7c21bf0657743e57c1a32997eb07c64a4d5161124eea28f96fa556112bc9de7",
+            "passed": true
+          }
+        },
+        "perHostOriginalObjects": 28,
+        "perHostMethods": 164,
+        "perHostLexicalRegions": 104,
+        "malformedControls": 8,
+        "structuralOnly": true,
+        "sourceAuthorityGranted": false,
+        "hiddenSavedLocalRolesMapped": false,
+        "continuationAdmissionImplemented": false,
+        "canonicalSourceModified": false
+      },
+      "typedDispatch333": {
+        "evidence": {
+          "windows": {
+            "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-exception-dispatch-windows-phase334\\verification.json",
+            "sha256": "948a837d989f384bb269b9fd7b299c788200d698d06bdc7cc5cc69d4aa3b21e4",
+            "passed": true
+          },
+          "linux": {
+            "path": "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-linux-preview\\evidence\\script-exception-dispatch-phase335\\verification.json",
+            "sha256": "a5095949865c22f9bfda18d7b7ef5bdbe427cabf6bc5d8c5cad43d5531b5a47e",
+            "passed": true
+          }
+        },
+        "perHostOriginalObjects": 28,
+        "perHostMethods": 164,
+        "perHostTypedDispatches": 124,
+        "perHostSavedExceptionLocals": 48,
+        "temporaryAndLabelRenamingInvariant": true,
+        "testedMalformedControlsRejectPartialMappings": true,
+        "localOrdinalsMapped": true,
+        "captureSlotsMapped": false,
+        "sourceAuthorityGranted": false,
+        "continuationAdmissionImplemented": false,
+        "unrecognizedScaffoldingRequiresSourceBasedCoverageValidation": true,
+        "canonicalSourceModified": false
+      },
+      "coherentRawCarrier329": {
+        "session": 5819,
+        "passed": false,
+        "pending": true,
+        "selectedCTests": 137,
+        "registrations": 565,
+        "planManifestSha256": "1813f5cfe4baa5b39d4e655f308c4d79b2c1bb1586ea166783d05536f0b55bb4",
+        "canonicalSourceModified": false
+      }
+    }
   }
 }

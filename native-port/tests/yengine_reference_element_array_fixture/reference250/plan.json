@@ -1,0 +1,6 @@
+{
+  "scope": "Original Reader[][] and Callback[][] with shared child and element, null child/cell and source-visible Sleep/no replay counters.",
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "harnessChange": "Case sources only. Original compiler/runtime helper calls unchanged.",
+  "nativeVerified": false
+}

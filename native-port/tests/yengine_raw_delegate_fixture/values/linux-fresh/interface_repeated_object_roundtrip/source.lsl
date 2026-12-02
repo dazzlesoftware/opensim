@@ -1,0 +1,2 @@
+YOption allowall;
+interface Reader{integer Read();}class Box:Reader{public integer n=7;public integer Read():Reader{return n;}}Box a;Box back;Reader first;Reader second;Reader restored;object boxed;integer result;integer after;default{state_entry(){a=new Box();first=a;second=a;boxed=first;restored=(Reader)boxed;back=(Box)first;llSleep(0.1);result=first.Read()+second.Read()+restored.Read()+back.n;after=1;}}

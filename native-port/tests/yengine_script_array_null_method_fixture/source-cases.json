@@ -1,0 +1,42 @@
+[
+  [
+    "rank1_index_argument_sleep",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;llSleep(0.1);return 7;}\ndefault{state_entry(){result=a.Index(Ix()); after=1;}}\n",
+    true
+  ],
+  [
+    "rank1_index_computed_receiver",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\ninteger[] Receiver(){calls++;order=order*10+1;return undef;} integer Ix(){calls++;order=order*10+2;llSleep(0.1);return 7;}\ndefault{state_entry(){result=Receiver().Index(Ix()); after=1;}}\n",
+    true
+  ],
+  [
+    "rank2_index_null",
+    "YOption allowall;\ninteger[,] a;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;llSleep(0.1);return 1;}\ndefault{state_entry(){result=a.Index(Ix(),2); after=1;}}\n",
+    true
+  ],
+  [
+    "rank1_length_negative",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\n\ndefault{state_entry(){llSleep(0.1);result=a.Length(-1); after=1;}}\n",
+    true
+  ],
+  [
+    "rank1_length_rank",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\n\ndefault{state_entry(){llSleep(0.1);result=a.Length(1); after=1;}}\n",
+    true
+  ],
+  [
+    "rank1_length_zero",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\n\ndefault{state_entry(){llSleep(0.1);result=a.Length(0); after=1;}}\n",
+    true
+  ],
+  [
+    "rank1_length_property",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\n\ndefault{state_entry(){llSleep(0.1);result=a.Length; after=1;}}\n",
+    true
+  ],
+  [
+    "rank2_length_outside",
+    "YOption allowall;\ninteger[,] a;integer result;integer after;integer calls;integer order;\n\ndefault{state_entry(){llSleep(0.1);result=a.Length(2); after=1;}}\n",
+    true
+  ]
+]

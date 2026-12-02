@@ -1,0 +1,26 @@
+[
+  [
+    "primitive_first",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(integer number, Gadget value) { return 1; }\ndefault { state_entry() { result = Need(<1,2,3>, new Other()); } }\n"
+  ],
+  [
+    "primitive_last",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(Gadget value, integer number) { return 1; }\ndefault { state_entry() { result = Need(new Other(), <1,2,3>); } }\n"
+  ],
+  [
+    "array_reference_first",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(Item[] values, Gadget value) { return 1; }\ndefault { state_entry() { result = Need(new Other(), new Other()); } }\n"
+  ],
+  [
+    "array_reference_last",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(Gadget value, Item[] values) { return 1; }\ndefault { state_entry() { result = Need(new Other(), new Other()); } }\n"
+  ],
+  [
+    "two_classes",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(Gadget first, Item second) { return 1; }\ndefault { state_entry() { result = Need(new Other(), new Fourth()); } }\n"
+  ],
+  [
+    "two_classes_reversed",
+    "YOption allowall;\nclass Gadget {}\nclass Other {}\nclass Item {}\nclass Fourth {}\ninteger result;\ninteger Need(Item first, Gadget second) { return 1; }\ndefault { state_entry() { result = Need(new Fourth(), new Other()); } }\n"
+  ]
+]

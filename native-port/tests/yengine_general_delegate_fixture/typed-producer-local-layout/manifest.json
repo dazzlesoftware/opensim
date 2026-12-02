@@ -1,0 +1,655 @@
+{
+  "scope": "Generated portable serialization regression cases, not new original captures. Never activates serialized CLR code.",
+  "cases": [
+    {
+      "platform": "windows",
+      "fixture": "float_field",
+      "label": "local_builder",
+      "accepted": true,
+      "file": "windows-float_field-local_builder.yobj",
+      "sha256": "11371402e662ff894914303e708dfec852ec0b2304797254aac87c8020d02235",
+      "target": 70,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_field",
+      "label": "numeric_instance",
+      "accepted": true,
+      "file": "windows-float_field-numeric_instance.yobj",
+      "sha256": "94d3ad2272f1236fd643e6e4825023280bd2c2c98051ba292a853fd7aa43eff5",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_field",
+      "label": "numeric_heap_role",
+      "accepted": false,
+      "file": "windows-float_field-numeric_heap_role.yobj",
+      "sha256": "8d8fc97fe9869ac7b6b33d4b21ddfb3d42a00496e2fd8bf9d92437e1b5293833",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_field",
+      "label": "numeric_out_of_range",
+      "accepted": false,
+      "file": "windows-float_field-numeric_out_of_range.yobj",
+      "sha256": "997e7c4edeb4bb94699ac3d0c50d44f84109757536528985f0d6805dcb4bc037",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        6
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_field",
+      "label": "wrong_writer_kind",
+      "accepted": false,
+      "file": "windows-float_field-wrong_writer_kind.yobj",
+      "sha256": "1cf2ae69a168968bfd894e76fb8e31d62f0e35a3e43114f6e93d1c8d9b147215",
+      "target": 70,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "unused"
+      ],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "local_builder",
+      "accepted": true,
+      "file": "windows-vector_computed-local_builder.yobj",
+      "sha256": "241372f44ef4467c592fdbb02e27548783112219cd4695fb14638cefee48eae2",
+      "target": 44,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "numeric_instance",
+      "accepted": true,
+      "file": "windows-vector_computed-numeric_instance.yobj",
+      "sha256": "1b99986b524fc66b0481bf76d7f4d40b25a891bd1e43f0939357dcc69eaa8a67",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "numeric_heap_role",
+      "accepted": false,
+      "file": "windows-vector_computed-numeric_heap_role.yobj",
+      "sha256": "dd17419ead56a7002e0aa5b26557d5b3f6feece22eb513a71c9332972645ed79",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "numeric_out_of_range",
+      "accepted": false,
+      "file": "windows-vector_computed-numeric_out_of_range.yobj",
+      "sha256": "14f14874d2606632956f3db11d7a666d31083666c5ac4d603538ec58011f46a9",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        6
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "wrong_writer_kind",
+      "accepted": false,
+      "file": "windows-vector_computed-wrong_writer_kind.yobj",
+      "sha256": "ccd7123cfcbad94a3789fb5dc6d5287aa700ddaf74d17e79ef45e048db7bca2e",
+      "target": 44,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "unused"
+      ],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "numeric_receiver_and_instance",
+      "accepted": true,
+      "file": "windows-vector_computed-numeric_receiver_and_instance.yobj",
+      "sha256": "8763d04b712097550ccbae9c436506fecc8b600915a5ddcd39a460843c49c647",
+      "target": 50,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        4
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        4,
+        3,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "windows",
+      "fixture": "vector_computed",
+      "label": "numeric_receiver_wrong_role",
+      "accepted": false,
+      "file": "windows-vector_computed-numeric_receiver_wrong_role.yobj",
+      "sha256": "0987a5d3fa97d999a5aacddc0d953de1d7302a31d65c62dce24e7aa9bef31aea",
+      "target": 50,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        4,
+        3,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_field",
+      "label": "local_builder",
+      "accepted": true,
+      "file": "linux-float_field-local_builder.yobj",
+      "sha256": "11371402e662ff894914303e708dfec852ec0b2304797254aac87c8020d02235",
+      "target": 70,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_field",
+      "label": "numeric_instance",
+      "accepted": true,
+      "file": "linux-float_field-numeric_instance.yobj",
+      "sha256": "94d3ad2272f1236fd643e6e4825023280bd2c2c98051ba292a853fd7aa43eff5",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_field",
+      "label": "numeric_heap_role",
+      "accepted": false,
+      "file": "linux-float_field-numeric_heap_role.yobj",
+      "sha256": "8d8fc97fe9869ac7b6b33d4b21ddfb3d42a00496e2fd8bf9d92437e1b5293833",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_field",
+      "label": "numeric_out_of_range",
+      "accepted": false,
+      "file": "linux-float_field-numeric_out_of_range.yobj",
+      "sha256": "997e7c4edeb4bb94699ac3d0c50d44f84109757536528985f0d6805dcb4bc037",
+      "target": 70,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        6
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_field",
+      "label": "wrong_writer_kind",
+      "accepted": false,
+      "file": "linux-float_field-wrong_writer_kind.yobj",
+      "sha256": "1cf2ae69a168968bfd894e76fb8e31d62f0e35a3e43114f6e93d1c8d9b147215",
+      "target": 70,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "unused"
+      ],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "local_builder",
+      "accepted": true,
+      "file": "linux-vector_computed-local_builder.yobj",
+      "sha256": "241372f44ef4467c592fdbb02e27548783112219cd4695fb14638cefee48eae2",
+      "target": 44,
+      "kind": 9,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "numeric_instance",
+      "accepted": true,
+      "file": "linux-vector_computed-numeric_instance.yobj",
+      "sha256": "1b99986b524fc66b0481bf76d7f4d40b25a891bd1e43f0939357dcc69eaa8a67",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        2
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "numeric_heap_role",
+      "accepted": false,
+      "file": "linux-vector_computed-numeric_heap_role.yobj",
+      "sha256": "dd17419ead56a7002e0aa5b26557d5b3f6feece22eb513a71c9332972645ed79",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "numeric_out_of_range",
+      "accepted": false,
+      "file": "linux-vector_computed-numeric_out_of_range.yobj",
+      "sha256": "14f14874d2606632956f3db11d7a666d31083666c5ac4d603538ec58011f46a9",
+      "target": 44,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        6
+      ],
+      "strings": [],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "wrong_writer_kind",
+      "accepted": false,
+      "file": "linux-vector_computed-wrong_writer_kind.yobj",
+      "sha256": "ccd7123cfcbad94a3789fb5dc6d5287aa700ddaf74d17e79ef45e048db7bca2e",
+      "target": 44,
+      "kind": 18,
+      "opcode": 6,
+      "integers": [],
+      "strings": [
+        "unused"
+      ],
+      "line": 17,
+      "column": 4,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "numeric_receiver_and_instance",
+      "accepted": true,
+      "file": "linux-vector_computed-numeric_receiver_and_instance.yobj",
+      "sha256": "8763d04b712097550ccbae9c436506fecc8b600915a5ddcd39a460843c49c647",
+      "target": 50,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        4
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        4,
+        3,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    },
+    {
+      "platform": "linux",
+      "fixture": "vector_computed",
+      "label": "numeric_receiver_wrong_role",
+      "accepted": false,
+      "file": "linux-vector_computed-numeric_receiver_wrong_role.yobj",
+      "sha256": "0987a5d3fa97d999a5aacddc0d953de1d7302a31d65c62dce24e7aa9bef31aea",
+      "target": 50,
+      "kind": 17,
+      "opcode": 65036,
+      "integers": [
+        0
+      ],
+      "strings": [],
+      "line": 18,
+      "column": 23,
+      "physicalOrder": [
+        1,
+        2,
+        0,
+        4,
+        3,
+        5
+      ],
+      "originalObjectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "originalPrefixAndSuffixPreserved": true
+    }
+  ],
+  "positiveCases": 10,
+  "negativeCases": 14
+}

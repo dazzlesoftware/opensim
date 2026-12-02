@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "nativeParityVerified": false,
+  "scope": "Two unchanged original constructor declaration collision controls per OS; compile failures only, no source/runtime or native parity claim",
+  "compileRejectionObservations": 4,
+  "generatorSha256": "ba8eef27370b51bf5f0de4503034eca1c1cf427ff58a6bba2b125d05cf3004cc",
+  "generatorAssemblySha256": "c8b4c67081193368a2e11136bd53bcbd96e42c0ce75bb0b1edd1e6385cbc5c56",
+  "sourceCasesSha256": "838eb6871726717b8fa3578d66c8f18d006a394121ae1b522e9ac0e76bf28b95",
+  "originalBackendSha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "constructor_key_string_duplicate",
+          "sourceSha256": "b5b964ee5292b0a7145374f80fc04e4e4109a85c0e336aac5624d342750bca6f",
+          "diagnostics": [
+            "duplicate constructor definition"
+          ]
+        },
+        {
+          "name": "constructor_integer_duplicate",
+          "sourceSha256": "83b53a19dba16ce46b863469042088d8c7a9c3d328952b0118bc732fec8d7aef",
+          "diagnostics": [
+            "duplicate constructor definition"
+          ]
+        }
+      ],
+      "metadataSha256": "e1f0cc09cec77e5e68bed93bc39ef7ec9135179e9c7f85ef3d30e074678e014a"
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "constructor_key_string_duplicate",
+          "sourceSha256": "b5b964ee5292b0a7145374f80fc04e4e4109a85c0e336aac5624d342750bca6f",
+          "diagnostics": [
+            "duplicate constructor definition"
+          ]
+        },
+        {
+          "name": "constructor_integer_duplicate",
+          "sourceSha256": "83b53a19dba16ce46b863469042088d8c7a9c3d328952b0118bc732fec8d7aef",
+          "diagnostics": [
+            "duplicate constructor definition"
+          ]
+        }
+      ],
+      "metadataSha256": "c24d402e7dc26422abaa83ed955cc1401af4212d6f7811ffcd15a4de031514b4"
+    }
+  }
+}

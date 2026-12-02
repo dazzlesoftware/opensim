@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Unchanged original string[]/key[] source members and Object[] backing, production migration capture, fresh process original imports",
+  "generatorSha256": "c7940bc04292ece6c78f85c813ddf4ec51c0b2434ae4b368529a828d5dbeab54",
+  "generatorAssemblySha256": "7059e5a0a41a88f976fcd75bfc3b8644f823c0f83b73449f355a3a9506fb2d5b",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "50e11638cebbe2f2c171ca20348212e1b0b227d8ead3ba7aeff7a100ddefb8c3",
+  "platforms": {
+    "windows": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "processId": 32472,
+      "metadataSha256": "445d81c831668974479cd409f40a147dc31403145c2b853189565e6b0f1cd531",
+      "cases": [
+        {
+          "name": "string_defaults_box_alias",
+          "sourceSha256": "cb80c050b70114fcf6d86c0b5f7706c7bfb2fc87b35655f78866469f2aa9c305",
+          "metadataSha256": "40d9fb07bbb57585dc0f18e8e74aa12f92b7f77b233f6807b466adb55ab494ca",
+          "snapshotSha256": "5a7eb2667034258c65a21ab27c423870a70f5b048efbcf3d4631294b972a513b",
+          "originalObjectSha256": "3427bc80a1417a845dc757d686a8965d78572b6a310c038443d8dbb6121af3f8",
+          "afterLoadSha256": "f82ae2c963e51a37c6e7d3ad398b34f5fd660b0e77ace868a69f65adc132438b",
+          "finalSha256": "e18c3a2206969e99815c12413fea4f65de4bf49bbbe5b6d139f295ed9b082f0b",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "key_defaults_box",
+          "sourceSha256": "6ed758298f8ca647cb5846bf3a8aa3b0e3fcded403935b014526ead0e1e9c238",
+          "metadataSha256": "a7d319b0cb2fd68a7b3f780d545eb9f45a801ef623f67104c6eb80527b435564",
+          "snapshotSha256": "6bde7eca4f7f4ba0ec4cff1db949fe5584ebc0d8fd54fec9aaa34c1e8201c9f8",
+          "originalObjectSha256": "601f5b2688f240bacb3641e70248a649cbb6d21fbfc1ab39ec7924c40dde366f",
+          "afterLoadSha256": "f094f996ab1d7add56cd5f21fa128ff67815b98d210595089e97a034af9cbb4a",
+          "finalSha256": "e4be873150acff8b8733d3ca5f14c08ca5c0a242d753de6cae3c388d300c5c52",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_list_copy",
+          "sourceSha256": "85fe6117ec5cc53ea3e25dc817425493db99a0c610b051da213000ccf4a47a92",
+          "metadataSha256": "20875bcf0bca4f6cff5f8f28539d5db476eb0d7b0b5f33df745fef527f268b1a",
+          "snapshotSha256": "ca12a690128bacc286774649cc11a98cd8a9d24119468d0bead3139c6044c7fe",
+          "originalObjectSha256": "b146d6cc56ccaac47f816c08f7f92af67497ca58effdef1737290ee20f96a2a8",
+          "afterLoadSha256": "becb5c317e434cd17203263d4b42bcdf126a9e873ce0acb3c2c9e5892ae0b1cd",
+          "finalSha256": "6866e6ed87d49cf651de0e478d81a058417fbd6c42fd8b33ca30098e1d67be4e",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "key_list_string_payload",
+          "sourceSha256": "c50de661630141080c231e233e63c7632c493a3b44cd983195e1c0ec271af366",
+          "metadataSha256": "4ea99095e98e846955b865a9fb0bf5a618322414ec3cb986f5e33fd5bc5c41d7",
+          "snapshotSha256": "be81197d9df33cc64cf1e67a598cebab7121bf8a08cd5f6d0950a17da813a1ab",
+          "originalObjectSha256": "d7b1ee4207de316cc31f56cae5b2950c754a985de2dca2250c73a5ec7f589493",
+          "afterLoadSha256": "ddb5ad360921040dccf0a5273d3cb820452303613e5e227f397fec8e79ce9901",
+          "finalSha256": "d7da817eebee50f03fc9803f30a23fe220bc918ad1059de1980e73345a664569",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "string_wrong_backing",
+          "sourceSha256": "eaab97d947c9fa8eac054e0d6b868f15d56c0d866a43ee4686e5dfe0d39411bd",
+          "metadataSha256": "0171014ef7a8207b49863e23f6f2a97018209e35de174e86854dc1d8b7101e26",
+          "snapshotSha256": "8680a6aab61442dfabf97472520d4d76d2e1a742992825971b6aa7b0835f5f46",
+          "originalObjectSha256": "d73d05457fd042d099735ab5af7afba8990ab9f288bf4234452caa25df129a06",
+          "afterLoadSha256": "7b84d9bf7343b8c4fdd6c6d50e96efd53b5fc323fde4d6d335349ea8fab276d0",
+          "finalSha256": "4271e60664b9dbe5e078f03368c170a6aa4bbebf2603c5ab3bd68d529a89c912",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_wrong_cell",
+          "sourceSha256": "7819d8cebe443335cfc6fcd254a5d6891b51964e07c48ec77b3d2a575a3d3774",
+          "metadataSha256": "faa86119c704ace2db0ef26611e5ff9ca39843ca987b33666c7d9d856032fd58",
+          "snapshotSha256": "2ca5a7ad8df6ada6c38e7612d3610d4b1611f2bde2d8b285243ffd40abcc2aa7",
+          "originalObjectSha256": "74add8f5a3d63c41eb6fbe90f4d0499c2be3c2fe4afe7d8af42ac82f53239171",
+          "afterLoadSha256": "e368ab0ce7331ec5941a99a7338b77260072e0b80802b69fc4fe0c17c5b34015",
+          "finalSha256": "d481e728cd1581ef1f67ab0522ac406a1d554907d7122ce31a7c594a25c71e8f",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "key_sdk_list_cell",
+          "sourceSha256": "46d3e5cd5f05b29ef24269f4bad1ca8d6839527a784bf291d03c83b38d678362",
+          "metadataSha256": "8e4c9d494bf75d6132b723a370037f509259a4c23be8c53d5c466167c5584ba4",
+          "snapshotSha256": "d0d03a53b02678a3ecc925ae27d682624b6e9c3838d3ba06d779784e9084a1d2",
+          "originalObjectSha256": "6f725bfafdb1779efa96723e21e27bb99b98de6900f439c627b94c462625ade7",
+          "afterLoadSha256": "952f00686e21f3f8a3610337a5ddcfa4666b90f8de5899d170882301997ed640",
+          "finalSha256": "ef3eb4b3ad4e976a74064b0a2249e4da51f9001772c6143305f115ca6c0d4b96",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_null_array2list",
+          "sourceSha256": "ec28754e24a4d28a372374e814c1e360fcb599f76d5ac958f1aae9ee8909898b",
+          "metadataSha256": "8ff8b80b4b0ecde676813ef14d65dad39c330b5901faa91c896626ef355ec304",
+          "snapshotSha256": "15c206a231ef052c2111b6ce08d22bfa47e77e59ad1d86b3b0b04cf1a2932028",
+          "originalObjectSha256": "b2c287f9f7a06cf341a776c609473f708645a1d14fe18c95b7438a50e6ffb9c1",
+          "afterLoadSha256": "dad3f4f9629e51ab959b2cb1b7f258697232edad9877119140411ba84d834c51",
+          "finalSha256": "04aa6a7064b87f01491ef05ad4fd2041bb083c2da315c17f92738a099f546856",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "mixed_text_numeric_list",
+          "sourceSha256": "78407a7b8ce01428b870e4cc11b6bfa491d5738c2153235bcb45c46c05c96e34",
+          "metadataSha256": "6aa7326361ce0dd2dbce7f660b3232085eabb4bb4afc16904d6cf7fa6332db1c",
+          "snapshotSha256": "283bb54dcea4d53370463e03e2d34e6d5c5ed4f7ba961c9ea3e3748f5f33ea86",
+          "originalObjectSha256": "2c75ea0f7d0bb48d29ef9650f71c223247b1a33ee4670aa2f7feafa95988ad75",
+          "afterLoadSha256": "4a945ac9a62672ae9482a147d474cc1d57dc24ef632d735d314cb3b2cc35ddb5",
+          "finalSha256": "02c5963d43b64afb99a7a98eaea99016c1820b152fa950f4b83a9c3e692779f2",
+          "independentClassDefinitions": 3,
+          "independentObservedReferences": 6
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "runtime": ".NET 8.0.34",
+      "architecture": "X64",
+      "processId": 1,
+      "metadataSha256": "715398cb63a005ac79ef3bfd0a0cec5bd1d23d1bc7c82ad19cc7212b5ac68385",
+      "cases": [
+        {
+          "name": "string_defaults_box_alias",
+          "sourceSha256": "cb80c050b70114fcf6d86c0b5f7706c7bfb2fc87b35655f78866469f2aa9c305",
+          "metadataSha256": "936df432ca38b7cd410d51d74c20e013f92b0be1451ba9fc90fccc82cb42f8f4",
+          "snapshotSha256": "5a7eb2667034258c65a21ab27c423870a70f5b048efbcf3d4631294b972a513b",
+          "originalObjectSha256": "3427bc80a1417a845dc757d686a8965d78572b6a310c038443d8dbb6121af3f8",
+          "afterLoadSha256": "649378f0e4690421cafbbad5002aff8af1b954f3794d8a45a459c5502acc3dce",
+          "finalSha256": "90b0765810d5050fd7c6ff67e1240eabe16677ee80a99c48e5a1c998bb59c9a4",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "key_defaults_box",
+          "sourceSha256": "6ed758298f8ca647cb5846bf3a8aa3b0e3fcded403935b014526ead0e1e9c238",
+          "metadataSha256": "19cb825b8002fb513680df1f860999e71814974ab24636197e6afa0881e1ac21",
+          "snapshotSha256": "6bde7eca4f7f4ba0ec4cff1db949fe5584ebc0d8fd54fec9aaa34c1e8201c9f8",
+          "originalObjectSha256": "601f5b2688f240bacb3641e70248a649cbb6d21fbfc1ab39ec7924c40dde366f",
+          "afterLoadSha256": "a501ef66660e013e669ae9d27b6ffea596362d103f5f9d50056a6412bdd62e95",
+          "finalSha256": "0a293842b1722235859fd8cf3ba4eff3cdced7f4872f3cb85d8f3cd1d1e32611",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_list_copy",
+          "sourceSha256": "85fe6117ec5cc53ea3e25dc817425493db99a0c610b051da213000ccf4a47a92",
+          "metadataSha256": "ad4720e568a7fb6883c0c18f6f50fb6db04654d087380fbbea3f5f1253705d42",
+          "snapshotSha256": "ca12a690128bacc286774649cc11a98cd8a9d24119468d0bead3139c6044c7fe",
+          "originalObjectSha256": "b146d6cc56ccaac47f816c08f7f92af67497ca58effdef1737290ee20f96a2a8",
+          "afterLoadSha256": "96c218e58a7bac18af1629956d0f6d7e84f312ddc0f4f6f3e26b6acace7f9231",
+          "finalSha256": "d78ebf334508c76d19836a07d2c0898cbe2fcf840f598d2561666dac69b1c437",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "key_list_string_payload",
+          "sourceSha256": "c50de661630141080c231e233e63c7632c493a3b44cd983195e1c0ec271af366",
+          "metadataSha256": "6566129235ce9d1cb4144e060512b15f72e49af74583987afb71783eeb3c8899",
+          "snapshotSha256": "be81197d9df33cc64cf1e67a598cebab7121bf8a08cd5f6d0950a17da813a1ab",
+          "originalObjectSha256": "d7b1ee4207de316cc31f56cae5b2950c754a985de2dca2250c73a5ec7f589493",
+          "afterLoadSha256": "26d046f10a7dbf696b3061c21b8a7369174e01732906d5297a7bac800a5790c6",
+          "finalSha256": "c216537383417a723e076d4c4deedb4a59deac16d01130e8ca8ab9e5a149dfb8",
+          "independentClassDefinitions": 2,
+          "independentObservedReferences": 4
+        },
+        {
+          "name": "string_wrong_backing",
+          "sourceSha256": "eaab97d947c9fa8eac054e0d6b868f15d56c0d866a43ee4686e5dfe0d39411bd",
+          "metadataSha256": "05de8999df5c806235676e2a66e6326db8a11d3547300e01a0fced253c6918b5",
+          "snapshotSha256": "8680a6aab61442dfabf97472520d4d76d2e1a742992825971b6aa7b0835f5f46",
+          "originalObjectSha256": "d73d05457fd042d099735ab5af7afba8990ab9f288bf4234452caa25df129a06",
+          "afterLoadSha256": "a4614f733160a2033beb66e56e4041bce73923782c95952d847830b5964968cf",
+          "finalSha256": "bad2b9cdf384186372e120e2398e5c8a783f20bc16d7dcc8fb3db0d4505cc84a",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_wrong_cell",
+          "sourceSha256": "7819d8cebe443335cfc6fcd254a5d6891b51964e07c48ec77b3d2a575a3d3774",
+          "metadataSha256": "cead37dc735b2474cb0094805d49379375c14d14818a73da6152838c1246f36b",
+          "snapshotSha256": "2ca5a7ad8df6ada6c38e7612d3610d4b1611f2bde2d8b285243ffd40abcc2aa7",
+          "originalObjectSha256": "74add8f5a3d63c41eb6fbe90f4d0499c2be3c2fe4afe7d8af42ac82f53239171",
+          "afterLoadSha256": "69653306db8811ef3be71c49f2e56cbb30893d3787764dff84ffaeab155bd023",
+          "finalSha256": "71c7d8989cfa8fce72ca0b97d8a3309f79df21bc309f9d8e9c8ce2095f746375",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "key_sdk_list_cell",
+          "sourceSha256": "46d3e5cd5f05b29ef24269f4bad1ca8d6839527a784bf291d03c83b38d678362",
+          "metadataSha256": "4afc7d2631fa07d00cc2758ce978b8287ead36e4aa601b44fe526d4e519483cd",
+          "snapshotSha256": "d0d03a53b02678a3ecc925ae27d682624b6e9c3838d3ba06d779784e9084a1d2",
+          "originalObjectSha256": "6f725bfafdb1779efa96723e21e27bb99b98de6900f439c627b94c462625ade7",
+          "afterLoadSha256": "272695ddd223bd9b4c6798ea1f9fbb0c34397cb1469316a02d68f7cba7c31207",
+          "finalSha256": "64737dcd480313ac0a5f4d59a273cc06a1672f6a6e7f1f9f6782ce8725545a96",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "string_null_array2list",
+          "sourceSha256": "ec28754e24a4d28a372374e814c1e360fcb599f76d5ac958f1aae9ee8909898b",
+          "metadataSha256": "2156720341f0927b45b63e98a850449be66d6eb5ec4496977fd1379dbb1acbfb",
+          "snapshotSha256": "15c206a231ef052c2111b6ce08d22bfa47e77e59ad1d86b3b0b04cf1a2932028",
+          "originalObjectSha256": "b2c287f9f7a06cf341a776c609473f708645a1d14fe18c95b7438a50e6ffb9c1",
+          "afterLoadSha256": "9eaed4f914e7d7cf04290deef60e1149a78a1d8efc117ae758dec07654f54947",
+          "finalSha256": "7ca0faaa52fb1767a93aefc381abe2965380c380e8860f0c96953ce7572804da",
+          "independentClassDefinitions": 1,
+          "independentObservedReferences": 2
+        },
+        {
+          "name": "mixed_text_numeric_list",
+          "sourceSha256": "78407a7b8ce01428b870e4cc11b6bfa491d5738c2153235bcb45c46c05c96e34",
+          "metadataSha256": "0175b9feca36218783f693012e6d6c46ba8a75a8260b529f1c384415a3a18ef0",
+          "snapshotSha256": "283bb54dcea4d53370463e03e2d34e6d5c5ed4f7ba961c9ea3e3748f5f33ea86",
+          "originalObjectSha256": "2c75ea0f7d0bb48d29ef9650f71c223247b1a33ee4670aa2f7feafa95988ad75",
+          "afterLoadSha256": "64f54a779e995ebb0d2f870d3fe8a7eb11f20745e3787766d12302cf48afab94",
+          "finalSha256": "8b4f70bfb61cebff8918a4d9b9292e5803ed8828d2deae1e0733b1d04543bbb5",
+          "independentClassDefinitions": 3,
+          "independentObservedReferences": 6
+        }
+      ],
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 9,
+      "processId": 49608,
+      "metadataSha256": "cbb037652abf88a542a24d35e9ce76403a0333931b199ec64fd4a91b51d0019b"
+    },
+    "Linux": {
+      "cases": 9,
+      "processId": 1,
+      "metadataSha256": "bdabade3b85091574bc5cdd551fc292216a32b3f65acfda0c37290ba3de4cb1a"
+    }
+  },
+  "measuredBehavior": {
+    "backing": "string[] and key[] constructors allocate System.Object[] with null cells. Get default null differs initialized global emptyString.",
+    "Get": "Raw Int32 cell19 converts to string19; generated Get does NOT simply cast cell to System.String. Wrong public Int32[] backing casts to Object[] and faults.",
+    "boxing": "Source object assignments of string/key store raw System.String; source key inside List is SDK LSLString, not SDKkey. List2Array strips it to raw String.",
+    "conversion": "Array2List raw String becomes SDK LSLString; List2Array/copy preserve rawObject backing values. Null Array2List cell faults null element0.",
+    "heap": "Cell mutation leaves ownledger4; external restore string[null,empty,equal0] rebuilds16, keynull+UUID rebuilds76. Copy destination ownledger remains4 after text writes.",
+    "identity": "Equal runtime String globals first/second distinct live; first/boxed same. External migration merges equal String references."
+  },
+  "crossPlatformSnapshotsIdentical": true,
+  "crossPlatformOriginalObjectsIdentical": true,
+  "boundaries": [
+    "Nine bounded source cases per OS and nine fresh-process imports per OS; no native or full parity claim.",
+    "Case key_sdk_list_cell observes SDK LSLString source-list entry, NOT SDK key; no SDKkey raw-cell acceptance claim.",
+    "No raw String[] family introduced: all declared text-array backing is actual Object[]. No arbitrary ranks/bases or forced GC."
+  ],
+  "verifierSha256": "fc34a980b77dcb15b50cfc5942bcd40eb76a7c9e83b6b7c04208909eb2d4ace8"
+}

@@ -1,0 +1,42 @@
+[
+  [
+    "get_argument_rebind_sleep",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;a=new integer[](1);a[0]=100;llSleep(0.1);return 0;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=a.Get(Ix()); after=1;}}\n",
+    true
+  ],
+  [
+    "get_receiver_argument",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger[] Receiver(){calls++;order=order*10+1;return a;} integer Ix(){calls++;order=order*10+2;a=new integer[](1);a[0]=100;llSleep(0.1);return 0;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Receiver().Get(Ix()); after=1;}}\n",
+    true
+  ],
+  [
+    "set_arguments_rebind_sleep",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;return 0;} integer Right(){calls++;order=order*10+3;a=new integer[](1);a[0]=100;llSleep(0.1);return 7;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;a.Set(Ix(),Right());result=a[0]; after=1;}}\n",
+    true
+  ],
+  [
+    "null_get_argument_sleep",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger Ix(){calls++;order=order*10+2;llSleep(0.1);return 0;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;a=undef;result=a.Get(Ix()); after=1;}}\n",
+    true
+  ],
+  [
+    "sugar_read_receiver_argument",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger[] Receiver(){calls++;order=order*10+1;return a;} integer Ix(){calls++;order=order*10+2;a=new integer[](1);a[0]=100;llSleep(0.1);return 0;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;result=Receiver()[Ix()]; after=1;}}\n",
+    true
+  ],
+  [
+    "sugar_set_receiver_rhs",
+    "YOption allowall;\ninteger[] a;integer[] alias;integer result;integer after;integer calls;integer order;\ninteger[] Receiver(){calls++;order=order*10+1;return a;} integer Ix(){calls++;order=order*10+2;return 0;} integer Right(){calls++;order=order*10+3;a=new integer[](1);a[0]=100;llSleep(0.1);return 7;}\ndefault{state_entry(){a=new integer[](1);a[0]=10;alias=a;Receiver()[Ix()]=Right();result=a[0]; after=1;}}\n",
+    true
+  ],
+  [
+    "length_dimension_rebind_sleep",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger Dim(){calls++;order=order*10+2;a=new integer[,](4,5);llSleep(0.1);return 1;}\ndefault{state_entry(){a=new integer[,](2,3);alias=a;result=a.Length(Dim()); after=1;}}\n",
+    true
+  ],
+  [
+    "index_arguments_rebind_sleep",
+    "YOption allowall;\ninteger[,] a;integer[,] alias;integer result;integer after;integer calls;integer order;\ninteger First(){calls++;order=order*10+1;return 1;} integer Second(){calls++;order=order*10+2;a=new integer[,](4,5);llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[,](2,3);alias=a;result=a.Index(First(),Second()); after=1;}}\n",
+    true
+  ]
+]

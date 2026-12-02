@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "sourceCases": 2,
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "sourceRuns": 4,
+  "freshProcessImports": 4,
+  "scope": "Unchanged original associative raw Int32 Object key/value identity. Live existing-key replacement retains old key and exact new value. Binary migration splits primitive boxes, including captures retained before resume; fresh enumeration uses received dictionary key.",
+  "pending": [
+    "other key families",
+    "native parity",
+    "comparer overflow and quota boundaries"
+  ],
+  "generatorSha256": "d28c874a884f334560d94fa8eaf5918b76037745b30ade76e7882b18a1643642",
+  "decoderSha256": "4203f79ed63d7f4e09d435460ea6d0e0a72eb91c8ed853204b318d21c57ff361",
+  "verifierSha256": "a34832f16ff5379eed32e7fe498d2e1258a223d622240b964d36ed4b2cbba871",
+  "originalArraySourceSha256": "356e3094b582efebfcc5503f6242153f0d3ea3c6ce804ff7fe6e84a5c27d390a",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "raw_key_value_identity",
+      "metadataSha256": "8df5f0651c1c7d6f892a4053d13386a1109c1985451289de2e0580b31fa7fce0",
+      "sourceSha256": "df1b147faf484b06cfc3f957120e13f2d3e15d00ad7162f34d61e36e3ac394d3",
+      "objectSha256": "0437797f839a95cadbc041e4b95c6cacd420c0b7b300961cd70a8ec8c501b00c",
+      "snapshotSha256": "616198aebeb84d2098cfe73c12201cd4763b3d909bdc42449364f6fc50c1d810"
+    },
+    {
+      "platform": "windows",
+      "name": "existing_key_retained",
+      "metadataSha256": "59704b75ffb0873aac364c3e09b05cfc12263effd2b8d50aef6772bd8e4295a8",
+      "sourceSha256": "075b10e259835f298194537ea59f420b56a4eec0d70491ed5233a6fd23a9da3f",
+      "objectSha256": "039f1f15e61403d3ef1aac6821eccc5a6907a74a4d1c7dc0baeb284f982ebdee",
+      "snapshotSha256": "01cfce2dcf14d6f6dc3c3126b1c81af81984a756f06f9cc754c79e71fc4e2364"
+    },
+    {
+      "platform": "linux",
+      "name": "raw_key_value_identity",
+      "metadataSha256": "b8c53e0bb9f84a2614dcf45fc6fba773e8f23a060f722a4c4d4eef4ea0434d32",
+      "sourceSha256": "df1b147faf484b06cfc3f957120e13f2d3e15d00ad7162f34d61e36e3ac394d3",
+      "objectSha256": "0437797f839a95cadbc041e4b95c6cacd420c0b7b300961cd70a8ec8c501b00c",
+      "snapshotSha256": "616198aebeb84d2098cfe73c12201cd4763b3d909bdc42449364f6fc50c1d810"
+    },
+    {
+      "platform": "linux",
+      "name": "existing_key_retained",
+      "metadataSha256": "85b8c1639104bb27da332dd96c212121525ccc78d4de08e5e4233971e34e8ff7",
+      "sourceSha256": "075b10e259835f298194537ea59f420b56a4eec0d70491ed5233a6fd23a9da3f",
+      "objectSha256": "039f1f15e61403d3ef1aac6821eccc5a6907a74a4d1c7dc0baeb284f982ebdee",
+      "snapshotSha256": "01cfce2dcf14d6f6dc3c3126b1c81af81984a756f06f9cc754c79e71fc4e2364"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "raw_key_value_identity",
+      "metadataSha256": "8ca697ebaac64147e814dcc1ce8facfe05d01f330412d69865e5c85f9a02a84e",
+      "importedSnapshotSha256": "616198aebeb84d2098cfe73c12201cd4763b3d909bdc42449364f6fc50c1d810"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "existing_key_retained",
+      "metadataSha256": "f33a6ca9aa7b20dbb1f6a5e09caba64460b920b48fad04c5db5c0352e11e0f16",
+      "importedSnapshotSha256": "01cfce2dcf14d6f6dc3c3126b1c81af81984a756f06f9cc754c79e71fc4e2364"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "raw_key_value_identity",
+      "metadataSha256": "e21769dcc81b55ccf96a4b70199a7e23df3f66724fa9fb93eecb3c5f97c356f7",
+      "importedSnapshotSha256": "616198aebeb84d2098cfe73c12201cd4763b3d909bdc42449364f6fc50c1d810"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "existing_key_retained",
+      "metadataSha256": "a68ec218c2d0bfd5eb835050017386da682e5b0b572497e69c6dfe46387601d6",
+      "importedSnapshotSha256": "01cfce2dcf14d6f6dc3c3126b1c81af81984a756f06f9cc754c79e71fc4e2364"
+    }
+  ]
+}

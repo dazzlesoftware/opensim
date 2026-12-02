@@ -1,0 +1,18 @@
+[
+  [
+    "parameter",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Echo(Callback cb) {\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        result = Echo(Work);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "returned_local",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\nCallback Pick() {\n    return Work;\n}\ninteger Echo() {\n    Callback cb = Pick();\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        result = Echo();\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "computed_return",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\nCallback Pick() {\n    return Work;\n}\ndefault {\n    state_entry() {\n        result = Pick()(3);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "class_field",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\nclass Holder {\n    public Callback held;\n}\nHolder h;\ndefault {\n    state_entry() {\n        h = new Holder();\n        h.held = Work;\n        result = h.held(3);\n        after = 1;\n    }\n}\n"
+  ]
+]

@@ -1,0 +1,46 @@
+{
+  "methodology": "Source-created foreign wrapper injected via unchanged global PopObject before caller\u0027s captured cast; caller/owner independently compiled/loaded, production cache bypassed.",
+  "foreignClassIndex": 0,
+  "foreignType": "float[]",
+  "foreignSourceHash": "37484B88613AE484243FECA853D291F7",
+  "ownerDifferent": true,
+  "callerCodeDifferent": true,
+  "injectedAlias": true,
+  "foreignBackingType": "System.Double[]",
+  "foreignInitial": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 3,
+    "script_type": "float[]",
+    "class_index": 0,
+    "rank": 1,
+    "element_type": "float",
+    "arrays_heap_use": 20,
+    "integers": [
+      2
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Double[]",
+        "reference_id": 4,
+        "element_type": "System.Double",
+        "length": 2,
+        "items": [
+          {
+            "type": "float",
+            "clr": "System.Double",
+            "value": 11.5,
+            "bits": "4027000000000000"
+          },
+          {
+            "type": "float",
+            "clr": "System.Double",
+            "value": 0,
+            "bits": "0000000000000000"
+          }
+        ]
+      }
+    ]
+  }
+}

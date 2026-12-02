@@ -1,0 +1,268 @@
+{
+  "passed": true,
+  "actualOriginalCaptures": 8,
+  "FIRSTFreshImports": 8,
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "ephemeral_retained",
+      "sourceSha256": "bb39c341d388680de7a4d368d0ea5bd6ede1451a613a6ccb02304efe7f3394f4",
+      "snapshotSha256": "15919142ad8f204195906a1db440555087ab93c574aefed6ff14d481ee2e0a32",
+      "objectSha256": "b0288b179ea3c9b00eeb3994661ed575df18f03b511c7a056958536a87acf1ee",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "ephemeral_cleared",
+      "sourceSha256": "00c87488580ae351ffb2c150d8c3aaaf348592af4afd5adf3e1d09b8cfaccf11",
+      "snapshotSha256": "23b830dc543bec2db80ca7c3637561aa87e7b87fd554a0186e99030e966c6bc1",
+      "objectSha256": "8f16266f2612075033e255b4d595208d0fd4fe3d70c65f08ebdb79587d279a22",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "all_roots_cleared",
+      "sourceSha256": "800826ba18562ece1f77e70ef4600329431729c1f58eb140217e1ffd1bab839b",
+      "snapshotSha256": "8bde946a4613fd7a3df9a42af3fa81d2c7051c01a3dd5da2ab4a95d8b82bcceb",
+      "objectSha256": "06bd7413e787e08f40af1b8c929a7ece5a1146f942f8c537bb4bb48864e798e1",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "windows",
+      "name": "all_roots_rebound",
+      "sourceSha256": "71aca0abfd7995128a8eb974ae5a93e74ae57541517fb091c4ddc7c703975ad9",
+      "snapshotSha256": "54d0124a3f358a7c8420089dd9f959cccaae402968f193f84c636d9dd4765a74",
+      "objectSha256": "e779d9815b005f09ece36ec276bed49f0b09999b34e4c4f80738914cba033283",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 3,
+          "callerElementReferenceId": 5,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 3,
+          "callerElementReferenceId": 5,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "ephemeral_retained",
+      "sourceSha256": "bb39c341d388680de7a4d368d0ea5bd6ede1451a613a6ccb02304efe7f3394f4",
+      "snapshotSha256": "15919142ad8f204195906a1db440555087ab93c574aefed6ff14d481ee2e0a32",
+      "objectSha256": "b0288b179ea3c9b00eeb3994661ed575df18f03b511c7a056958536a87acf1ee",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "ephemeral_cleared",
+      "sourceSha256": "00c87488580ae351ffb2c150d8c3aaaf348592af4afd5adf3e1d09b8cfaccf11",
+      "snapshotSha256": "23b830dc543bec2db80ca7c3637561aa87e7b87fd554a0186e99030e966c6bc1",
+      "objectSha256": "8f16266f2612075033e255b4d595208d0fd4fe3d70c65f08ebdb79587d279a22",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "all_roots_cleared",
+      "sourceSha256": "800826ba18562ece1f77e70ef4600329431729c1f58eb140217e1ffd1bab839b",
+      "snapshotSha256": "8bde946a4613fd7a3df9a42af3fa81d2c7051c01a3dd5da2ab4a95d8b82bcceb",
+      "objectSha256": "06bd7413e787e08f40af1b8c929a7ece5a1146f942f8c537bb4bb48864e798e1",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 1,
+          "callerElementReferenceId": 3,
+          "calleeParameterType": "null",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    },
+    {
+      "platform": "linux",
+      "name": "all_roots_rebound",
+      "sourceSha256": "71aca0abfd7995128a8eb974ae5a93e74ae57541517fb091c4ddc7c703975ad9",
+      "snapshotSha256": "54d0124a3f358a7c8420089dd9f959cccaae402968f193f84c636d9dd4765a74",
+      "objectSha256": "e779d9815b005f09ece36ec276bed49f0b09999b34e4c4f80738914cba033283",
+      "stages": [
+        {
+          "stage": "initial",
+          "callerArrayReferenceId": 3,
+          "callerElementReferenceId": 5,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        },
+        {
+          "stage": "after_load",
+          "callerArrayReferenceId": 3,
+          "callerElementReferenceId": 5,
+          "calleeParameterType": "script_class_reference",
+          "ledgers": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "firstFreshVerified": true
+    }
+  ],
+  "sourceHash": "b13cb714a3002148169a85c778597a4f54e92d067657515b977778340159f9a7",
+  "portableHarnessDllSha256": "390274fc5b648c494ed89e156d44d5935b785b95a08979072f61983dc90b6999",
+  "scope": "Original caller-argument graph retention at real Sleep after callee/global root clearing or rebinding; no forced-GC or native parity claim.",
+  "nativeParityVerified": false,
+  "forcedGCVerified": false
+}

@@ -1,0 +1,4 @@
+YOption allowall;
+vector[,] input; vector[,] alias; vector[] copy; vector result; list converted; object raw; object first; object copied;
+integer length; integer dimension; integer flat; integer box_same; integer post_box_same; integer post_cell_same; integer after;
+default{state_entry(){input=new vector[,](2,2);input[0,0]=<1,0,0>;input.Set(0,1,<2,0,0>);input[1,0]=<3,0,0>;input[1,1]=<4,0,0>;alias=input;copy=new vector[](4);xmrArrayCopy(input,0,copy,0,4);raw=input.obj;first=xmrFixedArrayGetO(raw,2);copied=xmrFixedArrayGetO(copy.obj,2);box_same=(first==copied);converted=xmrArray2List(input,0,4);length=input.Length;dimension=input.Length(1);flat=input.Index(1,0);result=input.Get(1,0);llSleep(0.1);result=copy.Get(2);post_box_same=(first==copied);post_cell_same=(xmrFixedArrayGetO(input.obj,2)==xmrFixedArrayGetO(copy.obj,2));after=(input==alias)&&box_same;}}

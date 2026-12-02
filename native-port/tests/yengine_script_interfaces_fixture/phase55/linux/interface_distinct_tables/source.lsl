@@ -1,0 +1,2 @@
+YOption allowall;
+interface Reader{integer Read();}interface Writer{integer Write();}class Box:Reader,Writer{public integer n=5;public integer Read():Reader{return n;}public integer Write():Writer{return n+1;}}Box a;Reader reader;Writer writer;Reader again;object boxed;integer result;integer after;default{state_entry(){a=new Box();reader=a;writer=a;boxed=writer;again=(Reader)boxed;llSleep(0.1);result=reader.Read()+writer.Write()+again.Read();after=1;}}

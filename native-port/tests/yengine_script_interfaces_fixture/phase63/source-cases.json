@@ -1,0 +1,42 @@
+[
+  {
+    "name": "string_return_key_method",
+    "source": "YOption allowall;\ninterface Reader{string Read();}class Box:Reader{public key Read():Reader{llSleep(0.1);return ((key)\"11111111-2222-3333-4444-555555555555\");}}Box a;Reader alias;string result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "key_return_string_method",
+    "source": "YOption allowall;\ninterface Reader{key Read();}class Box:Reader{public string Read():Reader{llSleep(0.1);return \"11111111-2222-3333-4444-555555555555\";}}Box a;Reader alias;key result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read();after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "string_param_key_method_before_invoke",
+    "source": "YOption allowall;\ninterface Reader{integer Read(string p);}class Box:Reader{public integer Read(key p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;llSleep(0.1);result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "key_param_string_method_before_invoke",
+    "source": "YOption allowall;\ninterface Reader{integer Read(key p);}class Box:Reader{public integer Read(string p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;llSleep(0.1);result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "string_param_key_method_direct_capture",
+    "source": "YOption allowall;\ninterface Reader{integer Read(string p);}class Box:Reader{public integer Read(key p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=a.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "key_param_string_method_direct_capture",
+    "source": "YOption allowall;\ninterface Reader{integer Read(key p);}class Box:Reader{public integer Read(string p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=a.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "matched_key_parameter",
+    "source": "YOption allowall;\ninterface Reader{integer Read(key p);}class Box:Reader{public integer Read(key p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "matched_string_parameter",
+    "source": "YOption allowall;\ninterface Reader{integer Read(string p);}class Box:Reader{public integer Read(string p):Reader{llSleep(0.1);return 23;}}Box a;Reader alias;integer result;integer after;default{state_entry(){a=new Box();alias=a;result=alias.Read(\"11111111-2222-3333-4444-555555555555\");after=1;}}\n",
+    "expectedAccepted": true
+  }
+]

@@ -1,0 +1,14 @@
+[
+  [
+    "pick_sleep",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger otherCalls;\ninteger picks;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    return x + 2;\n}\nCallback Pick() {\n    picks += 1;\n    llSleep(0.1);\n    Callback bound = Work;\n    return bound;\n}\ndefault {\n    state_entry() {\n        result = Pick()(3);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "branch_true",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger otherCalls;\ninteger picks;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Other(integer x) {\n    otherCalls += 1;\n    llSleep(0.1);\n    return x + 9;\n}\ninteger Echo(Callback cb) {\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        Callback bound;\n        if (1) {\n            bound = Work;\n        } else {\n            bound = Other;\n        }\n        result = Echo(bound);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "branch_false",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger calls;\ninteger otherCalls;\ninteger picks;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 2;\n}\ninteger Other(integer x) {\n    otherCalls += 1;\n    llSleep(0.1);\n    return x + 9;\n}\ninteger Echo(Callback cb) {\n    return cb(3);\n}\ndefault {\n    state_entry() {\n        Callback bound;\n        if (0) {\n            bound = Work;\n        } else {\n            bound = Other;\n        }\n        result = Echo(bound);\n        after = 1;\n    }\n}\n"
+  ]
+]

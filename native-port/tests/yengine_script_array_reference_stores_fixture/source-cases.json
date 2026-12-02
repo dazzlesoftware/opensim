@@ -1,0 +1,42 @@
+[
+  [
+    "string_null_variable_set",
+    "YOption allowall;\nstring[] a; string missing; string result; list output; integer after;\ndefault{state_entry(){a=new string[](2);missing=a.Get(0);a.Set(1,missing);result=a[1];llSleep(0.1);output=xmrArray2List(a,1,1);after=1;}}\n",
+    true
+  ],
+  [
+    "key_null_variable_set",
+    "YOption allowall;\nkey[] a; key missing; key result; list output; integer after;\ndefault{state_entry(){a=new key[](2);missing=a.Get(0);a.Set(1,missing);result=a[1];llSleep(0.1);output=xmrArray2List(a,1,1);after=1;}}\n",
+    true
+  ],
+  [
+    "list_null_variable_set",
+    "YOption allowall;\nlist[] a; list missing; list result; list output; integer after;\ndefault{state_entry(){a=new list[](2);missing=a.Get(0);a.Set(1,missing);result=a[1];llSleep(0.1);output=xmrArray2List(a,1,1);after=1;}}\n",
+    true
+  ],
+  [
+    "string_compound_alias",
+    "YOption allowall;\nstring[] a;string prior;string result;integer after;\ndefault{state_entry(){a=new string[](1);a[0]=\"A\";prior=a[0];llSleep(0.1);a[0]+=\"B\";result=a.Get(0);after=1;}}\n",
+    true
+  ],
+  [
+    "list_compound_alias",
+    "YOption allowall;\nlist[] a;list prior;list result;integer after;\ndefault{state_entry(){a=new list[](1);a[0]=[1];prior=a[0];llSleep(0.1);a[0]+=[2];result=a.Get(0);after=1;}}\n",
+    true
+  ],
+  [
+    "string_null_compound",
+    "YOption allowall;\nstring[] a;string result;integer after;\ndefault{state_entry(){a=new string[](1);llSleep(0.1);a[0]+=\"x\";result=a[0];after=1;}}\n",
+    true
+  ],
+  [
+    "list_null_compound",
+    "YOption allowall;\nlist[] a;list result;integer after;\ndefault{state_entry(){a=new list[](1);llSleep(0.1);a[0]+=[2];result=a[0];after=1;}}\n",
+    true
+  ],
+  [
+    "list_null_variable_sugar",
+    "YOption allowall;\nlist[] a;list missing;list result;list output;integer after;\ndefault{state_entry(){a=new list[](2);missing=a[0];a[1]=missing;result=a.Get(1);llSleep(0.1);output=xmrArray2List(a,1,1);after=1;}}\n",
+    true
+  ]
+]

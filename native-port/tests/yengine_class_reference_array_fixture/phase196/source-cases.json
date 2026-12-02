@@ -1,0 +1,6 @@
+[
+  [
+    "first_key_with_unused_class",
+    "YOption allowall;\nclass Unused { public integer marker; }\ndelegate key Callback(key x);\nCallback held = Work;\nkey input = \"11111111-2222-3333-4444-555555555555\";\nkey result;\ninteger calls;\ninteger after;\nkey Work(key x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        result = held(input);\n        after = 1;\n    }\n}\n"
+  ]
+]

@@ -1,0 +1,18 @@
+[
+  [
+    "mixed_local_global",
+    "YOption allowall;\nclass Item { public integer n; }\nItem[] globalArray;\nItem[] localAlias;\nItem firstAlias;\nItem secondAlias;\ninteger result;\ninteger calls;\ninteger after;\ninteger Echo(Item[] first, Item[] second) {\n    calls += 1;\n    llSleep(0.1);\n    return first[0].n + second[0].n;\n}\ndefault { state_entry() {\n    Item[] local = new Item[](1);\n    localAlias = local;\n    local[0] = new Item();\n    local[0].n = 5;\n    globalArray = new Item[](1);\n    globalArray[0] = new Item();\n    globalArray[0].n = 7;\n    firstAlias = local[0];\n    secondAlias = globalArray[0];\n    result = Echo(local, globalArray);\n    after = 1;\n} }\n"
+  ],
+  [
+    "global_holder_field",
+    "YOption allowall;\nclass Item { public integer n; }\nclass Holder { public Item[] values; }\nItem[] globalArray;\nHolder holder;\nItem[] fieldAlias;\nItem firstAlias;\nItem secondAlias;\ninteger result;\ninteger calls;\ninteger after;\ninteger Echo(Item[] first, Item[] second) {\n    calls += 1;\n    llSleep(0.1);\n    return first[0].n + second[0].n;\n}\ndefault { state_entry() {\n    globalArray = new Item[](1);\n    globalArray[0] = new Item();\n    globalArray[0].n = 5;\n    holder = new Holder();\n    holder.values = new Item[](1);\n    fieldAlias = holder.values;\n    holder.values[0] = new Item();\n    holder.values[0].n = 7;\n    firstAlias = globalArray[0];\n    secondAlias = holder.values[0];\n    result = Echo(globalArray, holder.values);\n    after = 1;\n} }\n"
+  ],
+  [
+    "three_distinct_globals",
+    "YOption allowall;\nclass Item { public integer n; }\nItem[] firstArray;\nItem[] secondArray;\nItem[] thirdArray;\nItem firstAlias;\nItem secondAlias;\nItem thirdAlias;\ninteger result;\ninteger calls;\ninteger after;\ninteger Echo(Item[] first, Item[] second, Item[] third) {\n    calls += 1;\n    llSleep(0.1);\n    return first[0].n + second[0].n + third[0].n;\n}\ndefault { state_entry() {\n    firstArray = new Item[](1);\n    firstArray[0] = new Item();\n    firstArray[0].n = 5;\n    secondArray = new Item[](1);\n    secondArray[0] = new Item();\n    secondArray[0].n = 7;\n    thirdArray = new Item[](1);\n    thirdArray[0] = new Item();\n    thirdArray[0].n = 11;\n    firstAlias = firstArray[0];\n    secondAlias = secondArray[0];\n    thirdAlias = thirdArray[0];\n    result = Echo(firstArray, secondArray, thirdArray);\n    after = 1;\n} }\n"
+  ],
+  [
+    "forwarded_parameter",
+    "YOption allowall;\nclass Item { public integer n; }\nItem[] values;\nItem[] arrayAlias;\nItem elementAlias;\ninteger result;\ninteger calls;\ninteger after;\ninteger Leaf(Item[] items) {\n    calls += 1;\n    llSleep(0.1);\n    return items[0].n;\n}\ninteger Forward(Item[] items) {\n    return Leaf(items);\n}\ndefault { state_entry() {\n    values = new Item[](1);\n    arrayAlias = values;\n    values[0] = new Item();\n    values[0].n = 5;\n    elementAlias = values[0];\n    result = Forward(values);\n    after = 1;\n} }\n"
+  ]
+]

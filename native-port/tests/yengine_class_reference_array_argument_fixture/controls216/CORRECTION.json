@@ -1,0 +1,13 @@
+{
+  "supersedes": "206 mislabeled callee_parameter_abi controls only",
+  "argumentDeclarationPairOrder": [
+    "type",
+    "name"
+  ],
+  "mandatoryGroups": 8,
+  "positive": 36,
+  "negative": 164,
+  "nameOnlyObservations": "Eight old name-only wire mutations retained separately without an assumed admission outcome.",
+  "nativeExecution": false,
+  "activeSourcesChanged": false
+}

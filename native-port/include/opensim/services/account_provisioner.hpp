@@ -29,6 +29,10 @@ class AccountProvisioner {
                                         std::optional<std::string> password, std::optional<std::string> email,
                                         std::optional<std::string> model = std::string{});
 
+    // Reuse the original default-region home step for official CLI accounts.
+    // An absent default region leaves Home unset; SetHome's bool is ignored.
+    void initialize_home(const std::string &principal);
+
   private:
     AccountProvisioning operations_;
     bool create_default_entries_;

@@ -1,0 +1,850 @@
+{
+  "scope": "Actual original same-source named Callback delegate receiver replacement after genuine Work body llSleep, global or captured local storage. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 4,
+  "originalCaptures": 8,
+  "originalFreshImports": 8,
+  "mutation": "After actual Work(integer) Sleep unwind, original harness changes exactly one global held slot with original PopObject or one Echo saved local Delegate slot. Other delegate created by unchanged GetScriptMethodDelegate, bound to same source VM. Null is CLR null in that same slot.",
+  "observed": "Loading the valid snapshot succeeds without current receiver dispatch. Actual live or migrated wake reloads global/local delegate; Other produces frame mismatch before Other body, null produces NullReferenceException. Original Work body never replays.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "global_other",
+      "sourceSha256": "05c653eb0d6ebe716b8090ae71f37a4860d4f79c624287a4a3691bdcc9e3fa14",
+      "objectSha256": "efb696febbea73ba8e289d3f2952ab29654493c48be5558b57d242d7949c9a24",
+      "snapshotSha256": "86de113c6776ee8f77e2c0abbde630af3305201e25462eec0b8ff05784c08ba5",
+      "metadataSha256": "742268cfed1c8f285f07d2c0cc877e5882651132238d1ce368874f011f289e26",
+      "freshMetadataSha256": "d2ff740acdac3e279d7d07810d6ee825afd969f1b6b44b836e710678277337df",
+      "rebindSha256": "4d4e22312c461f2bd2f1c83102d393dbad42a42f16b97fb68ebcb28f36d01c40",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 24,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "windows",
+      "name": "global_null",
+      "sourceSha256": "05c653eb0d6ebe716b8090ae71f37a4860d4f79c624287a4a3691bdcc9e3fa14",
+      "objectSha256": "efb696febbea73ba8e289d3f2952ab29654493c48be5558b57d242d7949c9a24",
+      "snapshotSha256": "7edad035c765d628480fc84381b452dbc07f48145c3e4e8916b8628a9d93d097",
+      "metadataSha256": "910e7fc42bf818f982d2031f8d725ef0736fcd0c193df48b04b29f4683a5d5d7",
+      "freshMetadataSha256": "db136aaea7c99a9d004fabee0c3900a245469e1c2592e2511269b3b93862fcac",
+      "rebindSha256": "fe267180c26985a251031dd183510c8d17ace43ce00aefc17c27efd2328d36af",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "windows",
+      "name": "local_other",
+      "sourceSha256": "232f7437ad7d32b8a99a8afcc2b1994bd18a1c400980984f07c741ff140982b9",
+      "objectSha256": "c6e18abc9c740793bf28bb87b3771b4f632b706ce7990577e551798bb5d78d5e",
+      "snapshotSha256": "0d55e0ecb5527e444eb645a8aa194ace2fb25abaffd304f1c1c3acf586150910",
+      "metadataSha256": "fb8a12493bc691756845f62c21e48d3ee779fe586805229a913161634c336355",
+      "freshMetadataSha256": "c51d1e9f6c4c1ba053c3b52403a132e3b56da07c9d7ae66bbedebc75c43b3f5b",
+      "rebindSha256": "4d4e22312c461f2bd2f1c83102d393dbad42a42f16b97fb68ebcb28f36d01c40",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            "integer(integer)",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            "integer(integer)",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "windows",
+      "name": "local_null",
+      "sourceSha256": "232f7437ad7d32b8a99a8afcc2b1994bd18a1c400980984f07c741ff140982b9",
+      "objectSha256": "c6e18abc9c740793bf28bb87b3771b4f632b706ce7990577e551798bb5d78d5e",
+      "snapshotSha256": "ffc9067c95de15fa59270e9ae38f85c210d04867bcb052225f65fff25865b3f0",
+      "metadataSha256": "c7872426ce631b01046377cc32a446a1fffe88b8fef72701f2a3d70bec03882c",
+      "freshMetadataSha256": "7251501d3b6e5a59ddb775ad7e3291c5c254e61a3326b1bc2f3a6d3aa363b2a8",
+      "rebindSha256": "fe267180c26985a251031dd183510c8d17ace43ce00aefc17c27efd2328d36af",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            null,
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            null,
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "linux",
+      "name": "global_other",
+      "sourceSha256": "05c653eb0d6ebe716b8090ae71f37a4860d4f79c624287a4a3691bdcc9e3fa14",
+      "objectSha256": "efb696febbea73ba8e289d3f2952ab29654493c48be5558b57d242d7949c9a24",
+      "snapshotSha256": "86de113c6776ee8f77e2c0abbde630af3305201e25462eec0b8ff05784c08ba5",
+      "metadataSha256": "cc6cee8284fe9ba82b5b3d0deac4977b122678e65ddbf71a759c87427b316f14",
+      "freshMetadataSha256": "43198f280c7064e55ed946001fd301f602ca8c708ade05a5143d87b7a6011e1a",
+      "rebindSha256": "4bb25b3480f5fbe07e36e4c9e8bc466b1ae7999880984adc9e5dae3c9f2959eb",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 24,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "linux",
+      "name": "global_null",
+      "sourceSha256": "05c653eb0d6ebe716b8090ae71f37a4860d4f79c624287a4a3691bdcc9e3fa14",
+      "objectSha256": "efb696febbea73ba8e289d3f2952ab29654493c48be5558b57d242d7949c9a24",
+      "snapshotSha256": "7edad035c765d628480fc84381b452dbc07f48145c3e4e8916b8628a9d93d097",
+      "metadataSha256": "97ab42c3abadde27edcb35db6078319300efca14273348fcb3a3edddfea35b75",
+      "freshMetadataSha256": "2864bbb708636b023e662e463312ec472a89683e7c9d2e3562fd6e56ed7b7b1b",
+      "rebindSha256": "e775f131f509806c503898cf650420301a1e59e8dc123c5e068cf375d89054a5",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "linux",
+      "name": "local_other",
+      "sourceSha256": "232f7437ad7d32b8a99a8afcc2b1994bd18a1c400980984f07c741ff140982b9",
+      "objectSha256": "c6e18abc9c740793bf28bb87b3771b4f632b706ce7990577e551798bb5d78d5e",
+      "snapshotSha256": "0d55e0ecb5527e444eb645a8aa194ace2fb25abaffd304f1c1c3acf586150910",
+      "metadataSha256": "36f3fdc8c89091fb377392b9d2935a1fdf7b583cae6c2151f6713816a9e2b986",
+      "freshMetadataSha256": "1689ccc0989bc8944bd7a10dde1d55efc3801b8b1261c355582e4aee13ecb20f",
+      "rebindSha256": "4bb25b3480f5fbe07e36e4c9e8bc466b1ae7999880984adc9e5dae3c9f2959eb",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.Exception",
+        "message": "frame mismatch Work(integer) vs Other(integer)"
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            "integer(integer)",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            "integer(integer)",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    },
+    {
+      "platform": "linux",
+      "name": "local_null",
+      "sourceSha256": "232f7437ad7d32b8a99a8afcc2b1994bd18a1c400980984f07c741ff140982b9",
+      "objectSha256": "c6e18abc9c740793bf28bb87b3771b4f632b706ce7990577e551798bb5d78d5e",
+      "snapshotSha256": "ffc9067c95de15fa59270e9ae38f85c210d04867bcb052225f65fff25865b3f0",
+      "metadataSha256": "76d9014137774f5ba549e5fa8bf327ba5f19630af663487484b9bfaa7a909818",
+      "freshMetadataSha256": "382e8d5cb2f1ebc2e184a1a95a20c1e3181ec80dfbb6b9e1d9d85562d164b0ef",
+      "rebindSha256": "e775f131f509806c503898cf650420301a1e59e8dc123c5e068cf375d89054a5",
+      "loadSucceededBeforeWake": true,
+      "freshImported": true,
+      "fault": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object."
+      },
+      "initial": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "final": {
+        "after": 0,
+        "calls": 1,
+        "otherCalls": 0,
+        "result": 0
+      },
+      "initialFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            null,
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "afterLoadFrames": [
+        {
+          "function": "default state_entry",
+          "call_no": 1,
+          "slot_types": [
+            "EventHelpersInstance",
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Echo()",
+          "call_no": 1,
+          "slot_types": [
+            null,
+            "System.Int32"
+          ]
+        },
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "liveTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "migratedTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "freshTerminalFrames": [
+        {
+          "function": "Work(integer)",
+          "call_no": 1,
+          "slot_types": [
+            "System.Int32",
+            "System.Int32"
+          ]
+        }
+      ],
+      "globalHeapAtCapture": 16,
+      "localHeapAtCapture": 0
+    }
+  ],
+  "provenance": {
+    "generatorSha256": "0d1461661ae40ccbeded8022cc0d14fee358306631b9331bb4d4d19ab7f2b117",
+    "generatorAssemblySha256": "437108c8876bc167059ef49503b2225b7be7b100a8dda049ca64ebfcd29c6350",
+    "originalYengineAssemblySha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "originalRuntimeSourceSha256": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00"
+  }
+}

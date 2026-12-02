@@ -1,0 +1,14 @@
+{
+  "purpose": "unchanged original associative array source baseline",
+  "nativeParityVerified": false,
+  "cases": [
+    "insert_replace_remove",
+    "mixed_key_order",
+    "singleton_list_key",
+    "alias_clear",
+    "missing_undef",
+    "enumeration_resume",
+    "null_key_fault",
+    "negative_index_fault"
+  ]
+}

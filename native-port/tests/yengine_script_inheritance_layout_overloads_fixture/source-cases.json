@@ -1,0 +1,32 @@
+[
+  {
+    "name": "sibling_layout",
+    "source": "YOption allowall;\nclass Base{public integer n=1;}class Left:Base{public integer l=2;}class Right:Base{public integer r=3;public integer s=4;}Base root;Left a;Right b;integer result;integer after;default{state_entry(){root=new Base();a=new Left();b=new Right();llSleep(0.1);result=root.n+a.n+a.l+b.n+b.r+b.s;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "forward_derived_layout",
+    "source": "YOption allowall;\nclass Derived:Base{public integer d=4;}class Base{public integer n=3;}Base root;Derived a;integer result;integer after;default{state_entry(){root=new Base();a=new Derived();llSleep(0.1);result=root.n+a.n+a.d;after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "derived_string_conversion_hides_base",
+    "source": "YOption allowall;\nclass Base{public integer Pick(integer x){llSleep(0.1);return x+10;}}class Derived:Base{public integer Pick(string s){return 20;}}Derived a;integer before;integer result;integer after;default{state_entry(){a=new Derived();before=a.Pick(\"x\");result=a.Pick(3);after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "derived_string_sleep_hides_base",
+    "source": "YOption allowall;\nclass Base{public integer Pick(integer x){return x+10;}}class Derived:Base{public integer Pick(string s){llSleep(0.1);return 20;}}Derived a;integer before;integer result;integer after;default{state_entry(){a=new Derived();before=a.Pick(3);result=a.Pick(\"x\");after=1;}}\n",
+    "expectedAccepted": true
+  },
+  {
+    "name": "inherited_overload_fallback",
+    "source": "YOption allowall;\nclass Leaf{}class Base{public integer Pick(integer x){llSleep(0.1);return x+10;}}class Derived:Base{public integer Pick(Leaf leaf){return 20;}}Derived a;Leaf leaf;integer before;integer result;integer after;default{state_entry(){a=new Derived();leaf=new Leaf();before=a.Pick(leaf);result=a.Pick(3);after=1;}}\n",
+    "expectedAccepted": false
+  },
+  {
+    "name": "inherited_overload_own_class",
+    "source": "YOption allowall;\nclass Leaf{}class Base{public integer Pick(integer x){return x+10;}}class Derived:Base{public integer Pick(Leaf leaf){llSleep(0.1);return 20;}}Derived a;Leaf leaf;integer before;integer result;integer after;default{state_entry(){a=new Derived();leaf=new Leaf();before=a.Pick(3);result=a.Pick(leaf);after=1;}}\n",
+    "expectedAccepted": false
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "reviewedRuntime": "7566ecbb9a0348b67546e418b01dcbb17c1d57c950c6f4fa7fab433c4d8c35c8",
+  "result": "No concrete bounded source authority defect found in the reviewed219V2 helper. Runtime execution remains required.",
+  "originalAuthority": "Frozen211 full manifest e1001ecf9788403650f27ec8ec43c84241c70e8eedea133f374c7c7857fcd7cf",
+  "forwardedArgument": "Original Forward Argument1 is declared sdtclobj items and maps to native parameter slot0. Its value is retained only through saved temporary4; captured parameter and current globals are not substitutes.",
+  "instanceAuthority": "Actual Forward captures no Instance slot. Exact source global method identity and complete ABI authorize canonical Argument0 only when no captured Argument0 exists. Wrong or duplicate captured Argument0 cannot use fallback.",
+  "controls": {
+    "healthyGroups": 8,
+    "positiveWire": 38,
+    "atomicNegativeWire": 216,
+    "publicDecodeRoundTrips": 254,
+    "negativeNoOpCount": 0,
+    "nativeExecuted": false,
+    "compileOnlyPassed": true
+  },
+  "packNotes": [
+    "wire-v3 and inventory.json are authoritative. Earlier incomplete wire-v2 generation and compile reports are preserved as draft history.",
+    "Generated Holder bank and forwarded Instance mutants were checked against original bytes and corrected before freeze to ensure every negative changes actual wire.",
+    "Forward caller declaration mutations explicitly cover return ABI, parameter name/type and Instance type.",
+    "Mandatory full semantic comparator is the unchanged217 body except an optional supplied object override for wire controls."
+  ],
+  "fullParity": false
+}

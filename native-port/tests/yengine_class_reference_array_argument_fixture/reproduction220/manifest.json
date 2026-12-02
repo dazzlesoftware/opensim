@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "reproduce_supplement.py",
+      "sha256": "0cfffdad6851e3049ac340fff4dabe2e15c9a546445381565c31deaee8ee3da9",
+      "bytes": 3859
+    },
+    {
+      "path": "reproduced/linux/forward_caller_return_abi.yobj",
+      "sha256": "508529d8f656cb757ef7789659ed1478ab41560c238b79d757b47bc2b0dabe66",
+      "bytes": 21502
+    },
+    {
+      "path": "reproduced/linux/forward_instance_type.yobj",
+      "sha256": "9cb9282f16751db3589079bf53040e65559e0a59e655435542fc9063d101d6f0",
+      "bytes": 21497
+    },
+    {
+      "path": "reproduced/linux/forward_parameter_name.yobj",
+      "sha256": "c9a2d2fd4e03f8a9c5c8160535ef19aa852e8dc14c47b87b37f573118f256d97",
+      "bytes": 21499
+    },
+    {
+      "path": "reproduced/linux/forward_parameter_type.yobj",
+      "sha256": "a579278f79e84362b505c62c35e10e4b0484288edfd2baf8ac72928fb3aff6d6",
+      "bytes": 21497
+    },
+    {
+      "path": "reproduced/verification.json",
+      "sha256": "ea65f178c340b92a16bf9b8fb7ad6da5e5e3479b27a083c02646e1fa5d9240d2",
+      "bytes": 6188
+    },
+    {
+      "path": "reproduced/windows/forward_caller_return_abi.yobj",
+      "sha256": "508529d8f656cb757ef7789659ed1478ab41560c238b79d757b47bc2b0dabe66",
+      "bytes": 21502
+    },
+    {
+      "path": "reproduced/windows/forward_instance_type.yobj",
+      "sha256": "9cb9282f16751db3589079bf53040e65559e0a59e655435542fc9063d101d6f0",
+      "bytes": 21497
+    },
+    {
+      "path": "reproduced/windows/forward_parameter_name.yobj",
+      "sha256": "c9a2d2fd4e03f8a9c5c8160535ef19aa852e8dc14c47b87b37f573118f256d97",
+      "bytes": 21499
+    },
+    {
+      "path": "reproduced/windows/forward_parameter_type.yobj",
+      "sha256": "a579278f79e84362b505c62c35e10e4b0484288edfd2baf8ac72928fb3aff6d6",
+      "bytes": 21497
+    }
+  ]
+}

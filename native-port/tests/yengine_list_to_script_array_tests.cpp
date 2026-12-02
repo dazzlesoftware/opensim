@@ -2,6 +2,7 @@
 // BSD license: native-port/LICENSE.txt.
 #include "yengine_utf16_test_support.hpp"
 #include "opensim/script/lsl_script_class.hpp"
+#include "opensim/framework/text.hpp"
 #include "opensim/script/yengine_object_code.hpp"
 #include <algorithm>
 #include <array>

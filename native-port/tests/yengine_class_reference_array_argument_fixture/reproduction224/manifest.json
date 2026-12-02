@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "path": "reproduce_record_corrections.py",
+      "sha256": "6482d4afad5f630011417a653fa88acc1ab470526315bd169175f3a1732cda7c",
+      "bytes": 3513
+    },
+    {
+      "path": "reproduced/linux/forwarded_parameter/wrong_instance_role.yobj",
+      "sha256": "075de75e1a60d59a00493b0a2bc4b179ad870fefdf8c9b36f02642f125a384dc",
+      "bytes": 21499
+    },
+    {
+      "path": "reproduced/linux/global_holder_field/holder_global_bank.yobj",
+      "sha256": "f59b2b8570893012b9ccd744cd888c372bcf385c087905134c8c5519be3b17b6",
+      "bytes": 26872
+    },
+    {
+      "path": "reproduced/linux/mixed_local_global/wrong_second_source_bank.yobj",
+      "sha256": "cb894d3a6ebf3424c1f69e72bbdada4946be88a6326461d9948b61cafc34fd29",
+      "bytes": 21331
+    },
+    {
+      "path": "reproduced/verification.json",
+      "sha256": "5e42d8c76423e55e3f0234a3676da9afd733f5b1371cb954a06ea5fe9cd5da05",
+      "bytes": 2477
+    },
+    {
+      "path": "reproduced/windows/forwarded_parameter/wrong_instance_role.yobj",
+      "sha256": "075de75e1a60d59a00493b0a2bc4b179ad870fefdf8c9b36f02642f125a384dc",
+      "bytes": 21499
+    },
+    {
+      "path": "reproduced/windows/global_holder_field/holder_global_bank.yobj",
+      "sha256": "f59b2b8570893012b9ccd744cd888c372bcf385c087905134c8c5519be3b17b6",
+      "bytes": 26872
+    },
+    {
+      "path": "reproduced/windows/mixed_local_global/wrong_second_source_bank.yobj",
+      "sha256": "cb894d3a6ebf3424c1f69e72bbdada4946be88a6326461d9948b61cafc34fd29",
+      "bytes": 21331
+    }
+  ]
+}

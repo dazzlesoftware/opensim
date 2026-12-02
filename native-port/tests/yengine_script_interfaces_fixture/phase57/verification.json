@@ -1,0 +1,2814 @@
+{
+  "scope": "Actual unchanged ORIGINAL .NET only; no native parity claim",
+  "sourceCaptureCount": 10,
+  "additionalFreshCaptureCount": 2,
+  "allSnapshotCount": 12,
+  "freshImports": 10,
+  "compileRejections": 8,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "cache_eager_conversion_stages",
+      "metadataSha256": "08498856507138b0452bbedb85f48f756f821930af3a0b8b03aa7a8549ee88d6",
+      "sourceSha256": "5586d13bba05a33c9e3c7cb8edd8556a26ca512374c65a1d11c51d4af45b66ce",
+      "snapshotSha256": "8b5e1ad383e45168e10c7555c23267421a945232551704cd76678b17bb7dc3a1",
+      "objectSha256": "e5d9de1bfe285216af7baa688c57aaf1a802e975a0c20575a70ca386f0b56029",
+      "freshMetadataSha256": "858ecad3d82f19e640c090e25fe443c5360c80fcde52191ac995cb61104bb340",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "reader",
+                "boxed"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "reader",
+                "boxed"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "again"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "writer"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "interface_in_list",
+      "metadataSha256": "0e12ff7b676219498e6826cb47726e29170427f7d9bd80eca66777444673014c",
+      "sourceSha256": "34836c08d1ac6576cf379d6246bc463d752aebc7ee836661075d67e37bb2407a",
+      "snapshotSha256": "a56e891306f5c7346877cc4ec7e06e72b0a077c60e27cda7cb0f821214f025bd",
+      "objectSha256": "2cef426b4dea9364279580cabcc1b9dcf6c697c5fde0bf75abc86d81d471129c",
+      "freshMetadataSha256": "a72ec652afeca0246c408db4fe824d2a2af45c380ff5c8faa0b5813e7e5cb82f",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "ancestor_object_cast",
+      "metadataSha256": "804ad8784360c77b5da54fd724c2a00942876359ef13509043b93608e5a1bb10",
+      "sourceSha256": "86b4f03bafe6f07f95f25b28d523a3e71b14e76c480de3099e523f17733112eb",
+      "snapshotSha256": "7d569de16b8d441015256219fbef08d5fbb1707fcf1eb02c284c7529cc554f05",
+      "objectSha256": "46125b84f66f14a8355989fdf9171ba0434a8cf628450fc54bdc46722628e197",
+      "freshMetadataSha256": "d3476167851c0be50a4eb0cda149f4bf3562cbcf385c87583b4b3ea46d2a20c0",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "ancestor_base_alias",
+      "metadataSha256": "f20fe5a0156d2f58bd16311d71490891219859cd1dc1a221d7fae336d403bdb3",
+      "sourceSha256": "8ec869b36f498fc4023d76304f818558d6208c0c78e103709a7fbd7d4536b47d",
+      "snapshotSha256": "66db7c0cd9178876bc6cb8d22f4086a584f9d392efef57c442fdd85d21acb9af",
+      "objectSha256": "8d26e0d243c0e22c7ab17f2439641d9a8264ce0f6c4c8fffc919ad37afccee89",
+      "freshMetadataSha256": "ddf175f5c10758155d9761f1a041e79301bdaeda8d1cc9776d312e640840e7bb",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "ancestor_redeclared_interface",
+      "metadataSha256": "12c416b4bc51d7daa3369e22e61559bb9d856d4971bf2538bb3c85c209d08e32",
+      "sourceSha256": "f5248f799faf7a180cea11acf989cdffd583fa2304b08f3b7485528d2436aa2a",
+      "snapshotSha256": "bf703d33d9b921e49ec6d6d7ca6a1d0561f4f4e327b40a5fb8aeb55cdb95ad04",
+      "objectSha256": "f0e94f69a38767ce8f4bd38d1e422dfc552272ee56c414ab256fb288a51e27b7",
+      "freshMetadataSha256": "0527843217882b6441201741453130d0ac0f39c81f6449d12fa6406ea353646b",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "cache_eager_conversion_stages",
+      "metadataSha256": "e5aa27602e644c95282cdb4085aca5323f504dacce9142be1229a21a7b942f6b",
+      "sourceSha256": "5586d13bba05a33c9e3c7cb8edd8556a26ca512374c65a1d11c51d4af45b66ce",
+      "snapshotSha256": "8b5e1ad383e45168e10c7555c23267421a945232551704cd76678b17bb7dc3a1",
+      "objectSha256": "e5d9de1bfe285216af7baa688c57aaf1a802e975a0c20575a70ca386f0b56029",
+      "freshMetadataSha256": "b3d64ed54d44983681d47331f289bc6f1f41523386ef690efe3a95e9f79a7f1b",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "reader",
+                "boxed"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "reader",
+                "boxed"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 4,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "again"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Write()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "writer"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "interface_in_list",
+      "metadataSha256": "59a1d86e72b31d0d447be9d1de106b026b9901074473422c1630b0f1a829ffda",
+      "sourceSha256": "34836c08d1ac6576cf379d6246bc463d752aebc7ee836661075d67e37bb2407a",
+      "snapshotSha256": "a56e891306f5c7346877cc4ec7e06e72b0a077c60e27cda7cb0f821214f025bd",
+      "objectSha256": "2cef426b4dea9364279580cabcc1b9dcf6c697c5fde0bf75abc86d81d471129c",
+      "freshMetadataSha256": "403ea296381368f5e3f996bae21d8375be98945c44e3aa55cff8e392e8887a29",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Box",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Box.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "ancestor_object_cast",
+      "metadataSha256": "e83fefb6cbedd54ca322c988f2617479c6b9e88b68f19ffa3936719d8e257f60",
+      "sourceSha256": "86b4f03bafe6f07f95f25b28d523a3e71b14e76c480de3099e523f17733112eb",
+      "snapshotSha256": "7d569de16b8d441015256219fbef08d5fbb1707fcf1eb02c284c7529cc554f05",
+      "objectSha256": "46125b84f66f14a8355989fdf9171ba0434a8cf628450fc54bdc46722628e197",
+      "freshMetadataSha256": "62326861bd5b70da839c922f6fdc1359078cf9ab4f2a7696d9303f7f5663553d",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "boxed",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "ancestor_base_alias",
+      "metadataSha256": "b02ed260965ae213187d5cdc1bb3cd6e2302284915c253b2f458b1e8cd0471f5",
+      "sourceSha256": "8ec869b36f498fc4023d76304f818558d6208c0c78e103709a7fbd7d4536b47d",
+      "snapshotSha256": "66db7c0cd9178876bc6cb8d22f4086a584f9d392efef57c442fdd85d21acb9af",
+      "objectSha256": "8d26e0d243c0e22c7ab17f2439641d9a8264ce0f6c4c8fffc919ad37afccee89",
+      "freshMetadataSha256": "70e99cbb03af83ba3f24b40ea1094be790ddbde2c5e7210ee385c6d5aaa15637",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "global": "baseAlias",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "ancestor_redeclared_interface",
+      "metadataSha256": "92ebd11cc12dbd367824faebe3db219fd60bb89004072a84f04d2ebd467d16e3",
+      "sourceSha256": "f5248f799faf7a180cea11acf989cdffd583fa2304b08f3b7485528d2436aa2a",
+      "snapshotSha256": "bf703d33d9b921e49ec6d6d7ca6a1d0561f4f4e327b40a5fb8aeb55cdb95ad04",
+      "objectSha256": "f0e94f69a38767ce8f4bd38d1e422dfc552272ee56c414ab256fb288a51e27b7",
+      "freshMetadataSha256": "3eeb9bcecf80463dae9b96d984586449e8bc84867c6bd1dcc369d8c9059795e3",
+      "initialCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "loadedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "liveResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [
+                "alias"
+              ],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "resumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "freshResumedCache": [
+        {
+          "global": "a",
+          "class_name": "Derived",
+          "own_heap": 0,
+          "table_cache_is_null": false,
+          "tables": [
+            {
+              "slot": 0,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            },
+            {
+              "slot": 1,
+              "is_null": false,
+              "length": 1,
+              "methods": [
+                "Derived.Read()"
+              ],
+              "target_is_self": [
+                true
+              ],
+              "aliases": [],
+              "size": {
+                "heapSize": 8,
+                "listSize": null,
+                "heapError": null,
+                "listError": {
+                  "type": "System.Exception",
+                  "message": "Unknown type in List.Size: System.Delegate[]"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "compileFailures": [
+    {
+      "platform": "windows",
+      "name": "ancestor_implicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "6111d2adbd650febb3f50d9a2906f343577bf12870f52a049e16cdbbd4e45fed",
+      "aggregateMetadataSha256": "7ca5673f9b189ede4ec0727e4f7326b5a6827dc2ea5ff48c52e1a59e1ff02447"
+    },
+    {
+      "platform": "windows",
+      "name": "ancestor_explicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "18f81106c74c1d5847a07a3132f7a0075baedf45fc78dcef2dc3f6e4fd30a1b8",
+      "aggregateMetadataSha256": "7ca5673f9b189ede4ec0727e4f7326b5a6827dc2ea5ff48c52e1a59e1ff02447"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "ancestor_implicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "6111d2adbd650febb3f50d9a2906f343577bf12870f52a049e16cdbbd4e45fed",
+      "aggregateMetadataSha256": "0d3e3089737f38ae61a16716a665f210e54599459c214a9dbb7b6fb5c529caa4"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "ancestor_explicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "18f81106c74c1d5847a07a3132f7a0075baedf45fc78dcef2dc3f6e4fd30a1b8",
+      "aggregateMetadataSha256": "0d3e3089737f38ae61a16716a665f210e54599459c214a9dbb7b6fb5c529caa4"
+    },
+    {
+      "platform": "linux",
+      "name": "ancestor_implicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "6111d2adbd650febb3f50d9a2906f343577bf12870f52a049e16cdbbd4e45fed",
+      "aggregateMetadataSha256": "8b56f94701b9d6c82af3119f2e04adeebe0e700ed438a5bdc5a7b6def0fdc545"
+    },
+    {
+      "platform": "linux",
+      "name": "ancestor_explicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "18f81106c74c1d5847a07a3132f7a0075baedf45fc78dcef2dc3f6e4fd30a1b8",
+      "aggregateMetadataSha256": "8b56f94701b9d6c82af3119f2e04adeebe0e700ed438a5bdc5a7b6def0fdc545"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "ancestor_implicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "6111d2adbd650febb3f50d9a2906f343577bf12870f52a049e16cdbbd4e45fed",
+      "aggregateMetadataSha256": "4dd41f4a948054a0241c6c1d88c16a77809b1118665e07046d9b54fb38cdefba"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "ancestor_explicit",
+      "diagnostics": [
+        "illegal to cast from Derived to Reader"
+      ],
+      "sourceSha256": "18f81106c74c1d5847a07a3132f7a0075baedf45fc78dcef2dc3f6e4fd30a1b8",
+      "aggregateMetadataSha256": "4dd41f4a948054a0241c6c1d88c16a77809b1118665e07046d9b54fb38cdefba"
+    }
+  ],
+  "generatorSha256": "bcf65c2d5cfaa65a433b75fec5bc2acde3f0000e0e0a78c919df37cea9cf1e88",
+  "assemblySha256": "6f740c132a344f73b93779f403c2ce40cebda3c776d74c8f4961eac9cd35250c",
+  "decoderSha256": "6296f7a2668ead12673bbcb1425056b70e34803216a517618a074d464b7213b9",
+  "objectMetadataReaderSha256": "c37ac989b2952e2ce59c5f867e005f49fdee8bbb9bbd1f903865374e1f980083",
+  "verifierSha256": "34dbee311f2332fdcb819ef7d82cb252d58364b865f79d9d6eadaad120196e11",
+  "typeWireObservationsSha256": "4d313a7935a2a771903280eefcbf82476675a00ebca94d24141c01694990b46b"
+}

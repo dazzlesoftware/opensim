@@ -1,0 +1,3 @@
+YOption allowall;
+rotation[] input; rotation[] alias; rotation[] copy; rotation result; list converted; object first; object copied; integer box_same; integer post_box_same; integer post_cell_same; integer after;
+default{state_entry(){input=new rotation[](2);input[0]=<0,0,0,1>;input.Set(1,<0,0,1,0>);alias=input;copy=new rotation[](2);xmrArrayCopy(input,0,copy,0,2);first=xmrFixedArrayGetO(input.obj,1);copied=xmrFixedArrayGetO(copy.obj,1);box_same=(first==copied);converted=xmrArray2List(copy,0,2);result=input.Get(1);llSleep(0.1);result=copy[0];post_box_same=(first==copied);post_cell_same=(xmrFixedArrayGetO(input.obj,1)==xmrFixedArrayGetO(copy.obj,1));after=(input==alias)&&box_same;}}

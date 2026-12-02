@@ -1,0 +1,54 @@
+[
+  [
+    "null_constant",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;default{state_entry(){result=held(3);after=1;}}"
+  ],
+  [
+    "null_sideeffect_argument",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Arg(){args+=1;trace=trace*10+1;return 3;}default{state_entry(){result=held(Arg());after=1;}}"
+  ],
+  [
+    "null_argument_sleep",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Arg(){args+=1;trace=trace*10+1;llSleep(0.1);trace=trace*10+2;return 3;}default{state_entry(){result=held(Arg());after=1;}}"
+  ],
+  [
+    "null_argument_sets_receiver",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Work(integer x){calls+=1;trace=trace*10+3;return x+2;}integer Arg(){args+=1;held=Work;trace=trace*10+1;return 3;}default{state_entry(){result=held(Arg());after=1;}}"
+  ],
+  [
+    "nonnull_argument_clears_receiver",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Work(integer x){calls+=1;trace=trace*10+3;return x+2;}integer Arg(){args+=1;held=empty;trace=trace*10+1;return 3;}default{state_entry(){held=Work;result=held(Arg());after=1;}}"
+  ],
+  [
+    "nonnull_argument_sleep_clears_receiver",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Work(integer x){calls+=1;trace=trace*10+3;return x+2;}integer Arg(){args+=1;held=empty;trace=trace*10+1;llSleep(0.1);trace=trace*10+2;return 3;}default{state_entry(){held=Work;result=held(Arg());after=1;}}"
+  ],
+  [
+    "nonnull_truth_equality",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;Callback alias;integer truth;integer equal;integer Work(integer x){calls+=1;return x+2;}default{state_entry(){held=Work;alias=held;if(held)truth=1;equal=(held==alias);llSleep(0.1);result=held(3);after=1;}}"
+  ],
+  [
+    "wrong_arity_zero",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;default{state_entry(){result=held();}}"
+  ],
+  [
+    "wrong_arity_two",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;default{state_entry(){result=held(1,2);}}"
+  ],
+  [
+    "wrong_parameter_string",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;default{state_entry(){result=held(\"x\");}}"
+  ],
+  [
+    "wrong_method_parameter",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Work(string x){return 1;}default{state_entry(){held=Work;}}"
+  ],
+  [
+    "nonnull_equality",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;Callback alias;integer truth;integer equal;integer Work(integer x){calls+=1;return x+2;}default{state_entry(){held=Work;alias=held;equal=(held==alias);llSleep(0.1);result=held(3);after=1;}}"
+  ],
+  [
+    "null_sleep_argument_sets_receiver",
+    "YOption allowall;\ndelegate integer Callback(integer x);Callback held;Callback empty;integer args;integer calls;integer result;integer after;integer trace;integer Work(integer x){calls+=1;trace=trace*10+3;return x+2;}integer Arg(){args+=1;trace=trace*10+1;llSleep(0.1);held=Work;trace=trace*10+2;return 3;}default{state_entry(){result=held(Arg());after=1;}}"
+  ]
+]

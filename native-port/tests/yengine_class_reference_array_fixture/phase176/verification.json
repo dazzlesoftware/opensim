@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "actualOriginalCompileRejections": 12,
+  "captures": 0,
+  "FIRSTFreshImports": 0,
+  "reasonNoCapture": "Allordinarysources intentionally rejected by original compiler; no snapshots or fresh imports fabricated",
+  "diagnosticRule": "The first source argument requiring an illegal conversion wins, including primitive and array-reference mismatches before later nominal-class mismatches.",
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "primitive_first",
+      "diagnostic": "illegal to cast from vector to integer",
+      "sourceSha256": "b27ef4e29f11d5c564603e19fe2eaea3f0125c878a298b59529456d42a11ab55"
+    },
+    {
+      "platform": "windows",
+      "name": "primitive_last",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "d5ed3a3cd0b6f289735355abf8c183ad8b7655fe2000bfdfb835a3969a99ec45"
+    },
+    {
+      "platform": "windows",
+      "name": "array_reference_first",
+      "diagnostic": "illegal to cast from Other to Item[]",
+      "sourceSha256": "f1dcee8c9667123e80da79097dadf9a44840a36c264973f926b76b09b56c0a94"
+    },
+    {
+      "platform": "windows",
+      "name": "array_reference_last",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "d094bfb45f63e3e51463c35638f1b081b1489bdea1577233eff65381037c8314"
+    },
+    {
+      "platform": "windows",
+      "name": "two_classes",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "4c45bc864bbc6ff9da1c144f8a98a1b97506e4c4132f53b0e455f903d05d6a61"
+    },
+    {
+      "platform": "windows",
+      "name": "two_classes_reversed",
+      "diagnostic": "illegal to cast from Fourth to Item",
+      "sourceSha256": "1d92d0933e923b22c05c95e6576eaab3fa13ffd886b00a01c0825407bdf4847b"
+    },
+    {
+      "platform": "linux",
+      "name": "primitive_first",
+      "diagnostic": "illegal to cast from vector to integer",
+      "sourceSha256": "b27ef4e29f11d5c564603e19fe2eaea3f0125c878a298b59529456d42a11ab55"
+    },
+    {
+      "platform": "linux",
+      "name": "primitive_last",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "d5ed3a3cd0b6f289735355abf8c183ad8b7655fe2000bfdfb835a3969a99ec45"
+    },
+    {
+      "platform": "linux",
+      "name": "array_reference_first",
+      "diagnostic": "illegal to cast from Other to Item[]",
+      "sourceSha256": "f1dcee8c9667123e80da79097dadf9a44840a36c264973f926b76b09b56c0a94"
+    },
+    {
+      "platform": "linux",
+      "name": "array_reference_last",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "d094bfb45f63e3e51463c35638f1b081b1489bdea1577233eff65381037c8314"
+    },
+    {
+      "platform": "linux",
+      "name": "two_classes",
+      "diagnostic": "illegal to cast from Other to Gadget",
+      "sourceSha256": "4c45bc864bbc6ff9da1c144f8a98a1b97506e4c4132f53b0e455f903d05d6a61"
+    },
+    {
+      "platform": "linux",
+      "name": "two_classes_reversed",
+      "diagnostic": "illegal to cast from Fourth to Item",
+      "sourceSha256": "1d92d0933e923b22c05c95e6576eaab3fa13ffd886b00a01c0825407bdf4847b"
+    }
+  ],
+  "harnessSha256": "3c2738eaa8e724603eed0ccce487194f1b6a1d4b7d4457b2917567f7347c627c",
+  "portableDllSha256": "3f10065134d1deb559600cf80b2e0ae26d008628cf0bc2a9f855323e9ef37282",
+  "nativeParityVerified": false
+}

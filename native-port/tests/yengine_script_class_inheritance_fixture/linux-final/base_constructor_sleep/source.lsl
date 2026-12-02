@@ -1,0 +1,2 @@
+YOption allowall;
+integer trace;integer Mark(integer x){trace=trace*10+x;return x;}class Base{public integer n=Mark(1);public constructor(integer x){trace=trace*10+2;n=x;llSleep(0.1);n+=3;trace=trace*10+3;}}class Derived:Base{public integer m=Mark(4);public constructor(integer x):base(x){trace=trace*10+5;m+=6;}}Derived a;Base alias;integer result;integer after;default{state_entry(){a=new Derived(7);alias=a;result=a.n+a.m;after=1;}}

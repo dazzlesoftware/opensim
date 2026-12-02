@@ -1,0 +1,3594 @@
+{
+  "scope": "Actual unchanged ORIGINAL .NET only; no native parity claim",
+  "captures": 12,
+  "freshImports": 12,
+  "compileRejections": 8,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "string_param_key_method_before_invoke",
+      "sourceSha256": "d1401f9046fada85e123bc32336e06758fedbc24a86721ca9357b6e0e772b79a",
+      "metadataSha256": "333f5c783468abdb952045c2f9aa3fbff38fadff8613e104ff07e3dda772245a",
+      "snapshotSha256": "923f28378100b82e198db574b9765253c2ffb7b87f41cfe3ca26becc549cc06d",
+      "objectSha256": "451f74b239a02e094e0800dd0e5931954872453111ec0204ebba0a6d712d4677",
+      "freshMetadataSha256": "1250cbe2f383f20a9146e8ef9da9bd362844bb6b1fa0047ac40e3cdc1554b875",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry"
+      ],
+      "header": {
+        "source_hash": "EEC5031523C17B9C829F70729A142133",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 633
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "key_param_string_method_before_invoke",
+      "sourceSha256": "00f3d902b4701f288f569e44064ecee7e82d8623c96a70e86112e5fc0fe6a0c0",
+      "metadataSha256": "77996d0c8ee78f70162667c10212580dbc1167e59dd759f8621ae6fb9008acd9",
+      "snapshotSha256": "43551f0b6759faf6a1def6515faa230390b21b6f20b6a1e5cd9a2e420f33bee5",
+      "objectSha256": "224406b58b7220ada6a4bb8ded0f50a2ca598f15d9122e9e8055214ef8cf8d54",
+      "freshMetadataSha256": "663ddf998ad5f6a7bb960e2af78c2418db0e6064faabb548fc11de33b166112e",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry"
+      ],
+      "header": {
+        "source_hash": "CAC798F1ABC21159EFA3A964A0EA9D17",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 70,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 639
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "string_param_key_method_direct_capture",
+      "sourceSha256": "46a9996f1a2bd6b451f841b3ef9a8cbd266b3f31200b3aae260f6f76bd638cef",
+      "metadataSha256": "61f63db9572eeb30d6f3feccb9439ada44e23c9b70257e8776728ac4748b516e",
+      "snapshotSha256": "79480de299ac8086bfc612d25ef5e0e65abef9d9b5484b49613fb54116924fae",
+      "objectSha256": "e51ac490a40564a717acd33c1593f36c012917dc712f90408b21b9991728db76",
+      "freshMetadataSha256": "7734679e1a6e509b9ac2689dcd6ad5a5c075c5c7892690a39ecd84fef5f5e2a9",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(key)"
+      ],
+      "header": {
+        "source_hash": "D6FEBF75C66A979F0AF3BFC09EBCE6F8",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 633
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        },
+        {
+          "offset": 294,
+          "tag": 9
+        },
+        {
+          "offset": 302,
+          "tag": 13
+        },
+        {
+          "offset": 340,
+          "tag": 17
+        },
+        {
+          "offset": 341,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "key_param_string_method_direct_capture",
+      "sourceSha256": "85addb85e46eeeddd6e1de9484324ce328ef6cc5fc7516b0a3eec1378e81a89a",
+      "metadataSha256": "758680d0325c3f766e2eaad5f4e9f871d38054ee32e44bfdd56fd07ca1db8eda",
+      "snapshotSha256": "505f25fb9949460cd43a25723df4479c445043a5cc2e695ad05d31420a9292c0",
+      "objectSha256": "73dd9f32422759e4e2146d98101ead3e7104ee0697f4fabaeb225382dd7bf6fc",
+      "freshMetadataSha256": "0225e1aa91d0bb2893352e370fd5a5c7e6ed1f44d8a30342d58106c3601cbd24",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(string)"
+      ],
+      "header": {
+        "source_hash": "CCF36D1D53EC2E184A2B1457F5473630",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 70,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 639
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        },
+        {
+          "offset": 303,
+          "tag": 9
+        },
+        {
+          "offset": 311,
+          "tag": 13
+        },
+        {
+          "offset": 349,
+          "tag": 17
+        },
+        {
+          "offset": 350,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "matched_key_parameter",
+      "sourceSha256": "3851b5e363c46ce4a2a299c0e66ba9e8a4b91f009c398e25ae95a42aabcd9978",
+      "metadataSha256": "9113860a15dbb89d5e0697759ab9213b2ade9495844736b442b09f2852709040",
+      "snapshotSha256": "79480de299ac8086bfc612d25ef5e0e65abef9d9b5484b49613fb54116924fae",
+      "objectSha256": "5886b1367b6f8fb7fc066a9b8a6516eb5c8ac5e2af10dad238823f647735b5cc",
+      "freshMetadataSha256": "2482f14c355eaa068278c7b92ec4db5e915ad5574a0de970338a6e0f6c06d13e",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(key)"
+      ],
+      "header": {
+        "source_hash": "F4649587CB3274A81528C82ED2B52487",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 113,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 553
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        },
+        {
+          "offset": 294,
+          "tag": 9
+        },
+        {
+          "offset": 302,
+          "tag": 13
+        },
+        {
+          "offset": 340,
+          "tag": 17
+        },
+        {
+          "offset": 341,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "matched_string_parameter",
+      "sourceSha256": "adbcf5ce47e8cbb59e380ceed3dae88624febdc7160a12869347685fd9454e48",
+      "metadataSha256": "1291611fab6842070c4395227218781f66e419c2cd1375889369cf1459c501a5",
+      "snapshotSha256": "505f25fb9949460cd43a25723df4479c445043a5cc2e695ad05d31420a9292c0",
+      "objectSha256": "99eb9edef17db66df166b9684a9b74f14d4c534160eb929a8428fbcb523febe1",
+      "freshMetadataSha256": "b6e383322cc5daf70732402591fe79b0585d21d1b3ad34816739369c816c281f",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(string)"
+      ],
+      "header": {
+        "source_hash": "B6C226C41D4DFDFC7757D8FBAB2623B6",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 119,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 565
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        },
+        {
+          "offset": 303,
+          "tag": 9
+        },
+        {
+          "offset": 311,
+          "tag": 13
+        },
+        {
+          "offset": 349,
+          "tag": 17
+        },
+        {
+          "offset": 350,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "string_param_key_method_before_invoke",
+      "sourceSha256": "d1401f9046fada85e123bc32336e06758fedbc24a86721ca9357b6e0e772b79a",
+      "metadataSha256": "36ff723d9f4fe86f54ec3a05a75653ba069faff29ec6181e8e4f14f0ea89aa7e",
+      "snapshotSha256": "923f28378100b82e198db574b9765253c2ffb7b87f41cfe3ca26becc549cc06d",
+      "objectSha256": "451f74b239a02e094e0800dd0e5931954872453111ec0204ebba0a6d712d4677",
+      "freshMetadataSha256": "6ce0b0206b16e7715557ef6844b2e3bcf2b317db5981c75480bbef11fb184d91",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry"
+      ],
+      "header": {
+        "source_hash": "EEC5031523C17B9C829F70729A142133",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 633
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "key_param_string_method_before_invoke",
+      "sourceSha256": "00f3d902b4701f288f569e44064ecee7e82d8623c96a70e86112e5fc0fe6a0c0",
+      "metadataSha256": "f3861b0f790f6e8f38d47f0ee76c0cb51be22ded5ae5eee4ee0bbafcdc7ca7c0",
+      "snapshotSha256": "43551f0b6759faf6a1def6515faa230390b21b6f20b6a1e5cd9a2e420f33bee5",
+      "objectSha256": "224406b58b7220ada6a4bb8ded0f50a2ca598f15d9122e9e8055214ef8cf8d54",
+      "freshMetadataSha256": "15d1c6b2074b92ea77ccbdeb5468aa1999129f0daeb65e58a37b4f20f5b009db",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry"
+      ],
+      "header": {
+        "source_hash": "CAC798F1ABC21159EFA3A964A0EA9D17",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 70,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 639
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "string_param_key_method_direct_capture",
+      "sourceSha256": "46a9996f1a2bd6b451f841b3ef9a8cbd266b3f31200b3aae260f6f76bd638cef",
+      "metadataSha256": "54bc248d3d98c3b07e411433040d0ce441a9d9bf61be0ca5fd9faebc30a70a86",
+      "snapshotSha256": "79480de299ac8086bfc612d25ef5e0e65abef9d9b5484b49613fb54116924fae",
+      "objectSha256": "e51ac490a40564a717acd33c1593f36c012917dc712f90408b21b9991728db76",
+      "freshMetadataSha256": "730d3cd3b2364ef1cf2034af0f291e755d20acb79286ec4c3acf1f0efd8e2d14",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(key)"
+      ],
+      "header": {
+        "source_hash": "D6FEBF75C66A979F0AF3BFC09EBCE6F8",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 73,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 633
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        },
+        {
+          "offset": 294,
+          "tag": 9
+        },
+        {
+          "offset": 302,
+          "tag": 13
+        },
+        {
+          "offset": 340,
+          "tag": 17
+        },
+        {
+          "offset": 341,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "key_param_string_method_direct_capture",
+      "sourceSha256": "85addb85e46eeeddd6e1de9484324ce328ef6cc5fc7516b0a3eec1378e81a89a",
+      "metadataSha256": "caac9c16f43629a49c0ed8bd7895a21944f47c27ec67e925297920cc21b87806",
+      "snapshotSha256": "505f25fb9949460cd43a25723df4479c445043a5cc2e695ad05d31420a9292c0",
+      "objectSha256": "73dd9f32422759e4e2146d98101ead3e7104ee0697f4fabaeb225382dd7bf6fc",
+      "freshMetadataSha256": "2b53b4f9981aa7c944ce1a21a432af450480be402d56b1f38c470bc1e5ff6e94",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(string)"
+      ],
+      "header": {
+        "source_hash": "CCF36D1D53EC2E184A2B1457F5473630",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 70,
+            "kind": 1,
+            "index": 4,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 116,
+            "kind": 1,
+            "index": 5,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 639
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        },
+        {
+          "offset": 303,
+          "tag": 9
+        },
+        {
+          "offset": 311,
+          "tag": 13
+        },
+        {
+          "offset": 349,
+          "tag": 17
+        },
+        {
+          "offset": 350,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "matched_key_parameter",
+      "sourceSha256": "3851b5e363c46ce4a2a299c0e66ba9e8a4b91f009c398e25ae95a42aabcd9978",
+      "metadataSha256": "86a2b33dd618e70ac85cf0d9744833d314b4f073a99ca4361a19403ebc32d797",
+      "snapshotSha256": "79480de299ac8086bfc612d25ef5e0e65abef9d9b5484b49613fb54116924fae",
+      "objectSha256": "5886b1367b6f8fb7fc066a9b8a6516eb5c8ac5e2af10dad238823f647735b5cc",
+      "freshMetadataSha256": "fbda81d8323c81c58618f592998fd06d07838abec2bad675d49dac17ee03d64c",
+      "interfaceParameterType": "key",
+      "implementingParameterType": "key",
+      "qualifiedMethod": "Box.Read(key)",
+      "bindingSignature": "integer(key)",
+      "rawDelegateType": "$anondel$integer(key)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(key)"
+      ],
+      "header": {
+        "source_hash": "F4649587CB3274A81528C82ED2B52487",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 44,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(key)",
+                    "signature": "integer(key)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(key)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "key"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 113,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 553
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 233,
+          "tag": 15
+        },
+        {
+          "offset": 262,
+          "tag": 9
+        },
+        {
+          "offset": 270,
+          "tag": 17
+        },
+        {
+          "offset": 271,
+          "tag": 12
+        },
+        {
+          "offset": 294,
+          "tag": 9
+        },
+        {
+          "offset": 302,
+          "tag": 13
+        },
+        {
+          "offset": 340,
+          "tag": 17
+        },
+        {
+          "offset": 341,
+          "tag": 12
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "matched_string_parameter",
+      "sourceSha256": "adbcf5ce47e8cbb59e380ceed3dae88624febdc7160a12869347685fd9454e48",
+      "metadataSha256": "f4898a0edbf709bb40cefd606fcb6fd262713f83fe5749e679c29fb6c04e290d",
+      "snapshotSha256": "505f25fb9949460cd43a25723df4479c445043a5cc2e695ad05d31420a9292c0",
+      "objectSha256": "99eb9edef17db66df166b9684a9b74f14d4c534160eb929a8428fbcb523febe1",
+      "freshMetadataSha256": "a0e3cb58affb8999a86b6950c7b7f72b6d73bdd9b16a03ab8f32075482aca693",
+      "interfaceParameterType": "string",
+      "implementingParameterType": "string",
+      "qualifiedMethod": "Box.Read(string)",
+      "bindingSignature": "integer(string)",
+      "rawDelegateType": "$anondel$integer(string)",
+      "qualifiedFrames": [
+        "default state_entry",
+        "Box.Read(string)"
+      ],
+      "header": {
+        "source_hash": "B6C226C41D4DFDFC7757D8FBAB2623B6",
+        "global_sizes": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "states": [
+          "default"
+        ],
+        "globals": [
+          {
+            "name": "a",
+            "type": "iarSDTClObjs",
+            "index": 0
+          },
+          {
+            "name": "alias",
+            "type": "iarSDTIntfObjs",
+            "index": 0
+          },
+          {
+            "name": "result",
+            "type": "iarIntegers",
+            "index": 0
+          },
+          {
+            "name": "after",
+            "type": "iarIntegers",
+            "index": 1
+          }
+        ],
+        "types": [
+          {
+            "name": "Reader",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 10,
+            "kind": 2,
+            "index": 0
+          },
+          {
+            "name": "Box",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 47,
+            "kind": 0,
+            "index": 1,
+            "instance_sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "virtual_methods": 0,
+            "base_type": "",
+            "rank": 0,
+            "element_type": "",
+            "bindings": [],
+            "interfaces": [
+              {
+                "name": "Reader",
+                "bindings": [
+                  {
+                    "index": -1,
+                    "method": "Box.Read(string)",
+                    "signature": "integer(string)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "$anondel$void()",
+            "file": "",
+            "line": 0,
+            "column": 0,
+            "kind": 1,
+            "index": 2,
+            "return_type": "void",
+            "argument_types": []
+          },
+          {
+            "name": "$anondel$integer(string)",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 25,
+            "kind": 1,
+            "index": 3,
+            "return_type": "integer",
+            "argument_types": [
+              "string"
+            ]
+          },
+          {
+            "name": "$anondel$Box()",
+            "file": "global-event-reference",
+            "line": 1,
+            "column": 119,
+            "kind": 1,
+            "index": 4,
+            "return_type": "Box",
+            "argument_types": []
+          }
+        ],
+        "methods_offset": 565
+      },
+      "snapshotTags": [
+        {
+          "offset": 2,
+          "tag": 9
+        },
+        {
+          "offset": 19,
+          "tag": 9
+        },
+        {
+          "offset": 27,
+          "tag": 9
+        },
+        {
+          "offset": 35,
+          "tag": 9
+        },
+        {
+          "offset": 43,
+          "tag": 9
+        },
+        {
+          "offset": 51,
+          "tag": 12
+        },
+        {
+          "offset": 56,
+          "tag": 12
+        },
+        {
+          "offset": 61,
+          "tag": 9
+        },
+        {
+          "offset": 69,
+          "tag": 15
+        },
+        {
+          "offset": 74,
+          "tag": 9
+        },
+        {
+          "offset": 82,
+          "tag": 9
+        },
+        {
+          "offset": 90,
+          "tag": 9
+        },
+        {
+          "offset": 98,
+          "tag": 9
+        },
+        {
+          "offset": 106,
+          "tag": 19
+        },
+        {
+          "offset": 107,
+          "tag": 12
+        },
+        {
+          "offset": 112,
+          "tag": 15
+        },
+        {
+          "offset": 117,
+          "tag": 15
+        },
+        {
+          "offset": 122,
+          "tag": 15
+        },
+        {
+          "offset": 127,
+          "tag": 9
+        },
+        {
+          "offset": 135,
+          "tag": 15
+        },
+        {
+          "offset": 140,
+          "tag": 15
+        },
+        {
+          "offset": 145,
+          "tag": 15
+        },
+        {
+          "offset": 150,
+          "tag": 15
+        },
+        {
+          "offset": 155,
+          "tag": 15
+        },
+        {
+          "offset": 160,
+          "tag": 9
+        },
+        {
+          "offset": 168,
+          "tag": 9
+        },
+        {
+          "offset": 178,
+          "tag": 9
+        },
+        {
+          "offset": 188,
+          "tag": 9
+        },
+        {
+          "offset": 196,
+          "tag": 18
+        },
+        {
+          "offset": 239,
+          "tag": 15
+        },
+        {
+          "offset": 268,
+          "tag": 9
+        },
+        {
+          "offset": 276,
+          "tag": 17
+        },
+        {
+          "offset": 277,
+          "tag": 12
+        },
+        {
+          "offset": 303,
+          "tag": 9
+        },
+        {
+          "offset": 311,
+          "tag": 13
+        },
+        {
+          "offset": 349,
+          "tag": 17
+        },
+        {
+          "offset": 350,
+          "tag": 12
+        }
+      ]
+    }
+  ],
+  "compileFailures": [
+    {
+      "platform": "windows",
+      "name": "string_return_key_method",
+      "diagnostics": [
+        "return type mismatch, have string, expect key"
+      ],
+      "sourceSha256": "f4987c9fcb2c6ec13faac03a29db5bbe1bea3dcf8783bbb2ea95f24bcc5e01e9",
+      "aggregateMetadataSha256": "84ca0459243316636c03a2d8d7894043e1b03ca723999b19c885a03d262322ef"
+    },
+    {
+      "platform": "windows",
+      "name": "key_return_string_method",
+      "diagnostics": [
+        "return type mismatch, have key, expect string"
+      ],
+      "sourceSha256": "e280b61c3e2c2dfb30c2decf2dc6d12352cdfd06b1f8896d209d8bb22da5efac",
+      "aggregateMetadataSha256": "84ca0459243316636c03a2d8d7894043e1b03ca723999b19c885a03d262322ef"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "string_return_key_method",
+      "diagnostics": [
+        "return type mismatch, have string, expect key"
+      ],
+      "sourceSha256": "f4987c9fcb2c6ec13faac03a29db5bbe1bea3dcf8783bbb2ea95f24bcc5e01e9",
+      "aggregateMetadataSha256": "390726b6444c8a37341551ed46343292f0c507812f91f3df2a25a0aef7681bf0"
+    },
+    {
+      "platform": "windows-fresh",
+      "name": "key_return_string_method",
+      "diagnostics": [
+        "return type mismatch, have key, expect string"
+      ],
+      "sourceSha256": "e280b61c3e2c2dfb30c2decf2dc6d12352cdfd06b1f8896d209d8bb22da5efac",
+      "aggregateMetadataSha256": "390726b6444c8a37341551ed46343292f0c507812f91f3df2a25a0aef7681bf0"
+    },
+    {
+      "platform": "linux",
+      "name": "string_return_key_method",
+      "diagnostics": [
+        "return type mismatch, have string, expect key"
+      ],
+      "sourceSha256": "f4987c9fcb2c6ec13faac03a29db5bbe1bea3dcf8783bbb2ea95f24bcc5e01e9",
+      "aggregateMetadataSha256": "0ae8d494d50765c7e4c2bb9a94742d77b1a5bd6b3176082e7e48f4ffed623652"
+    },
+    {
+      "platform": "linux",
+      "name": "key_return_string_method",
+      "diagnostics": [
+        "return type mismatch, have key, expect string"
+      ],
+      "sourceSha256": "e280b61c3e2c2dfb30c2decf2dc6d12352cdfd06b1f8896d209d8bb22da5efac",
+      "aggregateMetadataSha256": "0ae8d494d50765c7e4c2bb9a94742d77b1a5bd6b3176082e7e48f4ffed623652"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "string_return_key_method",
+      "diagnostics": [
+        "return type mismatch, have string, expect key"
+      ],
+      "sourceSha256": "f4987c9fcb2c6ec13faac03a29db5bbe1bea3dcf8783bbb2ea95f24bcc5e01e9",
+      "aggregateMetadataSha256": "b6e1e016487af4c6aeae2187b4adf080c56c8721a821ec01519819ee0024405d"
+    },
+    {
+      "platform": "linux-fresh",
+      "name": "key_return_string_method",
+      "diagnostics": [
+        "return type mismatch, have key, expect string"
+      ],
+      "sourceSha256": "e280b61c3e2c2dfb30c2decf2dc6d12352cdfd06b1f8896d209d8bb22da5efac",
+      "aggregateMetadataSha256": "b6e1e016487af4c6aeae2187b4adf080c56c8721a821ec01519819ee0024405d"
+    }
+  ],
+  "generatorSha256": "f3ca0d4ea731ab9213d3c4a9e064ab604b5ae33d7d96da6ab1c6899d566d3bf9",
+  "assemblySha256": "0e7575c8c055b30f4fb20bc6f571e6738a92c0ba0711bee208cfef18aea9ab29",
+  "decoderSha256": "6296f7a2668ead12673bbcb1425056b70e34803216a517618a074d464b7213b9",
+  "verifierSha256": "0a6abc9683953a7f73c2cb370a0ea256b55f7b24f305c7ffa66eda19d6fff5d6"
+}

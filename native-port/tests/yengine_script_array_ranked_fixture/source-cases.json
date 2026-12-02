@@ -1,0 +1,62 @@
+[
+  [
+    "integer_rank2",
+    "YOption allowall;\ninteger[,] a; integer result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new integer[,](2,2);a.Set(1,1,37);result=a.Get(1,1);flat=a.Index(1,1);total=a.Length;dim=a.Length(1);llSleep(0.1);a[1,1]=37;result=a[1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "integer_rank3",
+    "YOption allowall;\ninteger[,,] a; integer result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new integer[,,](2,2,2);a.Set(1,1,1,37);result=a.Get(1,1,1);flat=a.Index(1,1,1);total=a.Length;dim=a.Length(2);llSleep(0.1);a[1,1,1]=37;result=a[1,1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "float_rank2",
+    "YOption allowall;\nfloat[,] a; float result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new float[,](2,2);a.Set(1,1,1.2345678901234567);result=a.Get(1,1);flat=a.Index(1,1);total=a.Length;dim=a.Length(1);llSleep(0.1);a[1,1]=1.2345678901234567;result=a[1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "float_rank3",
+    "YOption allowall;\nfloat[,,] a; float result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new float[,,](2,2,2);a.Set(1,1,1,1.2345678901234567);result=a.Get(1,1,1);flat=a.Index(1,1,1);total=a.Length;dim=a.Length(2);llSleep(0.1);a[1,1,1]=1.2345678901234567;result=a[1,1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "char_rank2",
+    "YOption allowall;\nchar[,] a; char result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new char[,](2,2);a.Set(1,1,(char)67);result=a.Get(1,1);flat=a.Index(1,1);total=a.Length;dim=a.Length(1);llSleep(0.1);a[1,1]=(char)67;result=a[1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "char_rank3",
+    "YOption allowall;\nchar[,,] a; char result; integer total; integer flat; integer dim; integer after;\n\ndefault{state_entry(){a=new char[,,](2,2,2);a.Set(1,1,1,(char)67);result=a.Get(1,1,1);flat=a.Index(1,1,1);total=a.Length;dim=a.Length(2);llSleep(0.1);a[1,1,1]=(char)67;result=a[1,1,1];after=1;}}\n",
+    true
+  ],
+  [
+    "rank2_dimension_index_order",
+    "YOption allowall;\ninteger[,] a; integer order; integer flat; integer result; integer after;\ninteger First(){order=order*10+1;a.len1=2;return 1;} integer Second(){order=order*10+2;a.len1=4;return 1;}\ndefault{state_entry(){a=new integer[,](2,4);a.len0=7;a.len1=3;flat=a.Index(First(),Second());llSleep(0.1);a[0,1]=91;result=a.Get(0,1);after=1;}}\n",
+    true
+  ],
+  [
+    "rank2_index_sleep_receiver",
+    "YOption allowall;\ninteger[,] a; integer[,] alias; integer order; integer calls; integer after;\ninteger[,] Base(){calls++;order=order*10+1;return a;} integer First(){order=order*10+2;return 1;} integer Second(){order=order*10+3;a=new integer[,](1,1);llSleep(0.1);return 2;} integer Right(){order=order*10+4;return 77;}\ndefault{state_entry(){a=new integer[,](2,3);alias=a;Base()[First(),Second()]=Right();after=1;}}\n",
+    true
+  ],
+  [
+    "jagged_alias_members",
+    "YOption allowall;\ninteger[][] a; integer[] child; integer[] alias; integer result; integer flat; integer total; integer after;\n\ndefault{state_entry(){a=new integer[][](2);child=new integer[](2);child[1]=73;a.Set(0,child);a[1]=child;alias=a.Get(0);flat=a.Index(1);total=a.Length;llSleep(0.1);alias[1]=83;result=a[1][1];after=1;}}\n",
+    true
+  ],
+  [
+    "jagged_null_child",
+    "YOption allowall;\ninteger[][] a; integer[] child; integer result; integer after;\n\ndefault{state_entry(){a=new integer[][](1);child=a.Get(0);llSleep(0.1);result=a[0][0];after=1;}}\n",
+    true
+  ],
+  [
+    "heterogeneous_outer_rectangular",
+    "YOption allowall;\ninteger[,][] a; integer[] child; integer[] alias; integer result; integer after;\n\ndefault{state_entry(){a=new integer[,][](1,2);child=new integer[](1);child[0]=17;a.Set(0,1,child);alias=a.Get(0,1);llSleep(0.1);result=a[0,1][0];after=1;}}\n",
+    true
+  ],
+  [
+    "heterogeneous_outer_vector",
+    "YOption allowall;\ninteger[][,] a; integer[,] child; integer[,] alias; integer result; integer after;\n\ndefault{state_entry(){a=new integer[][,](2);child=new integer[,](1,2);child[0,1]=19;a.Set(1,child);alias=a.Get(1);llSleep(0.1);result=a[1][0,1];after=1;}}\n",
+    true
+  ]
+]

@@ -1,0 +1,18 @@
+[
+  [
+    "global_other",
+    "YOption allowall;\ndelegate integer Callback(integer x);integer calls;integer otherCalls;integer result;integer after;integer Work(integer x){calls+=1;llSleep(0.1);return x+2;}integer Other(integer x){otherCalls+=1;llSleep(0.1);return x+9;}Callback held;default{state_entry(){held=Work;result=held(3);after=1;}}"
+  ],
+  [
+    "global_null",
+    "YOption allowall;\ndelegate integer Callback(integer x);integer calls;integer otherCalls;integer result;integer after;integer Work(integer x){calls+=1;llSleep(0.1);return x+2;}integer Other(integer x){otherCalls+=1;llSleep(0.1);return x+9;}Callback held;default{state_entry(){held=Work;result=held(3);after=1;}}"
+  ],
+  [
+    "local_other",
+    "YOption allowall;\ndelegate integer Callback(integer x);integer calls;integer otherCalls;integer result;integer after;integer Work(integer x){calls+=1;llSleep(0.1);return x+2;}integer Other(integer x){otherCalls+=1;llSleep(0.1);return x+9;}integer Echo(){Callback held=Work;return held(3);}default{state_entry(){result=Echo();after=1;}}"
+  ],
+  [
+    "local_null",
+    "YOption allowall;\ndelegate integer Callback(integer x);integer calls;integer otherCalls;integer result;integer after;integer Work(integer x){calls+=1;llSleep(0.1);return x+2;}integer Other(integer x){otherCalls+=1;llSleep(0.1);return x+9;}integer Echo(){Callback held=Work;return held(3);}default{state_entry(){result=Echo();after=1;}}"
+  ]
+]

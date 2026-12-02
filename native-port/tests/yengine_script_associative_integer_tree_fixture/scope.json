@@ -1,0 +1,52 @@
+{
+  "sourceCases": 5,
+  "insertionPermutations": {
+    "min_zero_max_minus_one_one": [
+      -2147483648,
+      0,
+      2147483647,
+      -1,
+      1
+    ],
+    "one_minus_one_max_zero_min": [
+      1,
+      -1,
+      2147483647,
+      0,
+      -2147483648
+    ],
+    "zero_min_one_max_minus_one": [
+      0,
+      -2147483648,
+      1,
+      2147483647,
+      -1
+    ],
+    "max_one_min_minus_one_zero": [
+      2147483647,
+      1,
+      -2147483648,
+      -1,
+      0
+    ],
+    "equivalent_min_replacement": [
+      -2147483648,
+      0,
+      2147483647,
+      -1,
+      1
+    ]
+  },
+  "lookupKeys": [
+    -2147483648,
+    0,
+    2147483647,
+    -1,
+    1,
+    2,
+    -2,
+    -2147483647,
+    2147483646
+  ],
+  "scope": "Actual source-generated arrays; unchanged original .NET integer subtract comparer; production capture and fresh migration; no native parity claim"
+}

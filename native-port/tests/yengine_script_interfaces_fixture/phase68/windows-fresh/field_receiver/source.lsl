@@ -1,0 +1,2 @@
+YOption allowall;
+integer bodyCalls;integer receivers;integer trace;interface Reader{integer Read();}class Box:Reader{public integer n=4;public integer Read():Reader{bodyCalls+=1;n+=1;llSleep(0.1);n+=2;return n;}}class Holder{public Reader reader;}Box a;Holder holder;Reader alias;integer result;integer after;default{state_entry(){a=new Box();holder=new Holder();alias=a;holder.reader=alias;result=holder.reader.Read();after=1;}}

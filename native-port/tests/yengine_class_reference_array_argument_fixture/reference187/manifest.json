@@ -1,0 +1,1044 @@
+{
+  "files": [
+    {
+      "path": "bin/Release/net8.0/BouncyCastle.Cryptography.dll",
+      "sha256": "511ff3c850a81142f1e3e9e412b978f864e2520f6bcc4c570eadaeb30c4ae989",
+      "size": 7158552
+    },
+    {
+      "path": "bin/Release/net8.0/CSJ2K.dll",
+      "sha256": "0853b7757c65ea7be8030572c910686eb492eedd11f8a927f730fca97911d577",
+      "size": 491520
+    },
+    {
+      "path": "bin/Release/net8.0/DotNetOpenId.dll",
+      "sha256": "7d39ed827269f788d43577aeb922a38895a8643ec94660bbab4f5e9796efa49a",
+      "size": 283648
+    },
+    {
+      "path": "bin/Release/net8.0/ICSharpCode.SharpZipLib.dll",
+      "sha256": "2b8ba0da97b61d572f234539b3357f79abc50aa925966e3435fca9ab4c9ff36f",
+      "size": 204800
+    },
+    {
+      "path": "bin/Release/net8.0/Ionic.Zip.dll",
+      "sha256": "e41b248a7213ab026c5768f3f23b35ef20e50495274ceb3492de3f010f23bf49",
+      "size": 455168
+    },
+    {
+      "path": "bin/Release/net8.0/log4net.dll",
+      "sha256": "826bc88829ccb83b9e00ffc6a1abeefe72c3db607e069a8bf1ce4a114d86d5bc",
+      "size": 258048
+    },
+    {
+      "path": "bin/Release/net8.0/LukeSkywalker.IPNetwork.dll",
+      "sha256": "0e1495f71ccdd97bfa3eaaddf37412a7e9eb723d498b3facbf245c83c9bcd725",
+      "size": 18432
+    },
+    {
+      "path": "bin/Release/net8.0/MailKit.dll",
+      "sha256": "b65fad8a173fdfd982a7ab9085b05b7bda0fff89b8a0b8764e9f168072fd9ae5",
+      "size": 933376
+    },
+    {
+      "path": "bin/Release/net8.0/MailKit.pdb",
+      "sha256": "f814885309deabe4c734bd9f1e0d0c98977f7a20772fc969a5c3a7bcad6476e4",
+      "size": 304692
+    },
+    {
+      "path": "bin/Release/net8.0/MimeKit.dll",
+      "sha256": "f8bd8e522bc763e0c81e6b04d6e0eed5c884b529bc9c527388520a26e953a681",
+      "size": 1199616
+    },
+    {
+      "path": "bin/Release/net8.0/MimeKit.pdb",
+      "sha256": "ea4417351d8b3b1d6a5747df8fe9ededb26f37ca3e28d318324013b6811ec67d",
+      "size": 349628
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.dll",
+      "sha256": "eb5c2d5970b15d81d72b94cb0ab92d6a2a23a6ae25287f45eca68ec86e56a577",
+      "size": 363008
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.dll.config",
+      "sha256": "05f49535c1c64b7671bebd9b75800359233c354a12444e8af8645147275dda30",
+      "size": 151
+    },
+    {
+      "path": "bin/Release/net8.0/Mono.Addins.Setup.dll",
+      "sha256": "1f28182e37ff0def2b4866021650f2c3328c8e25eb96fcd40ede50765265f266",
+      "size": 154624
+    },
+    {
+      "path": "bin/Release/net8.0/NDesk.Options.dll",
+      "sha256": "b08882619f5ea3b0f949c5455c2e4dbd52c9c603aa076311d1f2e2e49c3b37b4",
+      "size": 20992
+    },
+    {
+      "path": "bin/Release/net8.0/Nini.dll",
+      "sha256": "1c491199a5258861b71037fbad6e5a61bc5257735576fbd98b6469c9651336d5",
+      "size": 55296
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.dll",
+      "sha256": "63d013b9de64c7586992ac5c1e98de3e65b7a812776b52af475f3e754d0c0496",
+      "size": 2236416
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.dll.config",
+      "sha256": "7501065bed7b1cb8def6a5f1c387cfe0f4858372e407f2428923c67375a62058",
+      "size": 652
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverse.StructuredData.dll",
+      "sha256": "29234197fab1fd903ec589c2130ceff712cce5adb583e3f1f03b5032b0a03119",
+      "size": 131072
+    },
+    {
+      "path": "bin/Release/net8.0/OpenMetaverseTypes.dll",
+      "sha256": "548cb3e1fc26c26ca6aab52b8509755e69f59047f63f26e7afbe1c1985f99825",
+      "size": 212992
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Capabilities.dll",
+      "sha256": "a09bb5ed7910d1e450f2d54d04786bd1265315f45ba0bf352e2ca49867dc08aa",
+      "size": 40960
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Capabilities.pdb",
+      "sha256": "5c512cf9e54d293ad004c36d0ec833f170e25c8e5ab28aa77eda40144763641a",
+      "size": 20236
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Data.dll",
+      "sha256": "0812abbb372c7d8a5316f7a706a6ce6b480d2e3072bdc7b2d9eee242f12bb455",
+      "size": 40960
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Data.pdb",
+      "sha256": "f4ff297496029bc0ae176d6e5f741e8362c28df75208cb7d2237b00d62101bca",
+      "size": 17048
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Console.dll",
+      "sha256": "a31fafa57766a6d0281bc37934d4245ef2b3a5f3f9f4eedd258cb011dfbe34b0",
+      "size": 57344
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Console.pdb",
+      "sha256": "f222a03731751ed5ce3efd5e7a9cb91aaf812f596a262decc6313c787fc2b94f",
+      "size": 26364
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.dll",
+      "sha256": "3571fc690463e195b0a412b83730a0f14803cfa8176fbaef360b4de5eefb2c33",
+      "size": 569344
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Monitoring.dll",
+      "sha256": "9eadecc088054ccd052d02a979304b1e3b175f29e55f1fd1813d27d1712d7708",
+      "size": 77824
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Monitoring.pdb",
+      "sha256": "32159ecfe729bf3e1961ab4909cd3722a2b3ecc7a8d5cf63eea3b4ed0f8c9a20",
+      "size": 30128
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.pdb",
+      "sha256": "fcd53e495e19dfaa88996e55b71b88804f5b096936573de08b45eda7b001c8f1",
+      "size": 195340
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Serialization.dll",
+      "sha256": "baa91af84259adfa4e2be0419234684074788ce852d69aa2b1dc8ef42b8f778d",
+      "size": 53248
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Serialization.pdb",
+      "sha256": "2175657c777a5717a1203de4ea61a035b08ac208569c05b681e2ffcd67dae3f9",
+      "size": 20560
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.dll",
+      "sha256": "c5b60b8d5edc7efdab84559b2c9f7e2b394a8fce2ccf7d4c34897f473a124d69",
+      "size": 53248
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.HttpServer.dll",
+      "sha256": "ccc96d48a228567d01db9796ffc3d8a52e78c0eae9f97b80336fbc1004b60afd",
+      "size": 151552
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.HttpServer.pdb",
+      "sha256": "5da6af3ed2472f289020b5f51b9b0d42f0be0db6198925caa7d0f6ae9a7140ae",
+      "size": 65732
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Framework.Servers.pdb",
+      "sha256": "90e5013ddf894841a446f9ba3e8a8213939a30891d391e6bb47eed1480d4c81c",
+      "size": 19200
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.CoreModules.dll",
+      "sha256": "46efd6f597ffc50a2eb4fe4f6475ec5db353934ddf9004def57d8a67b55066da",
+      "size": 1073152
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.CoreModules.pdb",
+      "sha256": "1b1afd2537ebb29084a3b3dae1dc9d52d0d92228b78ab4adab8b433a91cd95ec",
+      "size": 392124
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.Framework.dll",
+      "sha256": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "size": 765952
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.Framework.pdb",
+      "sha256": "6b48d54ea04072a93e00c36bbc47d8dc5d89dc25975eef5551641c14e0afd872",
+      "size": 271736
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.PhysicsModules.SharedBase.dll",
+      "sha256": "cca3c04eefe3218c4ced7cf9d380536931d680c68758360cdc4e695c5ad97eed",
+      "size": 45056
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.PhysicsModules.SharedBase.pdb",
+      "sha256": "8bcda93db13c44f8ca1c074148ef9dd66c0a1be4810b62c70e9c734993b5947f",
+      "size": 19524
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.dll",
+      "sha256": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "size": 421888
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.pdb",
+      "sha256": "22f4e4d73ca4c0ce64246da7d23816b87fb719df0f335383db4da692ac9eea61",
+      "size": 152036
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.dll",
+      "sha256": "44bb36eb282fe91496aa13369b5c8369fdd1e29bb974b5d41dacceda09d94e7a",
+      "size": 102400
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.pdb",
+      "sha256": "37b4166ce4b289833c735bf6a3d9ebefaf6e3439435c18ffe074aaee598c58c1",
+      "size": 37360
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.dll",
+      "sha256": "5e8b75269a1c76c15f979166a6ae121da03e5d118532c2ef9616de0b348bba77",
+      "size": 90112
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.Shared.pdb",
+      "sha256": "827cf5a34fccc46c3b5e62cb0215922afb68a9a4d5fd7569ca19dcc15287e167",
+      "size": 35200
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.YEngine.dll",
+      "sha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "size": 520192
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Region.ScriptEngine.YEngine.pdb",
+      "sha256": "8a58257324456b57f90af3a14c1dba6f6bfade3c24fecd23ea89aef7edecfe4d",
+      "size": 223468
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Base.dll",
+      "sha256": "8e2661ace5d44a3cd62f41c6b47488c3927839e57f51fe3ece0626d7d938e722",
+      "size": 40960
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Base.pdb",
+      "sha256": "b08d756b25c2be086eaeca5080d236034e0eb047c39a413a99a6869c1f172184",
+      "size": 18812
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Handlers.dll",
+      "sha256": "ec70750da89649b8ae3e496c80ac0059b4d2a8a7feabc2322d74a3782cf9952c",
+      "size": 167936
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Server.Handlers.pdb",
+      "sha256": "12abc7049564dde89355e2b8ee604e9c5f7a33e6ea68a0e8f15fcb7272d3a761",
+      "size": 67600
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Base.dll",
+      "sha256": "5c4baed152c9e237d6e0d05ffe4c7fc5262e3953880cfb5c1181cd7c8dc62fc0",
+      "size": 20480
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Base.pdb",
+      "sha256": "7b5bac4cdc0cc9c91b32370abc2a331e58a55858cde3dfdff06a580d173945f4",
+      "size": 11824
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Connectors.dll",
+      "sha256": "ff69d3c45658ed96d0a5e5b2dc9e6d69cd8b69e99977b6225a8fa56f22e2aa22",
+      "size": 143360
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Connectors.pdb",
+      "sha256": "9ed01736be7b5a5468efbcd4004549a23c5572a48e2f5fca33da21a25c4e2620",
+      "size": 50336
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Interfaces.dll",
+      "sha256": "6a68be73ebcc17b6fd24128e0ea40b8e2760b4eb366ce190cd27cfca4274533f",
+      "size": 53248
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.Interfaces.pdb",
+      "sha256": "8724a70adfcaed7b9cc904e7c97ccc606d958cf906d403ddaced57ef1dfd926a",
+      "size": 21896
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.UserAccountService.dll",
+      "sha256": "b3d30b970b631d7155f2fe0006feb098c13a206c020821780fd406ecfc0cd44c",
+      "size": 45056
+    },
+    {
+      "path": "bin/Release/net8.0/OpenSim.Services.UserAccountService.pdb",
+      "sha256": "5770f05faaf490ceabe0a3a55de2e999bc040d54a6857a7e1c6e23f9fe49ec8d",
+      "size": 19244
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.deps.json",
+      "sha256": "8c505456792373a3bf40554029fc211b8ce834fcdba1888165502887b4d1a36f",
+      "size": 15625
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.dll",
+      "sha256": "28e9790fd67a0619d1cfe5010aee4eb5d673d6cb710d458958fc4c4805a9cab8",
+      "size": 103936
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.exe",
+      "sha256": "f572b938469872a8abee87b035da36d818d31da04acb43b78f97e43c23c4ecfb",
+      "size": 151552
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.pdb",
+      "sha256": "ff65ea5b294347a0bb5f0eab36b9c059517ed933852f98e0a0521ba604bfbacf",
+      "size": 31660
+    },
+    {
+      "path": "bin/Release/net8.0/Reference.runtimeconfig.json",
+      "sha256": "28329cf08f6505e73806b17558b187c02f0c1c516fe47ebfb7a013d082aaa306",
+      "size": 340
+    },
+    {
+      "path": "bin/Release/net8.0/SmartThreadPool.dll",
+      "sha256": "c5a5fb14737abad15a2fb1179e7749acbc7745a90b064100f68fb76638afe926",
+      "size": 61440
+    },
+    {
+      "path": "bin/Release/net8.0/SmartThreadPool.pdb",
+      "sha256": "385de4f2404bb6c9ddfaf9805aa5ac586e55ebf8e9738779437cb7a1da7199f0",
+      "size": 29480
+    },
+    {
+      "path": "bin/Release/net8.0/System.Configuration.ConfigurationManager.dll",
+      "sha256": "60623b2abfe8531b797f781e468ef042ecedec89328cf3809de6a4444ec322f2",
+      "size": 395880
+    },
+    {
+      "path": "bin/Release/net8.0/System.Drawing.Common.dll",
+      "sha256": "4d3001697df50cca54f32ed2dbbd1f3f415b48d5d756b1bf9500a43ae9b68da0",
+      "size": 454248
+    },
+    {
+      "path": "bin/Release/net8.0/Warp3D.dll",
+      "sha256": "bc8cf624b813fa029a67d80420010bb2a90dfa492f646a4f765e4dafcd7d7ea7",
+      "size": 73216
+    },
+    {
+      "path": "bin/Release/net8.0/xmlrpc.dll",
+      "sha256": "39abb8a85525887c496d306938222dcfc818cab6c02d6dee8199e9ad560617ca",
+      "size": 28160
+    },
+    {
+      "path": "bin/Release/net8.0/zlib.net.dll",
+      "sha256": "166212b6e4022227e085a37296a427d144c908f31a5114513214e0b33308de02",
+      "size": 65536
+    },
+    {
+      "path": "linux/caller_local_argument/cache_key.txt",
+      "sha256": "998fd8e4adbd3c292139cd1aca23df4aa84f8e6ef5959f69680fec80d789319b",
+      "size": 44
+    },
+    {
+      "path": "linux/caller_local_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux/caller_local_argument/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "linux/caller_local_argument/metadata.json",
+      "sha256": "b8628e471af6f213001d261bee00a98c2be4701b39c60a485ed6d8374e48a798",
+      "size": 43176
+    },
+    {
+      "path": "linux/caller_local_argument/original.il.txt",
+      "sha256": "055372d5b3964a1f51e00fe0f69ce2d3da16842fd9c700e98222e0c35daabf37",
+      "size": 28022
+    },
+    {
+      "path": "linux/caller_local_argument/original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "size": 17824
+    },
+    {
+      "path": "linux/caller_local_argument/permissive-control.bin",
+      "sha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "size": 357
+    },
+    {
+      "path": "linux/caller_local_argument/snapshot.bin",
+      "sha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "size": 357
+    },
+    {
+      "path": "linux/caller_local_argument/source.lsl",
+      "sha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "size": 416
+    },
+    {
+      "path": "linux/holder_field_argument/cache_key.txt",
+      "sha256": "eda3f8330760b71ccd4513d5edaf4336fa79873fe3206362cc1be61b2d13b4bd",
+      "size": 44
+    },
+    {
+      "path": "linux/holder_field_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux/holder_field_argument/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "linux/holder_field_argument/metadata.json",
+      "sha256": "97d30229358eec1177cb94e2a714cd6d8c89b910cbd718dff20e49a05aa77b56",
+      "size": 53001
+    },
+    {
+      "path": "linux/holder_field_argument/original.il.txt",
+      "sha256": "98204baddcf227c798771d85202a5108cfc37061be20c883ed98eeb3ca2583e8",
+      "size": 35130
+    },
+    {
+      "path": "linux/holder_field_argument/original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "size": 23365
+    },
+    {
+      "path": "linux/holder_field_argument/permissive-control.bin",
+      "sha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "size": 429
+    },
+    {
+      "path": "linux/holder_field_argument/snapshot.bin",
+      "sha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "size": 429
+    },
+    {
+      "path": "linux/holder_field_argument/source.lsl",
+      "sha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "size": 538
+    },
+    {
+      "path": "linux/metadata.json",
+      "sha256": "e4e29917f105997046ef4182aeb6f0c8f02523c38b36d22fd8f29b0cf408140a",
+      "size": 225021
+    },
+    {
+      "path": "linux/two_aliased_arguments/cache_key.txt",
+      "sha256": "0eac15acc299f1d3b70065248f6abfa0d549223a1e02869201ec2357736bcbec",
+      "size": 44
+    },
+    {
+      "path": "linux/two_aliased_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux/two_aliased_arguments/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "linux/two_aliased_arguments/metadata.json",
+      "sha256": "763e7ed45895c7a52f62a9d7ca5c17b337208944959be4510dc0ef046cc2d8bc",
+      "size": 51187
+    },
+    {
+      "path": "linux/two_aliased_arguments/original.il.txt",
+      "sha256": "8238ea8d9f8111588e3885978c9c63ba57db2bb4b975057469342c64a85fd452",
+      "size": 32346
+    },
+    {
+      "path": "linux/two_aliased_arguments/original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "size": 21457
+    },
+    {
+      "path": "linux/two_aliased_arguments/permissive-control.bin",
+      "sha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "size": 384
+    },
+    {
+      "path": "linux/two_aliased_arguments/snapshot.bin",
+      "sha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "size": 384
+    },
+    {
+      "path": "linux/two_aliased_arguments/source.lsl",
+      "sha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "size": 496
+    },
+    {
+      "path": "linux/two_distinct_arguments/cache_key.txt",
+      "sha256": "a7ec844d514d473b106021652eaf41b4351ef8e69dee1500fece6773f285f4fa",
+      "size": 44
+    },
+    {
+      "path": "linux/two_distinct_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux/two_distinct_arguments/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "linux/two_distinct_arguments/metadata.json",
+      "sha256": "46da52660d0c20dcabbf5cf9e858b64e265e5c2b69aba24bb7afe2924b61be18",
+      "size": 63113
+    },
+    {
+      "path": "linux/two_distinct_arguments/original.il.txt",
+      "sha256": "cc265f28fea4710247b4b4be2b2a549b237f13a7241936000ea73f3cd043f5cc",
+      "size": 33435
+    },
+    {
+      "path": "linux/two_distinct_arguments/original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "size": 22207
+    },
+    {
+      "path": "linux/two_distinct_arguments/permissive-control.bin",
+      "sha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "size": 528
+    },
+    {
+      "path": "linux/two_distinct_arguments/snapshot.bin",
+      "sha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "size": 528
+    },
+    {
+      "path": "linux/two_distinct_arguments/source.lsl",
+      "sha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "size": 552
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/cache_key.txt",
+      "sha256": "998fd8e4adbd3c292139cd1aca23df4aa84f8e6ef5959f69680fec80d789319b",
+      "size": 44
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/metadata.json",
+      "sha256": "4a107e3767a735fe201d5f516161dcbcc2a3c6cd72d4bd34ce0dc699847a5f9a",
+      "size": 19728
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/original.il.txt",
+      "sha256": "055372d5b3964a1f51e00fe0f69ce2d3da16842fd9c700e98222e0c35daabf37",
+      "size": 28022
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "size": 17824
+    },
+    {
+      "path": "linux-fresh/caller_local_argument/source.lsl",
+      "sha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "size": 416
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/cache_key.txt",
+      "sha256": "eda3f8330760b71ccd4513d5edaf4336fa79873fe3206362cc1be61b2d13b4bd",
+      "size": 44
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/metadata.json",
+      "sha256": "84492b9b022f2529c9b22be955924e4324433ba85c2b870e222850de261fa349",
+      "size": 23958
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/original.il.txt",
+      "sha256": "98204baddcf227c798771d85202a5108cfc37061be20c883ed98eeb3ca2583e8",
+      "size": 35130
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "size": 23365
+    },
+    {
+      "path": "linux-fresh/holder_field_argument/source.lsl",
+      "sha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "size": 538
+    },
+    {
+      "path": "linux-fresh/metadata.json",
+      "sha256": "4822c45c8c1119618948f505d7dc8d883769c8dd671679296b4000a7b454fcc9",
+      "size": 99088
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/cache_key.txt",
+      "sha256": "0eac15acc299f1d3b70065248f6abfa0d549223a1e02869201ec2357736bcbec",
+      "size": 44
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/metadata.json",
+      "sha256": "7c3e3adffe153cb8167c96cd5c5ca3725c359bc273a1077fabe9597e4a9c532d",
+      "size": 22354
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/original.il.txt",
+      "sha256": "8238ea8d9f8111588e3885978c9c63ba57db2bb4b975057469342c64a85fd452",
+      "size": 32346
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "size": 21457
+    },
+    {
+      "path": "linux-fresh/two_aliased_arguments/source.lsl",
+      "sha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "size": 496
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/cache_key.txt",
+      "sha256": "a7ec844d514d473b106021652eaf41b4351ef8e69dee1500fece6773f285f4fa",
+      "size": 44
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/metadata.json",
+      "sha256": "dc2fb7c07b0349b304894a045c816a46cea79e51ae1d5a09841dc64036ad3341",
+      "size": 27126
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/original.il.txt",
+      "sha256": "cc265f28fea4710247b4b4be2b2a549b237f13a7241936000ea73f3cd043f5cc",
+      "size": 33435
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "size": 22207
+    },
+    {
+      "path": "linux-fresh/two_distinct_arguments/source.lsl",
+      "sha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "size": 552
+    },
+    {
+      "path": "linux-fresh-run.log",
+      "sha256": "437fae7ae19d9deb38ba4b4c87b24e85fe8499fb2e31d7eeea14695e5dd908d5",
+      "size": 273
+    },
+    {
+      "path": "linux-run.log",
+      "sha256": "6733b67febeff95953d0b9d6d065c60cd018d71a1ddc095d9cca791545fa4de0",
+      "size": 265
+    },
+    {
+      "path": "plan.json",
+      "sha256": "f7fe8c93db1588222d3ebb94dd46cfc9d5f0bcd2d1569b10ae84c1d2555073cc",
+      "size": 682
+    },
+    {
+      "path": "Reference.cs",
+      "sha256": "b7102d1f9fe6988bcf3aec75936aa41f5228e4c54a50d22d942211364e428b83",
+      "size": 52343
+    },
+    {
+      "path": "Reference.csproj",
+      "sha256": "ef4df4040191938193e8a700fb0c677ec55915331b7c466cbaca021939eb5c3b",
+      "size": 945
+    },
+    {
+      "path": "source-cases.json",
+      "sha256": "8d5d73dd0df68371125cc76f5ca44f0a4d9cf974401caa111519c64cca22d8d9",
+      "size": 2291
+    },
+    {
+      "path": "verification.json",
+      "sha256": "859a0bcdb701db54ebaa2341b13f653571cd621e76e575f96f0a8d0fe57f8cc4",
+      "size": 48775
+    },
+    {
+      "path": "windows/caller_local_argument/cache_key.txt",
+      "sha256": "998fd8e4adbd3c292139cd1aca23df4aa84f8e6ef5959f69680fec80d789319b",
+      "size": 44
+    },
+    {
+      "path": "windows/caller_local_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows/caller_local_argument/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "windows/caller_local_argument/metadata.json",
+      "sha256": "90c214f911f788ae95c75b80e22fb3d41c4e24211c4620bc2826da075c87a074",
+      "size": 44683
+    },
+    {
+      "path": "windows/caller_local_argument/original.il.txt",
+      "sha256": "607fb56898d414106e75bb41e102d660b5833ced70c58abaa30265fca9ede121",
+      "size": 28755
+    },
+    {
+      "path": "windows/caller_local_argument/original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "size": 17824
+    },
+    {
+      "path": "windows/caller_local_argument/permissive-control.bin",
+      "sha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "size": 357
+    },
+    {
+      "path": "windows/caller_local_argument/snapshot.bin",
+      "sha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "size": 357
+    },
+    {
+      "path": "windows/caller_local_argument/source.lsl",
+      "sha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "size": 416
+    },
+    {
+      "path": "windows/holder_field_argument/cache_key.txt",
+      "sha256": "eda3f8330760b71ccd4513d5edaf4336fa79873fe3206362cc1be61b2d13b4bd",
+      "size": 44
+    },
+    {
+      "path": "windows/holder_field_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows/holder_field_argument/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "windows/holder_field_argument/metadata.json",
+      "sha256": "8b0b37592d0ac9baa7471c083c7ce8fa9e9b5ffd86e7ff7e832da7f1db94f109",
+      "size": 54790
+    },
+    {
+      "path": "windows/holder_field_argument/original.il.txt",
+      "sha256": "7d2e901e30a066d52bce525fd9acdb0f44ca4fd5ac7fe29e964b03136241082d",
+      "size": 36027
+    },
+    {
+      "path": "windows/holder_field_argument/original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "size": 23365
+    },
+    {
+      "path": "windows/holder_field_argument/permissive-control.bin",
+      "sha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "size": 429
+    },
+    {
+      "path": "windows/holder_field_argument/snapshot.bin",
+      "sha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "size": 429
+    },
+    {
+      "path": "windows/holder_field_argument/source.lsl",
+      "sha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "size": 538
+    },
+    {
+      "path": "windows/metadata.json",
+      "sha256": "bbb8b4d0433f45668e26d66b65aecbebede4face6bdf079af93411ebef057244",
+      "size": 232353
+    },
+    {
+      "path": "windows/two_aliased_arguments/cache_key.txt",
+      "sha256": "0eac15acc299f1d3b70065248f6abfa0d549223a1e02869201ec2357736bcbec",
+      "size": 44
+    },
+    {
+      "path": "windows/two_aliased_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows/two_aliased_arguments/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "windows/two_aliased_arguments/metadata.json",
+      "sha256": "7a718a2ad17ec9437b17ff8b90afd88f053a1c6b50c5b64de17a56858cae6be8",
+      "size": 53000
+    },
+    {
+      "path": "windows/two_aliased_arguments/original.il.txt",
+      "sha256": "c954199d7e799324c52ec1448b8219d2e3c57275d1727d18922428d6ca6d8078",
+      "size": 33172
+    },
+    {
+      "path": "windows/two_aliased_arguments/original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "size": 21457
+    },
+    {
+      "path": "windows/two_aliased_arguments/permissive-control.bin",
+      "sha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "size": 384
+    },
+    {
+      "path": "windows/two_aliased_arguments/snapshot.bin",
+      "sha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "size": 384
+    },
+    {
+      "path": "windows/two_aliased_arguments/source.lsl",
+      "sha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "size": 496
+    },
+    {
+      "path": "windows/two_distinct_arguments/cache_key.txt",
+      "sha256": "a7ec844d514d473b106021652eaf41b4351ef8e69dee1500fece6773f285f4fa",
+      "size": 44
+    },
+    {
+      "path": "windows/two_distinct_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows/two_distinct_arguments/event-queue.xml",
+      "sha256": "09030ac3a8d5dbaa452ef2076d8c8a18f45eb5608570c79b134fc4ffc843309e",
+      "size": 14
+    },
+    {
+      "path": "windows/two_distinct_arguments/metadata.json",
+      "sha256": "82fce8de445187778d1d7c8984b9e61cbad026ab17204136cd8e0cdf51d0adcc",
+      "size": 65331
+    },
+    {
+      "path": "windows/two_distinct_arguments/original.il.txt",
+      "sha256": "9ab88aac654faa9664f5dd1e2993d71c184802ecb86de32d7bf4c76cd88c1eca",
+      "size": 34283
+    },
+    {
+      "path": "windows/two_distinct_arguments/original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "size": 22207
+    },
+    {
+      "path": "windows/two_distinct_arguments/permissive-control.bin",
+      "sha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "size": 528
+    },
+    {
+      "path": "windows/two_distinct_arguments/snapshot.bin",
+      "sha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "size": 528
+    },
+    {
+      "path": "windows/two_distinct_arguments/source.lsl",
+      "sha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "size": 552
+    },
+    {
+      "path": "windows-build.log",
+      "sha256": "7bf5217ff60ab8ce33d60359dd40ffe7c94e80963f553da4cc76b8b712cee973",
+      "size": 82
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/cache_key.txt",
+      "sha256": "998fd8e4adbd3c292139cd1aca23df4aa84f8e6ef5959f69680fec80d789319b",
+      "size": 44
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/metadata.json",
+      "sha256": "9979cf649265eadd96821fe4d0990ae210df318e42635206cca3c8b794cc8254",
+      "size": 20384
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/original.il.txt",
+      "sha256": "607fb56898d414106e75bb41e102d660b5833ced70c58abaa30265fca9ede121",
+      "size": 28755
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/original.yobj",
+      "sha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "size": 17824
+    },
+    {
+      "path": "windows-fresh/caller_local_argument/source.lsl",
+      "sha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "size": 416
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/cache_key.txt",
+      "sha256": "eda3f8330760b71ccd4513d5edaf4336fa79873fe3206362cc1be61b2d13b4bd",
+      "size": 44
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/metadata.json",
+      "sha256": "bbad1a6ab48bb64fbec44bc9d9bdf447a08e24a124d82e00189fddf8d577642b",
+      "size": 24740
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/original.il.txt",
+      "sha256": "7d2e901e30a066d52bce525fd9acdb0f44ca4fd5ac7fe29e964b03136241082d",
+      "size": 36027
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/original.yobj",
+      "sha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "size": 23365
+    },
+    {
+      "path": "windows-fresh/holder_field_argument/source.lsl",
+      "sha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "size": 538
+    },
+    {
+      "path": "windows-fresh/metadata.json",
+      "sha256": "48cd40abf257184c98e9f11f69e0ed048d5748ce7012808db7b53dfcaef41328",
+      "size": 102221
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/cache_key.txt",
+      "sha256": "0eac15acc299f1d3b70065248f6abfa0d549223a1e02869201ec2357736bcbec",
+      "size": 44
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/metadata.json",
+      "sha256": "6736dd8d7182b5fbb2dc8afb29bb2448425bb47a0006d6268b3481d7b618891c",
+      "size": 23118
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/original.il.txt",
+      "sha256": "c954199d7e799324c52ec1448b8219d2e3c57275d1727d18922428d6ca6d8078",
+      "size": 33172
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/original.yobj",
+      "sha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "size": 21457
+    },
+    {
+      "path": "windows-fresh/two_aliased_arguments/source.lsl",
+      "sha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "size": 496
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/cache_key.txt",
+      "sha256": "a7ec844d514d473b106021652eaf41b4351ef8e69dee1500fece6773f285f4fa",
+      "size": 44
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/detect-array.xml",
+      "sha256": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "size": 433
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/metadata.json",
+      "sha256": "359e2e80a2599602c056d3dbe2a0c33e1d4b872013ce0f006b31ffb20834c91d",
+      "size": 28052
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/original.il.txt",
+      "sha256": "9ab88aac654faa9664f5dd1e2993d71c184802ecb86de32d7bf4c76cd88c1eca",
+      "size": 34283
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/original.yobj",
+      "sha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "size": 22207
+    },
+    {
+      "path": "windows-fresh/two_distinct_arguments/source.lsl",
+      "sha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "size": 552
+    },
+    {
+      "path": "windows-fresh-run.log",
+      "sha256": "437fae7ae19d9deb38ba4b4c87b24e85fe8499fb2e31d7eeea14695e5dd908d5",
+      "size": 273
+    },
+    {
+      "path": "windows-run.log",
+      "sha256": "6733b67febeff95953d0b9d6d065c60cd018d71a1ddc095d9cca791545fa4de0",
+      "size": 265
+    }
+  ]
+}

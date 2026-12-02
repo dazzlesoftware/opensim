@@ -1,0 +1,2 @@
+YOption allowall;
+integer firstCalls;integer secondCalls;interface Reader{integer Read();}class First:Reader{public integer Read():Reader{firstCalls+=1;alias=other;llSleep(0.1);return 1;}}class Second:Reader{public integer Read():Reader{secondCalls+=1;llSleep(0.1);return 2;}}First first;Second second;Reader alias;Reader other;integer result;integer after;default{state_entry(){first=new First();second=new Second();alias=first;other=second;result=alias.Read();after=1;}}

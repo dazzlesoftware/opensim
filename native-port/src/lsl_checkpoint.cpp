@@ -4,6 +4,10 @@
 #include "opensim/script/lsl_reference_string.hpp"
 #include "opensim/script/lsl_fixed_array.hpp"
 #include "opensim/script/lsl_script_class.hpp"
+#include "opensim/script/lsl_interface_table.hpp"
+#include "opensim/script/lsl_script_delegate.hpp"
+#include <deque>
+#include "opensim/script/lsl_associative_array.hpp"
 #include "opensim/script/yengine_xml_values.hpp"
 #include "opensim/framework/invariant_number_format.hpp"
 #include "opensim/framework/invariant_number_parse.hpp"
@@ -43,7 +47,13 @@ constexpr std::uint8_t object_reference_version = 19;
 constexpr std::uint8_t fixed_array_version = 20;
 constexpr std::uint8_t script_class_version = 21;
 constexpr std::uint8_t class_type_name_version = 22;
-static_assert(std::variant_size_v<LslValue> == 26, "Update explicit checkpoint value tags for new LSL value kinds");
+constexpr std::uint8_t class_physical_storage_version = 23;
+constexpr std::uint8_t associative_version = 24;
+constexpr std::uint8_t associative_tree_version = 25;
+constexpr std::uint8_t class_hierarchy_version = 26;
+constexpr std::uint8_t interface_table_version = 27;
+constexpr std::uint8_t script_delegate_version = 28;
+static_assert(std::variant_size_v<LslValue> == 29, "Update explicit checkpoint value tags for new LSL value kinds");
 constexpr std::uint8_t regex_listener_blob_version = 2;
 
 bool has_regex_listeners(const std::vector<LslListenerCheckpoint> &listeners) {
@@ -71,7 +81,8 @@ std::size_t minimum_array_cell_bytes(LslFixedArrayKind kind) {
 }
 
 void validate_class_descriptor(const LslScriptClassDescriptor &descriptor) {
-    if (descriptor.source_hash.empty() || descriptor.canonical_name.empty() || descriptor.class_index < -1)
+    if (descriptor.source_hash.empty() || descriptor.canonical_name.empty() || descriptor.class_index < -1 ||
+        !valid_lsl_script_class_hierarchy(descriptor))
         throw std::invalid_argument("Invalid script class descriptor");
     if (descriptor.array_rank) {
         if (descriptor.element_type.empty() || descriptor.instance_sizes[3] != descriptor.array_rank ||
@@ -96,16 +107,8 @@ void validate_class_descriptor(const LslScriptClassDescriptor &descriptor) {
 }
 
 void validate_class_fields(const LslScriptClass &instance) {
-    for (std::size_t lane = 0; lane < 11; ++lane) {
-        if (instance.instance_arrays[lane].size() != instance.descriptor->instance_sizes[lane])
-            throw std::invalid_argument("Script class instance size differs from descriptor");
-        // Generated dimensions are real Int32 fields, not Object boxes. Public
-        // Object storage deliberately accepts arbitrary values, including cycles.
-        if (instance.descriptor->array_rank && lane == 3)
-            for (const auto &value : instance.instance_arrays[lane])
-                if (!std::holds_alternative<std::int32_t>(value))
-                    throw std::invalid_argument("Invalid generated array dimension field");
-    }
+    if (!valid_lsl_script_class_storage(instance))
+        throw std::invalid_argument("Script class instance size or field type differs from supported storage");
 }
 
 double detector_xml_number(double value) {
@@ -198,6 +201,15 @@ template <class Predicate> bool contains_values(const LslCheckpoint &checkpoint,
     std::set<const LslObjectBox *> visited_boxes;
     std::set<const LslFixedArray *> visited_arrays;
     std::set<const LslScriptClass *> visited_classes;
+    std::set<const LslInterfaceTable *> visited_tables;
+    std::set<const LslInterfaceDelegate *> visited_delegates;
+    std::deque<LslValue> graph_values;
+    const auto graph_value = [&](LslValue value) {
+        graph_values.push_back(std::move(value));
+        pending.push_back(&graph_values.back());
+    };
+    std::set<const LslAssociativeArray *> visited_associative;
+    std::set<const LslAssociativeKey *> visited_keys;
     const auto values = [&](const auto &items) {
         for (const auto &item : items)
             pending.push_back(&item);
@@ -246,10 +258,37 @@ template <class Predicate> bool contains_values(const LslCheckpoint &checkpoint,
         pending.pop_back();
         if (matches(value))
             return true;
+        if (const auto array = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&value);
+            array && *array && visited_associative.insert(array->get()).second) {
+            std::vector<std::shared_ptr<const LslAssociativeKey>> keys;
+            for (const auto &entry : (*array)->entries) {
+                pending.push_back(&entry.value);
+                keys.push_back(entry.key);
+            }
+            while (!keys.empty()) {
+                auto key = keys.back();
+                keys.pop_back();
+                if (!key)
+                    throw std::invalid_argument("Invalid associative key");
+                if (!visited_keys.insert(key.get()).second)
+                    continue;
+                pending.push_back(&key->original);
+                for (const auto &child : key->children)
+                    keys.push_back(child);
+            }
+        }
         if (const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value);
-            instance && *instance && visited_classes.insert(instance->get()).second)
+            instance && *instance && visited_classes.insert(instance->get()).second) {
             for (const auto &lane : (*instance)->instance_arrays)
                 values(lane);
+            for (const auto &table : (*instance)->interface_tables)
+                graph_value(table);
+        }
+        if (const auto table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+            table && *table && visited_tables.insert(table->get()).second)
+            for (const auto &method : (*table)->methods)
+                if (method && method->target && visited_delegates.insert(method.get()).second)
+                    graph_value(method->target);
         if (const auto array = std::get_if<std::shared_ptr<const LslFixedArray>>(&value);
             array && *array && visited_arrays.insert(array->get()).second)
             if (const auto cells = std::get_if<std::vector<LslValue>>(&(*array)->cells))
@@ -515,6 +554,23 @@ bool has_unpaired_utf16(std::u16string_view text) {
     return false;
 }
 
+bool has_interface_restore_flags(const LslCheckpoint &checkpoint) {
+    if (checkpoint.interface_restore_enabled || checkpoint.pending_interface_parameter_restore)
+        return true;
+    for (const auto &frame : checkpoint.call_stack)
+        if (frame.pending_interface_parameter_restore)
+            return true;
+    for (const auto &context : checkpoint.event_contexts) {
+        if (context.pending_interface_parameter_restore)
+            return true;
+        for (const auto &frame : context.call_stack)
+            if (frame.pending_interface_parameter_restore)
+                return true;
+    }
+    return std::ranges::any_of(checkpoint.resume_frames,
+                               [](const auto &frame) { return frame.pending_interface_parameter_restore; });
+}
+
 class Writer {
     std::vector<std::uint8_t> output_{signature.begin(), signature.end()};
     unsigned depth_ = 0;
@@ -528,12 +584,25 @@ class Writer {
     std::unordered_map<const LslObjectBox *, std::size_t> object_boxes_;
     std::unordered_map<const LslFixedArray *, std::size_t> arrays_;
     std::unordered_map<const LslScriptClass *, std::size_t> classes_;
+    std::unordered_map<const LslAssociativeArray *, std::size_t> associative_;
+    std::unordered_map<const LslAssociativeKey *, std::size_t> associative_keys_;
     std::size_t written_strings_ = 0, written_boxes_ = 0;
     bool wrote_list_reference_ = false;
     bool persistent_ = false, include_utf16_ = false, include_identity_hash_ = false;
     bool xml_queue_arguments_ = false;
     bool include_arrays_ = false;
     bool include_class_owners_ = false;
+    bool include_class_physical_storage_ = false;
+    bool include_associative_tree_ = false;
+    bool include_class_hierarchy_ = false;
+    bool include_interfaces_ = false;
+    bool include_script_delegates_ = false;
+    const LslScriptInstanceTarget *source_instance_ = nullptr;
+    std::unordered_map<const LslScriptDelegate *, std::size_t> script_delegates_;
+    std::vector<const LslScriptDelegate *> persistent_script_delegates_;
+    std::unordered_map<const LslInterfaceTable *, std::size_t> interface_tables_;
+    std::unordered_map<const LslInterfaceDelegate *, std::size_t> interface_delegates_;
+    std::vector<const LslInterfaceDelegate *> persistent_delegates_;
 
     void append(std::span<const std::uint8_t> bytes) {
         if (bytes.size() > output_.max_size() - output_.size())
@@ -770,6 +839,12 @@ class Writer {
 
     void field(const LslValue &value) {
         if (persistent_ && !xml_queue_arguments_)
+            if (const auto table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+                table && *table && (*table)->methods.empty()) {
+                field(LslValue{LslNullObject{}}); // Original SYSARRAY length0 receives as null.
+                return;
+            }
+        if (persistent_ && !xml_queue_arguments_)
             if (const auto array = std::get_if<std::shared_ptr<const LslFixedArray>>(&value);
                 array && *array && !lsl_fixed_array_size(*array)) {
                 field(LslValue{LslNullObject{}});
@@ -903,6 +978,202 @@ class Writer {
             lists_.emplace(value.get(), lists_.size());
     }
 
+    void associative_key(const std::shared_ptr<const LslAssociativeKey> &key) {
+        if (!key)
+            throw std::invalid_argument("Invalid associative key");
+        if (auto it = associative_keys_.find(key.get()); it != associative_keys_.end()) {
+            number(1, 1);
+            number(it->second, 4);
+            return;
+        }
+        if (++depth_ > maximum_depth)
+            throw std::invalid_argument("Associative key nesting exceeds checkpoint limit");
+        if (associative_keys_.size() >= maximum_entries || key->children.size() > maximum_entries)
+            throw std::length_error("Associative key collection exceeds transfer limit");
+        associative_keys_.emplace(key.get(), associative_keys_.size());
+        number(0, 1);
+        field(key->type_name);
+        field(key->original);
+        number(key->children.size(), 4);
+        for (const auto &child : key->children)
+            associative_key(child);
+        --depth_;
+    }
+
+    void field(const std::shared_ptr<const LslAssociativeArray> &array) {
+        if (!array)
+            throw std::invalid_argument("Invalid associative array carrier");
+        if (include_associative_tree_ && !persistent_)
+            ensure_lsl_associative_tree(array);
+        if (auto it = associative_.find(array.get()); it != associative_.end()) {
+            number(1, 1);
+            number(it->second, 4);
+            return;
+        }
+        if (++depth_ > maximum_depth || associative_.size() >= maximum_entries ||
+            array->entries.size() > maximum_entries)
+            throw std::length_error("Associative checkpoint collection exceeds transfer limit");
+        associative_.emplace(array.get(), associative_.size());
+        number(0, 1);
+        field(persistent_);
+        field(array->own_heap);
+        number(array->entries.size(), 4);
+        for (const auto &entry : array->entries) {
+            if (!entry.key)
+                throw std::invalid_argument("Invalid associative key");
+            if (persistent_)
+                field(entry.key->original);
+            else
+                associative_key(entry.key);
+            field(entry.value);
+        }
+        if (include_associative_tree_ && !persistent_) {
+            constexpr auto none = LslAssociativeTreeNode::none;
+            number(array->tree_root == none ? maximum_entries : array->tree_root, 4);
+            for (const auto &node : array->tree_nodes) {
+                number(node.left == none ? maximum_entries : node.left, 4);
+                number(node.right == none ? maximum_entries : node.right, 4);
+                field(node.red);
+            }
+        }
+        --depth_;
+    }
+
+    void interface_type(const std::shared_ptr<const LslScriptClassDescriptor> &descriptor) {
+        if (!descriptor || !descriptor->is_interface || !valid_lsl_script_class_interfaces(*descriptor) ||
+            descriptor->interface_methods.size() > maximum_entries)
+            throw std::invalid_argument("Invalid interface descriptor");
+        fields(descriptor->source_hash, descriptor->canonical_name, descriptor->class_index,
+               persistent_ ? framework::Uuid{} : descriptor->type_name_owner);
+        number(descriptor->interface_methods.size(), 4);
+        for (const auto &method : descriptor->interface_methods)
+            fields(method.source_method, method.delegate_signature);
+    }
+
+    void interface_metadata(const LslScriptClassDescriptor &descriptor) {
+        field(descriptor.is_interface);
+        number(descriptor.interface_methods.size(), 4);
+        for (const auto &method : descriptor.interface_methods)
+            fields(method.source_method, method.delegate_signature);
+        if (descriptor.interface_implementations.size() > maximum_entries)
+            throw std::length_error("Interface mappings exceed transfer limits");
+        number(descriptor.interface_implementations.size(), 4);
+        for (const auto &implementation : descriptor.interface_implementations) {
+            interface_type(implementation.interface_type);
+            number(implementation.methods.size(), 4);
+            for (const auto &method : implementation.methods)
+                fields(method.virtual_slot, method.source_method, method.delegate_signature,
+                       persistent_ ? std::string{} : method.native_function);
+        }
+    }
+
+    void field(const std::shared_ptr<const LslInterfaceDelegate> &delegate) {
+        if (!delegate) {
+            number(2, 1);
+            return;
+        }
+        if (!valid_lsl_interface_delegate(*delegate))
+            throw std::invalid_argument("Invalid interface delegate");
+        if (persistent_ && delegate->marker_interface_dummy)
+            throw std::runtime_error("Exception: cant find script-defined delegate for " + delegate->source_method +
+                                     " type " + delegate->delegate_signature);
+        if (const auto found = interface_delegates_.find(delegate.get()); found != interface_delegates_.end()) {
+            number(1, 1);
+            number(found->second, 4);
+            return;
+        }
+        if (interface_delegates_.size() == maximum_entries)
+            throw std::length_error("Delegate reference graph exceeds transfer limits");
+        if (persistent_)
+            for (const auto *existing : persistent_delegates_)
+                if (same_lsl_interface_delegate(*delegate, *existing)) {
+                    const auto index = interface_delegates_.at(existing);
+                    interface_delegates_.emplace(delegate.get(), index);
+                    number(1, 1);
+                    number(index, 4);
+                    return;
+                }
+        if (persistent_delegates_.size() == maximum_entries || depth_ == maximum_depth)
+            throw std::length_error("Delegate graph exceeds transfer limits");
+        const auto index = persistent_delegates_.size();
+        persistent_delegates_.push_back(delegate.get());
+        interface_delegates_.emplace(delegate.get(), index);
+        number(0, 1);
+        field(delegate->marker_interface_dummy);
+        fields(delegate->source_method, delegate->delegate_signature,
+               persistent_ ? std::string{} : delegate->native_function);
+        ++depth_;
+        field(delegate->target);
+        --depth_;
+    }
+
+    void field(const std::shared_ptr<const LslScriptDelegate> &value) {
+        if (!include_script_delegates_ || !value || !valid_lsl_script_delegate(*value))
+            throw std::invalid_argument("Invalid script delegate checkpoint storage");
+        if (!value->receiving_instance && value->target.get() != source_instance_)
+            throw std::runtime_error(
+                "NotSupportedException: BinaryFormatter serialization and deserialization are disabled within this "
+                "application. See https://aka.ms/binaryformatter for more information.");
+        if (const auto found = script_delegates_.find(value.get()); found != script_delegates_.end()) {
+            number(1, 1);
+            number(found->second, 4);
+            return;
+        }
+        if (persistent_) {
+            for (std::size_t i = 0; i < persistent_script_delegates_.size(); ++i) {
+                const auto &previous = *persistent_script_delegates_[i];
+                if (previous.source_method == value->source_method &&
+                    previous.delegate_signature == value->delegate_signature &&
+                    previous.program_hash == value->program_hash) {
+                    script_delegates_.emplace(value.get(), i);
+                    number(1, 1);
+                    number(i, 4);
+                    return;
+                }
+            }
+        }
+        if (script_delegates_.size() == maximum_entries)
+            throw std::length_error("Script delegate graph exceeds transfer limits");
+        const auto index = persistent_ ? persistent_script_delegates_.size() : script_delegates_.size();
+        script_delegates_.emplace(value.get(), index);
+        if (persistent_)
+            persistent_script_delegates_.push_back(value.get());
+        number(0, 1);
+        fields(value->source_method, value->delegate_type_name, value->delegate_signature, value->program_hash);
+        // Actual receiver identity is the current receiving VM. Never a host
+        // pointer or portable native helper identity.
+        number(17, 1);
+    }
+
+    void field(const std::shared_ptr<const LslInterfaceTable> &table) {
+        if (!table || !valid_lsl_interface_table_storage(*table))
+            throw std::invalid_argument("Invalid interface table");
+        if (const auto found = interface_tables_.find(table.get()); found != interface_tables_.end()) {
+            number(1, 1);
+            number(found->second, 4);
+            return;
+        }
+        if (interface_tables_.size() == maximum_entries || table->methods.size() > maximum_entries ||
+            depth_ == maximum_depth)
+            throw std::length_error("Interface table graph exceeds transfer limits");
+        interface_tables_.emplace(table.get(), interface_tables_.size());
+        number(0, 1);
+        field(bool(table->descriptor));
+        if (table->descriptor)
+            interface_type(table->descriptor);
+        const auto hash = persistent_ ? std::optional<std::uint32_t>{} : table->identity_hash;
+        if (hash && (!*hash || *hash > 0x3ffffffu))
+            throw std::invalid_argument("Invalid interface table identity hash");
+        field(hash.has_value());
+        if (hash)
+            number(*hash, 4);
+        number(table->methods.size(), 4);
+        ++depth_;
+        for (const auto &method : table->methods)
+            field(method);
+        --depth_;
+    }
+
     void field(const std::shared_ptr<const LslScriptClass> &instance) {
         if (!instance || !instance->descriptor)
             throw std::invalid_argument("Invalid script class carrier");
@@ -920,6 +1191,8 @@ class Writer {
         const auto &descriptor = *instance->descriptor;
         validate_class_descriptor(descriptor);
         validate_class_fields(*instance);
+        if (!valid_lsl_script_class_interface_cache(*instance))
+            throw std::invalid_argument("Invalid class interface cache");
         classes_.emplace(instance.get(), classes_.size());
         number(0, 1);
         fields(descriptor.source_hash, descriptor.canonical_name, descriptor.element_type);
@@ -929,10 +1202,27 @@ class Writer {
         }
         number(descriptor.array_rank, 4);
         for (std::size_t lane = 0; lane < 11; ++lane) {
-            if (instance->instance_arrays[lane].size() != descriptor.instance_sizes[lane])
-                throw std::invalid_argument("Script class instance size differs from descriptor");
             number(descriptor.instance_sizes[lane], 4);
         }
+        if (include_class_hierarchy_) {
+            if (descriptor.base_types.size() > maximum_entries || descriptor.virtual_slots.size() > maximum_entries)
+                throw std::length_error("Class hierarchy exceeds transfer limits");
+            number(descriptor.base_types.size(), 4);
+            for (const auto &base : descriptor.base_types)
+                fields(base.canonical_name, base.class_index);
+            number(descriptor.virtual_slots.size(), 4);
+            for (const auto &binding : descriptor.virtual_slots)
+                fields(binding.declaring_type, binding.source_method,
+                       persistent_ ? std::string{} : binding.native_function, binding.delegate_signature);
+        }
+        if (include_interfaces_)
+            interface_metadata(descriptor);
+        if (include_class_physical_storage_)
+            for (const auto &lane : instance->instance_arrays) {
+                if (lane.size() > maximum_entries)
+                    throw std::length_error("Class physical lane exceeds transfer limits");
+                number(lane.size(), 4);
+            }
         const auto hash = persistent_ ? std::optional<std::uint32_t>{} : instance->identity_hash;
         if (hash && (!*hash || *hash > 0x3ffffffu))
             throw std::invalid_argument("Invalid script class identity hash");
@@ -966,6 +1256,14 @@ class Writer {
         for (const auto &lane : instance->instance_arrays)
             for (const auto &value : lane)
                 field(value);
+        if (include_interfaces_) {
+            field(!persistent_);
+            if (!persistent_) {
+                number(instance->interface_tables.size(), 4);
+                for (const auto &table : instance->interface_tables)
+                    field(table);
+            }
+        }
         --depth_;
     }
 
@@ -1032,6 +1330,12 @@ class Writer {
     }
 
     std::vector<std::uint8_t> encode(const LslCheckpoint &checkpoint, bool include_extensions) {
+        source_instance_ = checkpoint.script_instance_owner.get();
+        include_script_delegates_ = checkpoint.script_delegate_source_enabled ||
+                                    checkpoint.script_delegate_resume_pending ||
+                                    contains_values(checkpoint, [](const LslValue &value) {
+                                        return std::holds_alternative<std::shared_ptr<const LslScriptDelegate>>(value);
+                                    });
         if (!valid_event_wait(checkpoint))
             throw std::invalid_argument("Invalid LSL event wait checkpoint");
         if (!valid_global_initialization(checkpoint))
@@ -1058,13 +1362,48 @@ class Writer {
             const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value);
             return instance && *instance && (*instance)->descriptor && (*instance)->descriptor->class_index >= 0;
         });
+        const bool has_class_physical_storage = contains_values(checkpoint, [](const LslValue &value) {
+            const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value);
+            if (!instance || !*instance || !(*instance)->descriptor)
+                return false;
+            for (std::size_t lane = 0; lane < 11; ++lane)
+                if ((*instance)->instance_arrays[lane].size() != (*instance)->descriptor->instance_sizes[lane])
+                    return true;
+            return false;
+        });
+        const bool has_associative = contains_values(checkpoint, [](const LslValue &value) {
+            return std::holds_alternative<std::shared_ptr<const LslAssociativeArray>>(value);
+        });
+        include_interfaces_ = include_script_delegates_ || has_interface_restore_flags(checkpoint) ||
+                              contains_values(checkpoint, [&](const LslValue &value) {
+                                  if (const auto table = std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value))
+                                      return !persistent_ || !*table || !(*table)->methods.empty();
+                                  const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value);
+                                  return instance && *instance && (*instance)->descriptor &&
+                                         (!(*instance)->descriptor->interface_implementations.empty() ||
+                                          (*instance)->descriptor->instance_sizes[10] != 0);
+                              });
+        include_class_hierarchy_ = include_interfaces_ || contains_values(checkpoint, [](const LslValue &value) {
+                                       const auto instance = std::get_if<std::shared_ptr<const LslScriptClass>>(&value);
+                                       return instance && *instance && (*instance)->descriptor &&
+                                              (!(*instance)->descriptor->base_types.empty() ||
+                                               !(*instance)->descriptor->virtual_slots.empty());
+                                   });
+        include_associative_tree_ =
+            !persistent_ && (include_class_hierarchy_ || contains_values(checkpoint, [](const LslValue &value) {
+                                 const auto array = std::get_if<std::shared_ptr<const LslAssociativeArray>>(&value);
+                                 return array && *array && !(*array)->entries.empty();
+                             }));
+        // A higher wire version implies these older envelopes in the reader,
+        // even for empty arrays/classes sharing the hierarchy packet.
+        include_class_physical_storage_ = has_class_physical_storage || has_associative || include_class_hierarchy_;
         const bool has_class_names = has_class_owner_origins || has_class_indices;
-        include_class_owners_ = has_class_names;
+        include_class_owners_ = has_class_names || has_associative || include_class_hierarchy_;
         const bool has_classes = contains_values(checkpoint, [](const LslValue &value) {
             return std::holds_alternative<std::shared_ptr<const LslScriptClass>>(value);
         });
         const bool has_arrays =
-            has_class_names || has_classes ||
+            include_interfaces_ || has_associative || has_class_names || has_classes ||
             contains_values(checkpoint,
                             [&](const LslValue &value) {
                                 const auto array = std::get_if<std::shared_ptr<const LslFixedArray>>(&value);
@@ -1082,7 +1421,10 @@ class Writer {
         const bool has_list_nulls = has_nullable_lists(checkpoint) ||
                                     (persistent_ && contains_values(checkpoint, [](const LslValue &value) {
                                          const auto array = std::get_if<std::shared_ptr<const LslFixedArray>>(&value);
-                                         return array && *array && !lsl_fixed_array_size(*array);
+                                         const auto table =
+                                             std::get_if<std::shared_ptr<const LslInterfaceTable>>(&value);
+                                         return (array && *array && !lsl_fixed_array_size(*array)) ||
+                                                (table && *table && (*table)->methods.empty());
                                      }));
         const bool has_nulls = has_nullable_strings(checkpoint);
         const bool has_boxes = has_boxed_values(checkpoint);
@@ -1102,7 +1444,13 @@ class Writer {
         if (wrote_list_reference_ || checkpoint.start_parameter != 0 || !checkpoint.sensors.empty() ||
             include_listener_regex_ || has_call_frames || checkpoint.event_wait || has_event_context || has_boxes ||
             include_global_initialization_ || include_direct_handler_) {
-            output_[3] = has_class_names                  ? class_type_name_version
+            output_[3] = include_script_delegates_        ? script_delegate_version
+                         : include_interfaces_            ? interface_table_version
+                         : include_class_hierarchy_       ? class_hierarchy_version
+                         : include_associative_tree_      ? associative_tree_version
+                         : has_associative                ? associative_version
+                         : has_class_physical_storage     ? class_physical_storage_version
+                         : has_class_names                ? class_type_name_version
                          : has_classes                    ? script_class_version
                          : has_arrays                     ? fixed_array_version
                          : has_references                 ? object_reference_version
@@ -1153,6 +1501,29 @@ class Writer {
             }
             if (include_class_owners_)
                 field(persistent_ ? std::optional<framework::Uuid>{} : checkpoint.class_type_name_owner);
+            if (include_interfaces_) {
+                field(checkpoint.interface_restore_enabled);
+                const bool restored = persistent_ && checkpoint.interface_restore_enabled;
+                field(checkpoint.pending_interface_parameter_restore ||
+                      (restored && checkpoint.active_event.has_value()));
+                for (const auto &frame : checkpoint.call_stack)
+                    field(frame.pending_interface_parameter_restore ||
+                          (restored && checkpoint.active_event.has_value()));
+                for (const auto &context : checkpoint.event_contexts) {
+                    const bool active = !context.active_event.name.empty();
+                    field(context.pending_interface_parameter_restore || (restored && active));
+                    for (const auto &frame : context.call_stack)
+                        field(frame.pending_interface_parameter_restore || (restored && active));
+                }
+                for (const auto &frame : checkpoint.resume_frames)
+                    field(frame.pending_interface_parameter_restore || (restored && frame.method != "xmrEventDequeue"));
+            }
+            if (include_script_delegates_) {
+                field(checkpoint.script_delegate_source_enabled);
+                field(
+                    checkpoint.script_delegate_resume_pending ||
+                    (persistent_ && checkpoint.script_delegate_source_enabled && checkpoint.active_event.has_value()));
+            }
         } else if (include_extensions && (!checkpoint.listeners.empty() || has_permissions)) {
             output_[3] = has_permissions ? permissions_version : listener_version;
             field(checkpoint.listeners);
@@ -1188,6 +1559,21 @@ class Reader {
     bool allow_raw_values_ = false, read_raw_values_ = false;
     bool allow_object_references_ = false, read_object_references_ = false;
     bool allow_arrays_ = false, read_arrays_ = false;
+    bool allow_class_physical_storage_ = false;
+    bool allow_associative_ = false;
+    bool allow_associative_tree_ = false;
+    bool allow_class_hierarchy_ = false;
+    bool allow_interfaces_ = false, read_interfaces_ = false;
+    bool allow_script_delegates_ = false, read_script_delegates_ = false;
+    std::vector<std::shared_ptr<const LslScriptDelegate>> script_delegates_;
+    std::vector<std::shared_ptr<const LslInterfaceTable>> interface_tables_;
+    std::vector<std::shared_ptr<const LslInterfaceDelegate>> interface_delegates_;
+    std::vector<std::shared_ptr<const LslAssociativeArray>> associative_;
+    std::vector<std::shared_ptr<const LslAssociativeArray>> legacy_associative_;
+    std::shared_ptr<LslAssociativeReceiveTrace> associative_receive_trace_ =
+        std::make_shared<LslAssociativeReceiveTrace>();
+    std::vector<std::shared_ptr<const LslAssociativeKey>> associative_keys_;
+
     bool allow_classes_ = false, read_classes_ = false;
     bool allow_class_names_ = false, read_class_names_ = false;
     std::vector<std::shared_ptr<const LslScriptClass>> classes_;
@@ -1549,6 +1935,23 @@ class Reader {
             read_arrays_ = true;
             field(value.emplace<std::shared_ptr<const LslFixedArray>>());
             break;
+        case 27:
+            if (!allow_associative_)
+                invalid();
+            field(value.emplace<std::shared_ptr<const LslAssociativeArray>>());
+            break;
+        case 29:
+            if (!allow_script_delegates_)
+                invalid();
+            read_script_delegates_ = true;
+            field(value.emplace<std::shared_ptr<const LslScriptDelegate>>());
+            break;
+        case 28:
+            if (!allow_interfaces_)
+                invalid();
+            read_interfaces_ = true;
+            field(value.emplace<std::shared_ptr<const LslInterfaceTable>>());
+            break;
         case 26:
             if (!allow_classes_)
                 invalid();
@@ -1628,6 +2031,7 @@ class Reader {
             if (!valid_lsl_object_box(box))
                 invalid();
             value = std::make_shared<const LslObjectBox>(std::move(box));
+            register_lsl_associative_graph(value);
             object_boxes_.push_back(value);
         } else
             invalid();
@@ -1659,6 +2063,258 @@ class Reader {
             lists_.push_back(value);
     }
 
+    void associative_key(std::shared_ptr<const LslAssociativeKey> &value) {
+        const auto kind = number(1);
+        if (kind == 1) {
+            const auto index = number(4);
+            if (index >= associative_keys_.size())
+                invalid();
+            value = associative_keys_[index];
+            return;
+        }
+        if (kind || ++depth_ > maximum_depth)
+            invalid();
+        auto key = std::make_shared<LslAssociativeKey>();
+        value = key;
+        associative_keys_.push_back(key);
+        field(key->type_name);
+        field(key->original);
+        const auto count = number(4);
+        if (count > remaining_.size())
+            invalid();
+        key->children.resize(count);
+        for (auto &child : key->children)
+            associative_key(child);
+        --depth_;
+    }
+
+    void validate_associative_keys() {
+        std::set<const LslAssociativeKey *> active, complete;
+        const auto validate = [&](auto &&self, const std::shared_ptr<const LslAssociativeKey> &key,
+                                  unsigned depth) -> void {
+            if (!key || depth > maximum_depth || active.contains(key.get()))
+                invalid();
+            if (complete.contains(key.get()))
+                return;
+            active.insert(key.get());
+            if (key->type_name == "XMRArrayListKey") {
+                const auto list = std::get_if<std::shared_ptr<const LslList>>(&key->original);
+                if (!list || !*list)
+                    invalid();
+            } else {
+                if (!key->children.empty())
+                    invalid();
+                const auto normalized = lsl_associative_key(key->original);
+                if (normalized->type_name != key->type_name || !normalized->children.empty() ||
+                    lsl_associative_compare(*key, *normalized))
+                    invalid();
+            }
+            for (const auto &child : key->children)
+                self(self, child, depth + 1);
+            active.erase(key.get());
+            complete.insert(key.get());
+        };
+        for (const auto &key : associative_keys_)
+            validate(validate, key, 0);
+        // Pre25 internal encoding did not contain topology. Reconstruct only
+        // from available enumeration, without claiming historical tree recovery.
+        for (const auto &array : legacy_associative_)
+            ensure_lsl_associative_tree(array);
+    }
+
+    void field(std::shared_ptr<const LslAssociativeArray> &value) {
+        const auto kind = number(1);
+        if (kind == 1) {
+            const auto index = number(4);
+            if (index >= associative_.size())
+                invalid();
+            value = associative_[index];
+            return;
+        }
+        if (kind || ++depth_ > maximum_depth)
+            invalid();
+        auto array = std::make_shared<LslAssociativeArray>();
+        value = array;
+        associative_.push_back(array);
+        register_lsl_associative_array(array);
+        bool persistent;
+        std::int32_t own;
+        field(persistent);
+        field(own);
+        std::optional<std::size_t> receive_definition;
+        if (persistent) {
+            receive_definition = associative_receive_trace_->definitions.size();
+            associative_receive_trace_->definitions.push_back({array, {}});
+        }
+        const auto count = number(4);
+        if (count > remaining_.size() / 2)
+            invalid();
+        for (std::uint64_t i = 0; i < count; ++i) {
+            if (persistent) {
+                LslValue key, stored;
+                field(key);
+                field(stored);
+                // Child definitions can grow this vector while fields decode;
+                // retain an index, never a reference into the definitions vector.
+                associative_receive_trace_->definitions[*receive_definition].entries.emplace_back(key, stored);
+                lsl_associative_restore_entry(array, key, std::move(stored));
+            } else {
+                std::shared_ptr<const LslAssociativeKey> key;
+                LslValue stored;
+                associative_key(key);
+                field(stored);
+                array->entries.push_back({std::move(key), std::move(stored)});
+            }
+        }
+        if (!persistent) {
+            array->own_heap = own;
+            if (allow_associative_tree_) {
+                constexpr auto none = LslAssociativeTreeNode::none;
+                const auto index = [&]() {
+                    const auto raw = number(4);
+                    return raw == maximum_entries ? none : static_cast<std::size_t>(raw);
+                };
+                const auto root = index();
+                if (count > remaining_.size() / 9)
+                    invalid();
+                std::vector<LslAssociativeTreeNode> nodes(count);
+                for (auto &node : nodes) {
+                    node.left = index();
+                    node.right = index();
+                    field(node.red);
+                }
+                restore_lsl_associative_tree(array, std::move(nodes), root);
+            } else
+                legacy_associative_.push_back(array);
+        }
+        --depth_;
+    }
+
+    std::shared_ptr<const LslScriptClassDescriptor> interface_type() {
+        auto descriptor = std::make_shared<LslScriptClassDescriptor>();
+        descriptor->is_interface = true;
+        fields(descriptor->source_hash, descriptor->canonical_name, descriptor->class_index,
+               descriptor->type_name_owner);
+        const auto count = number(4);
+        if (count > maximum_entries || count > remaining_.size() / 8)
+            invalid();
+        descriptor->interface_methods.resize(count);
+        for (auto &method : descriptor->interface_methods)
+            fields(method.source_method, method.delegate_signature);
+        validate_class_descriptor(*descriptor);
+        return descriptor;
+    }
+
+    void interface_metadata(LslScriptClassDescriptor &descriptor) {
+        field(descriptor.is_interface);
+        const auto methods = number(4);
+        if (methods > maximum_entries || methods > remaining_.size() / 8)
+            invalid();
+        descriptor.interface_methods.resize(methods);
+        for (auto &method : descriptor.interface_methods)
+            fields(method.source_method, method.delegate_signature);
+        const auto implementations = number(4);
+        if (implementations > maximum_entries || implementations > remaining_.size() / 16)
+            invalid();
+        descriptor.interface_implementations.resize(implementations);
+        for (auto &implementation : descriptor.interface_implementations) {
+            implementation.interface_type = interface_type();
+            const auto count = number(4);
+            if (count > maximum_entries || count > remaining_.size() / 16)
+                invalid();
+            implementation.methods.resize(count);
+            for (auto &method : implementation.methods)
+                fields(method.virtual_slot, method.source_method, method.delegate_signature, method.native_function);
+        }
+        if (descriptor.is_interface)
+            invalid(); // Interface prototypes are metadata, never class objects.
+        read_interfaces_ =
+            read_interfaces_ || !descriptor.interface_implementations.empty() || descriptor.instance_sizes[10] != 0;
+    }
+
+    void field(std::shared_ptr<const LslInterfaceDelegate> &value) {
+        const auto marker = number(1);
+        if (marker == 2) {
+            value.reset();
+            return;
+        }
+        if (marker == 1) {
+            const auto index = number(4);
+            if (index >= interface_delegates_.size())
+                invalid();
+            value = interface_delegates_[index];
+            return;
+        }
+        if (marker != 0 || interface_delegates_.size() == maximum_entries || depth_ == maximum_depth)
+            invalid();
+        auto restored = std::make_shared<LslInterfaceDelegate>();
+        value = restored;
+        interface_delegates_.push_back(value);
+        register_lsl_interface_delegate(value);
+        fields(restored->marker_interface_dummy, restored->source_method, restored->delegate_signature,
+               restored->native_function);
+        ++depth_;
+        field(restored->target);
+        --depth_;
+    }
+
+    void field(std::shared_ptr<const LslScriptDelegate> &value) {
+        const auto marker = number(1);
+        if (marker == 1) {
+            const auto index = number(4);
+            if (index >= script_delegates_.size())
+                invalid();
+            value = script_delegates_[index];
+            return;
+        }
+        if (marker != 0 || script_delegates_.size() == maximum_entries)
+            invalid();
+        std::string method, type_name, signature, hash;
+        fields(method, type_name, signature, hash);
+        if (number(1) != 17)
+            invalid();
+        value = make_lsl_receiving_script_delegate(std::move(method), std::move(type_name), std::move(signature),
+                                                   std::move(hash));
+        script_delegates_.push_back(value);
+    }
+
+    void field(std::shared_ptr<const LslInterfaceTable> &value) {
+        const auto marker = number(1);
+        if (marker == 1) {
+            const auto index = number(4);
+            if (index >= interface_tables_.size())
+                invalid();
+            value = interface_tables_[index];
+            return;
+        }
+        if (marker != 0 || interface_tables_.size() == maximum_entries || depth_ == maximum_depth)
+            invalid();
+        auto restored = std::make_shared<LslInterfaceTable>();
+        value = restored;
+        interface_tables_.push_back(value);
+        register_lsl_interface_table(value);
+        bool origin;
+        field(origin);
+        if (origin)
+            restored->descriptor = interface_type();
+        bool present;
+        field(present);
+        if (present) {
+            const auto hash = number(4);
+            if (!hash || hash > 0x3ffffffu)
+                invalid();
+            restored->identity_hash = static_cast<std::uint32_t>(hash);
+        }
+        const auto count = number(4);
+        if (count > maximum_entries || count > remaining_.size())
+            invalid();
+        restored->methods.resize(count);
+        ++depth_;
+        for (auto &method : restored->methods)
+            field(method);
+        --depth_;
+    }
+
     void field(std::shared_ptr<const LslScriptClass> &value) {
         const auto marker = number(1);
         if (marker == 1) {
@@ -1683,9 +2339,45 @@ class Reader {
             size = static_cast<std::uint32_t>(number(4));
             cells += size;
         }
+        if (allow_class_hierarchy_) {
+            const auto base_count = number(4);
+            if (base_count > remaining_.size() / 5)
+                invalid();
+            descriptor->base_types.resize(base_count);
+            for (auto &base : descriptor->base_types)
+                fields(base.canonical_name, base.class_index);
+            const auto slots = number(4);
+            if (slots > remaining_.size() / 4)
+                invalid();
+            descriptor->virtual_slots.resize(slots);
+            for (auto &binding : descriptor->virtual_slots)
+                fields(binding.declaring_type, binding.source_method, binding.native_function,
+                       binding.delegate_signature);
+        }
+        if (allow_interfaces_)
+            interface_metadata(*descriptor);
         validate_class_descriptor(*descriptor);
-        if (cells > remaining_.size())
+        if (!allow_class_physical_storage_ && cells > remaining_.size())
             invalid();
+        auto physical_sizes = descriptor->instance_sizes;
+        if (allow_class_physical_storage_) {
+            cells = 0;
+            for (auto &size : physical_sizes) {
+                size = static_cast<std::uint32_t>(number(4));
+                cells += size;
+            }
+            if (cells > remaining_.size())
+                invalid();
+            const bool generated = descriptor->class_index >= 0 &&
+                                   supported_lsl_generated_array_descriptor(
+                                       descriptor->canonical_name, descriptor->element_type, descriptor->array_rank);
+            for (std::size_t lane = 0; lane < 11; ++lane)
+                if (generated && lane == 3) {
+                    if (!physical_sizes[lane])
+                        invalid();
+                } else if (physical_sizes[lane] != descriptor->instance_sizes[lane])
+                    invalid();
+        }
         bool present;
         field(present);
         std::optional<std::uint32_t> hash;
@@ -1697,7 +2389,14 @@ class Reader {
         }
         std::int32_t heap_usage;
         field(heap_usage);
-        value = std::get<std::shared_ptr<const LslScriptClass>>(make_lsl_script_class(descriptor));
+        // Allocate actual received lanes directly; a foreign logical rank can
+        // exceed physical storage and must not force a descriptor-sized allocation.
+        auto restored = std::make_shared<LslScriptClass>();
+        restored->descriptor = descriptor;
+        for (std::size_t lane = 0; lane < 11; ++lane)
+            restored->instance_arrays[lane].resize(physical_sizes[lane]);
+        value = restored;
+        register_lsl_script_class(value);
         value->identity_hash = hash;
         value->arrays_heap_usage = heap_usage;
         classes_.push_back(value);
@@ -1705,6 +2404,19 @@ class Reader {
         for (auto &lane : value->instance_arrays)
             for (auto &cell : lane)
                 field(cell);
+        if (allow_interfaces_) {
+            bool preserve_cache;
+            field(preserve_cache);
+            if (preserve_cache) {
+                const auto count = number(4);
+                if (count > maximum_entries || count > remaining_.size())
+                    invalid();
+                value->interface_tables.resize(count);
+                for (auto &table : value->interface_tables)
+                    field(table);
+            } else
+                initialize_lsl_script_class_interfaces(value);
+        }
         --depth_;
         validate_class_fields(*value);
     }
@@ -1782,12 +2494,18 @@ class Reader {
     LslCheckpoint decode() {
         const auto header = take(signature.size());
         if (!std::ranges::equal(header.first(3), std::span(signature).first(3)) || header[3] < signature[3] ||
-            header[3] > class_type_name_version)
+            header[3] > script_delegate_version)
             invalid();
         allow_object_references_ = header[3] >= object_reference_version;
         allow_arrays_ = header[3] >= fixed_array_version;
         allow_classes_ = header[3] >= script_class_version;
         allow_class_names_ = header[3] >= class_type_name_version;
+        allow_class_physical_storage_ = header[3] >= class_physical_storage_version;
+        allow_associative_ = header[3] >= associative_version;
+        allow_associative_tree_ = header[3] >= associative_tree_version;
+        allow_class_hierarchy_ = header[3] >= class_hierarchy_version;
+        allow_interfaces_ = header[3] >= interface_table_version;
+        allow_script_delegates_ = header[3] >= script_delegate_version;
         allow_raw_values_ = header[3] >= raw_event_value_version;
         allow_nullable_lists_ = header[3] >= nullable_list_version;
         allow_nullable_ = header[3] >= nullable_string_version;
@@ -1850,6 +2568,38 @@ class Reader {
                 read_class_names_ = true;
             }
         }
+        if (allow_interfaces_) {
+            fields(checkpoint.interface_restore_enabled, checkpoint.pending_interface_parameter_restore);
+            for (auto &frame : checkpoint.call_stack)
+                field(frame.pending_interface_parameter_restore);
+            for (auto &context : checkpoint.event_contexts) {
+                field(context.pending_interface_parameter_restore);
+                for (auto &frame : context.call_stack)
+                    field(frame.pending_interface_parameter_restore);
+            }
+            for (auto &frame : checkpoint.resume_frames)
+                field(frame.pending_interface_parameter_restore);
+            if (!read_interfaces_ && !read_script_delegates_ && !allow_script_delegates_ &&
+                !has_interface_restore_flags(checkpoint))
+                invalid();
+            for (const auto &value : interface_delegates_)
+                if (!value || !valid_lsl_interface_delegate(*value))
+                    invalid();
+            for (const auto &table : interface_tables_)
+                if (!table || !valid_lsl_interface_table_storage(*table))
+                    invalid();
+            for (const auto &instance : classes_)
+                if (!valid_lsl_script_class_interface_cache(*instance))
+                    invalid();
+        }
+        if (allow_script_delegates_) {
+            field(checkpoint.script_delegate_source_enabled);
+            field(checkpoint.script_delegate_resume_pending);
+            if (checkpoint.script_delegate_resume_pending && !checkpoint.script_delegate_source_enabled)
+                invalid();
+            if (!read_script_delegates_ && !checkpoint.script_delegate_source_enabled)
+                invalid();
+        }
         if (header[3] == character_version && !read_character_)
             invalid();
         if (header[3] == nullable_list_version && !read_nullable_lists_)
@@ -1870,6 +2620,11 @@ class Reader {
             invalid();
         if (!remaining_.empty())
             invalid();
+        validate_associative_keys();
+        if (!associative_receive_trace_->definitions.empty()) {
+            capture_lsl_associative_receive_signature(*associative_receive_trace_);
+            checkpoint.associative_receive_trace = associative_receive_trace_;
+        }
         return checkpoint;
     }
 
@@ -1927,6 +2682,7 @@ std::optional<LslCheckpoint> decode_lsl_checkpoint(std::span<const std::uint8_t>
     try {
         return Reader{bytes}.decode();
     } catch (const std::invalid_argument &) {
+        collect_lsl_fixed_arrays();
         return std::nullopt;
     }
 }

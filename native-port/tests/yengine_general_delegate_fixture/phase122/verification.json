@@ -1,0 +1,185 @@
+{
+  "scope": "Actual original first stateentry keyCallback call with callback andkeyinput globally initialized. Distinct no-prior-source-statement boundary; no nativeparityclaim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "captures": 2,
+  "firstFreshImports": 2,
+  "sourceGeneratorSha256": "74b2df092195e349540fc0625acc67ab624b424f5a09d326d10892d04e268589",
+  "portableDllSha256": "1b6e5d21d9f2a477f8ee82a9fabe6c55bb7c0682b14325812eb912f0bcbff1f9",
+  "metadataProbeLogSha256": "8dd1beb9440df50c5a15f1bddc0f455fd43e4c4f285d7bbaf765fd44b49c373e",
+  "observed": "Bothhosts compile/capture/LOAD/live/migrated/FIRSTfresh succeed. Sourceentryheader13:4 is inherited by preceding CheckRunStack opcode42 andfirstkeyINSTANCE43. Remaining field/bank/index/load/store44..48 use callopening14:21. There is no previous sourceinstruction. Globalinitializationmethod executes normallybeforeevent; no fabricatedheadercoordinate. Exactsource/globals/threeheaps matchfirstfresh.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "first_statement",
+      "sourceSha256": "69472e4b372822a2641e11a6bdcc35d15946a863b56b10cd3d0f3f42809013ee",
+      "snapshotSha256": "6f822059397e7c40cad9769d8566879fcefee44c430c39dd0c5f6f6a8bfdc715",
+      "objectSha256": "36a895b1d35fc06dc2c1719eb248f6d88593794d94e67c290544ef8a47154eb3",
+      "metadataSha256": "4e593a7ad16f04692422f9ac2e3ac25e6fc279d13b26c95ed5ccde02d9c79c58",
+      "freshMetadataSha256": "055f9004bf5d80b98a37256807f57733f93de49c2974672a70396c6b25d0c6a7",
+      "actualKeyProducerAndPrologue": [
+        {
+          "record": 41,
+          "kind": 9,
+          "opcode": -500,
+          "line": 13,
+          "column": 4,
+          "operands": "int=0"
+        },
+        {
+          "record": 42,
+          "kind": 12,
+          "opcode": 40,
+          "line": 13,
+          "column": 4,
+          "operands": "str=CheckRunStack str=xmrinst"
+        },
+        {
+          "record": 43,
+          "kind": 9,
+          "opcode": -500,
+          "line": 13,
+          "column": 4,
+          "operands": "int=0"
+        },
+        {
+          "record": 44,
+          "kind": 8,
+          "opcode": 123,
+          "line": 14,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 45,
+          "kind": 8,
+          "opcode": 123,
+          "line": 14,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 46,
+          "kind": 17,
+          "opcode": 32,
+          "line": 14,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 47,
+          "kind": 10,
+          "opcode": 163,
+          "line": 14,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 48,
+          "kind": 9,
+          "opcode": -498,
+          "line": 14,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "firstFreshMatches": true,
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 160,
+        "arrays_heap_used": 160,
+        "locals_heap_used": 0
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "first_statement",
+      "sourceSha256": "69472e4b372822a2641e11a6bdcc35d15946a863b56b10cd3d0f3f42809013ee",
+      "snapshotSha256": "6f822059397e7c40cad9769d8566879fcefee44c430c39dd0c5f6f6a8bfdc715",
+      "objectSha256": "36a895b1d35fc06dc2c1719eb248f6d88593794d94e67c290544ef8a47154eb3",
+      "metadataSha256": "5bf839c31587932d7c4adc22e60f54b06dd8a166ebe88a79cb354dc0f20d7188",
+      "freshMetadataSha256": "4d4cefe7ac6c37ecc9b6453b79bd52e237794b1c05df7500c0ef0939c4c40942",
+      "actualKeyProducerAndPrologue": [
+        {
+          "record": 41,
+          "kind": 9,
+          "opcode": -500,
+          "line": 13,
+          "column": 4,
+          "operands": "int=0"
+        },
+        {
+          "record": 42,
+          "kind": 12,
+          "opcode": 40,
+          "line": 13,
+          "column": 4,
+          "operands": "str=CheckRunStack str=xmrinst"
+        },
+        {
+          "record": 43,
+          "kind": 9,
+          "opcode": -500,
+          "line": 13,
+          "column": 4,
+          "operands": "int=0"
+        },
+        {
+          "record": 44,
+          "kind": 8,
+          "opcode": 123,
+          "line": 14,
+          "column": 21,
+          "operands": "str=xmrinst str=glblVars"
+        },
+        {
+          "record": 45,
+          "kind": 8,
+          "opcode": 123,
+          "line": 14,
+          "column": 21,
+          "operands": "str=OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null str=iarStrings"
+        },
+        {
+          "record": 46,
+          "kind": 17,
+          "opcode": 32,
+          "line": 14,
+          "column": 21,
+          "operands": "int=0"
+        },
+        {
+          "record": 47,
+          "kind": 10,
+          "opcode": 163,
+          "line": 14,
+          "column": 21,
+          "operands": "str=string"
+        },
+        {
+          "record": 48,
+          "kind": 9,
+          "opcode": -498,
+          "line": 14,
+          "column": 21,
+          "operands": "int=4"
+        }
+      ],
+      "firstFreshMatches": true,
+      "captureHeaps": {
+        "heap_used": 88,
+        "arrays_heap_used": 88,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 160,
+        "arrays_heap_used": 160,
+        "locals_heap_used": 0
+      }
+    }
+  ]
+}

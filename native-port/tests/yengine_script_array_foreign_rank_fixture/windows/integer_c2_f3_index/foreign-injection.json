@@ -1,0 +1,156 @@
+{
+  "methodology": "Source-created foreign wrapper injected via unchanged global PopObject before caller\u0027s captured cast; caller/owner independently compiled/loaded, production cache bypassed.",
+  "foreignClassIndex": 0,
+  "foreignType": "integer[,,]",
+  "foreignSourceHash": "35FDEF4F5E59DDD55CE57769E954EF14",
+  "ownerDifferent": true,
+  "callerCodeDifferent": true,
+  "injectedAlias": true,
+  "foreignBackingType": "System.Int32[]",
+  "foreignInitial": {
+    "type": "script_class",
+    "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+    "reference_id": 3,
+    "script_type": "integer[,,]",
+    "class_index": 0,
+    "rank": 3,
+    "element_type": "integer",
+    "arrays_heap_use": 108,
+    "integers": [
+      2,
+      3,
+      4
+    ],
+    "objects": [
+      {
+        "type": "clr_array",
+        "clr": "System.Int32[]",
+        "reference_id": 4,
+        "element_type": "System.Int32",
+        "length": 24,
+        "items": [
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 11
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "clr": "System.Int32",
+            "value": 0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  [
+    "global_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nGadget target; Other wrong; default {state_entry(){target = wrong;}}"
+  ],
+  [
+    "local_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nOther wrong; default {state_entry(){Gadget target = wrong;}}"
+  ],
+  [
+    "field_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nclass Holder {public Gadget value;} Holder holder; Other wrong; default {state_entry(){holder = new Holder(); holder.value = wrong;}}"
+  ],
+  [
+    "parameter_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nOther wrong; integer Take(Gadget value){return 1;} default {state_entry(){Take(wrong);}}"
+  ],
+  [
+    "return_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nOther wrong; Gadget Give(){return wrong;} default {state_entry(){}}"
+  ],
+  [
+    "element_assignment",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nGadget[] values; Other wrong; default {state_entry(){values = new Gadget[](1); values[0] = wrong;}}"
+  ],
+  [
+    "same_class_control",
+    "YOption allowall;\nclass Gadget { public integer Read() { return 5; } }\nclass Other { public integer Read() { return 6; } }\nGadget target; Gadget alias; integer result; integer after; default {state_entry(){target = new Gadget(); alias = target; llSleep(0.1); result = alias.Read(); after = 1;}}"
+  ]
+]

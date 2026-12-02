@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "original_builder_short",
+      "accepted": true,
+      "file": "windows/float_global/original_builder_short.yobj",
+      "sha256": "72ae02bd53264a87a3d8d995053731881fc23d4f6f230afd556ca3fb1c15c0f5",
+      "target": 55,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "renumbered_builder_short",
+      "accepted": true,
+      "file": "windows/float_global/renumbered_builder_short.yobj",
+      "sha256": "23a7dd27e805a604fde0d762c1d6ef1471cfa25016a2fd531eb818b56e51f47a",
+      "target": 55,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "windows",
+      "fixture": "float_global",
+      "label": "reordered_builder_short",
+      "accepted": true,
+      "file": "windows/float_global/reordered_builder_short.yobj",
+      "sha256": "20ba811406eeef4bb26a7c3f87c345de25233dba7627c6848af661de7814b68e",
+      "target": 56,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "original_builder_short",
+      "accepted": true,
+      "file": "linux/float_global/original_builder_short.yobj",
+      "sha256": "72ae02bd53264a87a3d8d995053731881fc23d4f6f230afd556ca3fb1c15c0f5",
+      "target": 55,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        0
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "renumbered_builder_short",
+      "accepted": true,
+      "file": "linux/float_global/renumbered_builder_short.yobj",
+      "sha256": "23a7dd27e805a604fde0d762c1d6ef1471cfa25016a2fd531eb818b56e51f47a",
+      "target": 55,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    },
+    {
+      "platform": "linux",
+      "fixture": "float_global",
+      "label": "reordered_builder_short",
+      "accepted": true,
+      "file": "linux/float_global/reordered_builder_short.yobj",
+      "sha256": "20ba811406eeef4bb26a7c3f87c345de25233dba7627c6848af661de7814b68e",
+      "target": 56,
+      "kind": 9,
+      "opcode": 17,
+      "integers": [
+        1065
+      ],
+      "strings": []
+    }
+  ]
+}

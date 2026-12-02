@@ -1,0 +1,825 @@
+{
+  "scope": "Actual original normal-source field self-rebinding and externally replaced computed return temporary after genuine Work Sleep. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "sourceCases": 4,
+  "originalCaptures": 8,
+  "firstFreshImports": 8,
+  "fieldMethodology": "Work normal source assigns h.held=Other or typed-null empty BEFORE llSleep; original setter handles class own heap (8 or0). No external field metadata mutation.",
+  "computedMethodology": "Pick increments picks and returns normally once. After Work Sleep unwind, harness replaces ONLY captured default-frame returneddelegate temporary with current-VM Other delegate or null; no Pick reevaluation. Imported first resume skips mutation because original input snapshot already contains it.",
+  "observed": "All valid snapshots LOAD without invocation. Field reload or computed retained value selects Other/null only on actual wake, giving exact Work-vs-Other mismatch or NRE before Other body. Workcalls1/Othercalls0/result0/after0; computed picks1 throughout.",
+  "requiredNativeChange": "Genuine-source wake refresh cannot skip all non-Local receivers. Measured field form must read current global Holder field without evaluating source expressions; computed Pick form must use unique retained receiver journal without invoking Pick again. Pure budget semantics remain unchanged.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "field_other",
+      "sourceSha256": "a0fb6217288cf1926c67ebb3cb41453426f514e55c73576214f89bfcdade676c",
+      "objectSha256": "34aacda3858f3054636db5a72203d25f5af79fc92dde41fb63c4203bb140e7ba",
+      "snapshotSha256": "45d962bb26e493703650925e738e00592de944cbf87a91a14ba2e374c9af40aa",
+      "metadataSha256": "fe6b81aeeb78ab4d9751717952364d13380895a6a265ba9597423bf4b9e4dc90",
+      "freshMetadataSha256": "6b37f4e58f7f9e823eaa35e6e497e2459bc3272c0c5283f399fd163dba595386",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "field_null",
+      "sourceSha256": "d8ab27e068e50cf35f8fdb6bd59f3eb699d84422b6517a8a018e86f462830f3f",
+      "objectSha256": "43e11b60815f9ab9bf96f40da09d51d62797706e4d9b6f1803aaa3e82c0d4f1a",
+      "snapshotSha256": "b5f1185b85eb6ba6e4f562aa36eb16c5f11ad8d9a2c8a27aa612afd6dce2bc4e",
+      "metadataSha256": "08ec552008a27049d4fb2085faf93dfc9717b45d594b20c79b10181806ffa582",
+      "freshMetadataSha256": "dcb91bab7875ac6b9611e1c25937d0a41965db7620970ec12d985a79a5489de6",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "computed_other",
+      "sourceSha256": "703f000433b650d5957fa1be14ab8cd3dfa303341b281531f022fec414c6d7a7",
+      "objectSha256": "509ba15ac879695f1cf6878929d1bcf5fe9430bf56af4a324eedf149fb062296",
+      "snapshotSha256": "7e7dab3c13f8edee0ecacb4c1c7fb593bf020b5fee1ab5f39e7544e857d97eb8",
+      "metadataSha256": "0dea9b19798fc29f4dfb835567b0bffd81765f78fb84f0fa2d2a2eb8579d2ac5",
+      "freshMetadataSha256": "6b8e0d8a76bae137c770bfd94e515b6c878cebed07224a2b4c89161f55fa0955",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "computed_null",
+      "sourceSha256": "703f000433b650d5957fa1be14ab8cd3dfa303341b281531f022fec414c6d7a7",
+      "objectSha256": "509ba15ac879695f1cf6878929d1bcf5fe9430bf56af4a324eedf149fb062296",
+      "snapshotSha256": "eedfdacbd6e4e30a2ae4323dd2a06444ce62848bed34afbf3ab0dbcc130dcf04",
+      "metadataSha256": "dbdac9b86fa76a056d461c56a496f04fafa6366013eac880953d2af91b138522",
+      "freshMetadataSha256": "3e719ad69fdde34be3365612f4618eb3b50e86bafd6e9d9e43792c44f914f699",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "field_other",
+      "sourceSha256": "a0fb6217288cf1926c67ebb3cb41453426f514e55c73576214f89bfcdade676c",
+      "objectSha256": "34aacda3858f3054636db5a72203d25f5af79fc92dde41fb63c4203bb140e7ba",
+      "snapshotSha256": "45d962bb26e493703650925e738e00592de944cbf87a91a14ba2e374c9af40aa",
+      "metadataSha256": "f407b412df617c147f1d7a1876aa62c37ab2a4805622e1f8620fbf9385b17b98",
+      "freshMetadataSha256": "331df037bb497462007806590c7026fdb33abcecfe80b4727c92927824603def",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "field_null",
+      "sourceSha256": "d8ab27e068e50cf35f8fdb6bd59f3eb699d84422b6517a8a018e86f462830f3f",
+      "objectSha256": "43e11b60815f9ab9bf96f40da09d51d62797706e4d9b6f1803aaa3e82c0d4f1a",
+      "snapshotSha256": "b5f1185b85eb6ba6e4f562aa36eb16c5f11ad8d9a2c8a27aa612afd6dce2bc4e",
+      "metadataSha256": "7cc5388b4bece6681c752ea07842e813b0d1ec19f6e620bed3c30d3cf029c1c1",
+      "freshMetadataSha256": "acc1546d0d0833d607f8cc4b180c0c62893c140f4e0050a378222361aaa9a7e8",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 16,
+            "arrays_heap_used": 16,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "computed_other",
+      "sourceSha256": "703f000433b650d5957fa1be14ab8cd3dfa303341b281531f022fec414c6d7a7",
+      "objectSha256": "509ba15ac879695f1cf6878929d1bcf5fe9430bf56af4a324eedf149fb062296",
+      "snapshotSha256": "7e7dab3c13f8edee0ecacb4c1c7fb593bf020b5fee1ab5f39e7544e857d97eb8",
+      "metadataSha256": "0636ab825ebf29cd7d86e7f6e0be67a0773093169eb5fc289764587fb00ec4c2",
+      "freshMetadataSha256": "c551d1848ec1a3e2fe6656674d84876bf09d5ae7a5b38b98207d185310bf8f98",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "computed_null",
+      "sourceSha256": "703f000433b650d5957fa1be14ab8cd3dfa303341b281531f022fec414c6d7a7",
+      "objectSha256": "509ba15ac879695f1cf6878929d1bcf5fe9430bf56af4a324eedf149fb062296",
+      "snapshotSha256": "eedfdacbd6e4e30a2ae4323dd2a06444ce62848bed34afbf3ab0dbcc130dcf04",
+      "metadataSha256": "72db06516e9af35ca446e7132716d2051a30d8328dff9ecc9e1e5e5c493b61c4",
+      "freshMetadataSha256": "31bf24cc512b23dd16c5f5140eb52a894a13faaafcbc5da897ae36d459c0afd0",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "stages": [
+        {
+          "stage": "initial",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "live_resume",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        },
+        {
+          "stage": "final",
+          "integers": {
+            "after": 0,
+            "calls": 1,
+            "otherCalls": 0,
+            "picks": 1,
+            "result": 0
+          },
+          "heap": {
+            "heap_used": 20,
+            "arrays_heap_used": 20,
+            "locals_heap_used": 0
+          },
+          "currentSavedReceiver": null
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "generatorSha256": "1e32eaef2f532c9f53426753cb46eb8dbc809cd6e9cefdf0df370470b34ee7f9",
+    "generatorAssemblySha256": "7273bf966699e2b0f62d7b974f5e489b08219c5b65f8f065577f19c88a57ed59",
+    "originalYengineAssemblySha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "originalRuntimeSourceSha256": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "linuxImage": "opensim-native-original-grid:ubuntu24.04"
+  }
+}

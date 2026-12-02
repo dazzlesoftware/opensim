@@ -1,0 +1,274 @@
+{
+  "scope": "Focused original parameter reassignment after genuine Work Sleep. Caller delegate argument temporary remains Work; ONLY captured Echo(Callback) parameter changes. No native parity claim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "originalCaptures": 4,
+  "firstFreshImports": 4,
+  "observed": "Both original hosts load split caller/callee values successfully. First actual wake throws Work-vs-Other frame mismatch or null reference with Workcalls1/Othercalls0/result0/after0. No body replay.",
+  "admissionConstraint": "Do not require caller bound temporary and current callee cb parameter to retain equal raw node identity at LOAD. Recover both from their independent source-validated typed slots; preserve canonical capture alias only when raw source nodes actually alias. Static callee ABI and source-producer proof remain mandatory.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "parameter_other",
+      "sourceSha256": "89baa7b5ad6474992d8c379891020e53af5a9fb35efe3b9ec3d34c85be1ccf6a",
+      "objectSha256": "bba7a2cc7fe81cfe5c2e022b7174eecc9fcc7216616202d5b81bf079b458c4f0",
+      "snapshotSha256": "9c899cb0e41721e25879c5a78f6545b669336070f17ce6fda0894de6870316c6",
+      "metadataSha256": "83d35ba32c2ab259c0793411c3ee397600206d8ccd49b533ec6e4e15137fc096",
+      "freshMetadataSha256": "f7da299c127b556e06b25acef7c97a90a23f9e815e85a1c609a1c0048e2fcf3f",
+      "mutationSha256": "d90a949a11c4dfd6e436f7cc73353d8bde5dc3b3cad0f28609bd7fffb2b37467",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "independentSavedValues": [
+        {
+          "stage": "initial",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "parameter_null",
+      "sourceSha256": "89baa7b5ad6474992d8c379891020e53af5a9fb35efe3b9ec3d34c85be1ccf6a",
+      "objectSha256": "bba7a2cc7fe81cfe5c2e022b7174eecc9fcc7216616202d5b81bf079b458c4f0",
+      "snapshotSha256": "6456e50884f80f8345264664ae5fa4c4046053a4c51803dc69ff7b7d8a50ed02",
+      "metadataSha256": "60ade27ff7242da18d1265fcf08cde6455876992adff66814154e84c5617374f",
+      "freshMetadataSha256": "3ebe2fcafd576dfd9a341f387a576a0bd73e25e8aa08b486e13a62c29f159f98",
+      "mutationSha256": "7d8ad63ac67f2604a76d4e72639ff3a6d5ab6d476e4d388788653b0c555bcfcc",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "independentSavedValues": [
+        {
+          "stage": "initial",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "parameter_other",
+      "sourceSha256": "89baa7b5ad6474992d8c379891020e53af5a9fb35efe3b9ec3d34c85be1ccf6a",
+      "objectSha256": "bba7a2cc7fe81cfe5c2e022b7174eecc9fcc7216616202d5b81bf079b458c4f0",
+      "snapshotSha256": "9c899cb0e41721e25879c5a78f6545b669336070f17ce6fda0894de6870316c6",
+      "metadataSha256": "1738e9928307fbbe3d9bc72f9522340e279d25f2149f52c3b1e1249da6ae926c",
+      "freshMetadataSha256": "132223270d6aae6e22d7f91d1f027b5733112e6400ff472e4333a1e2d3304107",
+      "mutationSha256": "7fe418ac252513ff6912fd63b94aa92f5553b9e74ddedf640150d644e3fe2496",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.Exception",
+        "frame mismatch Work(integer) vs Other(integer)"
+      ],
+      "independentSavedValues": [
+        {
+          "stage": "initial",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        },
+        {
+          "stage": "after_load",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 2,
+            "method": "Other(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "parameter_null",
+      "sourceSha256": "89baa7b5ad6474992d8c379891020e53af5a9fb35efe3b9ec3d34c85be1ccf6a",
+      "objectSha256": "bba7a2cc7fe81cfe5c2e022b7174eecc9fcc7216616202d5b81bf079b458c4f0",
+      "snapshotSha256": "6456e50884f80f8345264664ae5fa4c4046053a4c51803dc69ff7b7d8a50ed02",
+      "metadataSha256": "ed2d698d43fa0283174c9a2a21412126a527f7d98c2942880df9fd0b0ec33888",
+      "freshMetadataSha256": "5bd1b8d7a072062cbafb4717317ac97045ca79465d15dd83f8a426007fca53ea",
+      "mutationSha256": "27006ca0d89d6aa6ad5abbdfc888c5cf973f05074dcff615c4c245a99d8e18fe",
+      "loadSucceeded": true,
+      "firstResumeFault": [
+        "System.NullReferenceException",
+        "Object reference not set to an instance of an object."
+      ],
+      "independentSavedValues": [
+        {
+          "stage": "initial",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        },
+        {
+          "stage": "after_load",
+          "callerBound": {
+            "type": "delegate",
+            "clr": "integer(integer)",
+            "reference_id": 1,
+            "method": "Work(integer)",
+            "delegate_type": "integer(integer)",
+            "target": {
+              "type": "unsupported",
+              "clr": "EventHelpersInstance",
+              "value": "EventHelpersInstance"
+            }
+          },
+          "calleeParameter": {
+            "type": "null",
+            "clr": null,
+            "value": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "generatorSha256": "a89e47780e49df56ebdf36817f71ee16f2c4deb2a7be7a71030ff765e94b3842",
+    "generatorAssemblySha256": "8d05943656f2b0131bc15933ef9cc396b3f4788e8267d9fee9aac2cb48f365c3",
+    "originalYengineAssemblySha256": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+    "originalRuntimeSourceSha256": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "linuxImage": "opensim-native-original-grid:ubuntu24.04"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "Immutable initial wire stage; public registry supplement remains required before full malformed-control clearance.",
+  "referenceManifest": "747942888dbaebeb047b21341cb6e547bb55f9d7f751eaf18dc0fd5aa078f031",
+  "requiredHealthyGroups": 8,
+  "realWireNegatives": 80,
+  "compileOnlyPassed": true,
+  "nativeExecuted": false,
+  "wireCoverage": [
+    "Wrong source hash, rank, element source name, rank-sized integer lane, Object backing lane, base and virtual metadata",
+    "Nested missing child declaration, wrong child rank/layout, missing Item leaf, self-referential child element name and duplicate owner-local type index",
+    "Referenced Callback return/parameter ABI and missing source-named alias; Reader changed from interface kind2 to typedef kind3"
+  ],
+  "atomicChecks": "A genuine full240 ORIGINAL semantic route and FIRSTfresh before every group. Every negative must public-decode, differ from original and reject with fixed clocks, exact destination bytes, actual receiving owner and API0.",
+  "pendingPublicRegistryControls": [
+    "Healthy context with same-source generated_arrays closure and terminal leaf before each mutation group",
+    "Absent child or terminal source declaration",
+    "Wrong child source hash/name/rank/layout",
+    "Duplicate canonical generated descriptor names under different map indices, and source element cycles",
+    "Foreign named delegate source/ABI, missing raw source-named delegate declaration",
+    "Positive native/original index permutation with exact owner-specific name translation",
+    "Existing contextless primitive ranked/nested behavior and empty source maps remain valid"
+  ],
+  "APIRequirement": "Bind future generated_arrays context field and supported_lsl_generated_array_child_descriptor only after shared implementation freezes; no invented DTO indices or fake healthy null pointer probes. Use a real nonnull Kind::Null for constructor state tests and a valid raw wrapper for closure projection tests.",
+  "promotionRestriction": "This wire-only initial pack is insufficient to claim all design241 requiredControls complete. Pending registry supplement and actual coherent runtime execution remain mandatory.",
+  "fullParity": false
+}

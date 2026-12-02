@@ -1,0 +1,2292 @@
+{
+  "passed": true,
+  "nativeParityVerified": false,
+  "fullParity": false,
+  "acceptedCasesPerOriginalHost": 4,
+  "realSleepCaptures": 8,
+  "independentFIRSTFreshImports": 8,
+  "compileRejections": 0,
+  "scope": "Ordinary-class array caller-local argument, Holder field argument, two distinct arguments and two aliased arguments. No native implementation or generalized producer claim.",
+  "methodology": "Only the source-case list changed in the unchanged observation harness. Original DLLs unchanged. Fresh Windows processes and separate fresh Linux containers import saved captures; compare FIRST initial state with primary final.",
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "caller_local_argument",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "objectSha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "snapshotSha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 5,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1
+          ],
+          "callerFrameArrayIds": [
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1
+          ],
+          "callerFrameArrayIds": [
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            12,
+            13
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            12,
+            17
+          ],
+          "op": 32,
+          "number": 5
+        },
+        {
+          "kind": 7,
+          "location": [
+            "global-event-reference",
+            12,
+            13
+          ],
+          "op": 158
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 2
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 40,
+          "strings": [
+            "Item[].Get(integer)"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65038,
+          "number": 7
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 2
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 3
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "holder_field_argument",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "objectSha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "snapshotSha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 5,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            2
+          ],
+          "callerFrameArrayIds": [
+            2
+          ],
+          "calleeFrameArrayIds": [
+            2
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            2
+          ],
+          "callerFrameArrayIds": [
+            2
+          ],
+          "calleeFrameArrayIds": [
+            2
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 32,
+          "number": 2
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            16,
+            32
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_distinct_arguments",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "objectSha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "snapshotSha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 12,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[],Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1,
+            4
+          ],
+          "callerFrameArrayIds": [
+            1,
+            4
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            4
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1,
+            4
+          ],
+          "callerFrameArrayIds": [
+            1,
+            4
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            4
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            22,
+            23
+          ],
+          "op": 65036,
+          "number": 8
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            22,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            22,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 10
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 11
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 10
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 11
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[],Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "name": "two_aliased_arguments",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "objectSha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "snapshotSha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 10,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[],Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1,
+            1
+          ],
+          "callerFrameArrayIds": [
+            1,
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1,
+            1
+          ],
+          "callerFrameArrayIds": [
+            1,
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            1
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            20,
+            23
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            20,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            20,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 10
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 10
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[],Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "caller_local_argument",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "8711849ee9d6a5f7e29435e6eb3e6e3f4a9a3db6028ef27ab265230a8d57dbb4",
+      "objectSha256": "7960b198d55f37450bf9ea165eb8f64751810b21d598a7f818db73f2f6b01887",
+      "snapshotSha256": "dc6f6337759924d30f523abefd4a0a4ae4bcc9d4c812b24480715f59ccca0ad1",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 5,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1
+          ],
+          "callerFrameArrayIds": [
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1
+          ],
+          "callerFrameArrayIds": [
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            12,
+            13
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            12,
+            17
+          ],
+          "op": 32,
+          "number": 5
+        },
+        {
+          "kind": 7,
+          "location": [
+            "global-event-reference",
+            12,
+            13
+          ],
+          "op": 158
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 2
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 40,
+          "strings": [
+            "Item[].Get(integer)"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65038,
+          "number": 7
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            13,
+            24
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            13,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 2
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 3
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            14,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "holder_field_argument",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "634e433125ae758f6c116609de6bbb31839ac337a097dc16ccf84408fbb54dec",
+      "objectSha256": "e1f5190cee2599d816a0c2c4bbee1499ffd35af146c054ffe7299a0ea63e68d5",
+      "snapshotSha256": "9ff400467c1fc477e440e8def64b17434881c8febe74716e7aad1c02272ee61e",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 5,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            2
+          ],
+          "callerFrameArrayIds": [
+            2
+          ],
+          "calleeFrameArrayIds": [
+            2
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            2
+          ],
+          "callerFrameArrayIds": [
+            2
+          ],
+          "calleeFrameArrayIds": [
+            2
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 32,
+          "number": 2
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            16,
+            32
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            16,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            17,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_distinct_arguments",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "a62e75112ff7e1a0875f69d6e306d71aede95261082d092cfb926c703aba2746",
+      "objectSha256": "77c587ff54ff631d36d5959e155b1ad4f13a95eba78e5be98d9b3dc9384444ed",
+      "snapshotSha256": "171333774a81792da023ca7ddf03e658ed161048cd8ae771bf3ecd3c9d0572c9",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 12,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[],Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1,
+            4
+          ],
+          "callerFrameArrayIds": [
+            1,
+            4
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            4
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1,
+            4
+          ],
+          "callerFrameArrayIds": [
+            1,
+            4
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            4
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            22,
+            23
+          ],
+          "op": 65036,
+          "number": 8
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            22,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            22,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 10
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 11
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 10
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65036,
+          "number": 11
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[],Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            23,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "name": "two_aliased_arguments",
+      "accepted": true,
+      "captured": true,
+      "firstFresh": true,
+      "sourceSha256": "b20775679fd7ecf552454446cfde4954520d57921f8028abe307d346a6f9b3b3",
+      "objectSha256": "163da41d1551220f99de5704fb22e738f1ca903857819f3f103ae2e14fbf1ac2",
+      "snapshotSha256": "0d0e65153f6a6228358ad1b80d2ae03fbe5e11009cd3cef19a3e596766f56756",
+      "captureHeaps": {
+        "heap_used": 12,
+        "arrays_heap_used": 12,
+        "locals_heap_used": 0
+      },
+      "expectedResult": 10,
+      "frames": [
+        "default state_entry",
+        "Echo(Item[],Item[])"
+      ],
+      "aliases": [
+        {
+          "stage": "initial",
+          "arrayReferenceIds": [
+            1,
+            1
+          ],
+          "callerFrameArrayIds": [
+            1,
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "after_load",
+          "arrayReferenceIds": [
+            1,
+            1
+          ],
+          "callerFrameArrayIds": [
+            1,
+            1
+          ],
+          "calleeFrameArrayIds": [
+            1,
+            1
+          ]
+        }
+      ],
+      "callerProducerRecords": [
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            20,
+            23
+          ],
+          "op": 65036,
+          "number": 7
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            20,
+            4
+          ],
+          "op": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            20,
+            4
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 0
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 9
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 10,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 10
+        },
+        {
+          "kind": 17,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 32,
+          "number": 1
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 2
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 9
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65036,
+          "number": 10
+        },
+        {
+          "kind": 13,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 40,
+          "strings": [
+            "Echo(Item[],Item[])"
+          ]
+        },
+        {
+          "kind": 9,
+          "location": [
+            "global-event-reference",
+            21,
+            17
+          ],
+          "op": 65038,
+          "number": 8
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Rank-one ordinary-class elements only",
+    "No effectful index/field receiver mutation or nested argument suspension measured",
+    "No native result, forced-GC or cross-VM ownership claim"
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  [
+    "interface_local",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    Reader[] local = new Reader[](2);\n    arrayAlias = local;\n    held = new Item();\n    view = held;\n    local[0] = view;\n    missing = local[1];\n    alias = local[0];\n    sleeps += 1;\n    llSleep(0.1);\n    result = local[0].Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "interface_parameter",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[] values;\nReader[] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Echo(Reader[] items) {\n    sleeps += 1;\n    llSleep(0.1);\n    return items[0].Read();\n}\ndefault { state_entry() {\n    values = new Reader[](2);\n    arrayAlias = values;\n    held = new Item();\n    view = held;\n    values[0] = view;\n    missing = values[1];\n    alias = values[0];\n    result = Echo(values);\n    after = 1;\n} }\n"
+  ],
+  [
+    "interface_default_null",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nReader[] values;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    values = new Reader[](1);\n    result = values[0].Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_local",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[] arrayAlias;\nCallback held;\nCallback alias;\nCallback missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ndefault { state_entry() {\n    Callback[] local = new Callback[](2);\n    arrayAlias = local;\n    held = Work;\n    local[0] = held;\n    missing = local[1];\n    alias = local[0];\n    sleeps += 1;\n    llSleep(0.1);\n    result = local[0](3);\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_parameter",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[] values;\nCallback[] arrayAlias;\nCallback held;\nCallback alias;\nCallback missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ninteger Echo(Callback[] items) {\n    sleeps += 1;\n    llSleep(0.1);\n    return items[0](3);\n}\ndefault { state_entry() {\n    values = new Callback[](2);\n    arrayAlias = values;\n    held = Work;\n    values[0] = held;\n    missing = values[1];\n    alias = values[0];\n    result = Echo(values);\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_default_null",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[] values;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger Work(integer x) { calls += 1; return x + 2; }\ndefault { state_entry() {\n    values = new Callback[](1);\n    result = values[0](3);\n    after = 1;\n} }\n"
+  ]
+]

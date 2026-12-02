@@ -191,12 +191,13 @@ HttpAuthPassword=service-password
                 check(status == 200, f"{path} HTTP status")
                 return ET.fromstring(data)
 
-            def login(start="home", password="connected-password", headers=None, scope=None):
+            def login(start="home", password="connected-password", headers=None, scope=None,
+                      first="Connected", last="User"):
                 data = xmlrpc.client.dumps(
                     (
                         {
-                            "first": "Connected",
-                            "last": "User",
+                            "first": first,
+                            "last": last,
                             "passwd": password,
                             "start": start,
                             "mac": "blocked-machine",
@@ -257,6 +258,14 @@ HttpAuthPassword=service-password
                 response["message"].startswith("Error connecting to the desired location"),
                 "inventory exists and empty grid fails at destination selection",
             )
+            def check_unset_home(message):
+                info = service("/griduser", METHOD="getgriduserinfo", UserID=principal)
+                check(info.findtext("result") == "Failure"
+                      or info.findtext("result/HomeRegionID") == str(uuid.UUID(int=0)), message)
+
+            check_unset_home(
+                "CLI account created before any default region retains unset home like original provisioning",
+            )
             region = str(uuid.uuid4())
             registered = service(
                 "/grid",
@@ -273,6 +282,21 @@ HttpAuthPassword=service-password
                 serverIP="127.0.0.1",
             )
             check(registered.findtext("Result") == "Success", "register default destination")
+            # Normal public CLI creation must perform the same default-home
+            # step as original UserAccountService.CreateUser/AccountProvisioner.
+            # No account or GridUser rows are patched by this acceptance check.
+            cli_home_result = cli("--create-user", "Cli", "Home", password="cli-home-password\n")
+            cli_home_id = str(uuid.UUID(cli_home_result.stdout.split("Created user ", 1)[1].split()[0]))
+            cli_home = service("/griduser", METHOD="getgriduserinfo", UserID=cli_home_id)
+            check(
+                cli_home.findtext("result/HomeRegionID") == region
+                and cli_home.findtext("result/HomePosition") == "<128, 128, 0>"
+                and cli_home.findtext("result/HomeLookAt") == "<0, 1, 0>",
+                "fresh CLI account receives source-compatible default home through configured grid services",
+            )
+            check_unset_home(
+                "creating a fresh CLI account does not rewrite an existing unset-home account",
+            )
             avatar_id = str(uuid.uuid4())
             created = service(
                 "/accounts",
@@ -1089,6 +1113,16 @@ HttpAuthPassword=service-password
                     )
                     == "True",
                     "successful admission persists online grid-user state",
+                )
+                cli_home_login = login(password="cli-home-password", first="Cli", last="Home")
+                check(
+                    cli_home_login.get("login") == "true"
+                    and cli_home_login.get("agent_id") == cli_home_id
+                    and cli_home_login.get("start_location") == "home"
+                    and cli_home_login.get("home", "").replace(" ", "")
+                        == "{'region_handle':[r25600,r25600],'position':[r128,r128,r0],'look_at':[r0,r1,r0]}"
+                    and bool(cli_home_login.get("inventory-skeleton")),
+                    "fresh CLI account logs in at initialized home with inventory through real XML-RPC and simulator admission",
                 )
                 check(request("/friends")[0] == 405, "friends endpoint accepts POST only")
                 check(

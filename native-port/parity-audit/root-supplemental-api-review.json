@@ -1,0 +1,197 @@
+[
+  {
+    "api": "lsGetWindlightScene",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/ILS_Api.cs",
+    "line": 44,
+    "source": "default { state_entry() { lsGetWindlightScene([]); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-lsGetWindlightScene.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "lsSetWindlightScene",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/ILS_Api.cs",
+    "line": 45,
+    "source": "default { state_entry() { lsSetWindlightScene([]); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-lsSetWindlightScene.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "lsSetWindlightSceneTargeted",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/ILS_Api.cs",
+    "line": 46,
+    "source": "default { state_entry() { lsSetWindlightSceneTargeted([],\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-lsSetWindlightSceneTargeted.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "lsClearWindlightScene",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/ILS_Api.cs",
+    "line": 47,
+    "source": "default { state_entry() { lsClearWindlightScene(); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-lsClearWindlightScene.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeN",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 44,
+    "source": "default { state_entry() { modInvokeN(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeN.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeS",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 45,
+    "source": "default { state_entry() { modInvokeS(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeS.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeI",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 46,
+    "source": "default { state_entry() { modInvokeI(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeI.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeF",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 47,
+    "source": "default { state_entry() { modInvokeF(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeF.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeK",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 48,
+    "source": "default { state_entry() { modInvokeK(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeK.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeV",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 49,
+    "source": "default { state_entry() { modInvokeV(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeV.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeR",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 50,
+    "source": "default { state_entry() { modInvokeR(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeR.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modInvokeL",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 51,
+    "source": "default { state_entry() { modInvokeL(\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modInvokeL.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  },
+  {
+    "api": "modSendCommand",
+    "interface": "OpenSim/Region/ScriptEngine/Shared/Api/Interface/IMOD_Api.cs",
+    "line": 54,
+    "source": "default { state_entry() { modSendCommand(\"\",\"\",\"\"); } }",
+    "windowsCompile": "rejected",
+    "diagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ],
+    "probe": "probe/calls/supplement-modSendCommand.lsl",
+    "linuxCompile": "rejected",
+    "linuxDiagnostics": [
+      "1:27 unsupported expression or undefined name"
+    ]
+  }
+]

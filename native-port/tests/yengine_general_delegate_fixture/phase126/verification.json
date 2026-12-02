@@ -1,0 +1,307 @@
+{
+  "scope": "Actual original typed callback producer extension: float classfield, vector computedreturnedcallback, listparameter, implicitvoidglobalcallback. No nativeparityclaim.",
+  "passed": true,
+  "nativeParityVerified": false,
+  "acceptedSourceCases": 4,
+  "captures": 8,
+  "firstFreshImports": 8,
+  "primaryCompileRejects": 2,
+  "voidSyntax": "Explicit `delegate void Callback` and `void Work` syntax rejected; preserved rootattempts. Ordinary original void syntax `delegate Callback(integer x); Work(integer x)` accepted in separate followup bothhosts; realSleep andfirstfresh succeed. No fabricatedcaptureforrejectedsource.",
+  "sourceGeneratorSha256": "0a38c93379a79f63dc7557a8dfd6278274f8d96d891a61ac04f66de5f12cd546",
+  "portableDllSha256": "10f85d455ddac30db33af38fc617a7b52baed1a8f9df75ec73c30e92839408ca",
+  "voidGeneratorSha256": "c159116e3c30656815b5be15f592f0ff66578a5023846d8ea6fd09d0f9d293f8",
+  "voidPortableDllSha256": "a838fd3c3e90ad75c88916e1a45858298b399f303879299d905b86449b747884",
+  "observed": "Allaccepted LOAD/live/migrated/FIRSTfresh outcomes succeed; calls1after1, computedpicks1; exact sourcebytes/hash/globals/threeintegerheapledgers match. Floatresult1.75, vector<1,2,3>, list[1,item], voidseen3.",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "float_field",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "662f5c8c20ce1bd0d72c0567a2216b275e155e7a3420304835565c21b2f8750a",
+      "snapshotSha256": "cc5607d2823d1f7d7159cd80880e4e644f0ebad9d5de0991dafdf6042cdb8e93",
+      "objectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "metadataSha256": "3e59d0d662db651423db3922f811259e72ef98d7f1f66c7543c80d30443dadb7",
+      "freshMetadataSha256": "38f66e7a3512eaf6d445a995ae5f7c2afaac8bfd92a4cad670e635b6305c1cd5",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(float)",
+          "delegate_type": "float(float)",
+          "clr": "float(float)",
+          "reference_id": 2
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "vector_computed",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "ff502192f9853ed28dd3d866689d4dbf6ca671770b70842e99e3be6cf41c3b84",
+      "snapshotSha256": "aade50c0a194a6628992a71afc5649bc56b93b3d0d0837f9b082634c478fd3a4",
+      "objectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "metadataSha256": "c9c718f1f2c3b3a21ac62dd5b5f388cf0ffdc8ef663f7436db8c1c93fca04380",
+      "freshMetadataSha256": "80df0ac0818dcc160545c20af4a5086ec6493771315827f3bd57cab6abd43bce",
+      "captureFrames": [
+        "default state_entry",
+        "Work(vector)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(vector)",
+          "delegate_type": "vector(vector)",
+          "clr": "vector(vector)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "list_parameter",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "e5a88d577a0f6b1cea19213f5a699dacdf7cc8e06eaae232d727d52e53a6b8ae",
+      "snapshotSha256": "bc7528514d399b57615befcd9144af58d19accc0a6fb1a9a9c25726989f2b85c",
+      "objectSha256": "16440a2925f64db78475b7cd372eafb75f0cfd9b57e689f368d2844c70c5e273",
+      "metadataSha256": "3ac3489fa2bd35d794c769981a2763925fff26e9fda76ffd56793be6566f9e54",
+      "freshMetadataSha256": "29e409c91caba940c17d1c1f604256abebcbe689a0d97db22880f75efafdf790",
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Work(list)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(list)",
+          "delegate_type": "list(list)",
+          "clr": "list(list)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "float_field",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "662f5c8c20ce1bd0d72c0567a2216b275e155e7a3420304835565c21b2f8750a",
+      "snapshotSha256": "cc5607d2823d1f7d7159cd80880e4e644f0ebad9d5de0991dafdf6042cdb8e93",
+      "objectSha256": "772d0e52e24be784abe3c52e9487b74ada4fe93a3c0db7e7aa15f79f8b0cc9ae",
+      "metadataSha256": "8f687939db733c5891bcc33f8fe426b105707f1159c37095c28e12af816f9ea6",
+      "freshMetadataSha256": "76947ac0efed6db0c897f1ed6e1015880fa9136a9f06f178b6caa29a9bb23d0d",
+      "captureFrames": [
+        "default state_entry",
+        "Work(float)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(float)",
+          "delegate_type": "float(float)",
+          "clr": "float(float)",
+          "reference_id": 2
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 16,
+        "arrays_heap_used": 16,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "vector_computed",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "ff502192f9853ed28dd3d866689d4dbf6ca671770b70842e99e3be6cf41c3b84",
+      "snapshotSha256": "aade50c0a194a6628992a71afc5649bc56b93b3d0d0837f9b082634c478fd3a4",
+      "objectSha256": "87a23bee1a4d39521110bd793e2aa8de36e70d4559cc65f16d5b90e27cebda5f",
+      "metadataSha256": "1fdf487302f12a52d93d9272defd37fc95b861d35777ba73f46de7464ba92eed",
+      "freshMetadataSha256": "ab3d748429e5abbaa8559e18eed9aa745b72abbb6a5110d66539eba20fc590e2",
+      "captureFrames": [
+        "default state_entry",
+        "Work(vector)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(vector)",
+          "delegate_type": "vector(vector)",
+          "clr": "vector(vector)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "list_parameter",
+      "relativeFixtureRoot": "",
+      "sourceSha256": "e5a88d577a0f6b1cea19213f5a699dacdf7cc8e06eaae232d727d52e53a6b8ae",
+      "snapshotSha256": "bc7528514d399b57615befcd9144af58d19accc0a6fb1a9a9c25726989f2b85c",
+      "objectSha256": "16440a2925f64db78475b7cd372eafb75f0cfd9b57e689f368d2844c70c5e273",
+      "metadataSha256": "a87fe522e388662cd187973a108e069035ec9badee3583e196fd913c43f7461e",
+      "freshMetadataSha256": "649ef1182b696e8d2a96f90da402b61b3f6e778c2a1c31fc18bab2afd2eba05f",
+      "captureFrames": [
+        "default state_entry",
+        "Echo(Callback)",
+        "Work(list)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(list)",
+          "delegate_type": "list(list)",
+          "clr": "list(list)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 8,
+        "arrays_heap_used": 8,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 36,
+        "arrays_heap_used": 36,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "windows",
+      "name": "void_implicit",
+      "relativeFixtureRoot": "void-syntax-followup",
+      "sourceSha256": "50d8320ca2aba5c530949224959afd4ed85f0b4bb09d6d10e6386a731e992a27",
+      "snapshotSha256": "db4b7e2aca6d594f12261a9febcdc0c890dcecdd099bdddca7a3304c136a24fd",
+      "objectSha256": "c946210bcb1e8b472eac328de7ba148f1307b29899040a862f3a264cfc43c4a4",
+      "metadataSha256": "e2b0c90fc4bbe26c961d0a724fb31591f149f90843d897100379c80a7e5afa92",
+      "freshMetadataSha256": "26521e55d122584d0eba472afa090c3ccab886986648993a940918134380b65b",
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(integer)",
+          "delegate_type": "void(integer)",
+          "clr": "void(integer)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    },
+    {
+      "platform": "linux",
+      "name": "void_implicit",
+      "relativeFixtureRoot": "void-syntax-followup",
+      "sourceSha256": "50d8320ca2aba5c530949224959afd4ed85f0b4bb09d6d10e6386a731e992a27",
+      "snapshotSha256": "db4b7e2aca6d594f12261a9febcdc0c890dcecdd099bdddca7a3304c136a24fd",
+      "objectSha256": "c946210bcb1e8b472eac328de7ba148f1307b29899040a862f3a264cfc43c4a4",
+      "metadataSha256": "29fb3a592b48b35cc1f8c738f8443b2ff8cf7794cf46c16f8e0b40ffcd304213",
+      "freshMetadataSha256": "3d6064372c962393836d26e686919350f62faa14b36bae55f8f96a9a08a4db84",
+      "captureFrames": [
+        "default state_entry",
+        "Work(integer)"
+      ],
+      "capturedDelegateMetadata": [
+        {
+          "method": "Work(integer)",
+          "delegate_type": "void(integer)",
+          "clr": "void(integer)",
+          "reference_id": 1
+        }
+      ],
+      "captureHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "finalHeaps": {
+        "heap_used": 20,
+        "arrays_heap_used": 20,
+        "locals_heap_used": 0
+      },
+      "firstFreshMatches": true
+    }
+  ],
+  "rejections": [
+    {
+      "platform": "windows",
+      "name": "void_global",
+      "sourceSha256": "c20b9526231a9e2e4bed2e7c960039cf88f46cb65911167504a5aac79acc10a4",
+      "summarySha256": "99418268a0d8736e93bcc43657c3ee691c32a129c77effd85234631f030ef9d2",
+      "diagnostics": [
+        "expecting ( after delegate name",
+        "looking for open paren after assuming void is a function name"
+      ],
+      "compileException": null
+    },
+    {
+      "platform": "linux",
+      "name": "void_global",
+      "sourceSha256": "c20b9526231a9e2e4bed2e7c960039cf88f46cb65911167504a5aac79acc10a4",
+      "summarySha256": "a9b70d9f880a8ba7134bd70f3c0ca9d0f226fd0c7daf48a5255491561e89cbaf",
+      "diagnostics": [
+        "expecting ( after delegate name",
+        "looking for open paren after assuming void is a function name"
+      ],
+      "compileException": null
+    }
+  ]
+}

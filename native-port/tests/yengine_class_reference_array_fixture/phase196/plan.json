@@ -1,0 +1,7 @@
+{
+  "scope": "Genuine original first-body key delegate invocation with unused ordinary class, exercising class lowering and header source position authority.",
+  "baseSource": "phase122 original first_statement; add only unused ordinary class after YOption.",
+  "harnessBaseSha256": "43785f0edb6dc8b8bf0f01dcb157bcc80ef2c662b6e20765a832f9d1b5a18c92",
+  "change": "Source-case list only; original compiler/runtime DLLs unchanged.",
+  "nativeParityVerified": false
+}

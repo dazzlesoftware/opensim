@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Seven unchanged-original source receiver/argument/global rebinding cases, actual production sleep frames, independent full binary wire verification, both OS and fresh process migration.",
+  "generatorSha256": "0de83f81ba1f1698b8c3e3f929ceb577d88f8c54f23a92ff52e5557c397be1c0",
+  "generatorAssemblySha256": "cfcf45593ec96c82f937e87b65af14b2af895ec40529feba7d6632d9ec562152",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "7b15d44925fc057aa3b0ea583c2a0f6b32cd3f8a419c4dae3c6f90e99e9a865b",
+  "verifierSha256": "79136e7ded546b3be3fa57cf577363d879512a9524dc7435dcd57d19a2fd7531",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "method_rebind_global",
+          "sourceSha256": "c3ba6c10ac8e28f3c64dcf639759eddcd11fdc655a97472ed89b1ff9b40b8849",
+          "objectSha256": "4aab85f781fb2ed97da638f04f1ca3ea44119d62dc50b32b5e553c255a1399e0",
+          "snapshotSha256": "81d8e8eda944664cbf6387faf526cbae56d0c7fa70290ec93761725c147c1eb5",
+          "metadataSha256": "cd958847b9dd4dfd28c75088c19cb5772b9eaa37708b87ec707cad7a15662f4b",
+          "result": [
+            102,
+            102,
+            11,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "sideeffect_receiver",
+          "sourceSha256": "6399ef5c7161a8a2ce6096211ecc66a7d88a4b38400a1a99dc5fdcd56b7608aa",
+          "objectSha256": "3a8fc28b849ad8696e6cca9c9c8a094b4b793fd803a9e1d71b4bb7e243674409",
+          "snapshotSha256": "b4fd97e12d4f036e4e52e06cfe52927de6d4c16cf72ac8e4aaedadaa2709403e",
+          "metadataSha256": "e4ad07b8b80f505697d166a1c0142dbb4d9de83cbcf79f3fb9afcc0ac9e0ac00",
+          "result": [
+            13,
+            100,
+            13,
+            1,
+            1
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "argument_rebind",
+          "sourceSha256": "65fdc96aae5cbac4c6507ddd6cb2a90b79dca9ac9b72d8cd35697d525abf2e4f",
+          "objectSha256": "898f25e43a0f6e747a1bd344ccae3cdacf9fd3f013401c924f42d53177d0fd60",
+          "snapshotSha256": "c84bf630c62dbcd3f748eedc187c8f00f814c29f8947034ffc9b6b8833b40be0",
+          "metadataSha256": "2994e3c529355be32d226069b8f7d249bf22d6afb9d4f7435a001b87e6512b0a",
+          "result": [
+            103,
+            103,
+            10,
+            1,
+            2
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Add(integer)",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "System.Int32",
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "receiver_and_argument",
+          "sourceSha256": "befe33e0d5aca2bd75bae2c33abb83783e1bd2962aba59f8d5379e9e79d7c5c4",
+          "objectSha256": "bf7b0ee0929ec4130fea45cae58021253d4497fbf8139358a468773e2eae2726",
+          "snapshotSha256": "cf51079ad2cf4e6412d193b06cd2d3f41784471a5bc3ab7f1d16f5c675f41ad4",
+          "metadataSha256": "e8d301fa11dec64b1e7eb7c54d243158b11143d5b858f4c26eb848c8c9fb2961",
+          "result": [
+            103,
+            103,
+            10,
+            2,
+            21
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 4,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Add(integer)",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "System.Int32",
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "nested_method_receiver",
+          "sourceSha256": "4e73e93199703992d6a2b55fc3339d0f8fe3ac792ec9b2f90c65ac2c00d1d771",
+          "objectSha256": "7f25f407eece7cb981c223660c7927f5c71f099a3059755a38d1bfed03fd565f",
+          "snapshotSha256": "5e56aa6b439da2e5da5b5c14d51173f17304c498418259f76aaf04d47283fcff",
+          "metadataSha256": "72cf3f39a77818362b2c08b71e9753932f4c00034ea5fb2654312efabcc9afa2",
+          "result": [
+            208,
+            106,
+            11,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Outer()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Inner()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "argument_sleep_rebind",
+          "sourceSha256": "6ed52e2581260fcde38ed9d02f36bb754788731496009907a22454d877b334c4",
+          "objectSha256": "8046f0dd4475cda95b938abb7bdc2f887e8aa659dabf01d1b9f66e2f782e1b4e",
+          "snapshotSha256": "183c2de01b0975450b593ceca3e4cc2c90f27c605fa1b9e6f414041722971481",
+          "metadataSha256": "7c31fb485031a5ca399b117a9458ada8c39db6ee7e45da85b8e1a88e68ffdc43",
+          "result": [
+            103,
+            103,
+            10,
+            1,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Arg()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "constructor_rebind",
+          "sourceSha256": "e76ae3552f9f0f4b885420b962378e3f8d6d449cdc3ede82c66c4bfc55ae4ce4",
+          "objectSha256": "cc50f875635a977cc8ba4e2efd0adba69dd884d5cfb90e05521a5102669b0345",
+          "snapshotSha256": "244b5fb8e44114e4e23d2e6ae336076a603afd80b34a09a596e8774be038ef56",
+          "metadataSha256": "1bf916453a8b4331c6783de4cc4caa8ea0a11dce58e5b19ec95f26d2d89028e7",
+          "result": [
+            22,
+            22,
+            10,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        }
+      ],
+      "processId": 50700,
+      "metadataSha256": "ce8060ea4316b7f43eea6cc722a8576737a421f54920aa3f42f1786104a4a99a",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "method_rebind_global",
+          "sourceSha256": "c3ba6c10ac8e28f3c64dcf639759eddcd11fdc655a97472ed89b1ff9b40b8849",
+          "objectSha256": "4aab85f781fb2ed97da638f04f1ca3ea44119d62dc50b32b5e553c255a1399e0",
+          "snapshotSha256": "81d8e8eda944664cbf6387faf526cbae56d0c7fa70290ec93761725c147c1eb5",
+          "metadataSha256": "75c4c627826d6d0d58cb0d675445b0771c8249b7c096947b875cf35e7d7b6812",
+          "result": [
+            102,
+            102,
+            11,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "sideeffect_receiver",
+          "sourceSha256": "6399ef5c7161a8a2ce6096211ecc66a7d88a4b38400a1a99dc5fdcd56b7608aa",
+          "objectSha256": "3a8fc28b849ad8696e6cca9c9c8a094b4b793fd803a9e1d71b4bb7e243674409",
+          "snapshotSha256": "b4fd97e12d4f036e4e52e06cfe52927de6d4c16cf72ac8e4aaedadaa2709403e",
+          "metadataSha256": "73000fdb09bf5a6a52208d01293133c7d094edce11cca3bdcda99b9b1eb23ddf",
+          "result": [
+            13,
+            100,
+            13,
+            1,
+            1
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "argument_rebind",
+          "sourceSha256": "65fdc96aae5cbac4c6507ddd6cb2a90b79dca9ac9b72d8cd35697d525abf2e4f",
+          "objectSha256": "898f25e43a0f6e747a1bd344ccae3cdacf9fd3f013401c924f42d53177d0fd60",
+          "snapshotSha256": "c84bf630c62dbcd3f748eedc187c8f00f814c29f8947034ffc9b6b8833b40be0",
+          "metadataSha256": "b73cb3efe8f913c2125fdcb69fc46aa1424a3f3dd7aec8781290167bc7cb841b",
+          "result": [
+            103,
+            103,
+            10,
+            1,
+            2
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Add(integer)",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "System.Int32",
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "receiver_and_argument",
+          "sourceSha256": "befe33e0d5aca2bd75bae2c33abb83783e1bd2962aba59f8d5379e9e79d7c5c4",
+          "objectSha256": "bf7b0ee0929ec4130fea45cae58021253d4497fbf8139358a468773e2eae2726",
+          "snapshotSha256": "cf51079ad2cf4e6412d193b06cd2d3f41784471a5bc3ab7f1d16f5c675f41ad4",
+          "metadataSha256": "3b4a5acb2bf083d5624e91570f6bdf930b7e22f4be2ebf7497c5a45a6e937ff4",
+          "result": [
+            103,
+            103,
+            10,
+            2,
+            21
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 4,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Add(integer)",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "System.Int32",
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "nested_method_receiver",
+          "sourceSha256": "4e73e93199703992d6a2b55fc3339d0f8fe3ac792ec9b2f90c65ac2c00d1d771",
+          "objectSha256": "7f25f407eece7cb981c223660c7927f5c71f099a3059755a38d1bfed03fd565f",
+          "snapshotSha256": "5e56aa6b439da2e5da5b5c14d51173f17304c498418259f76aaf04d47283fcff",
+          "metadataSha256": "6e0537a8a2de0cc4253f0f435f4304947b9d480823275fba6a1dab04fb56656f",
+          "result": [
+            208,
+            106,
+            11,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Outer()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Inner()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "argument_sleep_rebind",
+          "sourceSha256": "6ed52e2581260fcde38ed9d02f36bb754788731496009907a22454d877b334c4",
+          "objectSha256": "8046f0dd4475cda95b938abb7bdc2f887e8aa659dabf01d1b9f66e2f782e1b4e",
+          "snapshotSha256": "183c2de01b0975450b593ceca3e4cc2c90f27c605fa1b9e6f414041722971481",
+          "metadataSha256": "0e3ba034e989f50eaa4a076600166dc3b1f884b4cbca86ef265e41d2718f526a",
+          "result": [
+            103,
+            103,
+            10,
+            1,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Arg()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "constructor_rebind",
+          "sourceSha256": "e76ae3552f9f0f4b885420b962378e3f8d6d449cdc3ede82c66c4bfc55ae4ce4",
+          "objectSha256": "cc50f875635a977cc8ba4e2efd0adba69dd884d5cfb90e05521a5102669b0345",
+          "snapshotSha256": "244b5fb8e44114e4e23d2e6ae336076a603afd80b34a09a596e8774be038ef56",
+          "metadataSha256": "0cf212b3c49f199490c143d743a6896ed12ff98167a7fb618cee2521b7529a6e",
+          "result": [
+            22,
+            22,
+            10,
+            0,
+            0
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Box.Change()",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        }
+      ],
+      "processId": 1,
+      "metadataSha256": "21d17cd53390dac6bc74d4dd7867605c67a3deed3d714016c39b19ed346d42b9",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 7,
+      "processId": 54268,
+      "metadataSha256": "3f8d1a217da932f8e0e14f1025657ebad3ad088639397e6937510446accc9073"
+    },
+    "Linux": {
+      "cases": 7,
+      "processId": 1,
+      "metadataSha256": "0c6982a0567b75a9761b9526f93682b42fbe0cad8296b4600f289b3de66d8903"
+    }
+  },
+  "measuredBehavior": {
+    "directGlobalReceiver": "Receiver is reloaded through caller expression after sleep. a.Change rebinding a100 resumes mutation on new a to102; oldalias11. Callee slots contain runtime Instance, not script receiver.",
+    "sideEffectfulReceiver": "Receiver() called once, wrapper captured in parent; oldalias13 and newa100.",
+    "arguments": "Arguments evaluated before receiver. Receiver().Add(Arg()) order21; argument rebind100 then receiver getsnewwrapper; result103.",
+    "nested": "Direct a.Outer -> implicit Inner both resume through rebound a: newa106, oldalias11, returned208.",
+    "argumentSleep": "Arg rebinds then sleeps; caller receiver evaluated after argument resumes; result103.",
+    "constructorInMethod": "Method createsBox20 then rebindsa; aftersleep mutates newa22, oldalias10."
+  },
+  "boundaries": [
+    "Only seven measured ordinary class sources and one sleep per case; no universal receiver retention claim.",
+    "New Box construction inside method measured; constructor itself sleeping/rebinding across multiple classes not measured here.",
+    "No inheritance, interfaces, delegates, static members, exceptions, quotas, GC or full receiver expression matrix.",
+    "No native runtime changes or native/full parity claim."
+  ]
+}

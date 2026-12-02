@@ -1,0 +1,14 @@
+[
+  [
+    "pick_sleep",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger picks;\ninteger args;\ninteger calls;\ninteger trace;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    trace = trace * 10 + 3;\n    return x + 2;\n}\nCallback Pick() {\n    picks += 1;\n    trace = trace * 10 + 1;\n    llSleep(0.1);\n    Callback bound = Work;\n    return bound;\n}\ninteger Arg() {\n    args += 1;\n    trace = trace * 10 + 2;\n    return 3;\n}\ndefault {\n    state_entry() {\n        result = Pick()(Arg());\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "argument_sleep",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger picks;\ninteger args;\ninteger calls;\ninteger trace;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    trace = trace * 10 + 3;\n    return x + 2;\n}\nCallback Pick() {\n    picks += 1;\n    trace = trace * 10 + 1;\n    Callback bound = Work;\n    return bound;\n}\ninteger Arg() {\n    args += 1;\n    trace = trace * 10 + 2;\n    llSleep(0.1);\n    return 3;\n}\ndefault {\n    state_entry() {\n        result = Pick()(Arg());\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "body_sleep",
+    "YOption allowall;\ndelegate integer Callback(integer x);\ninteger picks;\ninteger args;\ninteger calls;\ninteger trace;\ninteger result;\ninteger after;\ninteger Work(integer x) {\n    calls += 1;\n    trace = trace * 10 + 3;\n    llSleep(0.1);\n    return x + 2;\n}\nCallback Pick() {\n    picks += 1;\n    trace = trace * 10 + 1;\n    Callback bound = Work;\n    return bound;\n}\ninteger Arg() {\n    args += 1;\n    trace = trace * 10 + 2;\n    return 3;\n}\ndefault {\n    state_entry() {\n        result = Pick()(Arg());\n        after = 1;\n    }\n}\n"
+  ]
+]

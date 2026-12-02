@@ -1,0 +1,37 @@
+[
+  [
+    "get_retained_before_later_sleep",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer second){return first*100+second;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10; result=Mix(a.Get(0),Later());after=1;}}\n",
+    true
+  ],
+  [
+    "length_retained_before_later_sleep",
+    "YOption allowall;\ninteger[,] a;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer second){return first*100+second;} integer Later(){calls++;order=order*10+2;a.len1=5;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[,](2,3); result=Mix(a.Length(1),Later());after=1;}}\n",
+    true
+  ],
+  [
+    "index_retained_before_later_sleep",
+    "YOption allowall;\ninteger[,] a;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer second){return first*100+second;} integer Later(){calls++;order=order*10+2;a.len1=5;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[,](2,3); result=Mix(a.Index(1,1),Later());after=1;}}\n",
+    true
+  ],
+  [
+    "sugar_retained_before_later_sleep",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer second){return first*100+second;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new integer[](1);a[0]=10; result=Mix(a[0],Later());after=1;}}\n",
+    true
+  ],
+  [
+    "computed_receiver_get_retained",
+    "YOption allowall;\ninteger[] a;integer result;integer after;integer calls;integer order;\ninteger Mix(integer first,integer second){return first*100+second;} integer Later(){calls++;order=order*10+2;a[0]=20;llSleep(0.1);return 2;} integer[] Receiver(){calls++;order=order*10+1;return a;}\ndefault{state_entry(){a=new integer[](1);a[0]=10; result=Mix(Receiver().Get(0),Later());after=1;}}\n",
+    true
+  ],
+  [
+    "string_get_retained",
+    "YOption allowall;\nstring[] a;string result;integer after;integer calls;integer order; string Mix(string first,string second){return first+second;} string Later(){calls++;order=order*10+2;a[0]=\"new\";llSleep(0.1);return \"|\";} default{state_entry(){a=new string[](1);a[0]=\"old\";result=Mix(a.Get(0),Later());after=1;}}\n",
+    true
+  ],
+  [
+    "vector_get_retained",
+    "YOption allowall;\nvector[] a;integer result;integer after;integer calls;integer order; integer Mix(vector first,integer second){return (integer)first.x*100+second;} integer Later(){calls++;order=order*10+2;a[0]=<10,20,30>;llSleep(0.1);return 2;} default{state_entry(){a=new vector[](1);a[0]=<1,2,3>;result=Mix(a.Get(0),Later());after=1;}}\n",
+    true
+  ]
+]

@@ -1,0 +1,28 @@
+{
+  "test": "metadata_probe",
+  "buildExit": 0,
+  "inputs": {
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\native_sqlite.lib": "0c005f228cd4b0ffc55b98fbc6d5b648587b1498c70436cdbe065659cfae7f85",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\opensim_map_labels.lib": "79c506c3c5fd0261272cb14a089bcc676d6993319d57a418d53bef25af2a2430",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\opensim_config_http.lib": "5e4d72dfbe211edaf8bbb8b9ae213509513681b8db4209b2c2699df73dff4f47",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\opensim_framework.lib": "c10353ac089883d639da50ed43299ad6fed7321a5f13e15e6fc67c2dad12530c",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\native_dotnet_gzip.lib": "b91fc44d2a01ad528213cb8897aabe46197eef3ea0374c14613aae6aee94003a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\native_xml.lib": "54e2231647b090c22036a1da30350e510b2ae186346a8041c830e3e40d01aff9",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\opensim_server_core.lib": "5bb2753b346ae0ba7a74910a12796bbc7dbbdb78b937b61eb70c59ab047868c0",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\build-win\\Release\\native_inflate.lib": "24919d134cbdd894440bd5dedf439b00569ff7687c0af44e97b1ab02a3156019",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-key-prefix-phase120-reference\\metadata_probe.cpp": "779f4a96f7450bf0c3178ace2da1de5f8e5000b017a3d91beba51e907e6d4330",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_runtime.hpp": "ed898a851c3b02177c9a6ef3a508c582042c76ec66be2431045e6ce7654d765a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_script_delegate.hpp": "a96fb96a7a603641a87236cfb93e2cdcac5ea8353f71d644f7e1a8f67255cc2a",
+    "G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase75-draft\\current-source\\include\\opensim\\script\\lsl_fixed_array.hpp": "051c3928c29fed5443e1180a1de82911854914b8e9de0c474aae4fecf775cad2"
+  },
+  "executed": true,
+  "compileOnly": false,
+  "runExit": 0,
+  "executableSha256": "6aac84d5a64565117809869c028363d1bb77a51b73c33e4114c4b79efc8cfbfd",
+  "runLog": "metadata_probe-windows-run.log",
+  "runArguments": [
+    "G:/GitHub/SecondLife/opensim/native-port/build-https/script-general-delegate-key-prefix-phase120-reference"
+  ],
+  "inputHashesUnchanged": true,
+  "candidateLibrariesUnchanged": true
+}

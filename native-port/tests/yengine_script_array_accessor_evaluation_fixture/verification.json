@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "fullParityVerified": false,
+  "nativeParityVerified": false,
+  "scope": "Eight unchanged-original generated-array explicit accessor versus indexing sugar receiver/argument evaluation sources, one sleep each, both OS, full binary graph and fresh-process imports",
+  "generatorSha256": "a803778218bc244edfa5dc79f1741f85d0a60a81132ed5b8de9c086441ae1475",
+  "generatorAssemblySha256": "41980e7f050f3bfdfa04cee2ef15abedfcdfd367918753834349e2edeff14c9a",
+  "decoderSha256": "c5326689d4cc2a48300a6dfcb99f8ffa37909bf3527481819b1943a62355db21",
+  "wireSupportSha256": "7b15d44925fc057aa3b0ea583c2a0f6b32cd3f8a419c4dae3c6f90e99e9a865b",
+  "verifierSha256": "a954030b329f0a106eb3dc3d8e49699707556c6f0032eb3b54a18b6c01434041",
+  "platforms": {
+    "windows": {
+      "cases": [
+        {
+          "name": "get_argument_rebind_sleep",
+          "sourceSha256": "3a356d5b0721c1356de2db95453764906bf1c11471cd98e346b8f6f251593e66",
+          "objectSha256": "326dd2c1b964328cb690ba8a187e9c9676ec2aa732ba1acd8dce5ef925f77d80",
+          "snapshotSha256": "a2fb20e7b61a035c16a2eafdabc3e008fa5ad1587cd3378837f690c0da77df4d",
+          "metadataSha256": "4c6cf2d45d4502854c15408ae28c5c0218dfa08931d08467436719cc81513de1",
+          "finalObservation": [
+            100,
+            1,
+            2,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "get_receiver_argument",
+          "sourceSha256": "45be431682aa2505d04be7e897f135c2716dc24b6820ad23ecf0ebb943787a0b",
+          "objectSha256": "6132a39d13bc42342f6ce86d2f6cc156beae2cacd39f6b13da49b72b29c06078",
+          "snapshotSha256": "a2fb20e7b61a035c16a2eafdabc3e008fa5ad1587cd3378837f690c0da77df4d",
+          "metadataSha256": "efd4f5a6de638f3be0bf2ae1d101c2757cb19e92cf95195253b5dde3b1ee979a",
+          "finalObservation": [
+            100,
+            2,
+            21,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "set_arguments_rebind_sleep",
+          "sourceSha256": "08ee2f44066fc99a5a4f8ac29ead775c76bbad6b4e6fe1d9a779b2c70d3afe50",
+          "objectSha256": "42981490621a15262e428a4f2d41a168688c66a00f8ddc48f7220ead2e2b9824",
+          "snapshotSha256": "017c8a9b235353af756cfb53f2bcfdd6d9a9a2400ca36c4a71181f0754240cf2",
+          "metadataSha256": "158007517043fdf8f840a4e887008ceb0d759bb5ff8f9c23be51be8f6573a40a",
+          "finalObservation": [
+            7,
+            2,
+            23,
+            7,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "null_get_argument_sleep",
+          "sourceSha256": "910ba2aedbb11c95c6edef93985cadc729afedf5ef213eaa747766cd742bb8d9",
+          "objectSha256": "de5a74e0316c00516a840022ca47056ca2d8e23c312c008745d4226f5dd7b431",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "67c2f47c9b14080e943f81c9e99de15ee04a3d6490c1b9a40ce3769b628e22c6",
+          "finalObservation": [
+            0,
+            1,
+            2,
+            null,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "sugar_read_receiver_argument",
+          "sourceSha256": "0e9612b88ba9aaba3639652014f6bece98f4b9f6a251d5e67af05732140e7cd5",
+          "objectSha256": "91740fa898274909b95a62df63dc4a38d04027c9e75b95f1e8f0f6cac88347ef",
+          "snapshotSha256": "cc9ddd0300a1ecf7ceeec6253d9068b41949818b6a5407d33c76e30f37fcfde2",
+          "metadataSha256": "178f7baf34dc6d67626904a3b67c9f9e3bb0adc8f19be78c0f150924287a2481",
+          "finalObservation": [
+            10,
+            2,
+            12,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "sugar_set_receiver_rhs",
+          "sourceSha256": "46f8e5f2f68e07dc8b4ae4933d61f5e7a292659ea517d6fac90f64cc934d4f25",
+          "objectSha256": "461d94cffb7f33c67104c26a173e39abe49068d89e5792f84e92380c7357ce86",
+          "snapshotSha256": "6bdf3a203f88ff62a5811571124deb68efdd760df81caec6a3fee2c7a7ac20fd",
+          "metadataSha256": "03afb9b5b232a438b0bedc6fa42015fa4c114ccff59d323ca62068bb87c8feed",
+          "finalObservation": [
+            100,
+            3,
+            123,
+            100,
+            7
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 4,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "length_dimension_rebind_sleep",
+          "sourceSha256": "c8420eeaf849795992d577f85788c0941a94baf819fe4048a1619f9758f557eb",
+          "objectSha256": "68b37a5d530913b9e39f5515e359859e337009e07b35b19f0984173444a0bfff",
+          "snapshotSha256": "872429d84c92006a7a034067091c6ef5546310b0ecd411dac0f7b02ecb376895",
+          "metadataSha256": "65450ae0098a175642ea9bbdedfe4c18393bb216c80072615de38e4315d68eff",
+          "finalObservation": [
+            5,
+            1,
+            2,
+            null,
+            null
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Dim()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "index_arguments_rebind_sleep",
+          "sourceSha256": "de64adaf068d87c340126e197a0dbdc5ca4927c7509c62fa9374118a07993d18",
+          "objectSha256": "fdd80ddbbb110edccc1e51e36fb479b05268bb3d980444477745cb512edac89b",
+          "snapshotSha256": "4bb036d67dd7af05e181c92cfe017de103864e768fbb4b9741717cf87f81aa62",
+          "metadataSha256": "67ee34f43e60ac7269c0c8a8127d9363ddd822426f374fde4540fefd98fdd1ec",
+          "finalObservation": [
+            7,
+            2,
+            12,
+            null,
+            null
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Second()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        }
+      ],
+      "processId": 66508,
+      "metadataSha256": "a58dcc30cc8821dc106dd64dbc5d7a0dac4959d6500cac92e08e812d05a5701b",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    },
+    "linux": {
+      "cases": [
+        {
+          "name": "get_argument_rebind_sleep",
+          "sourceSha256": "3a356d5b0721c1356de2db95453764906bf1c11471cd98e346b8f6f251593e66",
+          "objectSha256": "326dd2c1b964328cb690ba8a187e9c9676ec2aa732ba1acd8dce5ef925f77d80",
+          "snapshotSha256": "a2fb20e7b61a035c16a2eafdabc3e008fa5ad1587cd3378837f690c0da77df4d",
+          "metadataSha256": "421b50ea31b6c15798c1b839d69e3b2d5bfa76503f35c4c7ed7fe7d6e2a79ae2",
+          "finalObservation": [
+            100,
+            1,
+            2,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "get_receiver_argument",
+          "sourceSha256": "45be431682aa2505d04be7e897f135c2716dc24b6820ad23ecf0ebb943787a0b",
+          "objectSha256": "6132a39d13bc42342f6ce86d2f6cc156beae2cacd39f6b13da49b72b29c06078",
+          "snapshotSha256": "a2fb20e7b61a035c16a2eafdabc3e008fa5ad1587cd3378837f690c0da77df4d",
+          "metadataSha256": "75290a2a63da1386fcd381216eda5e7e0c4e3d4eb57ed7cd90e2725ee3e0e533",
+          "finalObservation": [
+            100,
+            2,
+            21,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "set_arguments_rebind_sleep",
+          "sourceSha256": "08ee2f44066fc99a5a4f8ac29ead775c76bbad6b4e6fe1d9a779b2c70d3afe50",
+          "objectSha256": "42981490621a15262e428a4f2d41a168688c66a00f8ddc48f7220ead2e2b9824",
+          "snapshotSha256": "017c8a9b235353af756cfb53f2bcfdd6d9a9a2400ca36c4a71181f0754240cf2",
+          "metadataSha256": "58eb89ea104fc776c446279b23e4a22bbaf65c445a99b4fbe699cddda9134adf",
+          "finalObservation": [
+            7,
+            2,
+            23,
+            7,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "null_get_argument_sleep",
+          "sourceSha256": "910ba2aedbb11c95c6edef93985cadc729afedf5ef213eaa747766cd742bb8d9",
+          "objectSha256": "de5a74e0316c00516a840022ca47056ca2d8e23c312c008745d4226f5dd7b431",
+          "snapshotSha256": "3ec4539449bb73a775d2a85ded6af2030916882e9bb498c1506fa30504282dd3",
+          "metadataSha256": "cb6a3ea9413c5cc48cedca8ebad8df2d624c11ffeaa416adb934c52b6eb948e0",
+          "finalObservation": [
+            0,
+            1,
+            2,
+            null,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 2
+        },
+        {
+          "name": "sugar_read_receiver_argument",
+          "sourceSha256": "0e9612b88ba9aaba3639652014f6bece98f4b9f6a251d5e67af05732140e7cd5",
+          "objectSha256": "91740fa898274909b95a62df63dc4a38d04027c9e75b95f1e8f0f6cac88347ef",
+          "snapshotSha256": "cc9ddd0300a1ecf7ceeec6253d9068b41949818b6a5407d33c76e30f37fcfde2",
+          "metadataSha256": "436948d967f67fc28cc4a727e3d4ded1c601a7bbc907c7d34850fb2d24adfb1d",
+          "finalObservation": [
+            10,
+            2,
+            12,
+            100,
+            10
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Ix()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "sugar_set_receiver_rhs",
+          "sourceSha256": "46f8e5f2f68e07dc8b4ae4933d61f5e7a292659ea517d6fac90f64cc934d4f25",
+          "objectSha256": "461d94cffb7f33c67104c26a173e39abe49068d89e5792f84e92380c7357ce86",
+          "snapshotSha256": "6bdf3a203f88ff62a5811571124deb68efdd760df81caec6a3fee2c7a7ac20fd",
+          "metadataSha256": "ee49843ca983682c291b8b49f5cc2a2527ae0375c69dc97ce358d7b5c8346ab4",
+          "finalObservation": [
+            100,
+            3,
+            123,
+            100,
+            7
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 4,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Right()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "length_dimension_rebind_sleep",
+          "sourceSha256": "c8420eeaf849795992d577f85788c0941a94baf819fe4048a1619f9758f557eb",
+          "objectSha256": "68b37a5d530913b9e39f5515e359859e337009e07b35b19f0984173444a0bfff",
+          "snapshotSha256": "872429d84c92006a7a034067091c6ef5546310b0ecd411dac0f7b02ecb376895",
+          "metadataSha256": "11dc494d8a6daa974a322a9293e2298b925f62f02e765cf58d7dc80d898568a5",
+          "finalObservation": [
+            5,
+            1,
+            2,
+            null,
+            null
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 2,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Dim()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        },
+        {
+          "name": "index_arguments_rebind_sleep",
+          "sourceSha256": "de64adaf068d87c340126e197a0dbdc5ca4927c7509c62fa9374118a07993d18",
+          "objectSha256": "fdd80ddbbb110edccc1e51e36fb479b05268bb3d980444477745cb512edac89b",
+          "snapshotSha256": "4bb036d67dd7af05e181c92cfe017de103864e768fbb4b9741717cf87f81aa62",
+          "metadataSha256": "82342b4e7cbeddebc219cb0de86c71cf8fc36ee43f75d009f362dea01cc4f4b1",
+          "finalObservation": [
+            7,
+            2,
+            12,
+            null,
+            null
+          ],
+          "frames": [
+            {
+              "function": "default state_entry",
+              "callNo": 1,
+              "slots": 3,
+              "slotTypes": [
+                "EventHelpersInstance",
+                "System.Int32",
+                "System.Int32"
+              ]
+            },
+            {
+              "function": "Second()",
+              "callNo": 1,
+              "slots": 1,
+              "slotTypes": [
+                "System.Int32"
+              ]
+            }
+          ],
+          "independentReferences": 4
+        }
+      ],
+      "processId": 1,
+      "metadataSha256": "22eb8cf5a17776e6faa0d26ee90ecc0d257542d83c1ce530783ba152e242b02d",
+      "originalBackendSha256": {
+        "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+        "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+        "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+        "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+        "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+        "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+        "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+        "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+        "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+        "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+        "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+        "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+        "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+        "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+        "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+        "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+        "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+        "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+        "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+        "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+      }
+    }
+  },
+  "freshProcessImports": {
+    "Windows": {
+      "cases": 8,
+      "processId": 60160,
+      "metadataSha256": "f50f31a8fef87cb4ddf9f97763eb5f34618d3d37b2d0b302f0206656b389d11b"
+    },
+    "Linux": {
+      "cases": 8,
+      "processId": 1,
+      "metadataSha256": "e9fdef7a32dde5fbe84cb4ea5f18050b99c5bfd47d92175aabb2db28ed77b8d9"
+    }
+  },
+  "measuredBehavior": {
+    "explicitAccessors": "Arguments left-to-right before receiver; Get/Set/Index/Length receive newly rebound a after argument sleep. Receiver() delayed until args finish (Get order21). Set index then right order23.",
+    "sugarRead": "Receiver()[Ix()] order12, parent captures old wrapper across Ix sleep; result10 despite newa100.",
+    "sugarSimpleStore": "Receiver()[Ix()]=Right() order123, parent captures old receiver/index before RHS sleep; oldalias7/newa100.",
+    "nullReceiver": "Ix executes and sleeps before null receiver Get throws standard NullReferenceException; after0."
+  },
+  "boundaries": [
+    "Eight integer generated-array scripts only; rank1/rank2, one sleep each. No other element family argument-matrix parity claim.",
+    "No compounds, updates, nested parenthesized receiver locations, ref/out/delegates or arbitrary argument re-evaluation matrix covered.",
+    "Actual source compiler/backend unchanged, observer all11 lanes only, no native implementation/full parity claim."
+  ]
+}

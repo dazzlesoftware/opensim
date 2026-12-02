@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "platform": "windows",
+      "label": "forward_caller_return_abi",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "508529d8f656cb757ef7789659ed1478ab41560c238b79d757b47bc2b0dabe66",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "string",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "windows",
+      "label": "forward_parameter_type",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "a579278f79e84362b505c62c35e10e4b0484288edfd2baf8ac72928fb3aff6d6",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "object",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "windows",
+      "label": "forward_parameter_name",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "c9a2d2fd4e03f8a9c5c8160535ef19aa852e8dc14c47b87b37f573118f256d97",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "wrong"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "windows",
+      "label": "forward_instance_type",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "9cb9282f16751db3589079bf53040e65559e0a59e655435542fc9063d101d6f0",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "object",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "linux",
+      "label": "forward_caller_return_abi",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "508529d8f656cb757ef7789659ed1478ab41560c238b79d757b47bc2b0dabe66",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "string",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "linux",
+      "label": "forward_parameter_type",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "a579278f79e84362b505c62c35e10e4b0484288edfd2baf8ac72928fb3aff6d6",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "object",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "linux",
+      "label": "forward_parameter_name",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "c9a2d2fd4e03f8a9c5c8160535ef19aa852e8dc14c47b87b37f573118f256d97",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "wrong"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    },
+    {
+      "platform": "linux",
+      "label": "forward_instance_type",
+      "sourceSha256": "97a3bfa79ae44586e622de256c111dd6fbd012a0a854f5c4b6da9477bc4c757c",
+      "publishedSha256": "9cb9282f16751db3589079bf53040e65559e0a59e655435542fc9063d101d6f0",
+      "before": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "xmrsuper",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "after": {
+        "return_type": "int",
+        "arguments": [
+          [
+            "object",
+            "$xmrthis"
+          ],
+          [
+            "sdtclobj",
+            "items"
+          ]
+        ]
+      },
+      "byteExactPublishedMatch": true
+    }
+  ],
+  "count": 8,
+  "frozen219Changed": false,
+  "nativeExecuted": false
+}

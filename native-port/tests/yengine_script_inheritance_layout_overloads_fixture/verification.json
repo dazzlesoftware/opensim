@@ -1,0 +1,59 @@
+{
+  "scope": "Actual unchanged original .NET only; no native parity claim",
+  "captures": 6,
+  "freshImports": 6,
+  "normalRunsWithoutCapture": 4,
+  "compileRejections": 8,
+  "observations": [
+    {
+      "platform": "windows",
+      "name": "sibling_layout",
+      "metadataSha256": "8fbc05828e08ba2a73c2c970d4162a6d86247cc252b5cf775f484447cb1aa37e",
+      "freshMetadataSha256": "2a9b614aad94ee830d8e06bc1d5f229d5210532fff6a7b8f1f61a32a98c7e959"
+    },
+    {
+      "platform": "windows",
+      "name": "forward_derived_layout",
+      "metadataSha256": "f3cadacf88fdd3a22ed2b2d8001f2235c1786e69cf82ff7d83d9f5e09134b28a",
+      "freshMetadataSha256": "8a9f2bf33cdbae4903c2dee2bdbebc1289d1350150b43fea7028afd401a2b15d"
+    },
+    {
+      "platform": "windows",
+      "name": "derived_string_conversion_hides_base",
+      "metadataSha256": "ebddde46d35f8ae489cb790fe988aa44ba486048d7be085cdf8932315218f75d",
+      "freshMetadataSha256": "a2c0c21c255abd650336a37e3b04a265947d07ab1abb2acaa8f0f019ff2dd6b4"
+    },
+    {
+      "platform": "windows",
+      "name": "derived_string_sleep_hides_base",
+      "metadataSha256": "b74b144b4e2900ec62959c6e1844da2d4a2b5de8bfccab99a744b56ad4c5f897",
+      "freshMetadataSha256": "33549a0a2288243905a1b59a6823b80986ed7f90b7b3f5eb970b81153262ab98"
+    },
+    {
+      "platform": "linux",
+      "name": "sibling_layout",
+      "metadataSha256": "615124742954cef59321c1b64b4b3ba3c7852c5f556dc76e92114ab73052c8fe",
+      "freshMetadataSha256": "7e5960be2d823396e4f390edc3ed76eb23191bfa4435d1ab76decbd41a56c336"
+    },
+    {
+      "platform": "linux",
+      "name": "forward_derived_layout",
+      "metadataSha256": "a210c91d1df209f2994870226f2abc158e15a0b924af2cd9bdd661dc9349ee0e",
+      "freshMetadataSha256": "b9a5dc1410a8201eb5faac35fdbaf2ed2cd77b9e65d5520c0cb4143e5f4d48ad"
+    },
+    {
+      "platform": "linux",
+      "name": "derived_string_conversion_hides_base",
+      "metadataSha256": "51912f38da2e6c2c7bea54e9a4a7d1c61e2fa79b358079a62084f9e009c01660",
+      "freshMetadataSha256": "af018c689f876065e7e9e4b70c64d6eed55ec53cc90a748b9a9120365fb71a5a"
+    },
+    {
+      "platform": "linux",
+      "name": "derived_string_sleep_hides_base",
+      "metadataSha256": "73d797a0c12c258a7c8c2424496389ebfb83cb1d9519549fe1d81876cbf686c3",
+      "freshMetadataSha256": "a413548d0264d1f7be81dfdc6b4f57d6708a8c1b5a1477a4b8635780303cf949"
+    }
+  ],
+  "generatorSha256": "870ea4104d4e998d056fc6b72265ccac2a2745d97f266e174e0634760be4fb58",
+  "assemblySha256": "4c964e40ff846ebca05a98a9944f97429a2302df9a940f5a213d4756c77ab0e6"
+}

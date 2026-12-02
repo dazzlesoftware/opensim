@@ -1,0 +1,1 @@
+default { money(key id, integer amount) {} }

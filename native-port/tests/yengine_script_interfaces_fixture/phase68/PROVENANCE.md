@@ -1,0 +1,7 @@
+# Original interface producer proof
+
+Eight actual original .NET8.0.34 captures and eight independent fresh imports across Windows and Linux. All four source declarations accepted without diagnostics; actual llSleep snapshots, production migration, live resume and fresh import succeeded. Native parity is not claimed. Source/body/cache/heap/alias metadata, all eleven wire lanes, frame slots and reference topology are checked by verify.py. Linux fresh invocation identity uses distinct recorded container IDs, because both containers can report PID1.
+
+Local held Reader uses its saved delarr[] local. Computed Receiver() stores a retained delarr[] temporary before the Invoke resume label; Receiver runs once and trace remains8. Field receiver reloads global Holder through iarSDTClObjs, then instVars.iarSDTIntfObjs slot0 before selecting delegate0. Variable integer argument is loaded and stored in an int temporary before the resume label; Invoke loads that saved int after the delegate cast. All delegate suffixes use exact static interface type and Invoke signature. Full exact records, coordinates, local numbers and preceding definitions are in verification.json invokeProducers and per-capture decoded-object.json.
+
+All bodyCalls remain1. Three no-argument forms return7; variable argument step3 returns9. Global heap is stable per case and local heap remains0. These cases do not establish receiver or argument mutation during suspension, multiple arguments, side-effecting Arg(), nested argument/receiver Sleep, or event-context replay.

@@ -1,0 +1,73 @@
+{
+  "roslynDeclarations": 28859,
+  "legacyDeclarations": 27177,
+  "supplementalDeclarations": 1687,
+  "legacyRecordsNotInRoslyn": [
+    {
+      "source": "OpenSim/Framework/Culture.cs",
+      "line": 1,
+      "kind": "property_declaration",
+      "name": "NumberFormatInfo",
+      "signature": "public static NumberFormatInfo NumberFormatInfo\r        {\r            get { return m_cultureInfo.NumberFormat; }\r        }",
+      "domain": "Framework and applications",
+      "fileKind": "production",
+      "bodyHash": "693529b102b032246d3f895ea961acfa9719a665b6d414d9dbdb00f336a8de85",
+      "nativeDefinitionCandidates": [],
+      "behaviorStatus": "requires_contract_review",
+      "limitations": "Name matching can miss consolidated implementations and inherited methods; candidates do not establish equivalence."
+    },
+    {
+      "source": "OpenSim/Framework/Culture.cs",
+      "line": 1,
+      "kind": "property_declaration",
+      "name": "FormatProvider",
+      "signature": "public static IFormatProvider FormatProvider\r        {\r            get { return m_cultureInfo; }\r        }",
+      "domain": "Framework and applications",
+      "fileKind": "production",
+      "bodyHash": "1248430854b70e666b99be1150c70a46f26d5d567920ab7288f4ddaa578a134a",
+      "nativeDefinitionCandidates": [],
+      "behaviorStatus": "requires_contract_review",
+      "limitations": "Name matching can miss consolidated implementations and inherited methods; candidates do not establish equivalence."
+    },
+    {
+      "source": "OpenSim/Framework/Culture.cs",
+      "line": 1,
+      "kind": "method_declaration",
+      "name": "SetCurrentCulture",
+      "signature": "public static void SetCurrentCulture()",
+      "domain": "Framework and applications",
+      "fileKind": "production",
+      "bodyHash": "727105f6e4250decd4d353bb7ba3a0bde3ce4186d88856d86493f3badab34920",
+      "nativeDefinitionCandidates": [],
+      "behaviorStatus": "requires_contract_review",
+      "limitations": "Name matching can miss consolidated implementations and inherited methods; candidates do not establish equivalence."
+    },
+    {
+      "source": "OpenSim/Framework/Culture.cs",
+      "line": 1,
+      "kind": "method_declaration",
+      "name": "SetDefaultCurrentCulture",
+      "signature": "public static void SetDefaultCurrentCulture()",
+      "domain": "Framework and applications",
+      "fileKind": "production",
+      "bodyHash": "38f0630935c5e99f98971e9c0014218b2ceb9f78b07e9c5df143ac928e5053a5",
+      "nativeDefinitionCandidates": [],
+      "behaviorStatus": "requires_contract_review",
+      "limitations": "Name matching can miss consolidated implementations and inherited methods; candidates do not establish equivalence."
+    },
+    {
+      "source": "OpenSim/Framework/Culture.cs",
+      "line": 1,
+      "kind": "method_declaration",
+      "name": "GetDefaultCurrentCulture",
+      "signature": "public static CultureInfo GetDefaultCurrentCulture()",
+      "domain": "Framework and applications",
+      "fileKind": "production",
+      "bodyHash": "eb6c403e7f41a0466e10a7d24891d6e5843f4e4495eaa4458dd49e5c55603ade",
+      "nativeDefinitionCandidates": [],
+      "behaviorStatus": "requires_contract_review",
+      "limitations": "Name matching can miss consolidated implementations and inherited methods; candidates do not establish equivalence."
+    }
+  ],
+  "meaning": "Legacy IDs retained for accountability; cross-parser records must not be presented as an exact unique language-declaration count."
+}

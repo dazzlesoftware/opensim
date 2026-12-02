@@ -1,0 +1,10 @@
+[
+  [
+    "interface_ranked_field",
+    "YOption allowall;\ninterface Reader { integer Read(); }\nclass Item : Reader { public integer Read() : Reader { calls += 1; return 5; } }\nclass Holder { public Reader[,] values; }\nHolder holder;\nReader[,] arrayAlias;\nItem held;\nReader view;\nReader alias;\nReader missing;\ninteger flat;\ninteger total;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ndefault { state_entry() {\n    holder = new Holder();\n    holder.values = new Reader[,](2,3);\n    arrayAlias = holder.values;\n    held = new Item();\n    view = held;\n    holder.values[1,2] = view;\n    alias = arrayAlias.Get(1,2);\n    missing = holder.values[0,0];\n    flat = holder.values.Index(1,2);\n    total = holder.values.Length;\n    sleeps += 1;\n    llSleep(0.1);\n    result = holder.values[1,2].Read();\n    after = 1;\n} }\n"
+  ],
+  [
+    "delegate_nested_suspended_return",
+    "YOption allowall;\ndelegate integer Callback(integer x);\nCallback[][] values;\nCallback[][] arrayAlias;\nCallback[] child;\nCallback[] childAlias;\nCallback[] missingChild;\nCallback held;\nCallback alias;\nCallback missing;\ninteger result;\ninteger calls;\ninteger after;\ninteger sleeps;\ninteger makes;\ninteger Work(integer x) { calls += 1; return x + 2; }\nCallback[][] Make() {\n    makes += 1;\n    Callback[][] created = new Callback[][](3);\n    Callback[] localChild = new Callback[](2);\n    child = localChild;\n    childAlias = localChild;\n    created[0] = localChild;\n    created.Set(1,localChild);\n    missingChild = created[2];\n    held = Work;\n    localChild[1] = held;\n    alias = localChild.Get(1);\n    missing = localChild[0];\n    sleeps += 1;\n    llSleep(0.1);\n    return created;\n}\ndefault { state_entry() {\n    values = Make();\n    arrayAlias = values;\n    result = values[1][1](3);\n    after = 1;\n} }\n"
+  ]
+]

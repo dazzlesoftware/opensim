@@ -1,0 +1,4420 @@
+{
+  "header": {
+    "source_hash": "37D84969C3DC6620CCBA5096CB909A08",
+    "global_sizes": [
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "states": [
+      "default"
+    ],
+    "globals": [
+      {
+        "name": "bodyCalls",
+        "type": "iarIntegers",
+        "index": 0
+      },
+      {
+        "name": "receivers",
+        "type": "iarIntegers",
+        "index": 1
+      },
+      {
+        "name": "trace",
+        "type": "iarIntegers",
+        "index": 2
+      },
+      {
+        "name": "a",
+        "type": "iarSDTClObjs",
+        "index": 0
+      },
+      {
+        "name": "alias",
+        "type": "iarSDTIntfObjs",
+        "index": 0
+      },
+      {
+        "name": "result",
+        "type": "iarIntegers",
+        "index": 3
+      },
+      {
+        "name": "after",
+        "type": "iarIntegers",
+        "index": 4
+      }
+    ],
+    "types": [
+      {
+        "name": "Reader",
+        "file": "global-event-reference",
+        "line": 1,
+        "column": 60,
+        "kind": 2,
+        "index": 0
+      },
+      {
+        "name": "Box",
+        "file": "global-event-reference",
+        "line": 1,
+        "column": 89,
+        "kind": 0,
+        "index": 1,
+        "instance_sizes": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "virtual_methods": 0,
+        "base_type": "",
+        "rank": 0,
+        "element_type": "",
+        "bindings": [],
+        "interfaces": [
+          {
+            "name": "Reader",
+            "bindings": [
+              {
+                "index": -1,
+                "method": "Box.Read()",
+                "signature": "integer()"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "$anondel$void()",
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "kind": 1,
+        "index": 2,
+        "return_type": "void",
+        "argument_types": []
+      },
+      {
+        "name": "$anondel$Reader()",
+        "file": "global-event-reference",
+        "line": 1,
+        "column": 202,
+        "kind": 1,
+        "index": 3,
+        "return_type": "Reader",
+        "argument_types": []
+      },
+      {
+        "name": "$anondel$integer()",
+        "file": "global-event-reference",
+        "line": 1,
+        "column": 75,
+        "kind": 1,
+        "index": 4,
+        "return_type": "integer",
+        "argument_types": []
+      },
+      {
+        "name": "$anondel$Box()",
+        "file": "global-event-reference",
+        "line": 1,
+        "column": 194,
+        "kind": 1,
+        "index": 5,
+        "return_type": "Box",
+        "argument_types": []
+      }
+    ],
+    "methods_offset": 679
+  },
+  "methods": {
+    "$globalvarinit()": {
+      "return_type": "void",
+      "arguments": [
+        {
+          "type": "xmrsuper",
+          "name": "$xmrthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 7,
+          "file": "",
+          "line": 0,
+          "column": 0,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 8,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 26,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 44,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 20
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 261,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTIntfObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 20
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 164,
+          "strings": [
+            "delarr[]"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 270,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 32,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 284,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 299,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 299,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 299,
+          "opcode": 32,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 299,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 299,
+          "opcode": 158
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 42
+        }
+      ]
+    },
+    "Receiver()": {
+      "return_type": "delarr[]",
+      "arguments": [
+        {
+          "type": "xmrsuper",
+          "name": "$xmrthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "__retval",
+          "type": "delarr[]"
+        },
+        {
+          "kind": 4,
+          "number": 3,
+          "name": "tmp$2",
+          "type": "int"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 148
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 88
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 222,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 148
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 32,
+          "integers": [
+            10
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 237,
+          "opcode": 90
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 240,
+          "opcode": 32,
+          "integers": [
+            8
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 240,
+          "opcode": 88
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 240,
+          "opcode": -498,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 240,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 226,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 226,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 226,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 240,
+          "opcode": -500,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 226,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 226,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 250,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 250,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTIntfObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 250,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 250,
+          "opcode": 163,
+          "strings": [
+            "delarr[]"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 243,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 243,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 243,
+          "opcode": 2
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 202,
+          "opcode": 42
+        }
+      ]
+    },
+    "Box.$instfieldinit()": {
+      "return_type": "void",
+      "arguments": [
+        {
+          "type": "sdtclobj",
+          "name": "$sdtthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__xmrinst",
+          "type": "xmrsuper"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "xmrInst"
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 32,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 117,
+          "opcode": 158
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 42
+        }
+      ]
+    },
+    "Box.$staticfieldinit()": {
+      "return_type": "void",
+      "arguments": [
+        {
+          "type": "xmrsuper",
+          "name": "$xmrthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 2
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 42
+        }
+      ]
+    },
+    "Box.Read()": {
+      "return_type": "int",
+      "arguments": [
+        {
+          "type": "sdtclobj",
+          "name": "$sdtthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__xmrinst",
+          "type": "xmrsuper"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "xmrInst"
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 4,
+          "number": 2,
+          "name": "__retval",
+          "type": "int"
+        },
+        {
+          "kind": 4,
+          "number": 3,
+          "name": "__mainCallNo",
+          "type": "int"
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            -1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 37
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            64
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 89
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 1,
+          "name": "__cmRestore"
+        },
+        {
+          "kind": 20
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "callMode"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 64,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 2,
+          "name": "__call_0_0"
+        },
+        {
+          "kind": 3,
+          "number": 3,
+          "name": "__call_1_1"
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 2
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 40,
+          "strings": [
+            "CheckRunStack",
+            "xmrinst"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 148
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 88
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 157,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 148
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 88
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": 158
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 162,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 15,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": 35,
+          "bits": "9a9999999999b93f"
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": 40,
+          "strings": [
+            "llSleep",
+            "xmrinst",
+            "double"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": -498,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 3
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 173,
+          "opcode": 40,
+          "strings": [
+            "CheckRunQuick",
+            "xmrinst"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 148
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 88
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 180,
+          "opcode": 158
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 191,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 191,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "instVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 191,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 191,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 191,
+          "opcode": 148
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 184,
+          "opcode": -498,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 184,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 1
+        },
+        {
+          "kind": 4,
+          "number": 4,
+          "name": "__restObjArray",
+          "type": "object[]"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 184,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 18,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 114,
+          "strings": [
+            "Box.Read()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -499,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 40,
+          "strings": [
+            "RestoreStackFrame",
+            "xmrinst",
+            "string",
+            "int*"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 154
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 154
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 165,
+          "strings": [
+            "int"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 19,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 69,
+          "integers": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 14,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 115,
+          "strings": [
+            "badcallx",
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 122
+        },
+        {
+          "kind": 22
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 37
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            64
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 88
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 4,
+          "name": "__endFin"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "callMode"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 64,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 18,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 114,
+          "strings": [
+            "Box.Read()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 40,
+          "strings": [
+            "CaptureStackFrame",
+            "xmrinst",
+            "string",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 37
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 162
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 37
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 140,
+          "strings": [
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 162
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 38
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 220
+        },
+        {
+          "kind": 23
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": -500,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 134,
+          "opcode": 42
+        }
+      ]
+    },
+    "Box.$ctor()": {
+      "return_type": "void",
+      "arguments": [
+        {
+          "type": "sdtclobj",
+          "name": "$sdtthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__xmrinst",
+          "type": "xmrsuper"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "xmrInst"
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 2
+        },
+        {
+          "kind": 13,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 89,
+          "opcode": 40,
+          "strings": [
+            "Box.$instfieldinit()"
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 42
+        }
+      ]
+    },
+    "Box.$new()": {
+      "return_type": "sdtclobj",
+      "arguments": [
+        {
+          "type": "xmrsuper",
+          "name": "$xmrthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 2
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "$objptr",
+          "type": "sdtclobj"
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 4,
+          "number": 2,
+          "name": "__retval",
+          "type": "sdtclobj"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 2
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 14,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 115,
+          "strings": [
+            "sdtclobj",
+            "xmrinst",
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 37
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 13,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 40,
+          "strings": [
+            "Box.$ctor()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -498,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 2
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": -500,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 194,
+          "opcode": 42
+        }
+      ]
+    },
+    "default state_entry": {
+      "return_type": "void",
+      "arguments": [
+        {
+          "type": "xmrinst",
+          "name": "$xmrthis"
+        }
+      ],
+      "records": [
+        {
+          "kind": 4,
+          "number": 0,
+          "name": "__xmrinst",
+          "type": "xmrsuper"
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 2
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 1,
+          "name": "__curHeap",
+          "type": "int"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 0,
+          "name": "__retlbl"
+        },
+        {
+          "kind": 4,
+          "number": 2,
+          "name": "__mainCallNo",
+          "type": "int"
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            -1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 37
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            64
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 89
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 1,
+          "name": "__cmRestore"
+        },
+        {
+          "kind": 20
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "callMode"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 64,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 4,
+          "number": 3,
+          "name": "tmp$3",
+          "type": "sdtclobj"
+        },
+        {
+          "kind": 4,
+          "number": 4,
+          "name": "tmp$4",
+          "type": "sdtclobj"
+        },
+        {
+          "kind": 4,
+          "number": 5,
+          "name": "tmp$5",
+          "type": "delarr[]"
+        },
+        {
+          "kind": 4,
+          "number": 6,
+          "name": "tmp$6",
+          "type": "int"
+        },
+        {
+          "kind": 3,
+          "number": 2,
+          "name": "__skipGblInit"
+        },
+        {
+          "kind": 3,
+          "number": 3,
+          "name": "__call_0_0"
+        },
+        {
+          "kind": 3,
+          "number": 4,
+          "name": "__call_1_1"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "doGblInit"
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 57,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 13,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": 40,
+          "strings": [
+            "$globalvarinit()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 0,
+          "column": 0,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 22
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "doGblInit"
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 2
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 3
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 40,
+          "strings": [
+            "CheckRunStack",
+            "xmrinst"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 13,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 336,
+          "opcode": 40,
+          "strings": [
+            "Box.$new()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 336,
+          "opcode": -498,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 336,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 327,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 327,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 327,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 336,
+          "opcode": -500,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 327,
+          "opcode": 164,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 327,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTClObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 163,
+          "strings": [
+            "sdtclobj"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": -498,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 339,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 339,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarSDTIntfObjs"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 339,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": -500,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 123,
+          "strings": [
+            "sdtclobj",
+            "sdtcITable"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 345,
+          "opcode": 163,
+          "strings": [
+            "delarr[]"
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 339,
+          "opcode": 164,
+          "strings": [
+            "delarr[]"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 339,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 13,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 362,
+          "opcode": 40,
+          "strings": [
+            "Receiver()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 362,
+          "opcode": -498,
+          "integers": [
+            5
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": -498,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 4
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": -500,
+          "integers": [
+            5
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": 163,
+          "strings": [
+            "delegate"
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": 116,
+          "strings": [
+            "sdt$$anondel$integer()"
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": 111,
+          "strings": [
+            "Invoke",
+            "sdt$$anondel$integer()"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": -498,
+          "integers": [
+            6
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 347,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 347,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 347,
+          "opcode": 32,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 369,
+          "opcode": -500,
+          "integers": [
+            6
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 347,
+          "opcode": 158
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 347,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 372,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "glblVars"
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 372,
+          "opcode": 123,
+          "strings": [
+            "OpenSim.Region.ScriptEngine.Yengine.XMRInstArrays, OpenSim.Region.ScriptEngine.YEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "iarIntegers"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 372,
+          "opcode": 32,
+          "integers": [
+            4
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 378,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 372,
+          "opcode": 158
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 221,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 6,
+          "number": 1
+        },
+        {
+          "kind": 4,
+          "number": 7,
+          "name": "__restObjArray",
+          "type": "object[]"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 18,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 114,
+          "strings": [
+            "default state_entry"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -499,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 40,
+          "strings": [
+            "RestoreStackFrame",
+            "xmrinst",
+            "string",
+            "int*"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            7
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            7
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 154
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 116,
+          "strings": [
+            "xmrsuper"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            7
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 154
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 116,
+          "strings": [
+            "delarr[]"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            5
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            7
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 154
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 165,
+          "strings": [
+            "int"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -498,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 19,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 69,
+          "integers": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 14,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 115,
+          "strings": [
+            "badcallx",
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 122
+        },
+        {
+          "kind": 22
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 37
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            64
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 88
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_StackLeft"
+          ]
+        },
+        {
+          "kind": 3,
+          "number": 5,
+          "name": "__endFin"
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 123,
+          "strings": [
+            "xmrinst",
+            "callMode"
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 11,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 64,
+          "integers": [
+            5
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 18,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 114,
+          "strings": [
+            "default state_entry"
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            3
+          ]
+        },
+        {
+          "kind": 12,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 40,
+          "strings": [
+            "CaptureStackFrame",
+            "xmrinst",
+            "string",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 37
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 162
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 37
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            5
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 162
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 37
+        },
+        {
+          "kind": 17,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 32,
+          "integers": [
+            2
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 10,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 140,
+          "strings": [
+            "int"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 162
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 38
+        },
+        {
+          "kind": 6,
+          "number": 5
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 220
+        },
+        {
+          "kind": 23
+        },
+        {
+          "kind": 6,
+          "number": 0
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            0
+          ]
+        },
+        {
+          "kind": 9,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": -500,
+          "integers": [
+            1
+          ]
+        },
+        {
+          "kind": 8,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 125,
+          "strings": [
+            "xmrinst",
+            "m_localsHeapUsed"
+          ]
+        },
+        {
+          "kind": 7,
+          "file": "global-event-reference",
+          "line": 1,
+          "column": 313,
+          "opcode": 42
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "originalManifestsUnchanged": true,
+  "fullManifestValidationRequired": true,
+  "packs": {
+    "phase72": {
+      "originalDirectory": "script-general-delegate-phase72-draft",
+      "originalManifestSha256": "32247816a1854d717e3a4d044313836401ceddca2dc592b03c1a4d132f9a790c",
+      "manifestListedFiles": 68,
+      "verificationSha256": "5cef8882a72785afd25bec8992707b25f996d58aed19e3b6f5d0919e1d5e5acd",
+      "runtimeDotnetRequired": false
+    },
+    "phase73": {
+      "originalDirectory": "script-general-delegate-alias-phase73-reference",
+      "originalManifestSha256": "38c5599f4c2ab88105eecc6497e27e356149d44837e365217522a87a41333c78",
+      "manifestListedFiles": 54,
+      "verificationSha256": "6a31e6eeb92abdb9f0acaed309dac71608e7ee597ad8d5870959820f9e4136af",
+      "runtimeDotnetRequired": false
+    },
+    "phase76": {
+      "originalDirectory": "script-general-delegate-controls-phase76-reference",
+      "originalManifestSha256": "d0960615576b0bc855ad98255c83f9730fe7f401382a21884fb772e02b7f4f05",
+      "manifestListedFiles": 249,
+      "verificationSha256": "769ac70042e4fca8c6ed3f5a5f338d73cda24a07496181f277098e7b318ee814",
+      "runtimeDotnetRequired": false
+    },
+    "phase77": {
+      "originalDirectory": "script-general-delegate-wake-rebind-phase77-reference",
+      "originalManifestSha256": "eb452e8c19cc97b26456f698a6b6eac95271363be9176a9126bf92f31dd0408a",
+      "manifestListedFiles": 165,
+      "verificationSha256": "3115c4fbca9999b64eff7c99b26e40ad5a54e4ff9897a61fad2963c4a6988ef3",
+      "runtimeDotnetRequired": false
+    }
+  },
+  "codecGoldens": {
+    "fixed-array-internal.bin": "fd6c45352cec630cba2d20742671f654a277ca086c0376352bfe43f84afd2fde",
+    "fixed-array-persistent.bin": "fd6c45352cec630cba2d20742671f654a277ca086c0376352bfe43f84afd2fde",
+    "nullable-internal.bin": "6376944182842e66b7885a1c1feebf184ed3074854c7f9d36f61139932beace2",
+    "nullable-persistent.bin": "6376944182842e66b7885a1c1feebf184ed3074854c7f9d36f61139932beace2",
+    "object-box-internal.bin": "7df58dca1bf1e9f866fba4f1b3a0fc9f35e984a5d282acf95785d52b36cb01bf",
+    "object-box-persistent.bin": "7df58dca1bf1e9f866fba4f1b3a0fc9f35e984a5d282acf95785d52b36cb01bf",
+    "scalar-internal.bin": "6f20413722ac41b03a398725dfa3ed415bc24dd1e311d1d652208527261e1ca6",
+    "scalar-persistent.bin": "6f20413722ac41b03a398725dfa3ed415bc24dd1e311d1d652208527261e1ca6",
+    "shared-list-internal.bin": "990638e70684727753102bcba7d680013c1573c6f124821d83d69f6e925dfbfc",
+    "shared-list-persistent.bin": "990638e70684727753102bcba7d680013c1573c6f124821d83d69f6e925dfbfc"
+  },
+  "fullParity": false
+}

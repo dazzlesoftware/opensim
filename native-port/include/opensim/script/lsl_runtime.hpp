@@ -23,6 +23,8 @@ struct TaskInventoryItem;
 namespace opensim::script {
 struct YEngineObjectCode;
 struct LslList;
+struct LslScriptDelegate;
+class LslScriptInstanceTarget;
 struct LslFixedArray;
 enum class PrimitiveQueryApi;
 
@@ -167,6 +169,9 @@ struct LslStringReference {
 };
 struct LslObjectBox;
 struct LslScriptClass;
+struct LslInterfaceTable;
+struct LslAssociativeArray;
+struct LslAssociativeReceiveTrace;
 
 using LslValue =
     std::variant<std::int32_t, std::string, double, framework::Vector3d, LslRotation, std::shared_ptr<const LslList>,
@@ -174,12 +179,14 @@ using LslValue =
                  LslBoxedUtf16String, LslBoxedUtf16Key, LslNullString, LslBoxedNullString, LslBoxedNullKey, LslNullList,
                  LslNullObject, LslRawSingle, LslRawBoolean, LslRawUuid, std::shared_ptr<const LslStringReference>,
                  std::shared_ptr<const LslObjectBox>, std::shared_ptr<const LslFixedArray>,
-                 std::shared_ptr<const LslScriptClass>>;
+                 std::shared_ptr<const LslScriptClass>, std::shared_ptr<const LslAssociativeArray>,
+                 std::shared_ptr<const LslInterfaceTable>, std::shared_ptr<const LslScriptDelegate>>;
 
 // CLR value boxes retain reference identity separately from their actual raw
 // or SDK payload type. SDK String/Key boxes also retain their string field.
 struct LslObjectBox {
-    LslValue value;
+    // Cleared only after unified collector proves the box unreachable.
+    mutable LslValue value;
     std::shared_ptr<const LslStringReference> string_field;
 };
 
@@ -316,6 +323,8 @@ struct LslCallFrameCheckpoint {
     std::optional<LslCapturePointCheckpoint> capture_point;
     std::optional<std::int32_t> local_heap_base;
     std::vector<std::optional<std::int32_t>> local_object_heap_usage;
+    // Original parameter casts run on restored entry, after migration admission.
+    bool pending_interface_parameter_restore = false;
 };
 
 // Suspended xmrEventDequeue wait, after its initial queue scan.
@@ -347,6 +356,8 @@ struct LslEventContextCheckpoint {
     std::optional<LslEvent> invoked_event;
     std::optional<std::int32_t> local_heap_base;
     std::vector<std::optional<std::int32_t>> local_object_heap_usage;
+    // Original parameter casts run on restored entry, after migration admission.
+    bool pending_interface_parameter_restore = false;
 };
 
 // Source-compiler frames consumed in order while restoring a captured call
@@ -364,6 +375,8 @@ struct LslResumeFrameCheckpoint {
     std::optional<std::size_t> global_initializer_cursor;
     std::optional<std::int32_t> local_heap_base;
     std::vector<std::optional<std::int32_t>> local_object_heap_usage;
+    // Original parameter casts run on restored entry, after migration admission.
+    bool pending_interface_parameter_restore = false;
 };
 
 // Other clock fields are relative to the source clock.
@@ -405,6 +418,28 @@ struct LslCheckpoint {
     std::vector<std::optional<std::int32_t>> local_object_heap_usage;
     bool heap_restore_pending = false;
     std::optional<framework::Uuid> class_type_name_owner;
+    // Transient current-VM authority; never serialized as a host pointer.
+    std::shared_ptr<const LslScriptInstanceTarget> script_instance_owner;
+    // Decoder-only provenance, not part of the wire format or live VM state.
+    // Preserves dictionary receive order for deferred VM quota admission.
+    std::shared_ptr<const LslAssociativeReceiveTrace> associative_receive_trace;
+    // Original parameter casts run on restored entry, after migration admission.
+    bool pending_interface_parameter_restore = false;
+    // Selects deferred restore metadata even when every interface value is null.
+    bool interface_restore_enabled = false;
+    bool script_delegate_source_enabled = false;
+    bool script_delegate_resume_pending = false;
+};
+
+// Detached error-diagnostic view only. It carries no program counter, frames,
+// scheduling flags, or codec/restore API and remains available after a fault.
+struct LslStateInspection {
+    std::string program_hash;
+    std::vector<LslValue> globals;
+    std::string fault;
+    std::int64_t global_heap_bytes = 0, local_heap_bytes = 0;
+    std::int32_t total_heap_bytes = 0;
+    std::shared_ptr<const LslScriptInstanceTarget> script_instance_owner;
 };
 
 std::vector<std::uint8_t> encode_lsl_checkpoint(const LslCheckpoint &, bool include_extensions = true);
@@ -417,11 +452,30 @@ struct YEngineManagedValue;
 using YEngineManagedRef = std::shared_ptr<const YEngineManagedValue>;
 using YEngineManagedArray = std::vector<YEngineManagedRef>;
 
+struct YEngineManagedAssociativeEntry {
+    YEngineManagedRef key, value;
+};
+
+// Raw XMRARRAY payload in original dictionary wire order. Preserve typed keys
+// and values; FixKey/comparison/duplicate admission belongs to runtime restore.
+struct YEngineManagedAssociativeArray {
+    std::int32_t wire_count = 0;
+    std::vector<YEngineManagedAssociativeEntry> entries;
+};
+
 // SDTCLOBJ is a script-class instance, distinct from its raw backing arrays.
 struct YEngineManagedScriptClass {
     std::int32_t class_index = -1;
     // Keep the fixed eleven lanes out of the inline variant storage used by all wire values.
     YEngineManagedArray instance_arrays = YEngineManagedArray(11);
+};
+
+// Raw DELEGATE metadata only. Callable admission requires separately trusted
+// object code; decoding this record never activates or binds host executable code.
+struct YEngineManagedDelegate {
+    std::string method;
+    std::string delegate_type;
+    YEngineManagedRef target;
 };
 
 // Original migration wire values; shared nodes preserve cross-frame aliases.
@@ -441,15 +495,18 @@ struct YEngineManagedValue {
         Float = 11,
         Integer = 12,
         String = 13,
+        AssociativeArray = 14,
         Boolean = 16,
         Instance = 17,
+        Delegate = 18,
         ScriptClass = 19,
         Character = 20
     };
     Kind kind = Kind::Null;
     std::string element_type;
     std::variant<std::monostate, bool, char16_t, std::int32_t, float, double, std::string, framework::Vector3d,
-                 LslRotation, YEngineManagedArray, YEngineManagedRef, YEngineManagedScriptClass>
+                 LslRotation, YEngineManagedArray, YEngineManagedRef, YEngineManagedScriptClass,
+                 YEngineManagedAssociativeArray, YEngineManagedDelegate>
         value;
 };
 
@@ -999,6 +1056,8 @@ class LslInstance {
     // Owner-thread host policy update. Existing usage stays intact; subsequent
     // allocations/restores enforce the new limit, and HeapLeft may be negative.
     void set_heap_limit_bytes(std::int32_t);
+    // Read-only detached diagnostics, including retained globals after a fault.
+    LslStateInspection inspect_state() const;
     std::optional<LslCheckpoint> checkpoint() const;
     // Project source-visible capture frames for an external persistence boundary
     // without changing the live budget-suspended execution state.
@@ -1020,7 +1079,9 @@ class LslInstance {
     std::optional<LslCheckpoint> project_yengine_base(const YEngineSnapshot &, std::string_view source_hash,
                                                       std::string_view source, YEngineReferenceProjection &) const;
     struct Impl;
+    struct ScriptInstanceOwner;
     explicit LslInstance(std::unique_ptr<Impl>);
-    std::unique_ptr<Impl> impl_;
+    std::shared_ptr<Impl> impl_;
+    std::shared_ptr<ScriptInstanceOwner> script_owner_;
 };
 } // namespace opensim::script

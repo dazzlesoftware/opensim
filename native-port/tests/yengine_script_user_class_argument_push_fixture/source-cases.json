@@ -1,0 +1,32 @@
+[
+  [
+    "computed_receiver_plain_argument",
+    "YOption allowall;\nclass Box{public integer number;public integer Add(integer n){number+=n;return number;}} Box a;integer x;integer result;integer after;integer calls;Box Receiver(){calls++;x=5;return a;}\ndefault{state_entry(){a=new Box();x=1;llSleep(0.1);result=Receiver().Add(x);after=1;}}\n",
+    true
+  ],
+  [
+    "computed_receiver_explicit_argument",
+    "YOption allowall;\nclass Box{public integer number;public integer Add(integer n){number+=n;return number;}} Box a;integer x;integer result;integer after;integer calls;Box Receiver(){calls++;x=5;return a;}\ndefault{state_entry(){a=new Box();x=1;llSleep(0.1);result=Receiver().Add((integer)x);after=1;}}\n",
+    true
+  ],
+  [
+    "computed_receiver_field_argument",
+    "YOption allowall;\nclass Box{public integer number;public integer Add(integer n){number+=n;return number;}} Box a;integer x;integer result;integer after;integer calls;Box Receiver(){calls++;a.number=5;return a;}\ndefault{state_entry(){a=new Box();a.number=1;llSleep(0.1);result=Receiver().Add(a.number);after=1;}}\n",
+    true
+  ],
+  [
+    "null_receiver_argument_effect",
+    "YOption allowall;\nclass Box{public integer number;public integer Add(integer n){number+=n;return number;}} Box a;integer x;integer result;integer after;integer calls;Box Receiver(){calls++;x=5;return undef;}\ndefault{state_entry(){a=new Box();x=1;llSleep(0.1);result=Receiver().Add(x);after=1;}}\n",
+    true
+  ],
+  [
+    "constructor_plain_arg_after_sleep",
+    "YOption allowall;\ninteger x;integer calls;class Box{public integer number;public constructor(integer n,integer m){number=n*100+m;}} Box a;integer result;integer after;integer Arg2(){calls++;x=5;llSleep(0.1);return 2;}\ndefault{state_entry(){x=1;a=new Box(x,Arg2());result=a.number;after=1;}}\n",
+    true
+  ],
+  [
+    "direct_method_plain_arg_after_sleep",
+    "YOption allowall;\ninteger x;integer calls;class Box{public integer number;public integer Add(integer n,integer m){number=n*100+m;return number;}} Box a;integer result;integer after;integer Arg2(){calls++;x=5;llSleep(0.1);return 2;}\ndefault{state_entry(){a=new Box();x=1;result=a.Add(x,Arg2());after=1;}}\n",
+    true
+  ]
+]

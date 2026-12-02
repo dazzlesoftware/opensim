@@ -1,0 +1,3416 @@
+[
+  {
+    "name": "class_fields_constructor_method",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_fields_constructor_method/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "DF122DB9F08CCF72FFE284FC73563F6B",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 20,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [
+              {
+                "type": "float",
+                "clr": "System.Double",
+                "value": 1.25,
+                "bits": "3ff4000000000000"
+              }
+            ],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 12
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "done",
+                "utf16": [
+                  100,
+                  111,
+                  110,
+                  101
+                ]
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            12
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 12
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 20,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [
+              {
+                "type": "float",
+                "clr": "System.Double",
+                "value": 1.25,
+                "bits": "3ff4000000000000"
+              }
+            ],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 12
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "done",
+                "utf16": [
+                  100,
+                  111,
+                  110,
+                  101
+                ]
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            12
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 12
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "f27156b75e0ec306e991125a9a9656ac75aab5c819ed5648097edfa7dc563224",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "0f72a697ae1dfffb47f55c833690550358d62550f472791da02855aee3ddda66",
+      "original.yobj": "2e94b2ec6d107eabaa446979905f8df6c3c46d00fd93f3c720dcac4b8e03561a",
+      "source.lsl": "1f8c2b3571a2a83895cfdc15910a08fec98ebafb0f311d253786c7b464742858",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_alias_self",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_alias_self/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "5665386AE88548D6E3B49888A3F1AEAD",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Node",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 17
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [
+              {
+                "type": "script_class_reference",
+                "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "reference_id": 1
+              }
+            ],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            17
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 17
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Node",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 17
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [
+              {
+                "type": "script_class_reference",
+                "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "reference_id": 1
+              }
+            ],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            17
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 17
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "82cecfc59469f8e67261edfcb795a9fc8c2790f73835449494a8463846bda02e",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "511222d606ba6e3542c0ed8c6e52578765b44f973f936193a30364673b92b178",
+      "original.yobj": "9192800ee22082c1d666773f05df48ea54b003ed1f8bf2512b11ccb307802e23",
+      "source.lsl": "e8e715b7a2f10a4b2c7fe1ce423e741c2662159279e4882fe19ca6e637edea06",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_null_receiver",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_null_receiver/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "3A6DA5DC8A7937B232ECCC7CF7C54A45",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at Box.Read()(XMRSDTypeClObj)\n   at default state_entry(XMRInstAbstract)\n   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.CallSEH() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 558\n   at OpenSim.Region.ScriptEngine.Yengine.XMRInstance.ResumeEx() in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRScriptUThread.cs:line 85"
+    },
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "state_entry",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": [],
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "state_entry",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": [],
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "b628ccbec30242efa027441972c8e2a8682ab67308ee153aeeafea97cd3f2b2a",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "5248a7586f344b810d2017250fdc5234443361910caffeb7748eafcd721ad4fe",
+      "original.yobj": "11f642f706ac2b5ed4babfe4f1a95631faf6ddc7059b899ac34a74bd8786c86d",
+      "source.lsl": "dc48ee00fc0f5558b59338437304b0cfe85bebb9e5a795d422814104e6019b9d",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_constructor_sleep",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_constructor_sleep/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "385FF11BF9BA8FADDE8618147565BCBE",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 12,
+      "heap_left": 99999988,
+      "arrays_heap_used": 12,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 14
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            14
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "prefix": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 14
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 12,
+      "heap_left": 99999988,
+      "arrays_heap_used": 12,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 14
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            14
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "prefix": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 14
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "05f5a12fd9de641c87b76f8b6188d67e3a1a76e6a7473423843eb49f29cf47f0",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "9b6903acc0617575d0b9d58aba4ed69e1d3ed92735931326a5d3490c821b8c07",
+      "original.yobj": "24af73c98f1486a348e1cd2fcb2845e348e245952afc95fc49cb5075b5eb9337",
+      "source.lsl": "de26b24f0569bd5d0b32504d6ee6db876f7720060b63ca4f1051537e4fa1a24c",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_method_sleep_receiver",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_method_sleep_receiver/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "F71AD8358AF06292C847E65DD8BCDFD5",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 13
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            13
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 13
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 4,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 13
+              }
+            ],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            13
+          ],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 13
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "076d67e4aec3b14d2880fb6d40367f2367466b1d55c918a8d9f0b1c20c578d63",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "6df197aa485a4efc063cf0fb503ac0a72e8bd2d49a2e865e514baeb321e22687",
+      "original.yobj": "50d52d9658780a4efab927334e30d1e114654e2afaddd08abde74acfa930f1b2",
+      "source.lsl": "a93afadd9a112ea905a48b3fa12b1a16b159953a95ba7d4ad37cdbff8b5fdc50",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_heap_fields",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_heap_fields/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "A93C5A4A000A3661337CA853209BCBB9",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 4,
+      "heap_left": 99999996,
+      "arrays_heap_used": 4,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 42,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [],
+            "iarLists": [
+              {
+                "type": "list",
+                "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002Blist",
+                "value": [
+                  {
+                    "type": "integer",
+                    "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002BLSLInteger",
+                    "value": 2
+                  },
+                  {
+                    "type": "string",
+                    "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002BLSLString",
+                    "value": "new",
+                    "utf16": [
+                      110,
+                      101,
+                      119
+                    ]
+                  }
+                ]
+              }
+            ],
+            "iarObjects": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "zz",
+                "utf16": [
+                  122,
+                  122
+                ]
+              }
+            ],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "longer",
+                "utf16": [
+                  108,
+                  111,
+                  110,
+                  103,
+                  101,
+                  114
+                ]
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [],
+          "objects": [
+            {
+              "type": "string",
+              "clr": "System.String",
+              "value": "zz",
+              "utf16": [
+                122,
+                122
+              ]
+            }
+          ]
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 4,
+      "heap_left": 99999996,
+      "arrays_heap_used": 4,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 42,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [],
+            "iarLists": [
+              {
+                "type": "list",
+                "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002Blist",
+                "value": [
+                  {
+                    "type": "integer",
+                    "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002BLSLInteger",
+                    "value": 2
+                  },
+                  {
+                    "type": "string",
+                    "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002BLSLString",
+                    "value": "new",
+                    "utf16": [
+                      110,
+                      101,
+                      119
+                    ]
+                  }
+                ]
+              }
+            ],
+            "iarObjects": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "zz",
+                "utf16": [
+                  122,
+                  122
+                ]
+              }
+            ],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "longer",
+                "utf16": [
+                  108,
+                  111,
+                  110,
+                  103,
+                  101,
+                  114
+                ]
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [],
+          "objects": [
+            {
+              "type": "string",
+              "clr": "System.String",
+              "value": "zz",
+              "utf16": [
+                122,
+                122
+              ]
+            }
+          ]
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "61ca64db0286af052ae6ec66b2acacd8d6eb69da330dc03beac2980fd0cfd983",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "bce71b0e5ec3558b4e65a2a3779f00a05c35790c99261c3cfbf5c1cd151e424d",
+      "original.yobj": "d049db6290e316d1a9da418bc94f1f73de86965ccf71061c04687f851fbb3e02",
+      "source.lsl": "b1ce6b9f33ffd72096d4ee3e769074e0827e13313f74d146b32460a6e5b0ef51",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_default_fields",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_default_fields/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "9E9F8F514B01B70A307A78F2F5BD68F6",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 12,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [
+              {
+                "type": "float",
+                "clr": "System.Double",
+                "value": 0,
+                "bits": "0000000000000000"
+              }
+            ],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 0
+              }
+            ],
+            "iarLists": [
+              {
+                "type": "list",
+                "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002Blist",
+                "value": []
+              }
+            ],
+            "iarObjects": [
+              {
+                "type": "null",
+                "clr": null,
+                "value": null
+              }
+            ],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "",
+                "utf16": []
+              },
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "",
+                "utf16": []
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            0
+          ],
+          "objects": [
+            {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Box",
+          "class_index": 0,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 12,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [
+              {
+                "type": "float",
+                "clr": "System.Double",
+                "value": 0,
+                "bits": "0000000000000000"
+              }
+            ],
+            "iarIntegers": [
+              {
+                "type": "integer",
+                "clr": "System.Int32",
+                "value": 0
+              }
+            ],
+            "iarLists": [
+              {
+                "type": "list",
+                "clr": "OpenSim.Region.ScriptEngine.Shared.LSL_Types\u002Blist",
+                "value": []
+              }
+            ],
+            "iarObjects": [
+              {
+                "type": "null",
+                "clr": null,
+                "value": null
+              }
+            ],
+            "iarRotations": [],
+            "iarStrings": [
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "",
+                "utf16": []
+              },
+              {
+                "type": "string",
+                "clr": "System.String",
+                "value": "",
+                "utf16": []
+              }
+            ],
+            "iarVectors": [],
+            "iarSDTClObjs": [],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [
+            0
+          ],
+          "objects": [
+            {
+              "type": "null",
+              "clr": null,
+              "value": null
+            }
+          ]
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 0
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "03a75319dd372f6d8bfa96fdb81c24be58f39a7cb73c159af5009efd7f4d8782",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "140f9cffa37790e2d22349f13ac4e4268229dcf04427f73357e33bb95d5e8863",
+      "original.yobj": "a38a3132ee06d87703ce833a45ea497859a3612da0571ab27b6331616b4a90bd",
+      "source.lsl": "871c57c6085a9b4352507ca571d0a31bdc5d25a5761be40112329a35eaedf4ee",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  },
+  {
+    "name": "class_two_types",
+    "process_id": 1,
+    "marvin_seed": "9e9a01ed11c6379e",
+    "imported_capture": true,
+    "imported_from": "/repo/native-port/build-https/script-user-class-basics-phase42-reference/windows/class_two_types/snapshot.bin",
+    "direct_object_input": {
+      "type": "null",
+      "clr": null,
+      "value": null
+    },
+    "direct_object_hash": null,
+    "direct_object_exception": {
+      "type": "System.NullReferenceException",
+      "message": "Object reference not set to an instance of an object.",
+      "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 1251"
+    },
+    "hash_call_lines": [],
+    "production_culture": "",
+    "runtime": ".NET 8.0.34",
+    "architecture": "X64",
+    "accepted": true,
+    "diagnostics": [],
+    "compile_exception": null,
+    "source_hash": "9FFD1FFB32090E26D450A4A745F209EA",
+    "compiled_version": -11,
+    "suspended": false,
+    "migrated": false,
+    "binary_load_exception": null,
+    "queue_restore_exception": null,
+    "after_binary_load": null,
+    "production_write_exception": null,
+    "permissive_write_exception": null,
+    "permissive_control_resume": null,
+    "permissive_control_resume_exception": null,
+    "production_writer": "Unchanged private XMRInstance.MigrateOutEventHandler(Stream): new BinaryWriter(stream)",
+    "initial_exception": null,
+    "live_cycles": [],
+    "migrated_cycles": [],
+    "prefix_resume": null,
+    "live_resume_exception": null,
+    "live_resume": null,
+    "direct_reset_scheduler_boundary": false,
+    "initial": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Branch",
+          "class_index": 1,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 0,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [
+              {
+                "type": "script_class",
+                "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "reference_id": 2,
+                "script_type": "Leaf",
+                "class_index": 0,
+                "rank": 0,
+                "element_type": null,
+                "arrays_heap_use": 4,
+                "instance_fields": {
+                  "iarArrays": [],
+                  "iarChars": [],
+                  "iarFloats": [],
+                  "iarIntegers": [
+                    {
+                      "type": "integer",
+                      "clr": "System.Int32",
+                      "value": 23
+                    }
+                  ],
+                  "iarLists": [],
+                  "iarObjects": [],
+                  "iarRotations": [],
+                  "iarStrings": [],
+                  "iarVectors": [],
+                  "iarSDTClObjs": [],
+                  "iarSDTIntfObjs": []
+                },
+                "integers": [
+                  23
+                ],
+                "objects": []
+              }
+            ],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 2
+        },
+        "child": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 2
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 23
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "after_followup": null,
+    "after_load": null,
+    "after_stop": null,
+    "after_restart_wait": null,
+    "resume_exception": null,
+    "final": {
+      "heap_used": 8,
+      "heap_left": 99999992,
+      "arrays_heap_used": 8,
+      "locals_heap_used": 0,
+      "globals": {
+        "a": {
+          "type": "script_class",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 1,
+          "script_type": "Branch",
+          "class_index": 1,
+          "rank": 0,
+          "element_type": null,
+          "arrays_heap_use": 0,
+          "instance_fields": {
+            "iarArrays": [],
+            "iarChars": [],
+            "iarFloats": [],
+            "iarIntegers": [],
+            "iarLists": [],
+            "iarObjects": [],
+            "iarRotations": [],
+            "iarStrings": [],
+            "iarVectors": [],
+            "iarSDTClObjs": [
+              {
+                "type": "script_class",
+                "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+                "reference_id": 2,
+                "script_type": "Leaf",
+                "class_index": 0,
+                "rank": 0,
+                "element_type": null,
+                "arrays_heap_use": 4,
+                "instance_fields": {
+                  "iarArrays": [],
+                  "iarChars": [],
+                  "iarFloats": [],
+                  "iarIntegers": [
+                    {
+                      "type": "integer",
+                      "clr": "System.Int32",
+                      "value": 23
+                    }
+                  ],
+                  "iarLists": [],
+                  "iarObjects": [],
+                  "iarRotations": [],
+                  "iarStrings": [],
+                  "iarVectors": [],
+                  "iarSDTClObjs": [],
+                  "iarSDTIntfObjs": []
+                },
+                "integers": [
+                  23
+                ],
+                "objects": []
+              }
+            ],
+            "iarSDTIntfObjs": []
+          },
+          "integers": [],
+          "objects": []
+        },
+        "after": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 1
+        },
+        "alias": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 2
+        },
+        "child": {
+          "type": "script_class_reference",
+          "clr": "OpenSim.Region.ScriptEngine.Yengine.XMRSDTypeClObj",
+          "reference_id": 2
+        },
+        "result": {
+          "type": "integer",
+          "clr": "System.Int32",
+          "value": 23
+        }
+      },
+      "object_hash": {
+        "input": {
+          "type": "null",
+          "clr": null,
+          "value": null
+        },
+        "direct_hash": null,
+        "direct_exception": {
+          "type": "System.NullReferenceException",
+          "message": "Object reference not set to an instance of an object.",
+          "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.\u003C\u003Ec__DisplayClass19_1.\u003CRun\u003Eg__HashObservation|2(XMRInstance i) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-user-class-basics-phase42-reference\\Reference.cs:line 771"
+        },
+        "component_hashes": null,
+        "formula": null,
+        "alias_same_backing": null
+      },
+      "object_reference_pairs": [],
+      "event_code": "None",
+      "call_mode": 0,
+      "sleep_until_ticks": 0,
+      "object_description": "",
+      "event_arguments": null,
+      "state_index": 0,
+      "new_state_index": -1,
+      "initialize_globals": false,
+      "running": true,
+      "detectors": [
+        {
+          "key": "11111111-2222-3333-4444-555555555555",
+          "owner": "22222222-3333-4444-5555-666666666666",
+          "group": "33333333-4444-5555-6666-777777777777",
+          "name": "original rich detector 3",
+          "link_number": 5,
+          "type": 11,
+          "grab": [
+            3.125,
+            3.25,
+            3.5
+          ],
+          "position": [
+            13.00000003,
+            14.00000003,
+            15.00000003
+          ],
+          "rotation": [
+            {
+              "clr": "System.Double",
+              "value": 0.125,
+              "bits": "3fc0000000000000",
+              "text": "0.125"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.25,
+              "bits": "3fd0000000000000",
+              "text": "0.25"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.5,
+              "bits": "3fe0000000000000",
+              "text": "0.5"
+            },
+            {
+              "clr": "System.Double",
+              "value": 0.875,
+              "bits": "3fec000000000000",
+              "text": "0.875"
+            }
+          ],
+          "velocity": [
+            23.00000003,
+            24.00000003,
+            25.00000003
+          ],
+          "touch_st": [
+            4.00000003,
+            5.00000003,
+            6.00000003
+          ],
+          "touch_normal": [
+            7.00000003,
+            8.000000029999999,
+            9.000000029999999
+          ],
+          "touch_binormal": [
+            10.000000029999999,
+            11.000000029999999,
+            12.000000029999999
+          ],
+          "touch_pos": [
+            13.000000029999999,
+            14.000000029999999,
+            15.000000029999999
+          ],
+          "touch_uv": [
+            16.00000003,
+            17.00000003,
+            18.00000003
+          ],
+          "touch_face": 6
+        }
+      ],
+      "queue": [],
+      "frames": []
+    },
+    "incomplete_scene_resource_boundary": false,
+    "scheduler_guard_boundary": false,
+    "stop_scheduler_context": null,
+    "methodology": "Actual original full Object value source controls, gated YOption arrays. Scalar boxes/unboxes, defaults/locals/parameters/returns, CLR reference vs object.Equals and string identity observed from original object/string storage only (no synthetic boxing of value-storage during observation). RealSleep/privateproductionbinary/SAME-live and optional separateprocessimport; hash numbers are not assumed portable for identity-bearing values. Preserved separate hash baseline/gating groups.",
+    "sha256": {
+      "cache_key.txt": "1b538a0888e124eea4884839b5de1cd73918720c6891e9b739af8fd3340d4313",
+      "detect-array.xml": "a54ca4e5f26d31a98b63cca7e3c95a199a39e5bdc40fb23eb9c8287d8de2c615",
+      "original.il.txt": "f62d1161d2b07a996ed53d03ad97eecb9ab4c272531904ca7cbaf32176cc17d6",
+      "original.yobj": "f25ec725846fc64b069dda7183ae00f2a3362cab891446efc87f2dcb535749a8",
+      "source.lsl": "04ac3b4a731a7d90ca84947221d2df26028d22260fa2f2d7f22bc910888a980a",
+      "generator_source": "073fdb1a0a445138832dd508751726f50bbe58fa668a3fa87017ee34e45460e3",
+      "generator_assembly": "599c9e4d3d79780a71e83aaa1e556524ff0472cd4a83697afa52a6cc53943936",
+      "original_yengine_assembly": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+      "original_scene_assembly": "48fe68b1711789d7f0ca676f3532f4daba29e5c08359dbbec5857c75bc358d33",
+      "original_plugins_assembly": "095a9679bb640e102f825fec58f4b8fe153d67dbaee0135dfe23ba294a1cbf6a",
+      "original_source_MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+      "original_source_XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+      "original_source_XMRInstCtor.cs": "5803dad9f5f947d908027a1836fe0f5d3aee97cbba6df3c3fa381e45ad3c7a52",
+      "original_source_XMRInstBackend.cs": "c60e312394f2b48fef3d253667a8f579765b86aa717900ea611454a7df859e6f",
+      "original_source_XMRInstRun.cs": "b474599ceedaaf2bfa00cb757309883f2e03f867b28d71af0d7b73acfd4f38d8",
+      "original_source_XMRInstMisc.cs": "ecc63e82bfc85089b7125bbc5c1aa60321d39765bc51a6b2e053975c61b90d3c",
+      "original_source_XMRInstCapture.cs": "775f1d83bd4610f788891269ea9ea08b1f79cf4bf3b44300d926f49c8a277cbd",
+      "original_source_XMRScriptUThread.cs": "5dc5fa79aa383b076f453ff53cb78bf2e701e7fe092f48e8502b2987095b5dcf",
+      "original_source_LSL_Types.cs": "6a32df423bde6c68186a0496159017406c6a26e85e1b3121ccf795e3b413f781",
+      "original_source_Helpers.cs": "96b7c3090cdded9c12e986bc538705272eae4c0fc12f01deab8f0f1bb94c7bcf",
+      "original_source_MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5",
+      "original_source_Scene.cs": "41da53885e8f73687b058e836db850bb5cee2a5a19590fe4005cd779934a50e2",
+      "original_source_SceneObjectPart.cs": "88a0d2afea08f7c3dbcacffe447ef6e82a22a5634e7ae0d66807914a9ad23016",
+      "original_source_AsyncCommandManager.cs": "29359901dcfa1c91369205acde1e690f72e121d161d8ccd04d6e180b0557afad",
+      "original_source_ScriptTimer.cs": "229bcb335b32bd497bf48b200a5d61bfce5df4cb39cc7a66adc1d46eb06cd8f7",
+      "original_source_Dataserver.cs": "04d8882cd2b70882897df2f6f6841c27ae90f46d99e2fff2f21e885bb5276e08",
+      "original_source_SensorRepeat.cs": "2778dcfadbb6ade41ae69850eaaa1701418d6f332e523de7a4804f4ea6c661d3"
+    }
+  }
+]

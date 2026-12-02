@@ -1,0 +1,117 @@
+{
+  "createdUtc": "2026-11-27T13:35:43.245303+00:00",
+  "scope": "FIRST bounded missing general-delegate path only: named delegate integer Callback(integer), assignment from global Work, global/local storage and call across llSleep. Actual original captures and independent original fresh imports both OS. No native implementation verification.",
+  "nativeParityVerified": false,
+  "originalCaptures": 4,
+  "originalFreshImports": 4,
+  "generatorSha256": "55123cdc37e5a34c7230127d9eb59d988385d9d7a237b1356c175bb5a0bdca98",
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "named_global",
+      "captured": true,
+      "productionMigrated": true,
+      "freshImported": true,
+      "calls": 1,
+      "result": 5,
+      "after": 1,
+      "sourceSha256": "2f13b51aef7e6422175ecad5af93ecbab22bab3f4e25a35a405b55282319bfb7",
+      "snapshotSha256": "7061dd2482d92d65d5989a38f1595b49a94056215c2c8143e91c06f2b11cce61",
+      "objectSha256": "d65ac263de549d3e61ac48ecf9b1f34164df80e589830e2eb86add31cb73ed02",
+      "metadataSha256": "36e9f945c426a9ce6ecfac0957209fbd4e7887143543f7f405003d1335278d46",
+      "freshMetadataSha256": "18c642f805f091a0f7cf83d43f9b5218766a2b09e64834f2749cb1953e3ab4e8",
+      "auxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      },
+      "freshAuxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      }
+    },
+    {
+      "platform": "windows",
+      "name": "named_local",
+      "captured": true,
+      "productionMigrated": true,
+      "freshImported": true,
+      "calls": 1,
+      "result": 5,
+      "after": 1,
+      "sourceSha256": "2c126b2991dc00a1cde75ae0dff95f06e9170eb607680ada8ac6aa1f799abed8",
+      "snapshotSha256": "67248131ecd9d958ecb80e36b5577f9b9869b2550572f36b9bad63265bbb1223",
+      "objectSha256": "319dc8105a4c63217e62d4dd9c30bf20b0a568d1743f2b42c62da3eb5215084a",
+      "metadataSha256": "a3d2aef143f7a4d8bbcaf7f58429d29d2d2df5d31447ada1eb5baa9deab02ac8",
+      "freshMetadataSha256": "77ac7c0beec00ccf0afdfe20bca0d740244f6e9dcfb4305c320e074b36724c61",
+      "auxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      },
+      "freshAuxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\r\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "named_global",
+      "captured": true,
+      "productionMigrated": true,
+      "freshImported": true,
+      "calls": 1,
+      "result": 5,
+      "after": 1,
+      "sourceSha256": "2f13b51aef7e6422175ecad5af93ecbab22bab3f4e25a35a405b55282319bfb7",
+      "snapshotSha256": "7061dd2482d92d65d5989a38f1595b49a94056215c2c8143e91c06f2b11cce61",
+      "objectSha256": "d65ac263de549d3e61ac48ecf9b1f34164df80e589830e2eb86add31cb73ed02",
+      "metadataSha256": "8836f033e40aee8c3c4dc28562ecf4a648a23f9244a61e5ec50f0d06e975397e",
+      "freshMetadataSha256": "7c09857e492391d771862f0cf42862c966bcc13328dd853444af1f80eda01d01",
+      "auxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      },
+      "freshAuxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      }
+    },
+    {
+      "platform": "linux",
+      "name": "named_local",
+      "captured": true,
+      "productionMigrated": true,
+      "freshImported": true,
+      "calls": 1,
+      "result": 5,
+      "after": 1,
+      "sourceSha256": "2c126b2991dc00a1cde75ae0dff95f06e9170eb607680ada8ac6aa1f799abed8",
+      "snapshotSha256": "67248131ecd9d958ecb80e36b5577f9b9869b2550572f36b9bad63265bbb1223",
+      "objectSha256": "319dc8105a4c63217e62d4dd9c30bf20b0a568d1743f2b42c62da3eb5215084a",
+      "metadataSha256": "1193f232c727ff7247ec090dc8ea74ade0c70bd4d9b59587aa53c44967f908e7",
+      "freshMetadataSha256": "eee12d9d2f3a1e040ef1e447cb7cb6112a09425d1bd67e61f860d37be236b352",
+      "auxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      },
+      "freshAuxiliaryDirectObjectHashException": {
+        "type": "System.NullReferenceException",
+        "message": "Object reference not set to an instance of an object.",
+        "stack": "   at OpenSim.Region.ScriptEngine.Yengine.XMRInstAbstract.xmrHashCode(Object o) in G:\\GitHub\\SecondLife\\opensim\\OpenSim\\Region\\ScriptEngine\\YEngine\\XMRInstAbstract.cs:line 747\n   at FixedArrayReference.Run(String output, String generator, String sourceRoot) in G:\\GitHub\\SecondLife\\opensim\\native-port\\build-https\\script-general-delegate-phase72-draft\\Reference.cs:line 1273"
+      }
+    }
+  ],
+  "limitations": [
+    "Portable harness compiled on Windows and executed on Windows and Linux .NET8.0.34; Linux SDK build not claimed.",
+    "Harness Describe reports global function delegate target EventHelpersInstance as unsupported description; raw production snapshot remains captured.",
+    "Auxiliary direct object hash probe may throw NRE because this source has no class global a; exceptions preserved, not used as delegate execution evidence.",
+    "No multicast, class-bound general delegates, arbitrary signatures, delegate equality/null faults, or broad language parity covered.",
+    "Linux runs are separate actual docker invocations; process PID1 is not used as independent-process identity evidence."
+  ]
+}

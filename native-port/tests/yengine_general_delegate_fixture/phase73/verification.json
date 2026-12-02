@@ -1,0 +1,108 @@
+{
+  "createdUtc": "2026-11-27T13:42:21.336777+00:00",
+  "scope": "Original same-declared delegate assignmentalias, and first bounded differentnamed same-signature compiler restrictions. No native parity claim.",
+  "nativeParityVerified": false,
+  "captures": 2,
+  "freshImports": 2,
+  "compileRejects": 6,
+  "cases": [
+    {
+      "platform": "windows",
+      "name": "same_declared_alias",
+      "captured": true,
+      "migrated": true,
+      "freshImported": true,
+      "allStageAliasReferenceAndObjectEquals": true,
+      "globalHeap": 28,
+      "localHeap": 0,
+      "actualClrSignature": "integer(integer)",
+      "wireDelegateTypeName": "Callback",
+      "wireMethod": "Work(integer)",
+      "wireTarget": "INSTANCE17",
+      "calls": 1,
+      "result": 5,
+      "after": 1
+    },
+    {
+      "platform": "linux",
+      "name": "same_declared_alias",
+      "captured": true,
+      "migrated": true,
+      "freshImported": true,
+      "allStageAliasReferenceAndObjectEquals": true,
+      "globalHeap": 28,
+      "localHeap": 0,
+      "actualClrSignature": "integer(integer)",
+      "wireDelegateTypeName": "Callback",
+      "wireMethod": "Work(integer)",
+      "wireTarget": "INSTANCE17",
+      "calls": 1,
+      "result": 5,
+      "after": 1
+    }
+  ],
+  "rejections": [
+    {
+      "platform": "windows",
+      "name": "distinct_named_alias",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "windows\\metadata.json"
+    },
+    {
+      "platform": "windows",
+      "name": "distinct_named_work",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "extra-attempts\\windows\\metadata.json"
+    },
+    {
+      "platform": "windows",
+      "name": "distinct_named_cast",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "extra-attempts\\windows\\metadata.json"
+    },
+    {
+      "platform": "linux",
+      "name": "distinct_named_alias",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "linux\\metadata.json"
+    },
+    {
+      "platform": "linux",
+      "name": "distinct_named_work",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "extra-attempts\\linux\\metadata.json"
+    },
+    {
+      "platform": "linux",
+      "name": "distinct_named_cast",
+      "diagnostics": [
+        "illegal to cast from Callback to Other"
+      ],
+      "metadata": "extra-attempts\\linux\\metadata.json"
+    }
+  ],
+  "actualWire": "Both global object lane5 cells reference SAME delegate node7(methodWork(integer),typenameCallback,targetINSTANCE). Actual CLRsignatureinteger(integer).",
+  "sourceAuthority": {
+    "OpenSim/Region/ScriptEngine/YEngine/MMRDelegateCommon.cs": "a52607d1465851242b6eeb82e8a2735332e719114cfd498644e817be2d99b372",
+    "OpenSim/Region/ScriptEngine/YEngine/XMRInstAbstract.cs": "415830462f0d5d97161e46140ac7411e38ecdd6261d4055046685ca49fc95b00",
+    "OpenSim/Region/ScriptEngine/YEngine/MMRScriptReduce.cs": "7830d49846c4050ec71af9b3e16c8b281a4b775b7842497f99a29787511c3c9d",
+    "OpenSim/Region/ScriptEngine/YEngine/MMRScriptTypeCast.cs": "92716d17b6ac479565b19474937c651b3192508f713f21fd05774ddf6d2405d5"
+  },
+  "limitations": [
+    "Different named direct assignment held\u2192alias, repeatedglobalWork assignment toOther, and explicit(Other)held all reject in these sources. This is not proof all same-signature CLRdelegate values are nominally incompatible at runtime.",
+    "No second-type raw wire exists because original compiler rejected attempts; first-name selection generic behavior is source-grounded, observed rawnameCallback only.",
+    "No distinct but semantically equal separately-created delegates measured; assignmentalias only.",
+    "No multicast/wider signatures/class targets/crossVM/lifetime coverage.",
+    "Harness auxiliary missing-class-global directhash NRE retained in metadata; not delegate execution failure."
+  ]
+}

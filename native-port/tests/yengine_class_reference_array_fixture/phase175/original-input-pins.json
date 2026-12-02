@@ -1,0 +1,6 @@
+{
+  "OpenSim/Region/ScriptEngine/YEngine/MMRScriptCodeGen.cs": "f972a4b95102f39add65a00be54f066c4e2a0dc79e14993ab641e696b67a19de",
+  "bin/OpenSim.Region.ScriptEngine.YEngine.dll": "25d54eae1428018c259aa00632342e41b17a3041472f65a8ec2f31e8a8811056",
+  "bin/OpenSim.Region.ScriptEngine.Shared.dll": "5e8b75269a1c76c15f979166a6ae121da03e5d118532c2ef9616de0b348bba77",
+  "bin/OpenSim.Region.ScriptEngine.Shared.Api.Runtime.dll": "44bb36eb282fe91496aa13369b5c8369fdd1e29bb974b5d41dacceda09d94e7a"
+}

@@ -1,0 +1,42 @@
+[
+  [
+    "class_fields_constructor_method",
+    "YOption allowall;\nclass Box{public integer number;public float amount;public string text;public constructor(integer n){number=n;amount=1.25;text=\"start\";}public integer Add(integer n){number+=n;return number;}} Box a; integer result; integer after;\ndefault{state_entry(){a=new Box(7);llSleep(0.1);result=a.Add(5);a.text=\"done\";after=1;}}\n",
+    true
+  ],
+  [
+    "class_alias_self",
+    "YOption allowall;\nclass Node{public integer value;public Node next;} Node a; Node alias; integer result; integer after;\ndefault{state_entry(){a=new Node();a.value=9;a.next=a;alias=a;llSleep(0.1);alias.value=17;result=a.next.value;after=1;}}\n",
+    true
+  ],
+  [
+    "class_null_receiver",
+    "YOption allowall;\nclass Box{public integer number;public integer Read(){return number;}} Box a; integer result; integer after;\ndefault{state_entry(){llSleep(0.1);result=a.Read();after=1;}}\n",
+    true
+  ],
+  [
+    "class_constructor_sleep",
+    "YOption allowall;\ninteger prefix;class Box{public integer number;public constructor(integer n){prefix++;number=n;llSleep(0.1);number+=10;}} Box a; integer result; integer after;\ndefault{state_entry(){a=new Box(4);result=a.number;after=1;}}\n",
+    true
+  ],
+  [
+    "class_method_sleep_receiver",
+    "YOption allowall;\nclass Box{public integer number;public constructor(integer n){number=n;}public integer Change(){number+=1;llSleep(0.1);number+=2;return number;}} Box a; Box alias;integer result;integer after;\ndefault{state_entry(){a=new Box(10);alias=a;result=a.Change();after=1;}}\n",
+    true
+  ],
+  [
+    "class_heap_fields",
+    "YOption allowall;\nclass Box{public string text;public object boxed;public list items;public constructor(){text=\"alpha\";boxed=\" \";items=[1,\"xy\"];}} Box a;integer after;\ndefault{state_entry(){a=new Box();llSleep(0.1);a.text=\"longer\";a.boxed=\"zz\";a.items=[2,\"new\"];after=1;}}\n",
+    true
+  ],
+  [
+    "class_default_fields",
+    "YOption allowall;\nclass Box{public integer n;public float f;public string s;public key k;public object o;public list l;} Box a;integer result;integer after;\ndefault{state_entry(){a=new Box();llSleep(0.1);result=a.n;after=1;}}\n",
+    true
+  ],
+  [
+    "class_two_types",
+    "YOption allowall;\nclass Leaf{public integer value;}class Branch{public Leaf child;public constructor(Leaf c){child=c;}public Leaf Get(){return child;}} Branch a;Leaf child;Leaf alias;integer result;integer after;\ndefault{state_entry(){child=new Leaf();child.value=23;a=new Branch(child);llSleep(0.1);alias=a.Get();result=alias.value;after=1;}}\n",
+    true
+  ]
+]

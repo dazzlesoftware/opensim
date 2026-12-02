@@ -1,0 +1,34 @@
+[
+  [
+    "float_global",
+    "YOption allowall;\ndelegate float Callback(float x);\nCallback held;\nfloat result;\ninteger calls;\ninteger after;\nfloat Work(float x) {\n    calls += 1;\n    llSleep(0.1);\n    return x + 0.5;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        result = held(1.25);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "string_local",
+    "YOption allowall;\ndelegate string Callback(string x);\nstring result;\ninteger calls;\ninteger after;\nstring Work(string x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        Callback bound = Work;\n        result = bound(\"hello\");\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "key_global",
+    "YOption allowall;\ndelegate key Callback(key x);\nCallback held;\nkey result;\ninteger calls;\ninteger after;\nkey input;\nkey Work(key x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        input = \"11111111-2222-3333-4444-555555555555\";\n        held = Work;\n        result = held(input);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "vector_local",
+    "YOption allowall;\ndelegate vector Callback(vector x);\nvector result;\ninteger calls;\ninteger after;\nvector Work(vector x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        Callback bound = Work;\n        result = bound(<1.0, 2.0, 3.0>);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "rotation_global",
+    "YOption allowall;\ndelegate rotation Callback(rotation x);\nCallback held;\nrotation result;\ninteger calls;\ninteger after;\nrotation Work(rotation x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        result = held(<0.0, 0.0, 0.0, 1.0>);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "list_local",
+    "YOption allowall;\ndelegate list Callback(list x);\nlist result;\ninteger calls;\ninteger after;\nlist Work(list x) {\n    calls += 1;\n    llSleep(0.1);\n    return x;\n}\ndefault {\n    state_entry() {\n        Callback bound = Work;\n        result = bound([1, \"item\"]);\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "zero_global",
+    "YOption allowall;\ndelegate integer Callback();\nCallback held;\ninteger result;\ninteger calls;\ninteger after;\ninteger Work() {\n    calls += 1;\n    llSleep(0.1);\n    return 7;\n}\ndefault {\n    state_entry() {\n        held = Work;\n        result = held();\n        after = 1;\n    }\n}\n"
+  ],
+  [
+    "two_local",
+    "YOption allowall;\ndelegate float Callback(float x, integer n);\nfloat result;\ninteger calls;\ninteger after;\nfloat Work(float x, integer n) {\n    calls += 1;\n    llSleep(0.1);\n    return x + n;\n}\ndefault {\n    state_entry() {\n        Callback bound = Work;\n        result = bound(1.25, 2);\n        after = 1;\n    }\n}\n"
+  ]
+]
